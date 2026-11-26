@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>터빈엔진 필기 정리</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'global'}};</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<style>
+/* VOICE: 시험 직전 손에 쥐는 정비 교재 — 차분하고 정확하게, ★는 확실히
+   IDEA: 엔진 단면을 따라 흡입구→압축기→연소실→배기 순서로 넘기는 정비 매뉴얼
+   PICTURE: 상단 엔진 스테이션 띠(섹션 바로가기) + 속도삼각형·P-V 선도
+   COLOUR/TYPE: 어두운 그래파이트 바탕, 계통별 색 카드, ★는 핑크; IBM Plex Sans KR
+   LAYOUT: 한 열 본문, 카드 그리드, 마지막에 서술형·객관식 자가점검 */
+:root{color-scheme:dark;--bg:#111418;--card:#1a1e24;--card2:#21262e;--ink:#e7eaee;--mute:#9aa3ae;--line:#2d333c;
+--inlet:#6cb6ff;--comp:#ff8a65;--burn:#f4c35a;--oil:#a594ff;--cyc:#4fd1c5;--fcu:#c3cad3;--star:#ff5d8f;--ok:#58d68d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(4vw,16px)}
+header{padding:40px 0 20px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.1;margin:0 0 8px;text-wrap:balance}
+.sub{color:var(--mute);margin:0}
+h2{font-size:24px;line-height:1.25;margin:44px 0 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+h2 .dot{width:12px;height:12px;border-radius:50%;flex:none}
+h3{font-size:18px;margin:0 0 8px}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:10px 0;margin-top:14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:8px;background:var(--card);font-size:14px;min-height:40px;display:flex;align-items:center}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--card2);outline:2px solid var(--inlet)}
+/* engine strip */
+.engine{display:flex;align-items:center;gap:4px;margin:26px 0 6px}
+.engine a{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-decoration:none;color:#111418;font-weight:700;font-size:14px;border-radius:6px;text-align:center;padding:6px 4px;line-height:1.25}
+.engine a small{font-weight:500;font-size:12px;opacity:.8}
+.engine a:focus-visible{outline:3px solid var(--ink)}
+.cap{color:var(--mute);font-size:13px;margin:4px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 14px}
+.card ul{margin:6px 0 0;padding-left:20px}.card li{margin:4px 0}
+.c-inlet{border-top:3px solid var(--inlet)}.c-comp{border-top:3px solid var(--comp)}.c-burn{border-top:3px solid var(--burn)}
+.c-oil{border-top:3px solid var(--oil)}.c-cyc{border-top:3px solid var(--cyc)}.c-fcu{border-top:3px solid var(--fcu)}
+.en{color:var(--mute);font-size:14px;font-weight:400}
+.star{color:var(--star);font-weight:700}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:var(--card2);color:var(--mute);border:1px solid var(--line);vertical-align:middle;white-space:nowrap}
+.hot{background:rgba(255,93,143,.08);border:1px solid rgba(255,93,143,.35);border-radius:12px;padding:16px 18px}
+.hot ol{margin:6px 0 0;padding-left:22px}.hot li{margin:6px 0}
+.warn{background:rgba(244,195,90,.07);border:1px solid rgba(244,195,90,.35);border-radius:12px;padding:16px 18px}
+.warn li{margin:8px 0}
+.eq{background:var(--card2);border-radius:8px;padding:10px 12px;margin:10px 0;overflow-x:auto}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.flow span{background:var(--card2);border-radius:6px;padding:4px 10px;font-size:14px}
+.fig{position:relative;background:var(--card2);border-radius:10px;margin:10px 0}
+.fig svg{display:block;width:100%;height:auto}
+.fig text{fill:var(--ink);font-family:"IBM Plex Sans KR",sans-serif;font-size:16px}
+.fig svg.vt text{font-size:20px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:500}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:10px 0}
+summary{cursor:pointer;padding:14px 16px;font-weight:500;min-height:44px}
+summary:focus-visible{outline:2px solid var(--inlet)}
+details>div{padding:0 18px 16px;border-top:1px solid var(--line)}
+.kw{color:var(--cyc);font-weight:500}
+/* quiz */
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+.q p{margin:0 0 10px;font-weight:500}
+.opts{display:grid;gap:8px}
+.opts button{font:inherit;font-size:16px;text-align:left;color:var(--ink);background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px;cursor:pointer}
+.opts button:focus-visible{outline:2px solid var(--inlet)}
+.opts button.right{border-color:var(--ok);background:rgba(88,214,141,.12)}
+.opts button.wrong{border-color:var(--star);background:rgba(255,93,143,.12)}
+.ex{margin-top:10px;color:var(--mute);font-size:15px}
+.score{position:sticky;bottom:12px;margin-left:auto;width:max-content;background:var(--card2);border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-size:14px}
+.reset{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px;min-height:44px;cursor:pointer}
+footer{color:var(--mute);font-size:13px;padding:40px 0 60px}
+.home{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;margin-bottom:18px;border-radius:8px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px;font-weight:500}
+.home:hover{background:var(--card2)}.home:focus-visible{outline:2px solid var(--inlet)}
+@media(max-width:600px){.engine a{font-size:12px}.engine a small{display:none}table{font-size:13px}th,td{padding:6px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<a class="home" href="https://johnyejin.github.io/maintenance/">← 홈</a>
+<h1>터빈엔진 필기 정리</h1>
+<p class="sub">11주차 수업 노트 기반 · 서술형 + 객관식 대비. <span class="tag">보충</span> 표시는 노트에 제목만 있거나 없는 내용을 교재 기준으로 채운 것.</p>
+
+<div class="engine" aria-label="엔진 단면 순서로 바로가기">
+  <a href="#inlet" style="background:var(--inlet);height:64px;clip-path:polygon(0 18%,100% 0,100% 100%,0 82%)">흡입구<small>Inlet</small></a>
+  <a href="#comp" style="background:var(--comp);height:84px;flex:1.4">압축기<small>Compressor</small></a>
+  <a href="#burn" style="background:var(--burn);height:84px">연소실<small>Combustor</small></a>
+  <a href="#seal" style="background:#e9a27b;height:76px">블리드·씰<small>Bleed / Seal</small></a>
+  <a href="#nozzle" style="background:var(--fcu);height:60px;clip-path:polygon(0 0,100% 20%,100% 80%,0 100%)">배기노즐<small>Nozzle</small></a>
+</div>
+<p class="cap">엔진 앞→뒤 순서. 블록을 누르면 해당 정리로 이동해요.</p>
+
+<nav class="scroll" aria-label="섹션">
+  <a href="#top5">★ 직전 체크</a><a href="#inlet">흡입구</a><a href="#ram">램효과·추력</a><a href="#comp">압축기 실속</a><a href="#burn">연소실</a><a href="#seal">블리드·씰</a><a href="#oil">Hot/Cold tank</a><a href="#fcu">FCU</a><a href="#cycle">사이클</a><a href="#fix">노트 확인</a><a href="#essay">서술형</a><a href="#quiz">객관식</a>
+</nav>
+</header>
+
+<section id="top5">
+<h2><span class="dot" style="background:var(--star)"></span>시험 직전 ★ 체크</h2>
+<div class="hot"><ol>
+<li><b>흡입구 형태</b>: 아음속 = <b>확산형</b>, 초음속 = <b>수축-확산형</b>. 압축기 입구는 <b>층류</b>, 약 <b>마하 0.5</b>.</li>
+<li><b>램효과</b> = 동압이 정압으로 바뀌는 현상. <b>램회복점</b> = 흡입구 압력이 다시 대기압과 같아지는 지점. 빨리(낮은 속도에서) 올수록 흡입구 효율이 좋음.</li>
+<li><b>실속</b>: 유입 공기속도↓ 또는 rpm↑ → 받음각(AOA)↑ → 실속.</li>
+<li><span class="star">★ Bleed valve</span>: 노트에서 "유일하게 <b>저속 시</b> 실속 방지"로 강조. 압축기 뒤쪽에 있고 저속에서 열려 공기를 빼 줌 → 공기속도↑ → AOA↓.</li>
+<li><span class="star">★ 압력비/압축비의 목표</span>: 가스터빈 = <b>실속 없이 압력비↑</b>, 왕복엔진 = <b>디토네이션 없이 압축비↑</b>.</li>
+<li><b>Hot tank</b> = cooler가 <b>pressure(공급) line</b>, <b>Cold tank</b> = cooler가 <b>scavenge line</b>.</li>
+<li><b>Labyrinth seal</b>: 오일이 연소실로 새면 연소 → <b>smoke</b>. 블리드 공기로 여압해 오일 누설 방지.</li>
+</ol></div>
+</section>
+
+<section id="inlet">
+<h2><span class="dot" style="background:var(--inlet)"></span>흡입구 <span class="en">Air inlet</span></h2>
+<div class="grid">
+<div class="card c-inlet"><h3>형태와 성능</h3><ul>
+<li>아음속: <b>확산형</b> <span class="en">divergent</span></li>
+<li>초음속: <b>수축-확산형</b> <span class="en">convergent-divergent</span></li>
+<li>성능 조건: 압축기로 가는 공기흐름은 <b>층류</b>, 속도는 <b>마하 0.5</b> 정도</li>
+<li>공기가 램효과로 동압→정압 회복 (다음 섹션)</li>
+</ul></div>
+<div class="card c-inlet"><h3>충격파 <span class="en">Shock wave</span></h3><ul>
+<li><b>수직충격파</b> <span class="en">normal</span>: 속도가 급감, <b>압력(에너지) 손실이 큼</b>. 뒤쪽은 항상 아음속.</li>
+<li><b>경사충격파</b> <span class="en">oblique</span>: 감속 폭이 작고 <b>손실이 적음</b>.</li>
+<li>초음속 흡입구 감속 순서: <span class="flow"><span>경사충격파로 단계 감속</span>→<span>약한 수직충격파로 아음속</span>→<span>확산부에서 M0.5·압력↑</span>→<span>압축기</span></span></li>
+</ul><p class="cap">노트의 "M4.5 → 수직충격파로 M1~2" 순서는 물리적으로 맞지 않아요. 아래 <a href="#fix" style="color:var(--inlet)">노트 확인</a> 참고.</p></div>
+<div class="card c-inlet"><h3>가변 흡입구 <span class="en">Variable air inlet</span></h3><ul>
+<li>초음속기도 <b>이착륙·순항 일부는 아음속</b>으로 비행</li>
+<li>형상이 고정(fixed)이면 한 속도 영역에서만 효율적 → 다른 영역에선 비효율</li>
+<li>그래서 비행속도에 맞춰 확산형 ↔ 수축-확산형으로 바꾸는 <b>가변 흡입구</b> 사용. 수축부(목)에서 충격파 발생.</li>
+</ul></div>
+</div>
+</section>
+
+<section id="ram">
+<h2><span class="dot" style="background:var(--inlet)"></span>램효과 · 램회복점 · 추력</h2>
+<div class="grid">
+<div class="card c-inlet"><h3>램효과 <span class="en">Ram effect</span></h3>
+<p style="margin:0">흡입구로 들어온 공기가 부딪히며 <b>동압이 정압으로 바뀌는 현상</b>.</p>
+<h3 style="margin-top:14px">램회복점 <span class="en">Ram air pressure recovery point</span></h3>
+<ul><li>시동하면 엔진이 공기를 빨아들여 흡입구 압력이 <b>대기압보다 낮아짐</b></li>
+<li>이륙을 위해 taxiing하며 속도가 붙으면 램효과로 다시 <b>대기압과 같아짐</b> → 이 지점이 램회복점</li>
+<li>램회복점이 <b>빠를수록(낮은 속도일수록)</b> 흡입구 효율↑ → 압축기 효율↑ → 엔진 전체 효율↑</li></ul></div>
+<div class="card c-inlet"><h3>흡입구 압력 변화 (대기 | 흡입구)</h3>
+<table><thead><tr><th>상태</th><th>대기</th><th>흡입구</th></tr></thead><tbody>
+<tr><td>Engine stop</td><td>+</td><td>+ (같음)</td></tr>
+<tr><td>Engine run-up</td><td>+</td><td><b>− (낮음)</b></td></tr>
+<tr><td>Taxiing</td><td>+</td><td>+ (회복)</td></tr></tbody></table>
+<h3 style="margin-top:14px">추력식</h3>
+<div class="eq">진추력 <span class="en">Net</span>: \(F_n=\dfrac{W_a}{g}(V_j-V_a)\) → 램효과(비행속도) 반영</div>
+<div class="eq">총추력 <span class="en">Gross</span>: \(F_g=\dfrac{W_a}{g}V_j\;(V_a=0)\) → 램효과 없음</div>
+<p class="cap">\(W_a\): 공기 중량유량, \(V_j\): 배기속도, \(V_a\): 비행속도</p></div>
+</div>
+</section>
+
+<section id="comp">
+<h2><span class="dot" style="background:var(--comp)"></span>압축기 실속 <span class="en">Compressor stall</span></h2>
+<div class="grid">
+<div class="card c-comp"><h3>왜 실속이 나나: 받음각(AOA)</h3>
+<div class="fig"><svg class="vt" viewBox="0 0 420 260" role="img" aria-label="속도삼각형: 축방향 속도가 줄면 상대풍 각도가 커져 받음각 증가">
+<line x1="40" y1="210" x2="350" y2="85" stroke="#7b8592" stroke-width="7" stroke-linecap="round" opacity=".55"/>
+<line x1="40" y1="210" x2="260" y2="210" stroke="var(--inlet)" stroke-width="3"/>
+<polygon points="260,210 250,204 250,216" fill="var(--inlet)"/>
+<line x1="260" y1="210" x2="260" y2="90" stroke="var(--comp)" stroke-width="3"/>
+<polygon points="260,90 254,100 266,100" fill="var(--comp)"/>
+<line x1="40" y1="210" x2="260" y2="90" stroke="var(--ink)" stroke-width="2.5"/>
+<line x1="40" y1="210" x2="140" y2="90" stroke="var(--star)" stroke-width="2.5" stroke-dasharray="6 5"/>
+<line x1="140" y1="210" x2="140" y2="90" stroke="var(--comp)" stroke-width="1.5" stroke-dasharray="3 4"/>
+<text x="60" y="245">Va 축방향 공기속도</text>
+<text x="270" y="165">U 회전(rpm)</text>
+<text x="270" y="80">W 상대풍</text>
+<text x="14" y="70" style="fill:var(--star)">W′ 저속 → AOA↑</text>
+<text x="300" y="140" style="fill:#9aa3ae">블레이드</text>
+</svg></div>
+<ul><li>상대풍(회전상대풍)은 <b>공기속도</b>와 <b>rpm</b>의 합성</li>
+<li><b>airspeed↓, rpm↑ → AOA↑</b> → 한계 넘으면 실속</li>
+<li>AOA 약 <b>10°</b> 부근이 최대 압력(노트 기준), 그 이상은 실속 영역</li></ul></div>
+<div class="card c-comp"><h3>실속 방지 장치</h3><ul>
+<li><b>VIGV/VSV</b> <span class="en">가변 입구안내깃·가변 고정자</span>: 각도를 바꿔 공기가 많이 들어오면 공기속도↑ → AOA↓</li>
+<li><span class="star">★ Bleed valve</span>: <b>압축기 뒤쪽</b>. 시동·저속 때 열려 있다가 일정 rpm(idle)에서 닫히고 닫힌 채로 비행. 저속에서 압축 못 된 공기가 뒤에 쌓이면 앞단 유입속도가 느려져 AOA↑ → 블리드로 빼 주면 흐름이 빨라져 AOA↓</li>
+<li><b>Bypass valve</b>: <b>LPC</b>에 설치. 저압압축기 공기량이 많아 전부 HPC로 못 넣을 때 바이패스</li>
+<li><b>다축식</b> <span class="en">multi-spool</span> <span class="tag">보충</span>: 저압·고압 압축기가 각자 적정 rpm으로 회전</li></ul></div>
+<div class="card c-comp"><h3>반동도 <span class="en">Degree of reaction</span> <span class="tag">보충</span></h3>
+<div class="eq">\(\text{반동도}=\dfrac{\text{로터(회전자)에 의한 압력상승}}{\text{단(stage) 전체 압력상승}}\times100\%\)</div>
+<p class="cap" style="margin:0">노트에는 제목만 있어요. 객관식에서 정의를 묻는 경우가 많으니 식 하나는 외워 두세요.</p></div>
+</div>
+</section>
+
+<section id="burn">
+<h2><span class="dot" style="background:var(--burn)"></span>연소실 <span class="en">Combustion chamber</span></h2>
+<div class="grid">
+<div class="card c-burn"><h3>SGV <span class="en">Swirl guide vane</span></h3>
+<p style="margin:0">공기에 <b>와류</b>를 만들어 연료와 잘 섞이게 하고 <b>화염전파속도↑</b>.</p></div>
+<div class="card c-burn"><h3>Hot start</h3><ul>
+<li>시동 중 배기가스온도(EGT)가 한계를 넘는 현상 <span class="tag">보충</span></li>
+<li>원인: <b>연료 과다</b> 또는 <b>냉각공기 문제</b></li>
+<li>냉각공기 = 압축기 공기량 → hot start는 <b>압축기 공기량과 관련</b>. 노트: N1 rpm 최소 15%</li></ul></div>
+</div>
+</section>
+
+<section id="seal">
+<h2><span class="dot" style="background:#e9a27b"></span>Bleed air · Labyrinth seal · Choked nozzle</h2>
+<div class="grid" id="nozzle">
+<div class="card c-comp"><h3>Bleed air 사용처</h3><ul>
+<li><b>FCU 혼합비 제어</b>에 이용 (압축기 압력 신호)</li>
+<li><b>Labyrinth seal 여압</b></li>
+<li>방빙·객실여압 등 <span class="tag">보충</span></li></ul></div>
+<div class="card c-comp"><h3>Labyrinth seal</h3><ul>
+<li>위치: <b>압축기 출구 쪽 베어링</b></li>
+<li>베어링에 오일이 들어가는데, 잘못 새면 오일이 <b>연소실로 들어가 연소</b> → <b>smoke 현상</b>(연소실 연기)</li>
+<li>씰을 두고 <b>bleed air를 불어넣어</b> 추가로 오일 누설 방지</li></ul></div>
+<div class="card c-fcu"><h3>Choked nozzle <span class="tag">보충</span></h3><ul>
+<li>배기노즐 출구 가스속도가 <b>음속(M1)</b>에 도달해 더 이상 가속되지 않는 상태</li>
+<li>남은 압력이 출구에서 <b>압력추력</b>으로 작용</li></ul>
+<div class="eq">\(F=\dfrac{W_a}{g}(V_j-V_a)+A_j(P_j-P_{am})\)</div></div>
+</div>
+</section>
+
+<section id="oil">
+<h2><span class="dot" style="background:var(--oil)"></span>오일계통 Hot tank / Cold tank</h2>
+<div class="card c-oil"><table class="stack"><thead><tr><th>구분</th><th>Oil cooler 위치</th><th>특징</th></tr></thead><tbody>
+<tr><td><b>Hot tank</b></td><td><b>Pressure line</b> (공급라인)</td><td>탱크엔 뜨거운 오일이 돌아옴. 공급 전에 냉각. <b>Thermostat valve</b>(온도조절밸브)가 온도에 따라 냉각할지 말지 결정</td></tr>
+<tr><td><b>Cold tank</b></td><td><b>Scavenge line</b> (배유라인)</td><td>냉각된 오일이 탱크로 돌아옴</td></tr></tbody></table>
+<p class="cap">외우는 법: 탱크에 들어오는 오일이 뜨거우면 Hot, 식어서 들어오면 Cold.</p></div>
+</section>
+
+<section id="fcu">
+<h2><span class="dot" style="background:var(--fcu)"></span>FCU <span class="en">Fuel control unit</span></h2>
+<div class="card c-fcu"><div class="flow"><span><b>수감부</b> sensing</span>→<span><b>계산부</b> computing</span>→<span><b>계량부</b> metering</span></div>
+<ul><li>수감: rpm, 압축기 출구압력(CDP), 압축기 입구온도(CIT), 동력레버 위치 등 감지 <span class="tag">보충</span></li>
+<li>계산: 감지값으로 필요한 연료량 계산</li>
+<li>계량: 계산된 양만큼 연료를 실제로 조절해 공급</li></ul></div>
+</section>
+
+<section id="cycle">
+<h2><span class="dot" style="background:var(--cyc)"></span>브레이턴 vs 오토 사이클</h2>
+<div class="grid">
+<div class="card c-cyc"><h3>브레이턴 <span class="en">Brayton · 정압사이클</span></h3>
+<div class="fig"><svg viewBox="0 0 320 215" role="img" aria-label="브레이턴 사이클 P-V 선도">
+<path d="M150,170 C110,160 76,110 64,45 L160,45 C178,115 214,158 262,170 Z" fill="var(--cyc)" fill-opacity=".18" stroke="var(--cyc)" stroke-width="2"/>
+<line x1="30" y1="190" x2="310" y2="190" stroke="#7b8592"/><line x1="30" y1="190" x2="30" y2="15" stroke="#7b8592"/>
+<text x="18" y="18">P</text><text x="300" y="205">V</text>
+<text x="152" y="186">1</text><text x="50" y="44">2</text><text x="166" y="44">3</text><text x="266" y="164">4</text>
+<text x="78" y="34" style="fill:var(--star)">점화(정압)</text>
+<text x="34" y="66" style="font-size:13px">CDP</text><text x="34" y="184" style="font-size:13px">CIP</text>
+</svg></div>
+<ul><li>1→2 <b>단열압축</b></li><li>2→3 <b>정압가열</b>: 정압과정에서 점화 → 정압사이클</li><li>3→4 <b>단열팽창</b></li><li>4→1 <b>정압방열</b></li></ul>
+<div class="eq">\(\eta_{th}=1-\dfrac{1}{\left(\frac{P_2}{P_1}\right)^{\frac{k-1}{k}}}\),&nbsp; 압력비 \(=\dfrac{CDP}{CIP}=CPR\)</div>
+<p style="margin:6px 0 0"><span class="star">★</span> 압력비↑ → 열효율↑, 하지만 <b>압축기 실속</b> 발생 → <b>실속 없이 압력비를 높이는 것</b>이 가스터빈의 목표. 초음속기는 4 이후에 afterburner로 추가 가열.</p></div>
+<div class="card c-cyc"><h3>오토 <span class="en">Otto · 정적사이클(왕복엔진)</span></h3>
+<div class="fig"><svg viewBox="0 0 320 215" role="img" aria-label="오토 사이클 P-V 선도">
+<path d="M255,165 C190,160 110,140 75,118 L75,30 C120,80 190,105 255,115 Z" fill="var(--cyc)" fill-opacity=".18" stroke="var(--cyc)" stroke-width="2"/>
+<line x1="30" y1="190" x2="310" y2="190" stroke="#7b8592"/><line x1="30" y1="190" x2="30" y2="15" stroke="#7b8592"/>
+<line x1="75" y1="118" x2="75" y2="190" stroke="#7b8592" stroke-dasharray="3 4"/><line x1="255" y1="165" x2="255" y2="190" stroke="#7b8592" stroke-dasharray="3 4"/>
+<text x="18" y="18">P</text><text x="300" y="205">V</text>
+<text x="260" y="168">1</text><text x="60" y="124">2</text><text x="62" y="32">3</text><text x="260" y="112">4</text>
+<text x="84" y="104" style="fill:var(--star)">점화(정적)</text>
+<text x="52" y="208" style="font-size:13px">V₂ TDC</text><text x="228" y="208" style="font-size:13px">V₁ BDC</text>
+</svg></div>
+<ul><li>1→2 <b>단열압축</b></li><li>2→3 <b>정적가열</b></li><li>3→4 폭발 후 <b>단열팽창</b></li><li>4→1 <b>정적방열</b></li></ul>
+<div class="eq">\(\eta_{th}=1-\dfrac{1}{\left(\frac{V_1}{V_2}\right)^{k-1}}\),&nbsp; 압축비 \(=\dfrac{V_1}{V_2}\)</div>
+<p style="margin:6px 0 0"><span class="star">★</span> 압축비↑ → 열효율↑, 하지만 <b>디토네이션</b> 발생 → <b>디토네이션 없이 압축비를 높이는 것</b>이 왕복엔진의 목표.</p></div>
+<div class="card c-cyc"><h3>디토네이션 방지</h3><ul>
+<li><b>옥탄가</b> 높은 연료: 이소옥탄 + 노말헵탄 기준</li>
+<li><b>Performance number</b>: 옥탄가 100 이상 연료의 출력 등급<br><b>120/140</b> → 희박(lean) 시 20%, 농후(rich) 시 40% 더 출력</li>
+<li><b>CHT 낮게</b>: 쿨링팬, 이코노마이저 시스템, 가속 시스템</li></ul></div>
+</div>
+</section>
+
+<section id="fix">
+<h2><span class="dot" style="background:var(--burn)"></span>노트에서 확인할 부분</h2>
+<div class="warn"><p style="margin:0">손글씨 노트를 옮기다 보니 교재와 다르게 적힌 곳이 있어요. 시험 전에 교재·강의자료와 한 번 대조해 보세요.</p><ul>
+<li><b>초음속 흡입구 감속 순서</b>: 노트는 "M4.5 → <u>수직</u>충격파로 M1~2 → <u>경사</u>충격파로 M0.5". 수직충격파 뒤는 항상 아음속이라 M1~2가 될 수 없어요. 보통은 <b>경사충격파로 먼저 감속 → 수직충격파로 아음속 → 확산부에서 M0.5</b>.</li>
+<li><b>경사충격파 "〃"</b>: 수직충격파와 같다는 뜻으로 읽히는데, 경사충격파는 <b>손실이 적은</b> 쪽이에요.</li>
+<li><b>총추력 기호</b>: 노트엔 Gross도 \(F_n\)으로 적혀 있어요. 총추력은 \(F_g\).</li>
+<li><b>오토 사이클 효율식 지수</b>: \(k-1\)이에요. 노트 글씨가 \(\frac{1}{k-1}\)처럼 보여서 헷갈리기 쉬워요. 브레이턴은 \(\frac{k-1}{k}\).</li>
+<li><b>Thermostat valve</b>: 노트의 "(온도계)"는 정확히는 <b>온도조절밸브</b>(온도에 따라 cooler를 통과시킬지 결정).</li>
+<li><b>FCU metering?</b>: 노트에 물음표가 있었는데, 계량부(metering)가 맞아요.</li>
+</ul></div>
+</section>
+
+<section id="essay">
+<h2><span class="dot" style="background:var(--star)"></span>서술형 예상문제</h2>
+<p class="cap">먼저 답을 말해 보고 펼쳐서 키워드를 확인하세요. <span class="kw">초록 글씨</span>가 채점 키워드.</p>
+<details><summary>1. 압축기 실속의 원인을 받음각 관점에서 설명하고, 방지 장치를 3가지 쓰시오.</summary><div>
+<p>축류 압축기 블레이드의 받음각은 <span class="kw">축방향 공기 유입속도</span>와 <span class="kw">회전속도(rpm)</span>의 합성인 상대풍으로 정해진다. 유입속도가 줄거나 rpm이 늘면 <span class="kw">받음각이 커져</span> 한계를 넘으면 블레이드에서 흐름이 떨어져 실속이 발생한다.</p>
+<p>방지: <span class="kw">가변 입구안내깃(VIGV)·가변 고정자(VSV)</span>, <span class="kw">블리드 밸브</span>, <span class="kw">다축식 압축기</span> (그 외 bypass valve).</p></div></details>
+<details><summary>2. 블리드 밸브의 위치·작동 시기와 실속을 막는 원리를 쓰시오.</summary><div>
+<p>위치는 <span class="kw">압축기 뒤쪽</span>. <span class="kw">시동·저속</span>에서는 열려 있다가 일정 rpm(idle)에 도달하면 닫힌다. 저속에서는 압축되지 못한 공기가 압축기 뒤쪽에 쌓여 앞단 유입속도가 느려지고 받음각이 커진다. 블리드 밸브로 공기를 빼 주면 흐름이 원활해져 <span class="kw">공기속도↑ → 받음각↓</span>로 실속이 방지된다. 저속 실속을 막는 장치.</p></div></details>
+<details><summary>3. 램효과와 램회복점을 정의하고, 엔진 정지·런업·택싱 시 흡입구 압력 변화를 설명하시오.</summary><div>
+<p>램효과: 흡입구로 들어온 공기의 <span class="kw">동압이 정압으로 바뀌는</span> 현상. 엔진 정지 시 흡입구 압력 = 대기압, 런업 시 엔진이 공기를 빨아들여 <span class="kw">대기압보다 낮아짐</span>, 택싱으로 속도가 붙으면 램효과로 다시 대기압과 같아지는데 이 지점이 <span class="kw">램회복점</span>. 램회복점이 빠를수록(낮은 속도) 흡입구 효율이 좋고 압축기·엔진 효율도 좋아진다.</p></div></details>
+<details><summary>4. 초음속 흡입구에서 공기를 감속시키는 과정과 가변 흡입구가 필요한 이유를 쓰시오.</summary><div>
+<p>초음속 흡입구는 <span class="kw">수축-확산형</span>. <span class="kw">경사충격파</span>로 손실을 적게 하며 단계적으로 감속하고, 약한 <span class="kw">수직충격파</span>로 아음속이 된 뒤, 확산부에서 압력을 높이며 <span class="kw">약 M0.5</span>로 압축기에 보낸다. 초음속기도 이착륙·일부 비행은 아음속이므로 형상이 고정이면 비효율 → 속도에 맞춰 형상을 바꾸는 <span class="kw">가변 흡입구</span>가 필요하다.</p></div></details>
+<details><summary>5. Hot tank 방식과 Cold tank 방식의 차이를 쓰시오.</summary><div>
+<p>Hot tank: oil cooler가 <span class="kw">pressure(공급) line</span>에 있어 탱크에는 뜨거운 오일이 돌아오고 공급 전에 냉각된다. <span class="kw">thermostat valve</span>가 온도에 따라 냉각 여부를 결정. Cold tank: cooler가 <span class="kw">scavenge line</span>에 있어 냉각된 오일이 탱크로 돌아온다.</p></div></details>
+<details><summary>6. 브레이턴 사이클의 4과정과 열효율식을 쓰고, 압력비를 무한히 높일 수 없는 이유를 쓰시오.</summary><div>
+<p>1→2 <span class="kw">단열압축</span>, 2→3 <span class="kw">정압가열</span>(연소), 3→4 <span class="kw">단열팽창</span>, 4→1 <span class="kw">정압방열</span>. \(\eta=1-1/(P_2/P_1)^{(k-1)/k}\). 압력비가 높을수록 열효율이 높지만 <span class="kw">압축기 실속</span>이 발생하므로 실속 없이 압력비를 높이는 것이 목표다.</p></div></details>
+<details><summary>7. Labyrinth seal의 위치와 역할, 고장 시 나타나는 현상을 쓰시오.</summary><div>
+<p><span class="kw">압축기 출구 쪽 베어링</span>에 위치. 베어링 오일이 새지 않게 막고, <span class="kw">bleed air로 여압</span>해 누설을 추가로 방지한다. 오일이 새면 <span class="kw">연소실로 들어가 연소</span>되어 <span class="kw">smoke</span>가 발생한다.</p></div></details>
+<details><summary>8. Hot start의 원인을 쓰시오.</summary><div>
+<p>시동 중 EGT가 한계를 넘는 현상. 원인은 <span class="kw">연료 과다</span> 또는 <span class="kw">냉각공기(압축기 공기량) 부족</span>, 즉 압축기 회전수가 충분하지 않은 상태에서 연료가 공급되는 경우.</p></div></details>
+</section>
+
+<section id="quiz">
+<h2><span class="dot" style="background:var(--ok)"></span>객관식 자가점검</h2>
+<p class="cap">보기를 누르면 바로 채점돼요.</p>
+<div id="qs"></div>
+<p><button class="reset" id="reset" type="button">다시 풀기</button></p>
+<div class="score" id="score" aria-live="polite">0 / 0</div>
+</section>
+
+<footer>11주차 수업 노트를 정리한 것. 노트에 없는 내용은 <span class="tag">보충</span>으로 표시했어요.</footer>
+</div>
+
+<script>
+{
+const Q=[
+["초음속 항공기 흡입구의 기본 형태는?",["확산형","수축형","수축-확산형","원통형"],2,"아음속 = 확산형, 초음속 = 수축-확산형."],
+["압축기 입구로 들어가는 공기의 적정 속도는?",["마하 0.1","마하 0.5 정도","마하 1.0","마하 1.5"],1,"흡입구는 공기를 층류, 약 M0.5로 압축기에 보낸다."],
+["압축기 블레이드 받음각(AOA)이 커지는 조건은?",["공기속도↑, rpm↓","공기속도↓, rpm↑","공기속도↑, rpm↑","공기속도와 무관"],1,"유입 공기속도가 줄거나 rpm이 늘면 상대풍 각도가 바뀌어 AOA↑ → 실속."],
+["저속 시 압축기 실속을 방지하며, 압축기 뒤쪽에 위치하는 장치는?",["Bleed valve","Thermostat valve","SGV","Labyrinth seal"],0,"블리드 밸브는 저속에서 열려 뒤쪽에 쌓인 공기를 빼서 공기속도↑, AOA↓."],
+["램효과(Ram effect)에 대한 설명으로 옳은 것은?",["정압이 동압으로 바뀌는 현상","동압이 정압으로 바뀌는 현상","온도가 압력으로 바뀌는 현상","압력이 속도로 바뀌는 현상"],1,"흡입구에 부딪힌 공기의 동압이 정압으로 회복된다."],
+["총추력(Gross thrust)을 구할 때의 조건은?",["Va = Vj","Vj = 0","Va = 0","Wa = 0"],2,"총추력 Fg = (Wa/g)·Vj, 비행속도 Va = 0 (램효과 없음)."],
+["Hot tank 방식에서 oil cooler의 위치는?",["Scavenge line","Pressure(공급) line","Vent line","탱크 내부"],1,"Hot tank = pressure line, Cold tank = scavenge line."],
+["Labyrinth seal에서 오일이 새어 연소실로 들어가면?",["Hot start","Smoke 발생","실속","Choking"],1,"오일이 연소되며 연소실에서 연기(smoke)가 난다."],
+["브레이턴 사이클에서 연소(점화)가 일어나는 과정은?",["단열압축","정적가열","정압가열","단열팽창"],2,"2→3 정압가열. 그래서 정압사이클."],
+["연료 등급 120/140에서 140의 의미는?",["희박 혼합비에서의 등급","농후 혼합비에서의 등급","옥탄가","이소옥탄 비율"],1,"앞 숫자는 희박(lean), 뒤 숫자는 농후(rich) 상태 등급."],
+["연소실 SGV(Swirl guide vane)의 역할은?",["오일 누설 방지","와류를 만들어 화염전파속도 증가","실속 방지","배기 가속"],1,"와류로 연료-공기 혼합을 돕고 화염전파속도를 높인다."],
+["Bleed air의 사용처로 노트에 나온 것은?",["FCU 혼합비 제어, labyrinth seal 여압","연료 가열만","타이어 팽창","배기노즐 냉각만"],0,"FCU 혼합비 제어에 압력 신호로 쓰이고, 래버린스 씰 여압에도 쓰인다."]
+];
+const box=document.getElementById('qs'),sc=document.getElementById('score');
+let done=0,right=0;
+const render=()=>{done=0;right=0;
+box.innerHTML=Q.map((q,i)=>`<div class="q" data-i="${i}"><p>${i+1}. ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button type="button" data-j="${j}">${'①②③④'[j]} ${o}</button>`).join('')}</div><div class="ex" hidden></div></div>`).join('');
+sc.textContent=`0 / ${Q.length}`;};
+box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const card=b.closest('.q');if(card.dataset.done)return;
+const q=Q[+card.dataset.i],j=+b.dataset.j;card.dataset.done=1;done++;
+const bs=card.querySelectorAll('button');bs[q[2]].classList.add('right');
+if(j===q[2])right++;else b.classList.add('wrong');
+const ex=card.querySelector('.ex');ex.hidden=false;ex.textContent=(j===q[2]?'정답. ':'오답. 정답은 '+'①②③④'[q[2]]+'. ')+q[3];
+sc.textContent=`${right} / ${Q.length}`+(done===Q.length?' 완료':'');});
+document.getElementById('reset').addEventListener('click',render);
+render();
+}
+</script>
+</body>
+</html>
