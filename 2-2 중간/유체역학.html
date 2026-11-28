@@ -254,7 +254,7 @@ h2.midh{border-left-color:var(--amber)}
       <a href="#vn" data-p="vn"><span class="n">+</span>부록: V-n 선도 필기</a>
     </div>
     <div class="tg" data-term="fin">
-      <div class="term fin">기말고사 범위<small>10–26장 · 전 범위 출제</small></div>
+      <div class="term fin">기말고사 범위<small>10–30장 · 전 범위 출제</small></div>
       <a href="#final" data-p="final"><span class="n">🧭</span>기말고사 대비 지도</a>
       <div class="grp">8주차 · 정역학</div>
       <a href="#manometer" data-p="manometer"><span class="n">10</span>압력의 등방성과 액주계</a>
@@ -278,6 +278,11 @@ h2.midh{border-left-color:var(--amber)}
       <a href="#weber" data-p="weber"><span class="n">24</span>웨버수</a>
       <a href="#euler-sep" data-p="euler-sep"><span class="n">25</span>오일러수와 유동박리</a>
       <a href="#dimless" data-p="dimless"><span class="n">26</span>마하수와 무차원수 정리</a>
+      <div class="grp">13주차 · 차원해석과 경계층</div>
+      <a href="#dimen" data-p="dimen"><span class="n">27</span>단위와 차원</a>
+      <a href="#pi" data-p="pi"><span class="n">28</span>버킹엄 π 정리와 상사법칙</a>
+      <a href="#blayer" data-p="blayer"><span class="n">29</span>경계층</a>
+      <a href="#liftdrag" data-p="liftdrag"><span class="n">30</span>양력과 항력</a>
     </div>
   </nav>
 </aside>
@@ -332,7 +337,7 @@ h2.midh{border-left-color:var(--amber)}
     <a href="#exam"><span class="n">⭐</span>시험 포인트 모음<small>⭐ 표시만 한눈에 + 자가 점검 Q&amp;A</small></a>
   </div>
 
-  <h2 class="finh">기말고사 범위 <span class="en">10–26장 · 시험은 전 범위</span></h2>
+  <h2 class="finh">기말고사 범위 <span class="en">10–30장 · 시험은 전 범위</span></h2>
   <div class="chips fin">
     <a href="#final"><span class="n">🧭</span>기말고사 대비 지도<small>기말 챕터 ↔ 중간 챕터 연결표, 교수님이 짚은 것</small></a>
     <a href="#manometer"><span class="n">10</span>압력의 등방성과 액주계<small>스칼라, U자관·시차 액주계</small></a>
@@ -352,6 +357,10 @@ h2.midh{border-left-color:var(--amber)}
     <a href="#weber"><span class="n">24</span>웨버수<small>관성력 / 표면장력, 분무·연료노즐</small></a>
     <a href="#euler-sep"><span class="n">25</span>오일러수와 유동박리<small>역압력 구배, 박리점, 오일러 방정식</small></a>
     <a href="#dimless"><span class="n">26</span>마하수와 무차원수 정리<small>다섯 무차원수 표, 상사</small></a>
+    <a href="#dimen"><span class="n">27</span>단위와 차원<small>MLT·FLT, 단위계, 차원 검산</small></a>
+    <a href="#pi"><span class="n">28</span>버킹엄 π 정리와 상사법칙<small>r = n − k, x ∝ at² ⭐ 주관식, Fr 유도</small></a>
+    <a href="#blayer"><span class="n">29</span>경계층<small>δ·δ*·θ, Re_cr = 5×10⁵, 박리</small></a>
+    <a href="#liftdrag"><span class="n">30</span>양력과 항력<small>C_L, C_D, 유해·유도항력 ⭐ 공식</small></a>
   </div>
 
   <h2>수업에서 본 유체역학 전체 지도 <span class="en">Course map</span></h2>
@@ -905,7 +914,7 @@ h2.midh{border-left-color:var(--amber)}
 <section class="page" id="dynamics" data-title="5. 유체 동역학과 흐름의 분류">
   <div class="ph"><div class="num">5</div><h1>유체 동역학과 흐름의 분류</h1><div class="en">Fluid dynamics · Flow classification</div><div class="src">PDF p.40–51, 56 · 3주차</div></div>
 
-  <div class="card rel fwd"><span class="lab">기말 범위에서 이어지는 내용</span><p><a href="#momentum">16장 질량 보존·검사체적·정상유동(Steady Flow), 운동량 방정식</a> · <a href="#cp-venturi">15장 압력계수(정압·동압)</a> · <a href="#reynolds">22장 레이놀즈수</a> · <a href="#froude">23장 프루드수</a> · <a href="#euler-sep">25장 유동박리·오일러 방정식</a> · <a href="#dimless">26장 무차원수 정리와 상사</a></p></div>
+  <div class="card rel fwd"><span class="lab">기말 범위에서 이어지는 내용</span><p><a href="#momentum">16장 질량 보존·검사체적·정상유동(Steady Flow), 운동량 방정식</a> · <a href="#cp-venturi">15장 압력계수(정압·동압)</a> · <a href="#reynolds">22장 레이놀즈수</a> · <a href="#froude">23장 프루드수</a> · <a href="#euler-sep">25장 유동박리·오일러 방정식</a> · <a href="#dimless">26장 무차원수 정리와 상사</a> · <a href="#blayer">29장 경계층</a> · <a href="#liftdrag">30장 양력·항력</a></p></div>
 
   <h2>유체 동역학 개요</h2>
   <p>시간과 공간에 따른 유체의 속도·압력·밀도 변화를 다룬다.</p>
@@ -1445,7 +1454,7 @@ h2.midh{border-left-color:var(--amber)}
 <section class="page" id="viscosity" data-title="9. 점성과 뉴턴의 점성법칙">
   <div class="ph"><div class="num">9</div><h1>점성과 뉴턴의 점성법칙</h1><div class="en">Viscosity · Newton’s law of viscosity</div><div class="src">PDF p.72–86 · 참고: 항공우주학개론</div></div>
 
-  <div class="card rel fwd"><span class="lab">기말 범위에서 이어지는 내용</span><p><a href="#viscometer">12장 점도계(점성을 실제로 재는 방법)</a> · <a href="#surface">19장 표면장력(온도 ↑ → 감소)</a> · <a href="#reynolds">22장 레이놀즈수(유도 과정 ⭐ 주관식)</a></p></div>
+  <div class="card rel fwd"><span class="lab">기말 범위에서 이어지는 내용</span><p><a href="#viscometer">12장 점도계(점성을 실제로 재는 방법)</a> · <a href="#surface">19장 표면장력(온도 ↑ → 감소)</a> · <a href="#reynolds">22장 레이놀즈수(유도 과정 ⭐ 주관식)</a> · <a href="#pi">28장 점성계수 차원 문제</a> · <a href="#blayer">29장 경계층(벽면 전단응력·마찰항력)</a></p></div>
 
   <div class="card exam"><span class="lab">⭐ 셤에 점성 관련 문제 엄청 냄</span>
     <p>이 장은 전부 시험 범위로 보고, 특히 온도 의존성, τ = μ du/dy의 의미, μ와 ν의 차이를 확실히.</p>
@@ -2170,7 +2179,7 @@ h2.midh{border-left-color:var(--amber)}
   <div class="ph"><div class="num">기말</div><h1>기말고사 대비 지도</h1><div class="en">시험 범위는 이번 학기에 배운 전 범위 · 기말 챕터와 중간 챕터를 이어서 보기</div><div class="src">기말 범위 PDF 59쪽 (8–10주차) + 추가 PDF 41쪽 (11주차) + 중간 범위 1–9장</div></div>
 
   <div class="card exam"><span class="lab">범위</span>
-    <p>교수님 공지: 기말고사 범위는 <b>이번 학기에 배운 모든 내용</b>. 새로 배운 10–26장만 보지 말고, 아래 표의 연결된 중간 범위 장을 같이 복습하세요. 각 기말 챕터 안에도 <span class="rel-inline">중간 범위와 연결</span> 카드로 바로 가는 링크가 있어요.</p>
+    <p>교수님 공지: 기말고사 범위는 <b>이번 학기에 배운 모든 내용</b>. 새로 배운 10–30장만 보지 말고, 아래 표의 연결된 중간 범위 장을 같이 복습하세요. 각 기말 챕터 안에도 <span class="rel-inline">중간 범위와 연결</span> 카드로 바로 가는 링크가 있어요.</p>
   </div>
 
   <h2>기말 챕터 ↔ 중간 챕터</h2>
@@ -2193,6 +2202,10 @@ h2.midh{border-left-color:var(--amber)}
     <tr><td><a href="#weber">24. 웨버수</a></td><td>\(We = \rho V^2L/\sigma\), 분무·방울, 연료노즐</td><td>(기말 <a href="#surface">19장 표면장력</a>과 이어짐)</td></tr>
     <tr><td><a href="#euler-sep">25. 오일러수와 유동박리</a></td><td>\(Eu = \Delta p/\rho V^2\), 역압력 구배, 박리점, 오일러 운동 방정식</td><td><a href="#dynamics">5장 경계층·박리·오일러 방정식</a> · <a href="#bernoulli">7장 베르누이</a> · <a href="#prof">출제 예고 10번</a></td></tr>
     <tr><td><a href="#dimless">26. 마하수와 무차원수 정리</a></td><td>\(Ma = V/a\), 다섯 무차원수 표, 기하학적·운동학적·역학적 상사</td><td><a href="#compress">8장 마하수 0.3</a> · <a href="#gas-props">3장 음속·체적탄성계수</a></td></tr>
+    <tr><td><a href="#dimen">27. 단위와 차원</a></td><td>기본·유도 차원, MLT/FLT, 절대·공학 단위계, 차원으로 식 검산</td><td><a href="#gas-laws">2장 단위</a> · <a href="#viscosity">9장 μ·ν 단위</a> · <a href="#midterm">중간고사 5번</a></td></tr>
+    <tr><td><a href="#pi">28. 버킹엄 π 정리와 상사법칙</a></td><td>차원동일성, \(r = n - k\), \(x \propto at^2\), 선박 예제로 Fr 유도, 무차원수 개수</td><td><a href="#bernoulli">7장 베르누이</a> · <a href="#viscosity">9장 점성계수</a></td></tr>
+    <tr><td><a href="#blayer">29. 경계층</a></td><td>경계층 두께(99%), \(Re_x\)·\(Re_{cr} = 5\times10^5\), 배제두께·운동량두께, 박리, 골프공</td><td><a href="#dynamics">5장 경계층·퍼텐셜 유동</a> · <a href="#viscosity">9장 점성법칙</a> · <a href="#bernoulli">7장 연속방정식</a></td></tr>
+    <tr><td><a href="#liftdrag">30. 양력과 항력</a></td><td>\(L = C_L\tfrac12\rho V^2A\), \(D = C_D\tfrac12\rho V^2A\), 유해·유도항력, \(C_L\)–α 그래프</td><td><a href="#bernoulli">7장 베르누이·양력</a> · <a href="#vn">부록 V-n 선도</a></td></tr>
   </table></div>
 
   <h2>기말 범위에서 교수님이 짚은 것</h2>
@@ -2204,12 +2217,17 @@ h2.midh{border-left-color:var(--amber)}
     <tr><td><span class="star">⭐</span></td><td>동적 안정이면 무조건 정적 안정. 정적 안정이라고 동적 안정은 아님</td><td><a href="#axes">21</a></td></tr>
     <tr><td><span class="star essay">⭐ 주관식</span></td><td><b>Re 공식 유도</b>: 관성력 \(\rho V^2L^2\) ÷ 점성력 \(\mu VL\) = \(\rho VL/\mu\)</td><td><a href="#reynolds">22</a></td></tr>
     <tr><td>하이라이트</td><td>다섯 무차원수의 힘의 비와 적용 분야, 상사의 세 조건</td><td><a href="#dimless">26</a></td></tr>
+    <tr><td><span class="star essay">⭐ 주관식</span></td><td><b>\(x \propto at^2\)이 왜 그렇게 되는지 설명</b>: \(x \propto a^nt^m\), L·T 지수 맞추기 → n = 1, m = 2</td><td><a href="#pi">28</a></td></tr>
+    <tr><td><span class="star">⭐ 외워</span></td><td>양력·항력 공식 \(C\,\tfrac12\rho V^2A\). 항력은 항상 + 값. AOA −5°에서 양력 0, 약 18°에서 최대양력 후 실속</td><td><a href="#liftdrag">30</a></td></tr>
+    <tr><td>하이라이트</td><td>경계층 두께 = 자유류 속도의 99%, 임계 Re \(5\times10^5\), 배제두께 = 유선이 밀려 올라간 거리 DD′</td><td><a href="#blayer">29</a></td></tr>
     <tr><td>범위 힌트</td><td>압력 등방성 <b>식 증명은 안 냄</b></td><td><a href="#manometer">10</a></td></tr>
     <tr><td>범위 힌트</td><td>압력계는 “종류가 뭐뭐가 있구나” 수준, 점도계는 “이렇게 측정하는 방법이 있구나” 수준</td><td><a href="#gauges">11</a>·<a href="#viscometer">12</a></td></tr>
     <tr><td>범위 힌트</td><td>곡면 수직력의 <b>작용점 식은 pass</b></td><td><a href="#curved">14</a></td></tr>
     <tr><td>범위 힌트</td><td>유량계의 열·코리올리·초음파 측정 원리 부분은 X 표시(넘어감)</td><td><a href="#cp-venturi">15</a></td></tr>
     <tr><td>범위 힌트</td><td>비열비 슬라이드, 댐 그림의 진한 버전, 분무 실험 뒷부분은 X 표시(넘어감)</td><td><a href="#reynolds">22</a>·<a href="#froude">23</a>·<a href="#weber">24</a></td></tr>
     <tr><td>범위 힌트</td><td>오일러 운동 방정식의 유도 과정과 3차원 식은 <b>pass</b>, 압력계수 계단 그림은 거의 pass</td><td><a href="#euler-sep">25</a></td></tr>
+    <tr><td>범위 힌트</td><td>공기력 공식 차원해석 유도·English system은 pass, 점성계수 차원 문제는 “너무 쉬워서 안 냄”</td><td><a href="#dimen">27</a>·<a href="#pi">28</a></td></tr>
+    <tr><td>범위 힌트</td><td>배제두께 유도식·Kármán 근사·난류경계층 발달·익형 CFD는 X 또는 거의 pass, 항력 공식 슬라이드도 “거의 pass” 표시(공식 자체는 외우기)</td><td><a href="#blayer">29</a>·<a href="#liftdrag">30</a></td></tr>
   </table></div>
 
   <h2>중간 범위 다시 보기</h2>
@@ -3293,6 +3311,7 @@ h2.midh{border-left-color:var(--amber)}
   <div class="card rel"><span class="lab">중간 범위와 연결</span>
     <p><a href="#viscosity">9장 뉴턴의 점성법칙, 두 평판 사이 유동, μ와 ν(같은 슬라이드를 다시 봄)</a> · <a href="#dynamics">5장 층류·난류, 경계층·박리, 레이놀즈 수</a> · <a href="#midterm">중간고사 5·6번(동점성계수 차원, Re·경계층·관성력·점성력)</a></p>
   </div>
+  <div class="card rel fwd"><span class="lab">기말 범위에서 이어지는 내용</span><p><a href="#blayer">29장 국소 레이놀즈수 \(Re_x\)와 임계 레이놀즈수</a> · <a href="#pi">28장 차원해석으로 무차원수 구하기</a></p></div>
 
   <h2>복습: 뉴턴의 점성법칙</h2>
   <figure class="fig"><img src="fluid-images/reynolds-01.jpg" alt="두 평행 무한 평판 사이의 점성 유동 슬라이드와 손필기"><figcaption>두 평행 무한 평판 사이의 점성 유동 (기말 PDF② p.4) · 필기 포함</figcaption></figure>
@@ -3613,6 +3632,7 @@ h2.midh{border-left-color:var(--amber)}
   <div class="card rel"><span class="lab">앞 내용과 연결</span>
     <p><a href="#cp-venturi">15장 압력계수 \(C_p\)(같은 슬라이드가 다시 나옴)</a> · <a href="#dynamics">5장 경계층·박리, 비점성 유동과 오일러 방정식</a> · <a href="#bernoulli">7장 베르누이 방정식</a> · <a href="#prof">출제 예고 10번(골프공 딤플, vortex generator = 박리 지연)</a></p>
   </div>
+  <div class="card rel fwd"><span class="lab">기말 범위에서 이어지는 내용</span><p><a href="#blayer">29장 경계층 안의 역압력 구배와 박리, 골프공 dimple</a> · <a href="#liftdrag">30장 압력항력</a></p></div>
 
   <h2>오일러수 <span class="en">Euler number</span></h2>
   <div class="card def"><span class="lab">정의</span>
@@ -3650,7 +3670,7 @@ h2.midh{border-left-color:var(--amber)}
       <ul>
         <li>지연시키는 제어기술 → <b>골프공, vortex generator</b>.</li>
         <li>(p.27) → vortex generator 설치해 놓은 거.</li>
-        <li>그림의 동그라미: 밀려난 양 = 배제의 체적(?). 이만큼 밀려남.</li>
+        <li>그림의 동그라미: 밀려난 양 = 배제의 체적(배제체적). 이만큼 밀려남. → <a href="#blayer">29장 배제두께 δ*</a></li>
       </ul>
     </div>
   </div>
@@ -3724,6 +3744,7 @@ h2.midh{border-left-color:var(--amber)}
   <div class="card rel"><span class="lab">중간 범위와 연결</span>
     <p><a href="#compress">8장 마하수 0.3과 압축성, 국부 마하수</a> · <a href="#gas-props">3장 음속 \(c = \sqrt{K/\rho} = \sqrt{kRT}\), 체적탄성계수와 압축률</a> · <a href="#home">개요 전체 지도의 ‘4. 상사법칙: 차원해석 / 무차원수’</a> · <a href="#midterm">중간고사 11번(압축성 여부는 마하수로 결정)</a></p>
   </div>
+  <div class="card rel fwd"><span class="lab">기말 범위에서 이어지는 내용</span><p><a href="#dimen">27장 단위와 차원</a> · <a href="#pi">28장 버킹엄 π 정리로 Fr 유도</a></p></div>
 
   <h2>마하수 <span class="en">Mach number</span></h2>
   <div class="card def"><span class="lab">정의</span>
@@ -3796,9 +3817,608 @@ h2.midh{border-left-color:var(--amber)}
   </div>
   <div class="card fix"><span class="lab">연결</span><p>중간 범위에서 A300·747 날개의 레이놀즈 수가 약 4천만이라 직접 계산이 어려워 <b>풍동 실험</b>과 수조 시험을 한다고 한 내용이 이 상사 이야기다. 축소 모형으로 실제와 같은 결과를 얻으려면 모양만 같아서는 안 되고, 그 현상을 지배하는 무차원수(항공기는 Re와 Ma, 배는 Fr)를 맞춰야 한다. → <a href="#dynamics">5장 난류와 나비에-스토크스</a></p></div>
 
-  <div class="pager"><a href="#euler-sep">← 25. 오일러수와 유동박리</a><a class="next" href="#final">기말고사 대비 지도 →</a></div>
+  <div class="pager"><a href="#euler-sep">← 25. 오일러수와 유동박리</a><a class="next" href="#dimen">27. 단위와 차원 →</a></div>
 </section>
 
+
+<section class="page fin" id="dimen" data-title="27. 단위와 차원">
+  <div class="ph"><div class="num">27</div><h1>단위와 차원</h1><div class="en">Units · Dimensions · MLT / FLT</div><div class="src">기말 PDF③ p.1–13 · 13주차 차원해석 · 참고: 항공우주학개론</div></div>
+
+  <div class="card rel"><span class="lab">중간 범위와 연결</span>
+    <p><a href="#gas-laws">2장 단위 정리(밀도·비중량·SI 단위)</a> · <a href="#viscosity">9장 점성계수 μ·동점성계수 ν의 단위</a> · <a href="#midterm">중간고사 5번(동점성계수 차원)</a></p>
+  </div>
+  <div class="card rel"><span class="lab">기말 범위에서 이어지는 내용</span>
+    <p><a href="#reynolds">22장 레이놀즈수</a> · <a href="#dimless">26장 무차원수 정리와 상사</a> · <a href="#pi">28장 버킹엄 π 정리와 상사법칙</a></p>
+  </div>
+
+  <h2>기본차원과 유도차원 <span class="en">MLT · FLT</span></h2>
+  <figure class="fig md"><img src="fluid-images/dimen-01.jpg" alt="MLT 차원계와 FLT 차원계 비교 슬라이드: 기본 차원과 유도 차원"><figcaption>MLT 차원과 FLT 차원 (기말 PDF③ p.1)</figcaption></figure>
+  <div class="card def"><span class="lab">정의</span>
+    <ul>
+      <li><b>기본 차원</b>(primary / fundamental dimensions): 기본 물리량인 <mark class="hl">길이, 질량, 시간, 온도</mark>로만 구성된 차원.</li>
+      <li><b>유도 차원</b>(secondary / derived dimensions): 2개 이상의 기본차원으로 구성된 차원. 예: 속도 = 길이 / 시간.</li>
+    </ul>
+    <div class="tw" style="margin:6px 0 0"><table>
+      <tr><th>MLT 차원계</th><th></th><th>FLT 차원계</th><th></th></tr>
+      <tr><td>질량(mass)</td><td>M</td><td>힘(force)</td><td>F</td></tr>
+      <tr><td>길이(length)</td><td>L</td><td>길이(length)</td><td>L</td></tr>
+      <tr><td>시간(time)</td><td>T</td><td>시간(time)</td><td>T</td></tr>
+      <tr><td>온도(temperature)</td><td>Θ</td><td>온도(temperature)</td><td>Θ</td></tr>
+    </table></div>
+    <p>두 차원계는 뉴턴 제2법칙 \(F = ma\)로 이어진다: \([F] = MLT^{-2}\), 거꾸로 \([M] = FL^{-1}T^2\).</p>
+  </div>
+
+  <figure class="fig"><img src="fluid-images/dimen-02.jpg" alt="물리량의 FLT, MLT 차원 표와 단위·차원 정의, 손필기"><figcaption>물리량의 차원표와 단위·차원의 정의 (기말 PDF③ p.2) · 필기 포함</figcaption></figure>
+  <div class="card f"><span class="lab">자주 나오는 물리량의 차원 (MLT)</span>
+    <div class="tw" style="margin:6px 0 0"><table>
+      <tr><th>물리량</th><th>차원</th><th>물리량</th><th>차원</th></tr>
+      <tr><td>속도 = 변위 / 시간</td><td>\(LT^{-1}\)</td><td>압력·응력 = 힘 / 면적</td><td>\(ML^{-1}T^{-2}\)</td></tr>
+      <tr><td>가속도 = 속도 / 시간</td><td>\(LT^{-2}\)</td><td>밀도 ρ</td><td>\(ML^{-3}\)</td></tr>
+      <tr><td>힘 = 질량 × 가속도</td><td>\(MLT^{-2}\)</td><td>점성계수 μ</td><td>\(ML^{-1}T^{-1}\)</td></tr>
+      <tr><td>일·에너지 = 힘 × 거리</td><td>\(ML^2T^{-2}\)</td><td>동점성계수 ν</td><td>\(L^2T^{-1}\)</td></tr>
+      <tr><td>면적 / 부피</td><td>\(L^2\) / \(L^3\)</td><td>각도(angle)</td><td>\(M^0L^0T^0\)</td></tr>
+    </table></div>
+  </div>
+  <div class="card note"><span class="lab">필기</span>
+    <ul>
+      <li>Angle → 각은 길이·질량·시간과 관련이 없으니까 \(M^0L^0T^0\) (무차원).</li>
+      <li>물리량: 등호를 쓸 수 있는 것. 뭐랑 뭐랑 같다(A = B). 등호를 만들면 계수가 붙음.</li>
+      <li>mol이 빠짐. mol은 여기서는 관련 없음.</li>
+      <li>차원은 계수와는 상관없고 <b>단위만 가지고 따지는 것</b>.</li>
+    </ul>
+  </div>
+
+  <h2>단위와 차원의 차이</h2>
+  <div class="card def"><span class="lab">정의</span>
+    <ul>
+      <li><b>단위(Unit)</b>: 물리량을 정량적인 수치로 나타낸 것. (m, kg, s …)</li>
+      <li><b>차원(Dimension)</b>: <mark class="hl">물리량의 특성만을 나타낸 것</mark>. 길이, 시간, 질량, 온도, 광도, 전류 등이 있으며 <mark class="hl">유체역학에서는 길이, 시간, 질량, 온도만 사용</mark>.</li>
+    </ul>
+    <p>같은 길이라도 cm, m, ft처럼 단위는 여러 가지지만 차원은 모두 L 하나다.</p>
+  </div>
+
+  <h2>단위계 <span class="en">Unit system</span></h2>
+  <figure class="fig md"><img src="fluid-images/dimen-03.jpg" alt="단위계 분류: 절대단위계와 공학단위계, Metric system과 English system"><figcaption>단위계의 분류 (기말 PDF③ p.4)</figcaption></figure>
+  <div class="tw"><table>
+    <tr><th>구분</th><th>기본단위</th><th>예</th></tr>
+    <tr><td><b>절대단위계</b> (질량단위계)</td><td>질량, 길이, 시간</td><td>SI 단위계: \(1\,\text{N} = 1\,\text{kg} \times 1\,\text{m/s}^2\)</td></tr>
+    <tr><td><b>공학단위계</b> (중력단위계)</td><td>힘, 길이, 시간</td><td>MKS 중력 단위계: \(1\,\text{kgf} = 1\,\text{kg} \times 9.81\,\text{m/s}^2\)</td></tr>
+  </table></div>
+  <ul>
+    <li>Metric system → SI 단위계, MKS 중력 단위계.</li>
+    <li>English system → 미국 관습 단위계(영국 질량 단위계), 미국 공학 단위계(영국 중력 단위계). <i>English system 슬라이드는 pass.</i></li>
+    <li>기본단위 대응: m – Length, kg – Mass, s – Time. 넓이 m², 부피 m³, 속도 m/s, 가속도 m/s² (SI) ↔ ft², ft³, ft/s, ft/s² (미국 관습).</li>
+  </ul>
+  <div class="card fix"><span class="lab">보충 · kg과 kgf</span>
+    <p>kg은 <b>질량</b>, kgf(킬로그램힘)는 <b>힘</b>. 질량 1 kg에 지구 중력가속도가 작용한 힘이 1 kgf = 9.81 N. 그래서 같은 “1 kg”이라도 절대단위계(MLT)에서는 기본량이고, 중력단위계(FLT)에서는 힘이 기본량이 된다.</p>
+  </div>
+
+  <h2>차원해석의 목적</h2>
+  <div class="card def"><span class="lab">차원해석이 하는 일</span>
+    <ul>
+      <li>식의 양변 차원이 같은지 확인한다 → 식이 맞는지 검산.</li>
+      <li>관계된 변수들을 무차원수 묶음으로 줄인다 → 실험 횟수 감소.</li>
+      <li>모형(축소) 실험 결과를 실물에 옮긴다 → 상사법칙.</li>
+    </ul>
+  </div>
+  <div class="card note"><span class="lab">필기</span>
+    <ul>
+      <li><b>‘역학적 상사’를 맞추기 위한 게 차원해석</b>임 → Re를 맞추는 것. (→ <a href="#dimless">26장 상사</a>)</li>
+      <li>cm랑 m 같은 단위는 달라도 됨 (환산하면 같은 단위).</li>
+    </ul>
+  </div>
+
+  <h2>차원으로 식 검산하기</h2>
+  <div class="card f"><span class="lab">기본</span>
+    <ul>
+      <li>길이 L, 질량 M, 시간 T. 속도 \([v] = L/T\), 넓이 \([A] = L^2\), 부피 \(L^3\).</li>
+      <li>힘: \(\text{kg}\cdot\text{m/s}^2 \rightarrow MLT^{-2}\).</li>
+      <li>\(v = v_0 + at\): \([v] = LT^{-1}\), \([at] = LT^{-2}\cdot T = LT^{-1}\) → 모든 항의 차원이 같다 ✓.</li>
+      <li>“3 m/s + 5 kg = X”: 차원이 다른 양(\(LT^{-1}\)과 M)은 <b>더할 수 없다</b> → 성립하지 않는 식.</li>
+    </ul>
+  </div>
+  <div class="card exam"><span class="lab">예제 · 원운동의 구심가속도</span>
+    <p>등속 원운동하는 물체의 가속도 a가 반지름 r과 속력 v에만 관계된다고 할 때 \(a \propto r^n v^m\)의 n, m은?</p>
+    \[ LT^{-2} = L^n (LT^{-1})^m = L^{n+m}T^{-m} \]
+    \[ L:\ n + m = 1,\qquad T:\ -m = -2 \ \Rightarrow\ m = 2,\ n = -1 \]
+    \[ a = k\frac{v^2}{r}\qquad (\text{SI 단위에서 } k = 1) \]
+    <p>필기: 등호를 붙여서 계수 k가 생김. 차원해석으로는 k 값까지는 못 구한다.</p>
+  </div>
+  <div class="card exam"><span class="lab">예제 · 만유인력 상수 G의 단위</span>
+    \[ F = G\frac{m_1m_2}{r^2} \ \Rightarrow\ [G] = \frac{[F][r^2]}{[m]^2} = \frac{\text{kg·m/s}^2 \cdot \text{m}^2}{\text{kg}^2} = \frac{\text{m}^3}{\text{kg·s}^2} \quad (M^{-1}L^3T^{-2}) \]
+  </div>
+
+  <div class="pager"><a href="#dimless">← 26. 마하수와 무차원수 정리</a><a class="next" href="#pi">28. 버킹엄 π 정리와 상사법칙 →</a></div>
+</section>
+
+<section class="page fin" id="pi" data-title="28. 버킹엄 π 정리와 상사법칙">
+  <div class="ph"><div class="num">28</div><h1>버킹엄 π 정리와 상사법칙</h1><div class="en">Buckingham π theorem · Dimensional homogeneity · Similitude</div><div class="src">기말 PDF③ p.14–27 · 13주차 차원해석 · 참고: 항공우주학개론</div></div>
+
+  <div class="card rel"><span class="lab">중간 범위와 연결</span>
+    <p><a href="#bernoulli">7장 베르누이 방정식</a>(차원동일성 예시로 다시 등장) · <a href="#viscosity">9장 점성계수·동점성계수</a> · <a href="#home">개요 전체 지도의 ‘4. 상사법칙: 차원해석 / 무차원수’</a></p>
+  </div>
+  <div class="card rel"><span class="lab">기말 범위에서 이어지는 내용</span>
+    <p><a href="#reynolds">22장 레이놀즈수 유도</a> · <a href="#froude">23장 프루드수</a> · <a href="#dimless">26장 무차원수 정리와 상사</a> · <a href="#dimen">27장 단위와 차원</a> · <a href="#liftdrag">30장 양력·항력 공식</a></p>
+  </div>
+
+  <h2>차원동일성 <span class="en">Dimensional homogeneity</span></h2>
+  <figure class="fig md"><img src="fluid-images/pi-02.jpg" alt="차원동일성 슬라이드: 자유낙하 거리식과 베르누이 방정식을 무차원수로 나타낸 예"><figcaption>차원동일성 (기말 PDF③ p.15) · 필기 포함</figcaption></figure>
+  <div class="card def"><span class="lab">정의</span>
+    <p>물리적으로 옳은 식은 <b>모든 항의 차원이 같다</b>. 그래서 식 전체를 한 항으로 나누면 무차원수들의 관계식이 된다.</p>
+    \[ S = \tfrac12 g t^2 \ \Rightarrow\ \Pi_1 = \frac{S}{gt^2} = \frac12 \]
+    \[ p + \tfrac12\rho V^2 + \rho g z = p_t \ \Rightarrow\ \frac{p}{p_t} + \frac{\rho V^2/2}{p_t} + \frac{\rho g z}{p_t} = 1 \]
+    <p>관계식에 포함되는 변수의 수가 각각 3개에서 1개로, 6개에서 3개로 줄어든다. 이렇게 변수들을 무차원수로 묶어 관계를 찾는 것이 <b>차원해석</b>(dimensional analysis).</p>
+  </div>
+  <div class="card note"><span class="lab">필기</span>
+    <ul>
+      <li>\(S = \tfrac12 gt^2\): 위에서 물체를 떨어뜨렸을 때의 거리 공식.</li>
+      <li>\(S/gt^2\)은 단위가 없다. <b>무차원</b>이다.</li>
+    </ul>
+  </div>
+
+  <h2>버킹엄 π 정리 <span class="en">Buckingham π theorem</span></h2>
+  <div class="card f"><span class="lab">공식</span>
+    <p>n개의 독립적인 물리 변수 사이의 관계식은 \(r = n - k\)개의 무차원수(Π) 사이의 관계식으로 나타낼 수 있다. k는 변수들에 나타나는 <b>기본차원의 최소 개수</b>(유체역학에서는 보통 M, L, T의 3개).</p>
+    \[ F_1(Q_1, Q_2, \ldots, Q_n) = 0 \ \Rightarrow\ F_2(\Pi_1, \Pi_2, \ldots, \Pi_r) = 0,\qquad r = n - k \]
+  </div>
+  <figure class="fig md"><img src="fluid-images/pi-01.jpg" alt="버킹엄 파이 정리 적용 5단계 표"><figcaption>π 정리 적용 5단계 (기말 PDF③ p.14)</figcaption></figure>
+  <div class="tw"><table>
+    <tr><th>단계</th><th>할 일</th></tr>
+    <tr><td>1</td><td>변수들을 기본차원으로 나타낸다.</td></tr>
+    <tr><td>2</td><td>k를 파악해서 필요한 무차원수의 수 r을 구한다.</td></tr>
+    <tr><td>3</td><td>각각의 기본차원을 대표할 수 있는 <b>반복변수</b>를 하나씩 고른다 (k = 3이면 M, L, T에 대해 \(Q_1, Q_2, Q_3\)).</td></tr>
+    <tr><td>4</td><td>무차원수를 \(\Pi_i = Q_1^{a_i}Q_2^{b_i}Q_3^{c_i}Q^{i+k}\)로 표시한다.</td></tr>
+    <tr><td>5</td><td>무차원수가 무차원이 되도록 \(a_i, b_i, c_i\)를 구한다 (M, L, T의 지수를 각각 0으로).</td></tr>
+  </table></div>
+  <figure class="fig sm"><img src="fluid-images/pi-03.jpg" alt="흐름 속 평판에 작용하는 항력 문제: F_d = f1(a, b, V, ρ, μ)"><figcaption>평판 항력 예: \(F_d = f_1(a, b, V, \rho, \mu)\) (기말 PDF③ p.20)</figcaption></figure>
+  <div class="card fix"><span class="lab">보충 · 평판 항력에 적용하면</span>
+    <p>변수 6개(\(F_d, a, b, V, \rho, \mu\)), 기본차원 3개(M, L, T) → 무차원수 \(6 - 3 = 3\)개. 반복변수로 \(\rho, V, a\)를 고르면</p>
+    \[ \frac{F_d}{\rho V^2 a^2} = f\!\left(\frac{b}{a},\ \frac{\rho V a}{\mu}\right) \]
+    <p>왼쪽이 항력계수 꼴, 오른쪽이 가로세로비와 <b>레이놀즈수</b>. 변수 6개짜리 실험이 무차원수 3개짜리 실험으로 줄어든다.</p>
+  </div>
+
+  <h2>공기력 공식을 차원해석으로 유도</h2>
+  <div class="card def"><span class="lab">양력·항력과 공기력 (p.17)</span>
+    \[ L = \tfrac12\rho V^2 S C_L \qquad D = \tfrac12\rho V^2 S C_D \]
+    <p>위의 두 공식은 비행기의 날개에 작용하는 양력과 항력을 나타내는 공식으로, 항공 관련 공부를 한다면 반드시 알아야 할 공식이다. 이 글에서는 위의 두 공식이 어떻게 유도되었는지 알아보자.</p>
+    <p><b>양력</b>과 <b>항력</b>은 각각 비행 중인 날개단면에 <mark class="hl">상대풍에 수직 방향</mark>으로 작용하는 힘과 <mark class="hl">항공기의 진행 방향과 반대 방향</mark>으로 작용하는 힘으로써, 둘 다 공기에 의해 발생하는 <b>공기력</b>에 해당한다.</p>
+    <p>이러한 공기력은 그 값을 구하기가 굉장히 까다로운데, 그 이유는 공기력을 결정짓는 변수가 다양하기 때문이다. 필기: <b>공기력에 영향을 주는 요소들</b>은 다음과 같다.</p>
+  </div>
+  <div class="tw"><table>
+    <tr><th>요소</th><th>설명</th></tr>
+    <tr><td>1. 받음각 α</td><td>항공기 날개의 시위선과 상대풍이 이루는 각. 일반적으로 받음각이 증가하면 양력과 항력도 증가한다.</td></tr>
+    <tr><td>2. 유동속도 V</td><td>항공기 날개단면이 마주하는 상대풍의 유효속도. 일반적으로 유동속도가 증가하면 양력과 항력도 증가한다.</td></tr>
+    <tr><td>3. 유체밀도 ρ</td><td>항공기가 비행 중인 유체, 즉 공기의 밀도. 밀도가 증가하면 양력과 항력도 증가한다.</td></tr>
+    <tr><td>4. 날개면적 S</td><td>항공기 날개의 면적. 날개면적이 증가하면 양력과 항력도 증가한다.</td></tr>
+    <tr><td>5. 음속 \(V_a\)</td><td>항공기가 비행 중인 대기의 음속. 이 값에 의해 항공기의 비행 마하수가 결정된다. 비행 마하수는 유체의 <mark class="hl">압축성 효과와 조파항력</mark> 등을 고려하는 데 중요한 변수로 작용한다.</td></tr>
+    <tr><td>6. 점성계수 μ</td><td>비행 중인 공기의 점성계수. 점성계수가 증가하면 공기력도 증가한다.</td></tr>
+  </table></div>
+  <div class="card f"><span class="lab">차원해석법 적용 (p.19)</span>
+    <p>이러한 다양한 변수들을 모두 고려하여 공기력 공식을 만들기 위해서 <b>차원해석법</b>을 사용한다. 공기력은 힘이므로 힘의 차원(\(MLT^{-2}\))을 좌변에 두고, 우변에는 변수들을 차원으로 나열하고 각각 임의의 지수를 붙여준다. 그 후 계수를 앞에 붙여주고 등호(=)를 붙여주면 식이 완성된다.</p>
+    \[ \underbrace{\frac{ML}{T^2}}_{\text{공기력}} = \underbrace{K(\alpha)}_{\text{계수(받음각)}}\underbrace{\left(\frac{L}{T}\right)^a}_{\text{속도}}\underbrace{\left(\frac{M}{L^3}\right)^b}_{\text{공기밀도}}\underbrace{(L^2)^c}_{\text{날개면적}}\underbrace{\left(\frac{L}{T}\right)^d}_{\text{음속}}\underbrace{\left(\frac{M}{LT}\right)^e}_{\text{점성계수}} \]
+    <p>여기서 <u>K는 받음각을 포함한 계수</u>를 의미한다. a는 속도의 지수, b는 공기밀도의 지수, c는 날개면적의 지수, d는 음속의 지수, e는 점성계수의 지수이다. 좌변과 우변에 <b>차원동차성의 원리</b>를 적용해 다음과 같은 결과를 얻을 수 있다.</p>
+    \[ \begin{aligned} M&:\ 1 = b + e \\ L&:\ 1 = a - 3b + 2c + d - e \\ T&:\ -2 = -a - d - e \end{aligned} \quad\Longrightarrow\quad \begin{aligned} a &= 2 - d - e \\ b &= 1 - e \\ c &= 1 - \tfrac{e}{2} \end{aligned} \]
+    <p>필기: 이 식에서 양쪽 계수(지수)를 맞춰주면 됨.</p>
+  </div>
+  <div class="card def"><span class="lab">결과 (p.18 · pass 표시)</span>
+    \[ F = \tfrac12\rho V^2 S\, C_F,\qquad C_F = f(\alpha,\ M,\ R_N) \]
+    <p>결론적으로 공기력계수는 <b>받음각, 마하수, 레이놀즈수</b>의 함수. → 양력계수·항력계수는 <a href="#liftdrag">30장</a></p>
+  </div>
+
+  <h2>등가속도 운동 공식 <span class="star essay">⭐ 주관식</span></h2>
+  <figure class="fig"><img src="fluid-images/pi-04.jpg" alt="x = 1/2 at² 를 차원해석으로 구하는 손필기: x ∝ a^n t^m"><figcaption>\(x \propto at^2\) 유도 (기말 PDF③ p.21) · 필기: “이거 주관식⭐ 왜 이렇게 됐는지 설명해야함”</figcaption></figure>
+  <div class="card exam"><span class="lab">⭐ 주관식 · 왜 \(x \propto at^2\)인가 설명하기</span>
+    <p>등가속도로 움직이는 물체의 변위 x가 가속도 a와 시간 t에만 관계된다고 하자.</p>
+    \[ x \propto a^n t^m \]
+    \[ [x] = L = L^1T^0,\qquad [a^nt^m] = \left(\frac{L}{T^2}\right)^n T^m = L^nT^{m-2n} \]
+    \[ L:\ n = 1,\qquad T:\ m - 2n = 0 \Rightarrow m = 2 \]
+    \[ \therefore\ x \propto at^2 \qquad (\text{실제 식: } x = \tfrac12 at^2) \]
+    <p><b>설명 포인트</b>: 양변의 차원이 같아야 하므로 L의 지수와 T의 지수를 각각 맞춘다. 차원해석으로는 비례관계(\(at^2\))까지만 나오고 앞의 계수 \(\tfrac12\)는 나오지 않는다 → 계수는 실험이나 적분으로 구한다.</p>
+  </div>
+  <div class="card note"><span class="lab">참고 · 등가속도 운동 공식 (처음속도 \(v_0 = 0\)이면 위 식)</span>
+    \[ v = v_0 + at \qquad x = v_0t + \tfrac12at^2 \qquad 2ax = v^2 - v_0^2 \]
+  </div>
+
+  <h2>문제</h2>
+  <div class="card exam"><span class="lab">문제 · 원운동 (p.22)</span>
+    <p>\(a \propto r^n v^m\) → n = −1, m = 2 → \(a = kv^2/r\), SI 단위에서 k = 1. 풀이는 <a href="#dimen">27장</a> 예제와 같음.</p>
+  </div>
+  <div class="card exam"><span class="lab">문제 · \(v = v_0 + at\)의 차원 증명 (p.23)</span>
+    <p>\([v] = [v_0] = LT^{-1}\), \([at] = LT^{-2}\cdot T = LT^{-1}\) → 세 항의 차원이 모두 같으므로 차원적으로 올바른 식.</p>
+  </div>
+  <figure class="fig sm"><img src="fluid-images/pi-05.jpg" alt="x = At³ + Bt 에서 상수 A와 B의 차원을 구하는 손필기 풀이"><figcaption>\(x = At^3 + Bt\) 풀이 (기말 PDF③ p.25) · 필기 포함</figcaption></figure>
+  <div class="card exam"><span class="lab">문제 · \(x = At^3 + Bt\) (p.25)</span>
+    <p>(a) x는 길이, t는 시간. 상수 A, B의 차원은? (b) \(dx/dt = 3At^2 + B\)의 차원은?</p>
+    \[ [At^3] = L \Rightarrow [A] = \frac{L}{T^3},\qquad [Bt] = L \Rightarrow [B] = \frac{L}{T} \]
+    \[ \left[\frac{dx}{dt}\right] = [3At^2] = \frac{L}{T^3}\cdot T^2 = \frac{L}{T} = [B] \quad (\text{속도의 차원}) \]
+  </div>
+
+  <h2>차원해석과 상사법칙 <span class="en">4. 차원해석 · 상사법칙</span></h2>
+  <figure class="fig"><img src="fluid-images/pi-06.jpg" alt="선박 모형 실험 예: 버킹엄 파이 정리로 프루드수를 유도하는 슬라이드"><figcaption>선박 예제로 프루드수 유도 (기말 PDF③ p.26) · 필기 포함</figcaption></figure>
+  <div class="card def"><span class="lab">상사법칙에 쓰는 무차원수</span>
+    <ul>
+      <li>프루드수 \(Fr = \dfrac{V}{\sqrt{gL}}\) → 선박, 개수로 (자유표면). <a href="#froude">23장</a></li>
+      <li>레이놀즈수 \(Re = \dfrac{\rho Vd}{\mu}\) → 관유동, 잠수함. <a href="#reynolds">22장</a></li>
+    </ul>
+    <p>버킹엄 π 정리: 무차원수 개수 \(\pi = n - m\) (n: 변수 수, m: 기본차원 수). 기본차원은 M, L, T. 그 밖에 전류(I), 온도(θ), 물질량(N), 광도(J)가 있음. 필기: <b>차원해석은 온도를 0으로 둠</b>.</p>
+  </div>
+  <div class="card exam"><span class="lab">예제 · 선박: \(\pi = f(V, L, \rho, g)\)</span>
+    <p>변수 4개, 기본차원 3개 → \(\pi = 4 - 3 = 1\) (필기: π가 1개밖에 안 나온다).</p>
+    \[ [LT^{-1}]^a[L]^b[ML^{-3}]^c[LT^{-2}]^d = M^0L^0T^0 \]
+    <p>필기: 무차원이니까 0이 되어야 함.</p>
+    \[ L:\ a + b - 3c + d = 0,\quad T:\ -a - 2d = 0,\quad M:\ c = 0 \]
+    \[ \Rightarrow a = -2d,\ b = d \ \xrightarrow{a = 1}\ a = 1,\ b = -\tfrac12,\ d = -\tfrac12 \]
+    \[ \pi = V L^{-1/2} g^{-1/2} = \frac{V}{\sqrt{gL}} = Fr \]
+  </div>
+
+  <h2>리프와 함께하는 문제해석</h2>
+  <figure class="fig md"><img src="fluid-images/pi-07.jpg" alt="차원해석 문제 두 개: 점성계수의 차원, F(a, V, ν, L)=0의 무차원수 개수"><figcaption>문제풀이 (기말 PDF③ p.27) · 필기 포함</figcaption></figure>
+  <div class="pq">
+    <div class="pq-q"><span class="pq-n">1</span>다음 중 점성계수의 차원을 옳게 나타낸 것은? (단, M은 질량, L은 길이, T는 시간이다.)</div>
+    <ol class="opts"><li>\(MLT\)</li><li class="ok">\(ML^{-1}T^{-1}\)</li><li>\(MLT^{-2}\)</li><li>\(ML^{-2}T^{-2}\)</li></ol>
+    <details><summary>정답·해설</summary><div class="a"><b class="ans">② \(ML^{-1}T^{-1}\)</b><br>\(Re = \rho vd/\mu\)가 무차원이므로 \(\mu\)는 \(\rho vd\)와 같은 차원: \(\dfrac{\text{kg}}{\text{m}^3}\cdot\dfrac{\text{m}}{\text{s}}\cdot\text{m} = \dfrac{\text{kg}}{\text{m·s}}\). 필기: 분모·분자 차원이 같아야 함. 위쪽 필기: “이건 너무 쉬워서 문제 안 냄”. → <a href="#viscosity">9장</a></div></details>
+  </div>
+  <div class="pq">
+    <div class="pq-q"><span class="pq-n">2</span>어느 물리법칙이 \(F(a, V, \nu, L) = 0\)과 같은 식으로 주어졌다. 이 식을 무차원수의 함수로 표시하고자 할 때, 이에 관계되는 무차원수는 몇 개인가?</div>
+    <ol class="opts"><li>4</li><li>3</li><li class="ok">2</li><li>1</li></ol>
+    <details><summary>정답·해설</summary><div class="a"><b class="ans">③ 2</b><br>\(a = [LT^{-2}]\), \(V = [LT^{-1}]\), \(\nu = [L^2T^{-1}]\)(동점성계수), \(L = [L]\). 질량 M이 없으므로 기본차원은 L, T의 2개 → \(\pi = 4 - 2 = 2\). 예: \(Re = VL/\nu\), \(aL/V^2\).</div></details>
+  </div>
+
+  <div class="pager"><a href="#dimen">← 27. 단위와 차원</a><a class="next" href="#blayer">29. 경계층 →</a></div>
+</section>
+
+<section class="page fin" id="blayer" data-title="29. 경계층">
+  <div class="ph"><div class="num">29</div><h1>경계층</h1><div class="en">Boundary layer · δ, δ*, θ · Separation</div><div class="src">기말 PDF③ p.28–52 · 13주차 · 참고: 항공우주학개론</div></div>
+
+  <div class="card rel"><span class="lab">중간 범위와 연결</span>
+    <p><a href="#dynamics">5장 층류·난류, 경계층·박리, 비점성 유동·퍼텐셜 유동</a> · <a href="#viscosity">9장 뉴턴의 점성법칙 \(\tau = \mu\,du/dy\)</a> · <a href="#bernoulli">7장 연속방정식·운동량</a> · <a href="#midterm">중간고사 6번(Re·경계층)</a></p>
+  </div>
+  <div class="card rel"><span class="lab">기말 범위에서 이어지는 내용</span>
+    <p><a href="#reynolds">22장 레이놀즈수</a> · <a href="#euler-sep">25장 역압력 구배와 유동박리</a> · <a href="#momentum">16장 운동량 방정식·질유량</a> · <a href="#liftdrag">30장 마찰항력·압력항력</a></p>
+  </div>
+
+  <h2>프란틀의 경계층 개념</h2>
+  <div class="card def"><span class="lab">경계층 개념의 제안 (Prandtl)</span>
+    <p>프란틀이 경계층 개념을 도입했고, 이후 수학적 방법인 섭동법(perturbation method)을 이용해 <b>내부해</b>(inner solution, 경계층)와 <b>외부해</b>(outer solution, 비점성 영역)로 설명할 수 있었다.</p>
+  </div>
+  <div class="card note"><span class="lab">필기</span>
+    <ul>
+      <li>경계층 = 점성 영향을 받고 있는 부분.</li>
+      <li>(바깥 비점성 영역은) 내부해가 아니라 외부해임.</li>
+    </ul>
+  </div>
+  <figure class="fig md"><img src="fluid-images/blayer-02.jpg" alt="평판 주위 유동에서 점성 영향이 없는 비점성 영역과 점성 영향이 큰 경계층 영역"><figcaption>비점성 영역과 점성 영역 (기말 PDF③ p.30)</figcaption></figure>
+  <div class="card def"><span class="lab">동점성이 작은 경우의 유동 (= Re가 큰 유동, \(Re = VL/\nu\))</span>
+    <p>유동장을 두 영역으로 나눠서 해석하고 각각 다음과 같은 특성을 가진다.</p>
+    <div class="tw" style="margin:6px 0 0"><table>
+      <tr><th>경계층 (점성 영역)</th><th>외부 비점성 영역</th></tr>
+      <tr><td>점성이 중요</td><td>점성 무시</td></tr>
+      <tr><td>회전유동</td><td>비회전유동</td></tr>
+      <tr><td><mark class="hl">연속방정식과 운동량방정식 적용</mark></td><td><mark class="hl">포텐셜유동 해석</mark></td></tr>
+    </table></div>
+    <p>실제 유동은 점성이 완전히 0인 것은 아니고 어느 크기의 점성을 가진다 → 점성영역과 비점성영역으로 나누어 해석. 동점성(점성)이 크면(Re가 작으면) 점성영역이 커지고, 작으면(Re가 크면) 점성영역이 작아진다.</p>
+  </div>
+  <div class="card note"><span class="lab">필기</span>
+    <ul>
+      <li>연속방정식·운동량방정식 → 앞쪽에서 나왔었음 (→ <a href="#bernoulli">7장</a>, <a href="#momentum">16장</a>).</li>
+      <li>포텐셜 → 높이·위치 할 때 나옴. 여기서 말하는 포텐셜은 <b>점성이 없는 운동</b>을 의미함 (이상유체).</li>
+    </ul>
+  </div>
+
+  <h2>층류 경계층과 난류 경계층</h2>
+  <figure class="fig"><img src="fluid-images/blayer-01.jpg" alt="층류 경계층, 천이 영역, 난류 경계층 그림과 경계층 정의·두께·구분 설명, 손필기"><figcaption>층류/난류 경계층 (기말 PDF③ p.29) · 필기 포함</figcaption></figure>
+  <div class="card def"><span class="lab">정의</span>
+    <ul>
+      <li><b>경계층</b>: 유체와 물체 표면의 <b>마찰</b>로 인해 표면에 생성되는 층.</li>
+      <li><b>경계층 두께</b>: <mark class="hl">유체 속도가 영인 물체 표면에서부터 자유류 속도의 99%까지 증가하는 영역</mark>.</li>
+      <li><b>층류 경계층</b>: 교란과 혼합이 매우 적고, 상대적으로 얇음.</li>
+      <li><b>난류 경계층</b>: 유동의 교란으로 인해 상당한 혼합과 전달현상이 발생.</li>
+      <li>순서: 층류 경계층(laminar) → 천이 영역(transition) → 난류 경계층(turbulent). 난류 경계층 안쪽 벽 가까이에는 점성저층(viscous sublayer)·완충층(buffer layer)이 있다.</li>
+    </ul>
+  </div>
+  <div class="card note"><span class="lab">필기</span>
+    <ul>
+      <li>표면은 멈춰 있음 (점착조건, 속도 0).</li>
+      <li>난류 경계층의 혼합·전달현상 → 역구배가 일어난다. 날개 뒤로 갈수록 속도↑ 압력↓ ⇒ 날개 밑에 압력이 높아짐 ⇒ 날개 밑에서 위로 공기 흐름이 올라옴.</li>
+    </ul>
+  </div>
+
+  <h2>비점성유동(포텐셜유동) 해석</h2>
+  <figure class="fig md"><img src="fluid-images/blayer-03.jpg" alt="비점성유동 해석: (a) 평판 균일유동, (b) 평판이 아닌 물체 주위 유동"><figcaption>비점성유동 해석 (기말 PDF③ p.31) · 필기 포함</figcaption></figure>
+  <ul>
+    <li>(a) 평판 위 균일유동: 비회전, \(u = U_\infty,\ v = 0,\ p = p_\infty\). 점성이 없으므로 평판 표면에서 속도가 0이 아니고 <b>미끄러진다</b>. 필기: 점성이 0인 유동 / 들어온 양과 나가는 양이 동일.</li>
+    <li>(b) 평판이 아닌 경우: 비점성유동(포텐셜유동)이라도 물체 표면에서 속도가 일정하지 않고 위치 x에 따라 달라진다, \(U = U(x)\). 필기: 아무리 포텐셜 유동이어도 평판이 아니면 위치에 따라 속도 달라짐.</li>
+  </ul>
+
+  <h2>경계층 두께 δ</h2>
+  <figure class="fig md"><img src="fluid-images/blayer-04.jpg" alt="평판 위 경계층 유동: 외부 비점성영역, 경계층-점성영역, 경계층 두께 δ"><figcaption>평판 위 경계층 유동 (기말 PDF③ p.36)</figcaption></figure>
+  <div class="card def"><span class="lab">정의</span>
+    <ul>
+      <li>평판 주위 유동에 점성이 있으면 평판 표면에서 유체의 속도는 0. 평판 가까운 곳은 점성 때문에 속도 u가 0부터 U까지 변한다.</li>
+      <li>Re가 아주 크면 점성의 영향을 받는 점성영역은 상당히 얇다 → 이 얇은 점성영역이 <b>경계층</b>, 그 두께가 <b>경계층 두께 δ</b>.</li>
+      <li>경계층에서의 속도 u가 U의 99%에 도달할 때 벽으로부터의 거리: \(y = \delta\ :\ u = 0.99\,U\). 실제 수학적 계산에서는 \(y = \delta\)에서 \(u = U\)라 두는 것이 일반적.</li>
+    </ul>
+  </div>
+  <div class="card def"><span class="lab">동점성이 아주 작을 때</span>
+    <ul>
+      <li>물체에 아주 가까운 경계층을 제외한 대부분의 유동영역은 <b>비점성유동</b>으로 해석.</li>
+      <li>점성을 고려한 경계층에서 <b>점착조건</b>(no-slip condition)을 만족시킬 수 있다.</li>
+      <li>동점성이 아주 작아지면 경계층 두께도 아주 얇아진다. (실제로는 경계층 두께가 매우 얇고, 그림은 과장해서 나타낸 것.)</li>
+    </ul>
+  </div>
+
+  <h2>국소 레이놀즈수와 임계 레이놀즈수 <span class="star">⭐ 셤</span></h2>
+  <figure class="fig"><img src="fluid-images/blayer-05.jpg" alt="평판 선단부터 층류경계층, 천이영역, 난류경계층과 국소 레이놀즈수 범위"><figcaption>경계층의 발달과 \(Re_x\) (기말 PDF③ p.34) · 필기 포함</figcaption></figure>
+  <div class="card f"><span class="lab">공식</span>
+    <p>평판의 선단(앞쪽 끝)에서 경계층이 생기기 시작하고, 경계층의 두께는 뒤로 갈수록 점점 커지고 특성이 바뀐다.</p>
+    \[ Re_x = \frac{\rho U x}{\mu} = \frac{Ux}{\nu}\qquad (\text{위치 } x\text{에서의 국소 Reynolds수, local Reynolds number}) \]
+    <div class="tw" style="margin:6px 0 0"><table>
+      <tr><th>평판의 경우</th><th>범위</th></tr>
+      <tr><td>층류</td><td>\(Re_x \lt 3\times10^5\)</td></tr>
+      <tr><td>천이</td><td>\(3\times10^5 \lt Re_x \lt 5\times10^6\)</td></tr>
+      <tr><td>난류</td><td>\(5\times10^6 \lt Re_x\)</td></tr>
+    </table></div>
+    <p>여기 사용된 값은 절대적인 것이 아니고 문헌에 따라 약간씩 달라질 수 있다 (예: \(3\times10^5\) 대신 \(2\times10^5\)).</p>
+  </div>
+  <div class="card exam"><span class="lab">임계 Reynolds수 (critical Reynolds number) \(Re_{cr}\)</span>
+    <ul>
+      <li>천이영역은 이론적으로 유동을 해석하기 불가능하기 때문에, 이론적으로 식을 해석할 때 <mark class="hl">임계 Reynolds수 \(Re_{cr}\)을 사용</mark>.</li>
+      <li>이보다 작은 Reynolds수에서는 <b>층류</b>로 생각, 이보다 큰 Reynolds수에서는 <b>난류</b>라고 가정.</li>
+      <li>대부분의 문헌에서 \(\boxed{Re_{cr} = 5\times10^5}\) 사용 (동그라미 표시, 필기: <b>난류</b> → 이 값을 넘으면 난류).</li>
+      <li>X 표시된 슬라이드의 필기: \(Re_{cr} = 2(10^5) \sim 3(10^6)\), 층류 → 천이류 → 난류.</li>
+    </ul>
+  </div>
+  <div class="card note"><span class="lab">필기</span>
+    <p>그 위치에 따라 (Re가 달라지니까) <b>상사실험이랑 실제 항공기의 Re가 같아야 함</b>. → <a href="#dimless">26장 역학적 상사</a></p>
+  </div>
+  <div class="card fix"><span class="lab">보충 · 관 유동 기준과 헷갈리지 않기</span>
+    <p><a href="#reynolds">22장</a>의 층류 &lt; 2,100 / 난류 &gt; 4,000은 <b>관 지름 D</b>를 기준으로 한 관 유동의 값. 여기 \(5\times10^5\)은 <b>평판 선단에서의 거리 x</b>를 기준으로 한 평판 경계층의 값이라 숫자가 훨씬 크다.</p>
+  </div>
+
+  <h2>배제두께 δ* (변위두께) <span class="star">⭐ 셤</span></h2>
+  <figure class="fig"><img src="fluid-images/blayer-06.jpg" alt="배제두께의 물리적 의미: 검사체적 ABDC 연속방정식과 유선이 D에서 D'로 밀려 올라가는 그림"><figcaption>배제두께의 물리적 의미 (기말 PDF③ p.37) · 필기 포함</figcaption></figure>
+  <div class="card f"><span class="lab">공식</span>
+    \[ \delta^* = \int_0^{\infty}\left(1 - \frac{u}{U}\right)dy \quad\text{또는}\quad \delta^* = \int_0^{\delta}\left(1 - \frac{u}{U}\right)dy \]
+    <p>필기: u = 어떤 위치에서의 속도, U = 자유흐름 속도.</p>
+  </div>
+  <div class="card def"><span class="lab">물리적 의미 · 검사체적 ABDC에 대한 연속방정식</span>
+    \[ \dot m_{BD} + \dot m_{CD} - \dot m_{AC} = 0 \]
+    \[ \dot m_{AC} = \int_0^{\delta}\rho U b\,dy\ (\text{질유량}),\qquad \dot m_{BD} = \int_0^{\delta}\rho u b\,dy \]
+    \[ \dot m_{CD} = \dot m_{AC} - \dot m_{BD} = \int_0^{\delta}\rho (U - u) b\,dy \]
+    <ul>
+      <li>경계층 안에서 속도가 줄어드니 BD로 다 못 나간 유체는 <b>위로 밀려 올라가게</b> 되고,</li>
+      <li>C에 있는 유체는 D로 이동하지 않고 <b>D′로 이동</b> → CD′가 유선.</li>
+      <li><mark class="hl">밀려 올라간 거리 DD′가 δ*</mark>.</li>
+      <li>결론: 배제두께는 물체 부근에 생긴 경계층으로 인하여 <b>외부유동의 유선이 위로 밀려 올라가는(배제되는) 거리</b>. (\(\rho U\delta^* b = \dot m_{CD}\), 유도 과정 슬라이드는 X 표시)</li>
+    </ul>
+  </div>
+  <div class="card note"><span class="lab">필기</span>
+    <ul>
+      <li>(파란 부분) 못 빠져나간 공기들 → 이만큼이 배제두께.</li>
+      <li>경계층 결론 — 층류·난류 두께에서 <b>배제체적</b>이 추가된다.</li>
+    </ul>
+  </div>
+  <div class="card fix"><span class="lab">보충 · 예전에 받아 적은 ‘배제(?)의 체적’</span>
+    <p>이 필기가 바로 그 말이에요. 경계층 때문에 속도가 줄어든 만큼 유체가 비켜나가니, 바깥 흐름 입장에서는 물체가 <b>δ*만큼 두꺼워진 것처럼</b> 보인다(“배제된 체적”). 그래서 배제두께 = 변위두께(displacement thickness).</p>
+  </div>
+
+  <h2>운동량두께 θ</h2>
+  <figure class="fig"><img src="fluid-images/blayer-07.jpg" alt="운동량두께 정의와 물리적 의미: 적분형 운동량방정식과 평판 마찰항력 F_D"><figcaption>운동량두께 (기말 PDF③ p.39) · 필기 포함</figcaption></figure>
+  <div class="card f"><span class="lab">공식</span>
+    \[ \theta = \int_0^{\infty}\frac{u}{U}\left(1 - \frac{u}{U}\right)dy \quad\text{또는}\quad \theta = \int_0^{\delta}\frac{u}{U}\left(1 - \frac{u}{U}\right)dy \]
+  </div>
+  <div class="card def"><span class="lab">물리적 의미</span>
+    <p>적분형 운동량방정식(정상유동) \(F_x = (\dot P_x)_{out} - (\dot P_x)_{in}\)을 검사체적 ABD′C에 적용:</p>
+    \[ -F_D = \int_{BD'}\rho u^2 b\,dy - \int_{AC}\rho U^2 b\,dy \]
+    \[ \Rightarrow\ F_D = \int_0^{\delta}\rho U^2 b\,dy - \int_0^{\delta+\delta^*}\rho u^2 b\,dy \]
+    <ul>
+      <li>\(F_D\) = 평판(벽)에서의 <b>마찰에 의한 항력</b>.</li>
+      <li>= <mark class="hl">AC에서 유입되는 운동량과 BD′에서 유출되는 운동량의 차이</mark> = 마찰항력.</li>
+      <li>운동량두께 = 마찰로 인해 잃은 운동량을 두께로 표현한 값 → 물체의 항력을 구할 때 사용하는 두께.</li>
+    </ul>
+  </div>
+  <div class="card note"><span class="lab">필기</span>
+    <ul>
+      <li>유도식은 X.</li>
+      <li>점성으로 인한 저항력이 <b>마찰항력</b>으로 이어지는구나~ (→ <a href="#liftdrag">30장</a>)</li>
+    </ul>
+  </div>
+  <div class="card fix"><span class="lab">보충 · 세 두께 한 번에</span>
+    <div class="tw" style="margin:6px 0 0"><table>
+      <tr><th>두께</th><th>식</th><th>의미</th></tr>
+      <tr><td>경계층 두께 δ</td><td>\(u = 0.99U\)인 높이</td><td>점성 영향이 미치는 범위</td></tr>
+      <tr><td>배제두께 δ*</td><td>\(\int(1 - u/U)\,dy\)</td><td>줄어든 <b>질량유량</b>만큼 바깥 유선이 밀려난 거리</td></tr>
+      <tr><td>운동량두께 θ</td><td>\(\int \tfrac{u}{U}(1 - u/U)\,dy\)</td><td>마찰로 잃은 <b>운동량</b> → 항력 계산</td></tr>
+    </table></div>
+    <p>크기는 보통 \(\theta \lt \delta^* \lt \delta\). X 표시된 슬라이드의 참고값: 층류 \(\delta = 5x/\sqrt{Re_x}\), 난류 \(\delta = 0.376x/Re_x^{1/5}\), 층류에서 \(\delta^* \approx \tfrac13\delta\). 형상계수 \(H = \delta^*/\theta\) (층류 ≈ 2.6, 박리 근처에서 커짐).</p>
+  </div>
+
+  <h2>물체 주위 운동 · 박리</h2>
+  <figure class="fig"><img src="fluid-images/blayer-08.jpg" alt="박리점과 후류: 순압력 구배, 역압력 구배, 원기둥 주위 정체점·최대유속·박리점·후류"><figcaption>박리점, 후류 (기말 PDF③ p.44) · 괄호 표시 포함</figcaption></figure>
+  <div class="card def"><span class="lab">정의</span>
+    <ul>
+      <li><b>순압력 구배</b>: 유동 방향을 따라 <u>압력이 감소</u>하는 구간. 즉, 유체가 유동하는 동안 압력이 감소하여 <u>속도가 증가</u>한다.</li>
+      <li><b>역압력 구배</b>: 유동 방향을 따라 <u>압력이 증가</u>하는 구간. 즉, 유체가 유동하는 동안 압력이 증가하여 <u>속도가 감소</u>한다.</li>
+      <li><b>박리점</b>: 유선상을 운동하는 유체의 속도가 “점성의 영향으로” 감소하여 유선을 이탈하는 지점.</li>
+      <li><b>후류</b>: 박리점 이후 소용돌이치는 불규칙한 흐름.</li>
+    </ul>
+    <p>원기둥 주위: 정체점 → 순구배 → 최대유속(최소압력) → 역구배 → 박리점 → 후류. 비점성 유동이면 앞뒤 대칭으로 흐르지만 점성 유동에서는 뒤쪽에서 박리된다.</p>
+  </div>
+  <div class="card def"><span class="lab">경계층 외부 압력분포의 영향 (경계층 기초 이론 2)</span>
+    <ul>
+      <li>경계층 바깥의 속도분포에 따라 경계층 내부 압력분포가 변화.</li>
+      <li>경계층 내부에서 벽면에 수직한 방향으로 압력이 일정: \(\partial p/\partial y = 0\), \(p = p(x)\).</li>
+      <li>역압력구배(adverse pressure gradient): 흐름방향으로 압력이 점점 높아져 유동을 감속시키게 됨.</li>
+      <li>역압력구배로 인해 속도 방향이 거꾸로 바뀔 때 <b>유동 박리</b>(separation) 발생.</li>
+      <li>역압력구배는 난류의 생성을 촉진.</li>
+    </ul>
+    <p>→ <a href="#euler-sep">25장 유동박리</a>에서 본 내용과 같은 흐름.</p>
+  </div>
+
+  <h2>문제풀이 · 경계층 두께</h2>
+  <figure class="fig md"><img src="fluid-images/blayer-09.jpg" alt="평판 위 공기 15m/s, 선단에서 10cm 지점의 경계층 두께 문제와 풀이"><figcaption>문제풀이 (기말 PDF③ p.45)</figcaption></figure>
+  <div class="pq">
+    <div class="pq-q"><span class="pq-n">1</span>평판 위를 공기가 유속 15 m/s로 흐르고 있다. 선단으로부터 10 cm인 지점의 경계층 두께는 약 몇 mm인가? (단, 공기의 동점성계수는 \(1.6\times10^{-5}\,\text{m}^2/\text{s}\))</div>
+    <ol class="opts"><li>0.75</li><li>0.98</li><li>1.36</li><li class="ok">1.63</li></ol>
+    <details><summary>정답·해설</summary><div class="a"><b class="ans">④ 1.63 mm</b><br>
+      \[ Re_x = \frac{Vx}{\nu} = \frac{15\times0.1}{1.6\times10^{-5}} = 93{,}750 \lt 5\times10^5 \ \Rightarrow\ \text{층류} \]
+      \[ \delta_{\text{층류}} = \frac{5x}{\sqrt{Re_x}} = \frac{5\times0.1}{\sqrt{93{,}750}} = \frac{0.5}{306.2} \approx 0.00163\,\text{m} = 1.63\,\text{mm} \]
+      순서: ① Re부터 구해서 층류/난류 판정 → ② 층류면 \(5x/\sqrt{Re}\), 난류면 \(0.376x/Re^{1/5}\).</div></details>
+  </div>
+
+  <h2>난류 경계층 <span class="en">거의 pass</span></h2>
+  <div class="card def"><span class="lab">난류 이론 이해를 위한 핵심</span>
+    <ul>
+      <li>층류/천이/난류 유동의 특성과 기초 이론: 조건에 따라 매우 다른 특성의 유동과 경계층 발생 / 경계층 이론: 압력구배와 Reynolds수의 중요성 / 난류 생성 과정과 벽 법칙.</li>
+      <li>알려진 난류이론을 충족하도록 난류 모델 개발, CFD 해석 결과를 분석하는 방법론과 검증 기준.</li>
+    </ul>
+  </div>
+  <figure class="fig"><img src="fluid-images/blayer-10.jpg" alt="난류유동 특성: 유동의 전달현상, 골프공 딤플과 표면 거칠기"><figcaption>난류유동의 전달현상과 골프공 dimple (기말 PDF③ p.49)</figcaption></figure>
+  <ul>
+    <li><b>전달현상</b>(transport phenomena): 유동이 확산(diffusion)되어 혼합(mixing)하는 과정. 유체 확산(농도), 운동량 확산(\(\tau = \mu\,\partial u/\partial y\)), 열 확산(\(q = \kappa\,\partial T/\partial y\)). 층류에 비해 난류에서는 더 강한 전달현상이 발생.</li>
+    <li><b>골프공 dimple</b>: 표면거칠기를 이용하여 층류유동을 빨리 난류유동으로 전환시킴으로써 <mark class="hl">박리를 지연시켜 압력항력을 줄임</mark>. 천이과정을 통해 마찰항력은 증가하지만 그 손실은 <mark class="hl">압력항력의 이득보다 적어</mark> 전체항력은 감소하는 원리. 거칠기 높이가 클수록 천이가 빨리 발생.</li>
+    <li>난류경계층의 발달: 경계층이 지속적으로 두꺼워짐. 표면 속도구배: (난류) &gt; (층류) → 마찰항력↑. 동일한 조건에서 고속 유동의 경계층 두께가 더 두꺼움.</li>
+    <li>난류의 생성 과정: 큰 스케일의 유동이 작고 빠른 소용돌이(eddy)로 조각나는 과정(Large eddy → Smaller eddy → Smallest eddy). 유체에 주어진 운동에너지가 열에너지로 소산되는 과정. 가장 작은 소용돌이는 점성 마찰을 통해 소멸(Kolmogorov scale).</li>
+  </ul>
+  <figure class="fig"><img src="fluid-images/blayer-11.jpg" alt="경계층 기초 이론 2, 3: 압력구배에 따른 경계층 형상 변화, 층류·난류 경계층 이론 결과 표"><figcaption>경계층 기초 이론(2)(3) (기말 PDF③ p.52) · 필기: “경계층 결론 — 층류 난류 두께에서 배제체적이 추가된다”</figcaption></figure>
+  <div class="card def"><span class="lab">층류/난류 경계층 이론의 결과 (괄호 표시)</span>
+    <ul>
+      <li>평판 선두부부터 경계층은 두꺼워지며 표면마찰계수는 점진적으로 작은 값을 가짐.</li>
+      <li>층류경계층: 난류경계층에 비해 얇고, 작은 표면마찰계수(skin friction coefficient) 값을 가짐.</li>
+      <li>전체 항력: 난류경계층의 항력계수(friction drag coefficient)가 더 큰 값을 가짐.</li>
+      <li>낮은 레이놀즈수: 표면마찰항력이 전체항력에서 차지하는 비중이 큼.</li>
+    </ul>
+    <div class="tw" style="margin:6px 0 0"><table>
+      <tr><th></th><th>층류 경계층</th><th>난류 경계층</th></tr>
+      <tr><td>표면마찰계수 \(C_f\)</td><td>\(0.664/\sqrt{Re_x}\)</td><td>\(0.0592/Re_x^{0.2}\)</td></tr>
+      <tr><td>경계층 두께 δ</td><td>\(5.2x/\sqrt{Re_x}\)</td><td>\(0.37x/Re_x^{0.2}\)</td></tr>
+      <tr><td>항력계수 \(C_D\) (선단~L)</td><td>\(1.328/\sqrt{Re_L}\)</td><td>\(0.117/Re_L^{0.2}\)</td></tr>
+    </table></div>
+  </div>
+  <div class="card note"><span class="lab">범위 힌트</span>
+    <p>p.33·36·38·40–44 일부 슬라이드는 X 표시(넘어감). 난류경계층 발달, 익형 항력 CFD 슬라이드는 “거의 pass”. 시험 대비 핵심은 경계층 정의·두께(99%)·\(Re_x\)와 \(Re_{cr} = 5\times10^5\)·배제두께 의미·운동량두께와 마찰항력·박리.</p>
+  </div>
+
+  <div class="pager"><a href="#pi">← 28. 버킹엄 π 정리와 상사법칙</a><a class="next" href="#liftdrag">30. 양력과 항력 →</a></div>
+</section>
+
+<section class="page fin" id="liftdrag" data-title="30. 양력과 항력">
+  <div class="ph"><div class="num">30</div><h1>양력과 항력</h1><div class="en">Lift · Drag · \(C_L\), \(C_D\)</div><div class="src">기말 PDF③ p.53–62 · 참고: 항공우주학개론, 표준교재 2-9~2-10</div></div>
+
+  <div class="card rel"><span class="lab">중간 범위와 연결</span>
+    <p><a href="#bernoulli">7장 베르누이 방정식과 양력</a> · <a href="#cp-venturi">15장 동압 \(q = \tfrac12\rho V^2\)</a> · <a href="#prof">출제 예고 문제</a> · <a href="#vn">부록 V-n 선도(실속)</a></p>
+  </div>
+  <div class="card rel"><span class="lab">기말 범위에서 이어지는 내용</span>
+    <p><a href="#blayer">29장 경계층·운동량두께(마찰항력)·박리(압력항력)</a> · <a href="#pi">28장 공기력계수 = f(α, Ma, Re)</a> · <a href="#euler-sep">25장 유동박리</a> · <a href="#axes">21장 항공기의 안정성</a></p>
+  </div>
+
+  <div class="card exam"><span class="lab">⭐ 마지막 페이지 필기</span>
+    <ul>
+      <li><b>항력은 절대 − 값을 갖지 않는다. 항상 + 값을 갖는다.</b></li>
+      <li>AOA −5°일 때 양력이 0.</li>
+      <li>받음각 18° 가면 최대양력 발생, 이후 실속 발생.</li>
+      <li><mark class="hl">양력·항력 공식 반드시 외워둬</mark>.</li>
+    </ul>
+  </div>
+
+  <h2>양력이 생기는 이유</h2>
+  <figure class="fig"><img src="fluid-images/liftdrag-01.jpg" alt="베르누이 원리 설명에 X 표시, 작용/반작용 법칙으로 평판이 공기를 아래로 밀어내는 그림"><figcaption>베르누이 원리 vs 작용/반작용 법칙 (기말 PDF③ p.53)</figcaption></figure>
+  <ul>
+    <li>베르누이 원리: 유체의 속도가 빨라지면 압력이 낮아진다. 날개를 지나는 유체는 윗면이 빠르고 아랫면이 느리다 → 위쪽 압력이 낮아지므로 양력이 발생한다. (슬라이드에서 이 설명 그림에 X 표시)</li>
+    <li>작용/반작용 법칙: 날개가 공기를 아래로 밀어내면(내리흐름) 그 반작용으로 날개가 위로 힘을 받는다.</li>
+  </ul>
+  <figure class="fig"><img src="fluid-images/liftdrag-02.jpg" alt="받음각에 따른 양력 증가, 받음각이 없는 평판은 양력이 발생하지 않음"><figcaption>받음각과 양력 (기말 PDF③ p.54)</figcaption></figure>
+  <ul>
+    <li><b>받음각에 따라 양력이 증가</b>한다 (고속 비행은 작은 받음각, 저속 비행은 큰 받음각으로 같은 양력).</li>
+    <li>받음각이 없는 평판: <b>양력 발생이 안 된다</b>. 위/아래 기압차로 떠오르는 힘은 발생하지 않는다.</li>
+  </ul>
+  <div class="card fix"><span class="lab">보충 · 둘은 같은 현상의 두 설명</span>
+    <p>베르누이(압력 차)와 뉴턴 제3법칙(공기를 아래로 꺾음)은 충돌하는 이론이 아니라 같은 흐름을 압력으로 보느냐 운동량으로 보느냐의 차이예요. 슬라이드의 X는 “윗면이 길어서 빨라진다(같은 시간에 만나야 한다)” 식의 흔한 잘못된 설명을 지운 것으로 보면 됩니다. 핵심은 받음각과 형상이 흐름을 아래로 꺾는다는 점.</p>
+  </div>
+
+  <h2>양력 공식과 양력계수 <span class="star">⭐ 외워</span></h2>
+  <figure class="fig"><img src="fluid-images/liftdrag-03.jpg" alt="양력 공식 Lift = C_L ½ρv²A 와 양력계수 설명"><figcaption>양력 공식 (기말 PDF③ p.55) · 필기 포함</figcaption></figure>
+  <div class="card f"><span class="lab">공식</span>
+    \[ L = C_L\,\tfrac12\rho V^2 A \qquad C_L = \frac{2L}{\rho V^2 A} = \frac{L}{qA}\quad \left(q = \tfrac12\rho V^2:\ \text{동압, Pa}\right) \]
+    <p>ρ: 공기 밀도(kg/m³), V: 속도(m/s), A(S): 날개 면적(m²), \(C_L\): 양력계수(무차원).</p>
+  </div>
+  <div class="card def"><span class="lab">양력계수</span>
+    <ul>
+      <li>양력은 양력과 관련된 직접요소(밀도, 속도, 면적) 외에 에어포일의 모양과 표면상태(거친 정도), 자세(받음각), 공기의 점성(레이놀즈수), <b>탄성</b>(필기: 압축성과 관련), 난기류 특성 등 양력에 영향을 주는 모든 변수를 반영해야 한다.</li>
+      <li><mark class="hl">양력계수는</mark> 에어포일, 동압, 날개평면에 의해서 발생하는 양력과 관련된 <mark class="hl">무차원 계수다</mark>. 에어포일은 모양과 놓여있는 자세(받음각)가 중요한 요소. 양력과 자유공기흐름 조건, 물체 차원에 대한 자료를 바탕으로 “풍동 실험”을 통해서 얻을 수 있다.</li>
+      <li>필기: <b>양력계수는 실험으로 나온 값이다</b>. (Determined experimentally, Combines several factors: Shape, Angle of attack)</li>
+      <li>양력계수는 한없이 높일 수는 없다. <b>항력도 높아지기 때문</b>이다. 양력계수는 공기역학적 요소에서 에어포일을 모델링하는 데 사용하는 수치이다.</li>
+    </ul>
+  </div>
+  <figure class="fig md"><img src="fluid-images/liftdrag-04.jpg" alt="받음각에 따른 양력계수 그래프: -5도에서 0, 약 16~18도에서 최대"><figcaption>최대양력계수를 나타내는 그래프 (기말 PDF③ p.57) · 필기 포함</figcaption></figure>
+  <div class="card exam"><span class="lab">\(C_L\)–α 그래프 읽기</span>
+    <ul>
+      <li>필기: <b>−5° 이때 양력계수가 0</b> (캠버가 있는 에어포일은 받음각이 약간 음수일 때 양력이 0).</li>
+      <li>필기: <b>최대양력계수 = 실속각도</b>. 그 뒤로 \(C_L\)이 떨어짐 → 실속.</li>
+      <li>에어포일 모양과 받음각을 반드시 고려해야 한다. 에어포일이 결정되면 마지막으로 풍동 실험으로 입증해야 한다.</li>
+    </ul>
+  </div>
+
+  <h2>항력 <span class="en">Drag</span></h2>
+  <figure class="fig"><img src="fluid-images/liftdrag-05.jpg" alt="항력 정의: 유해항력(형상항력, 간섭항력, 표면마찰항력)과 유도항력"><figcaption>항력의 종류 (기말 PDF③ p.58) · 필기 포함</figcaption></figure>
+  <div class="card def"><span class="lab">정의</span>
+    <p>항공기가 앞으로 진행하려는 운동을 방해하는 힘을 <b>항력</b>이라고 하며, 항력에는 <mark class="hl">유해항력과 유도항력</mark>이 있다.</p>
+    <ul>
+      <li><b>유해항력</b>: 항공기 주변 공기의 흐름이나 난기류, 항공기 에어포일 등 항공기 <b>형상</b>으로 인하여 공기의 흐름을 방해함으로써 발생하는 항력. <b>형상항력, 간섭항력, 표면 마찰항력</b>으로 나뉜다.
+        <ul>
+          <li>형상항력 ← 마찰 + 압력 항력</li>
+          <li>간섭항력 (필기: = 압력항력(?))</li>
+          <li>표면 마찰항력</li>
+        </ul>
+      </li>
+      <li><b>유도항력</b>: 에어포일에서 발생되는 양력에서 부수적으로 발생하는, 양력에 따라 유도되는 항력. 항공기 속도가 증가하면서 받음각이 작아지고, 받음각이 작아짐에 따라서 유도항력도 작아지는 반면에, 항공기 속도가 감소하면 항공기 무게를 지탱하기 위한 양력이 증가해야 하므로 더 큰 받음각이 요구되면서 <b>유도항력이 증가</b>한다.</li>
+    </ul>
+    <p>필기(예상문제 위): 유해 – 형상 &lt; 마찰, 압력.</p>
+  </div>
+  <figure class="fig md"><img src="fluid-images/liftdrag-06.jpg" alt="항력 구분: Skin friction, Pressure, Induced, Wave drag와 Total drag 구성도"><figcaption>항력 구분 (기말 PDF③ p.60, 표준교재 2-9~2-10) · 필기 포함</figcaption></figure>
+  <div class="tw"><table>
+    <tr><th>항력</th><th>원인</th><th>필기</th></tr>
+    <tr><td>Skin Friction Drag</td><td>shear stress (전단응력)</td><td>마찰항력</td></tr>
+    <tr><td>Pressure Drag</td><td>separation (박리)</td><td>압력항력</td></tr>
+    <tr><td>Induced Drag</td><td>lift (양력)</td><td>유도항력</td></tr>
+    <tr><td>Wave Drag</td><td>shock wave (충격파, 초음속)</td><td>조파항력</td></tr>
+  </table></div>
+  \[ \text{Total Drag} = \underbrace{\text{Profile Drag}}_{\text{유해항력(점성)} = \text{Skin Friction} + \text{Pressure}} + \text{Induced Drag} + \text{Wave Drag} \]
+
+  <h2>항력 공식 <span class="star">⭐ 외워</span></h2>
+  <figure class="fig"><img src="fluid-images/liftdrag-07.jpg" alt="항력계수, 마찰항력과 압력항력 식, 항력 공식 손필기"><figcaption>항력 공식 (기말 PDF③ p.61, “거의 pass” 표시) · 필기 포함</figcaption></figure>
+  <div class="card f"><span class="lab">공식</span>
+    \[ F_D = C_D\cdot\tfrac12\rho V^2 A \qquad C_D = \frac{F_D}{\tfrac12\rho V^2 A} \]
+    <p>\(C_D\): 항력계수(무차원), ρ: 유체밀도(kg/m³), V: 속도(m/s), A: 단면적(m²).</p>
+    \[ \text{마찰항력: } F_{Df} = C_{Df}\cdot\tfrac12\rho V^2 A\ (\text{전단응력 관련}) \qquad \text{압력항력: } F_{Dp} = \int p\cos\theta\,dA\ (\text{물체 표면압력 관련}) \]
+    <p>평판처럼 얇은 물체에서는 압력항력(P)은 무시할 수 있다.</p>
+  </div>
+  <div class="card def"><span class="lab">항력 줄이는 법</span>
+    <ul>
+      <li>물체가 <b>길고 얇으면</b> 항력은 주로 <b>마찰</b>에 의해 발생한다 → 표면을 매끄럽게 하거나 가능한 유동을 <b>층류로 유지</b>시켜 줄일 수 있다.</li>
+      <li>물체가 <b>뭉툭하다면</b>(Reynolds수가 높다) 항력은 주로 <b>압력</b>에 의한 항력이다 → 가능한 <b>박리를 지연</b>시킴으로써 줄일 수 있다. (→ <a href="#blayer">29장 골프공 dimple</a>)</li>
+    </ul>
+  </div>
+
+  <h2>예상문제</h2>
+  <div class="pq">
+    <div class="pq-q"><span class="pq-n">1</span>항공기 주변 공기의 흐름이나 난기류, 항공기 에어포일 등 항공기 형상으로 인하여 공기의 흐름을 방해함으로써 발생하는 항력은?</div>
+    <ol class="opts"><li class="ok">유해항력</li><li>유도항력</li><li>소용돌이</li><li>층류</li></ol>
+    <details><summary>정답·해설</summary><div class="a"><b class="ans">① 유해항력</b><br>키워드는 <b>형상</b>(동그라미 표시). 형상 때문에 흐름을 방해 → 유해항력(형상·간섭·표면마찰).</div></details>
+  </div>
+  <div class="pq">
+    <div class="pq-q"><span class="pq-n">2</span>이륙 중 지면효과를 벗어나는 항공기는 어떠한 영향을 받는가?</div>
+    <ol class="opts"><li>지면 마찰의 감소를 느끼고 약간 동력 감소가 요구된다.</li><li>동일한 양력 계수를 유지하기 위해서는 보다 낮은 영각이 요구된다.</li><li>유도항력이 감소하기 때문에 더 이상 추력이 요구되지 않는다.</li><li class="ok">유도항력의 증가를 느끼고, 보다 큰 추력이 요구된다.</li></ol>
+    <details><summary>정답·해설</summary><div class="a"><b class="ans">④</b><br>지면 가까이에서는 지면이 날개끝 와류와 내리흐름을 막아 유도항력이 줄어든다(지면효과). 지면효과를 벗어나면 유도항력이 다시 커지므로 같은 양력을 유지하려면 더 큰 받음각(영각)과 더 큰 추력이 필요하다. ①②③은 X 표시.</div></details>
+  </div>
+  <div class="pq">
+    <div class="pq-q"><span class="pq-n">3</span>유해 항력이 아닌 것은?</div>
+    <ol class="opts"><li>형상항력</li><li class="ok">유도항력</li><li>간섭항력</li><li>표면 마찰항력</li></ol>
+    <details><summary>정답·해설</summary><div class="a"><b class="ans">② 유도항력</b><br>항력 = 유해항력(형상·간섭·표면마찰) + 유도항력. 유도항력은 양력 때문에 생기는 것이라 유해항력이 아니다.</div></details>
+  </div>
+
+  <div class="pager"><a href="#blayer">← 29. 경계층</a><a class="next" href="#final">기말고사 대비 지도 →</a></div>
+</section>
 
 </main>
 

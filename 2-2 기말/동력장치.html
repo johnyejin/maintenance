@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>동력장치 Ⅱ — 가스터빈엔진 계통 · 엔진 장탈 및 교환</title>
+<title>동력장치 Ⅱ — 가스터빈엔진 계통 · 엔진 장탈 및 교환 · 화재방지 · 엔진정비</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -104,10 +104,11 @@ svg text{font-family:'IBM Plex Sans KR',sans-serif}
 .grp>button:hover{background:var(--panel2)}
 .grp>button .ic{width:20px;text-align:center}
 .grp>button .chev{margin-left:auto;color:var(--mute);font-size:11px;transition:transform .2s}
-.grp.open>button .chev{transform:rotate(90deg)}
+.grp>button .chev{transform:rotate(90deg)}
+.grp.closed>button .chev{transform:none}
 .grp.has-active>button{color:#fff}
-.grp .sub{display:none;padding:2px 0 6px 14px;border-left:1px solid var(--line);margin-left:19px}
-.grp.open .sub{display:block}
+.grp .sub{display:block;padding:2px 0 6px 14px;border-left:1px solid var(--line);margin-left:19px}
+.grp.closed .sub{display:none}
 #sidebar nav .sub a{font-size:13.6px;padding:6px 10px}
 #sidebar nav .sub a.quiz span:last-child::before{content:"Q ";color:var(--amber);font-weight:700;font-size:12px}
 /* figures */
@@ -133,7 +134,7 @@ figcaption .n::before{content:"✍ "}
 <div id="shade"></div>
 
 <aside id="sidebar">
-  <div class="brand">동력장치 Ⅱ<small>가스터빈엔진 계통 · 엔진 장탈 및 교환</small></div>
+  <div class="brand">동력장치 Ⅱ<small>가스터빈엔진 계통 · 엔진 장탈 및 교환 · 화재방지 · 엔진정비</small></div>
   <a class="home-btn" href="https://johnyejin.github.io/maintenance/">🏠 홈으로</a>
   <nav id="nav"></nav>
 </aside>
@@ -141,13 +142,14 @@ figcaption .n::before{content:"✍ "}
 <main>
 
 <section class="page" data-page="intro" data-title="개요 · 시험 포인트" data-group="">
-<h1>동력장치 Ⅱ 정리<span class="en">Gas Turbine Engine Systems · Engine Removal &amp; Replacement (8주차 ~ 12주차)</span></h1>
-<p class="lead">수업 PDF 201쪽(슬라이드 + 손필기)을 챕터별로 재구성했고, 슬라이드 그림도 해당 위치에 넣었습니다. 그림을 누르면 크게 볼 수 있어요. 왼쪽 메뉴에서 챕터를 고르세요.</p>
+<h1>동력장치 Ⅱ 정리<span class="en">Gas Turbine Engine Systems · Engine Removal &amp; Replacement (8주차 ~ 13주차)</span></h1>
+<p class="lead">수업 PDF 두 개(자료1 201쪽 · 자료2 67쪽, 슬라이드 + 손필기)를 챕터별로 재구성했고, 슬라이드 그림도 해당 위치에 넣었습니다. 그림을 누르면 크게 볼 수 있어요. 왼쪽 메뉴에서 챕터를 고르세요.</p>
 
 <div class="legend">
   <div style="background:rgba(79,209,161,.1);border:1px dashed rgba(79,209,161,.5);color:#bdf0dc">✍ 수업 중 손필기</div>
   <div style="background:rgba(255,123,123,.1);border:1px solid rgba(255,123,123,.5);color:#ffd9d9">★ 교수님 강조 · 시험 언급</div>
-  <div style="background:rgba(255,200,87,.2);color:#ffe2a1">슬라이드 형광펜</div>
+  <div style="background:rgba(255,200,87,.2);color:#ffe2a1">슬라이드 형광펜·밑줄</div>
+  <div style="border:1px solid var(--line);color:var(--dim)"><span class="src" style="margin:0">박스</span> = 슬라이드에서 박스 친 부분</div>
   <div style="color:var(--mute);border:1px solid var(--line)">(?) 필기 판독이 불확실한 부분</div>
 </div>
 
@@ -174,10 +176,16 @@ figcaption .n::before{content:"✍ "}
   <li><a href="#ignition">점화</a> — "High intensity capacitor discharge type" 명칭, Annular gap type</li>
   <li><a href="#starting">시동</a> — 시동 순서(%까진 아니어도 순서), Dry/Wet motoring, Start valve override</li>
   <li><a href="#rigging">저장</a> — 중기 저장 <span class="n">"시험에 낼 거임"</span>, 전방 마운트 = 추력 하중</li>
+  <li><a href="#fire-spot">화재 감지</a> — Thermocouple은 급격한 온도 상승률만 감지 <span class="n">"시험에 냄"</span>, Thermal switch는 일반 과열 경고 X</li>
+  <li><a href="#fire-loop">연속 루프</a> — Kidde 구성(Inconel tube · Thermistor core · Electrical conductors) <span class="n">"이거는 기억해"</span></li>
+  <li><a href="#fire-intro">소화기 위치</a> — 파일론, 날개, (소형) APU</li>
+  <li><a href="#insp-general">검사 공정</a> — 내부 검사 = 와전류·X-ray·초음파 / 침투는 표면만 <span class="n">"시험에 냄"</span>, 육안검사 전 세척 X <span class="n">"이게 핵심"</span></li>
+  <li><a href="#cleaning">Back-lash</a> — Gap / Clearance / Back-lash 구분 <span class="n">"기억해"</span></li>
+  <li><a href="#ndt">자분탐상</a> — 검사 후 탈자, Crack은 자속에 수직 방향일 때 검출</li>
 </ul>
 
 <h2>챕터 구성</h2>
-<p class="en">"엔진의 작동 한계"(8주차 첫 슬라이드)는 시동 한계·비정상 작동을 다루고 있어 STARTING 아래에 넣었어요. 엔진 장탈 및 교환 챕터에는 슬라이드에 학습문제가 없습니다.</p>
+<p class="en">"엔진의 작동 한계"(8주차 첫 슬라이드)는 시동 한계·비정상 작동을 다루고 있어 STARTING 아래에 넣었어요. 엔진 장탈 및 교환 · 엔진정비 및 작동 챕터에는 슬라이드에 학습문제가 없습니다. "원본 범위"의 p.는 자료1(1차 PDF), "자료2"는 이번 PDF 쪽수예요.</p>
 <table>
 <tr><th></th><th>페이지</th><th>원본 범위</th></tr>
 <tr><th colspan="3" style="background:#16222e">⛽ FUEL</th></tr>
@@ -205,6 +213,19 @@ figcaption .n::before{content:"✍ "}
 <tr><td style="width:40px"></td><td><a href="#qeca">QECA · 외부 점검 · APU</a></td><td>p.157–175</td></tr>
 <tr><td style="width:40px"></td><td><a href="#install">파워플랜트 장탈 · 장착</a></td><td>p.176–188</td></tr>
 <tr><td style="width:40px"></td><td><a href="#rigging">리깅 · 트림 · 마운트 · 저장</a></td><td>p.189–200</td></tr>
+<tr><th colspan="3" style="background:#16222e">🧯 FIRE PROTECTION <span class="en">(자료2 · 13주차)</span></th></tr>
+<tr><td style="width:40px"></td><td><a href="#fire-intro">개요 · 구성품 · 화재구역</a></td><td>자료2 p.1–9</td></tr>
+<tr><td style="width:40px"></td><td><a href="#fire-spot">국부 감지기 (Spot Detector)</a></td><td>자료2 p.10–16</td></tr>
+<tr><td style="width:40px"></td><td><a href="#fire-loop">연속 루프 탐지 계통</a></td><td>자료2 p.17–23</td></tr>
+<tr><td style="width:40px"></td><td><a href="#fire-maint">화재탐지기 장탈 · 점검 · 장착</a></td><td>자료2 p.24–29</td></tr>
+<tr><td style="width:40px"></td><td><a href="#fire-ext">엔진 소화 시스템</a></td><td>자료2 p.30–34</td></tr>
+<tr><td style="width:40px"></td><td><a href="#quiz-fire">FIRE 학습문제</a></td><td>자료2 p.35–36</td></tr>
+<tr><th colspan="3" style="background:#16222e">🔍 엔진정비 및 작동 <span class="en">(자료2 · CHAPTER 10)</span></th></tr>
+<tr><td style="width:40px"></td><td><a href="#insp-general">검사 공정 · 결함 용어</a></td><td>자료2 p.37–43</td></tr>
+<tr><td style="width:40px"></td><td><a href="#cleaning">세척 · Back-lash</a></td><td>자료2 p.44–48</td></tr>
+<tr><td style="width:40px"></td><td><a href="#ndt">구조 검사 (NDT)</a></td><td>자료2 p.49–55</td></tr>
+<tr><td style="width:40px"></td><td><a href="#comp-maint">터빈엔진 정비 — 압축기</a></td><td>자료2 p.56–62</td></tr>
+<tr><td style="width:40px"></td><td><a href="#hot-section">연소실 및 터빈 검사</a></td><td>자료2 p.63–67</td></tr>
 </table>
 </section>
 
@@ -229,7 +250,7 @@ figcaption .n::before{content:"✍ "}
 
 <div class="figs"><figure><img loading="lazy" alt="원유의 분별 증류 — 끓는점별 유분과 용도" src="powerplant2-images/p05.webp"><figcaption>원유의 분별 증류 — 끓는점별 유분과 용도<span class="src">p.5</span></figcaption></figure></div>
 <h2>A. 가스터빈기관 연료의 구비조건</h2>
-<div class="note">기화성이 많으면 안 좋은데, <b>약간은 있는 게 좋음</b>. <span class="unsure">(상단 필기 한 줄은 판독 불확실: "… skirt는 길게 설계 · … 유압펌프에 막으려면")</span></div>
+<div class="note">기화성이 많으면 안 좋은데, <b>약간은 있는 게 좋음</b>.<br>실린더 skirt는 길게 설계 — 성형엔진 <b>유압폐쇄</b> 막으려면</div>
 <ol style="list-style:hangul">
 <li><b>증기압이 낮을 것</b> — 상승률이 크고 고고도에서 기압이 낮아져 <span class="k">Vapor lock</span> 위험이 항상 존재. <span class="n">연료 휘발성 때문에 발생</span></li>
 <li><b>빙점이 낮을 것</b> — 대기 온도 −56.5℃인 고공에서도 얼지 않아야 한다. → 연료 중 성분이나 <span class="hl">용해수분이 동결</span>해서 필터·통로를 막거나 점도가 증가해 연료 흐름이 불균일해질 수 있다. <span class="n">연료 중에 녹아 들어간 수분 → 얘네가 얼면 필터 같은 걸 차단</span></li>
@@ -487,7 +508,7 @@ figcaption .n::before{content:"✍ "}
 <li>실제 작동 절차는 매우 복잡하고 계량이 전자식만큼 정확하지 못하다.</li>
 <li class="en">☞ 전자식 조정 장치는 더 정밀하게 더 많은 입력 자료를 받을 수 있어, 초기에는 유압기계식에 전자식 장비를 추가했다. → 전자식 장비 고장 시 유압 기계식을 대체 활용.</li>
 </ul>
-<div class="note"><b>EEC</b>: VSV, TCC <span class="unsure">(필기는 "TEC"처럼 보임)</span> 같은 걸 제어해 줌 · <b>Servo fuel</b> — VSV는 연료압에 의해 내부 ring이 살짝씩 움직이면서 작동</div>
+<div class="note"><b>EEC</b>: VSV, TEC 같은 거 제어해 줌 · <b>Servo fuel</b> — VSV는 연료압에 의해 내부 ring이 살짝씩 움직이면서 작동</div>
 
 <div class="figs"><figure><img loading="lazy" alt="Fuel control assembly schematic hydro-mechanical" src="powerplant2-images/p32.webp"><figcaption>Fuel control assembly schematic hydro-mechanical<span class="src">p.32</span></figcaption></figure></div>
 <h3>② 전자식 통합 엔진제어장치 <span class="en">FADEC — Full Authority Digital Engine Control</span></h3>
@@ -1116,7 +1137,7 @@ figcaption .n::before{content:"✍ "}
 <tr><th style="width:120px">구분</th><th>내용</th></tr>
 <tr><td><b>운항정비</b><br><span class="en">Line Maint'</span></td><td>PR/PO, ONS, 항공기 출발 때마다 확인 (A 체크도 이쪽으로 화살표)</td></tr>
 <tr><td><b>기체정비</b></td><td>A, <s>B</s>, <b>C</b>(2년 주기), <b>D</b>(OVHL, 8년 주기), <b>ISI</b>(Internal Structure Inspection)<br>C·D → 둘 중 하나만 해서 항공기 운영 / ISI → Zone별로 나눠 올해 여기, 내년에 여기 이런 식으로 정비</td></tr>
-<tr><td><b>엔진정비</b></td><td>HSI / CSI <span class="unsure">("HSI 권장"으로 보임)</span> / OVHL</td></tr>
+<tr><td><b>엔진정비</b></td><td>HSI / CSI <span class="n">HSI 포함</span> / OVHL</td></tr>
 <tr><td><b>전자보기</b></td><td>Visual: 이때 Functional 추가 / Bench Check → 문제 있으면 Repair / OVHL</td></tr>
 <tr><td><b>객실정비</b></td><td></td></tr>
 </table></div>
@@ -1220,7 +1241,7 @@ figcaption .n::before{content:"✍ "}
 <li>균열·가공 부분·기타 결함 확인 → <span class="hl">침투 탐상 검사</span>(Dye Penetrant Inspection) / <span class="hl">Mounting Bolt</span>는 일반적으로 <span class="hl">자분 탐상 검사</span>(Magnetic Particle Inspection). 볼트 장탈 상태에서 볼트 Hole의 편마모, 부적절하게 조여진 볼트의 움직임으로 생긴 결함 점검</li>
 <li>엔진 마운트 부품(Bolt, Nut, Support 등)은 별도로 결함 여부가 확인된 부품으로 장착, <b>장탈한 엔진 마운트 부품은 엔진과 함께 공장으로 입고</b></li>
 </ul>
-<div class="note">· <b>침투탐상</b> — TEC에 주로 함. Rear Mount가 연결돼 있어 하중을 많이 받아 crack 발생. 조건: 표면이 드러나야 함 <span class="unsure">(?)</span>, 금속 아니어도 됨<br>· <b>자분탐상</b> — 전자석 이용, 자기장이 생김. 표면 내부도 검사 가능. <span class="unsure">"핸디 마그나(?)"</span>라는 장비 사용. <b>자분탐상 끝나면 탈자 필요</b> — 안 해주면 통신장비에 영향을 줌</div>
+<div class="note">· <b>침투탐상</b> — TEC에 주로 함. Rear Mount가 연결돼 있어 하중을 많이 받아 crack 발생. 조건: 표면이 드러나야 함 <span class="unsure">(?)</span>, 금속 아니어도 됨<br>· <b>자분탐상</b> — 전자석 이용, 자기장이 생김. 표면 내부도 검사 가능. <b>핸디 마그나</b>(Handy Magna — 휴대용 요크형 자화기 제품명, 일반 명칭은 <b>Yoke</b>)라는 장비 사용. <b>자분탐상 끝나면 탈자 필요</b> — 안 해주면 통신장비에 영향을 줌</div>
 <table>
 <tr><th style="width:150px">부품</th><th>점검 내용</th></tr>
 <tr><td><b>Wire</b> (electric)</td><td>Break, Chafing 등 손상, Crimped 또는 연납땜(Soldered) 케이블 끝단의 견고함, Connector plug 상태 → 손상 정도에 따라 수리·교체</td></tr>
@@ -1370,7 +1391,7 @@ figcaption .n::before{content:"✍ "}
 <li>장탈 후 오버홀 입고 대기 중이거나 오버홀 후 사용 대기 중인 엔진은 매일 부식 여부를 관리 <span class="n">spare 엔진</span></li>
 <li>저장 중이거나 장기간 비행하지 않는 엔진은 <span class="hl">습기</span>에 의해 <span class="hl">부식</span> → 주기적이고 적절한 저장 정비 <span class="en">☞ 해안·호수·강 등 다습 지역 인접 운항기는 각별히 신경</span></li>
 </ul>
-<div class="note">엔진통으로 진공 시킴 <span class="unsure">(?)</span><br><b>습기</b> ┬ 외부: race way 밀봉, 앞부분 커버 씌움, G/B같이 노출돼 있는 곳 차단<br>　　　└ 내부: 제습제(실리카겔) 여기저기 넣어놓음</div>
+<div class="note"><b>습기</b> ┬ 외부: <b>엔진통으로 천막 씌움</b>, race way 밀봉, 앞부분 커버 씌움, G/B같이 노출돼 있는 곳 차단<br>　　　└ 내부: 제습제(실리카겔) 여기저기 넣어놓음</div>
 <div class="star"><b>중기를 시험에 낼 거임</b></div>
 <table>
 <tr><th>구분</th><th>기간</th><th>비고</th></tr>
@@ -1397,6 +1418,469 @@ figcaption .n::before{content:"✍ "}
 <div class="figs"><figure><img loading="lazy" alt="실리카겔 탈수 플러그 — 상대습도 30% 이하 파랑 / 60% 이상 핑크" src="powerplant2-images/p200.webp"><figcaption>실리카겔 탈수 플러그 — 상대습도 30% 이하 파랑 / 60% 이상 핑크<span class="src">p.200</span></figcaption></figure></div>
 </section>
 
+<section class="page" data-page="fire-intro" data-title="개요 · 구성품 · 화재구역" data-group="FIRE PROTECTION">
+<h1>화재방지 계통 — 개요<span class="en">CHAPTER 09 Fire Protection System · 9.1 Introduction (13주차)</span></h1>
+
+<h2>9.1 개요 <span class="en">Introduction</span></h2>
+<ul>
+<li>화재(fire)는 항공기의 중대한 위협 중 하나 → 현재 생산되는 모든 다발 항공기의 화재 발생 가능 구역에는 <b>고정형 화재 방지 장치</b>가 설치되어 있다.</li>
+<li>화재발생 가능 구역 = 화재 감지 및 소화 장비와 높은 수준의 내화성을 갖출 수 있도록 <b>제작사가 지정한</b> 항공기의 특별한 구역.</li>
+<li>14 CFR(Title 14 of Code of Federal Regulations) Parts 23 및 25에 따라,</li>
+</ul>
+<div class="card green"><p>다발 터빈 엔진 항공기, 터보-차저(turbo-charger)가 장착된 다발 왕복 엔진 항공기, 조종실에서 엔진의 위치가 잘 보이지 않는 항공기, 정기 운송 항공기, 그리고 보조 엔진(APU)이 장착된 항공기 등의 APU 격실에 <b>화재 방지 장치를 필수적으로 장착</b>해야 한다. <span class="src">박스</span></p></div>
+<p class="k">☞ 화재 방지 장치는 단발 및 쌍발 왕복 엔진이 장착된 일반 항공기에는 필수 설치 항목이 아니다.</p>
+
+<h2>9.1.1 구성품 <span class="en">Components</span></h2>
+<div class="card green"><p>화재 방지 시스템은 <span class="k">화재 감지</span>(fire detection)와 <span class="k">소화 장치</span>(fire protection)를 포함한다. <span class="src">박스</span></p></div>
+<ul>
+<li>화재나 과열 상태를 감지하기 위해 <span class="k">과열 감지기</span>(overheat detector), 온도 상승률 감지기, 화염 감지기 같은 감지기를 여러 구역에 장착하여 감시한다.</li>
+<li>엔진 화재를 감지하는 것은 아니지만, 수하물 구역이나 화장실같이 <span class="hl">연소속도가 느린 물질이 있는 곳</span>이나 연기가 발생하는 장소에는 <span class="hl">연기 감지기</span>(smoke detector), <span class="k">일산화탄소 감지기</span>(carbon monoxide detector) 등도 사용된다.</li>
+<li>최근 생산되는 항공기의 화재 방지 시스템은 화재 감지의 첫째 방법으로 <span class="hl">승무원의 관찰에 의존하지 않는다.</span></li>
+</ul>
+<details><summary>이상적인 화재감지장치의 특징 (12가지) <span class="n">당연한 내용이니까 넘어감</span></summary><div class="ans"><ol>
+<li>어떠한 비행 및 지상 조건에서도 허위 경고 발생이 없을 것</li><li>신속하고 정확하게 화재 위치(fire location)를 알려줄 것</li><li>화재가 소화되었을 때 정확히 알려줄 것</li><li>화재가 재점화되었을 때 알려줄 것</li><li>화재가 지속되는 동안 계속 그 상태를 지시할 것</li><li>조종실에서 감지장치를 전기적으로 점검할 수 있는 방법이 있을 것</li><li>감지기가 오일, 물, 진동, 극한 온도에의 노출 및 취급 등에 대해 내구성이 있을 것</li><li>감지기가 무게가 가볍고, 어느 위치에서도 쉽게 장착이 가능할 것</li><li>인버터 없이 항공기 동력으로 바로 작동할 수 있는 감지기 회로일 것</li><li>화재 지시를 하지 않을 때 최소의 전류 소모량을 가질 것</li><li>각 감지 장치는 화재 장소를 지시하는 경고등을 켜고 청각 경고 장치를 작동시킬 수 있을 것</li><li>엔진 별 각각 독립적인 감지기가 있을 것</li></ol></div></details>
+
+<h2>9.1.2 엔진 화재 감지 시스템 <span class="en">Engine Fire Detection System</span></h2>
+<ul>
+<li>엔진 화재를 감지하기 위해 항공기에는 여러 가지 종류의 화재 감지 장치가 장착되어 있다.</li>
+<li>보편적으로 <span class="hl">국부 감지기</span>(spot detector)와 <span class="hl">연속적 루프 장치</span>(continuous loop system)가 사용된다. <span class="n">엔진에는 연속적 루프 타입이 많음</span></li>
+</ul>
+<div class="grid2">
+<div class="card blue"><h4>국부 감지기 → <a href="#fire-spot">자세히</a></h4><p>각각의 센서(sensor)를 이용하여 화재 지역을 감시. 대표적으로 <b>열 스위치</b>(thermal switch), <b>열전쌍</b>(thermocouple), <b>광학 화재 감지</b>(optical fire detection), <b>공기압 열 화재 감지</b>(thermal fire detection) 장치.</p></div>
+<div class="card red"><h4>연속적 루프 장치 → <a href="#fire-loop">자세히</a></h4><p><span class="k">운송용 항공기에 일반적으로 장착</span>되어 있으며 여러 개의 루프 형태의 센서(loop-type sensor)를 사용해서 더욱 완벽한 화재 감지 기능을 제공한다.</p></div>
+</div>
+
+<h2>9.1.3 화재 구역 <span class="en">Fire Zones</span></h2>
+<div class="note"><b>front쪽 제외하고는 엔진 전체가 다 화재구역이다~</b></div>
+<ol>
+<li>엔진 동력 구역 (Engine Power Section)</li>
+<li>엔진 보기 구역 (Engine Accessory Section)</li>
+<li>엔진 동력 구역과 엔진 보기 구역 사이에 분리 장치가 없는 원동기 격실 구역 (Power plant Compartment)</li>
+<li>APU 격실 (APU Compartment)</li>
+<li>연료 연소 가열기, 그리고 기타 연소 장비 설비 (Fuel-burning Heater, Combustion Equipment)</li>
+<li>터빈 엔진의 압축기와 보기 구역 (Compressor and Accessory Sections)</li>
+<li>인화성이 있는 유류 또는 기체를 운반하는 라인이 통과하거나 부분품을 포함하는 터빈 엔진 설비의 연소실, 터빈 및 테일 파이프 구역</li>
+</ol>
+<div class="card green"><p>엔진화재방지장치는 <b>연소실 주위와 압축기/보기구역에 집중</b>되어 있다. <span class="src">박스</span></p></div>
+<div class="figs"><figure><img loading="lazy" alt="엔진 화재감지기 상부·하부·하부 전방 (✍ 이건 굳이 기억X)" src="powerplant2-images/pdf2-p07.webp"><figcaption>엔진 화재감지기 상부·하부·하부 전방 (<span class='n'></span> 이건 굳이 기억X)<span class="src">자료2 p.7</span></figcaption></figure></div>
+
+<h3>엔진 화재탐지 및 소화 계통</h3>
+<div class="star"><b>소화기는 어디 위치?</b> — 주로 <b>파일론, 날개</b>, 소형의 경우 <b>APU</b></div>
+<div class="figs"><figure><img loading="lazy" alt="엔진 화재탐지 및 소화 계통 — Extinguisher bottles · Fire loops(Loop A/B) · Control unit · Fire panel" src="powerplant2-images/pdf2-p08.webp"><figcaption>엔진 화재탐지 및 소화 계통 — Extinguisher bottles · Fire loops(Loop A/B) · Control unit · Fire panel<span class="src">자료2 p.8</span></figcaption></figure></div>
+<div class="note">Engine nacelles 그림 옆: <b>엔진 나셀 / wing 나셀</b> (→ <a href="#qeca">QECA 챕터</a>)</div>
+<div class="figs"><figure><img loading="lazy" alt="Engine nacelles — Inlet cowl, Fan cowl, Thrust reverser, Pylon, Engine mounts, Thrust link, Exhaust nozzle" src="powerplant2-images/pdf2-p09.webp"><figcaption>Engine nacelles — Inlet cowl, Fan cowl, Thrust reverser, Pylon, Engine mounts, Thrust link, Exhaust nozzle<span class="src">자료2 p.9</span></figcaption></figure></div>
+</section>
+
+<section class="page" data-page="fire-spot" data-title="국부 감지기 (Spot Detector)" data-group="FIRE PROTECTION">
+<h1>가. 국부 감지기<span class="en">Spot Detector — Thermal Switch · Thermocouple · Optical · Pneumatic</span></h1>
+
+<h2>1) 열 감지 스위치 계통 <span class="en">Thermal Switch System</span></h2>
+<ul><li>온도 스위치는 온도 변화에 따라 전류 흐름을 제어하기 위해 접점을 열고 닫는 전자기계장치이다.</li></ul>
+<div class="card green"><p>"열 차단 스위치(thermal switch system)"는 <span class="hl">온도 한계를 초과할 때</span> 중요한 기계류에 흐르는 <span class="k">전류를 차단</span>하여 잠재적인 <span class="k">소손 또는 고장을 예방</span>한다. <span class="src">박스</span></p>
+<div class="note">= <b>일정 온도까진 감지 안 하다가</b> 한계를 넘으면 작동</div></div>
+<div class="figs"><figure><img loading="lazy" alt="열 감지 스위치 계통 A (Plugstate type M2) / B (Rod &amp; Tube, X series)" src="powerplant2-images/pdf2-p10.webp"><figcaption>열 감지 스위치 계통 A (Plugstate type M2) / B (Rod &amp; Tube, X series)<span class="src">자료2 p.10</span></figcaption></figure><figure><img loading="lazy" alt="Plugstate Detail view — 바이메탈(bimetal): 온도가 높을 때 휘어서 접점이 닿음" src="powerplant2-images/pdf2-p11.webp"><figcaption>Plugstate Detail view — 바이메탈(bimetal): 온도가 높을 때 휘어서 접점이 닿음<span class="src">자료2 p.11</span></figcaption></figure></div>
+
+<h2>2) 열전쌍 계통 <span class="en">Thermocouple System</span></h2>
+<div class="note"><b>서서히 온도 올라가는 건 감지 못함</b> · 금속이 가진 고유저항값이 다른 걸 이용해 온도를 감지해 알림</div>
+<ul>
+<li>열전대 화재 경보 시스템은 열 스위치 시스템과 <b>완전히 다른 원리</b>로 작동.</li>
+</ul>
+<div class="card green"><p>열전쌍은 <b>온도 상승률</b>에 따라 달라지며 <span class="hl">엔진이 천천히 과열되거나 단락이 발생하면 경고하지 않으며</span>, 열전쌍, 릴레이 박스 및 경고 등으로 구성된다. <span class="src">박스</span></p></div>
+<ul><li>장치의 배선 시스템은 <b>검출기 회로</b>, <b>경보 회로</b> 및 <b>시험 회로</b>로 나누어진다.</li></ul>
+<div class="star"><b>시험에 냄</b> — 열전쌍은 <b>급격한 온도 상승률</b>에 기초 → 화재만 식별, 서서히 증가하는 과열은 경고 못 함 (<a href="#quiz-fire">학습문제</a>)</div>
+<div class="figs"><figure><img loading="lazy" alt="열전쌍 계통 (Thermocouple fire warning circuit) — Thermocouples · Sensitive relay · Slave relay · Heater · Test switch" src="powerplant2-images/pdf2-p12.webp"><figcaption>열전쌍 계통 (Thermocouple fire warning circuit) — Thermocouples · Sensitive relay · Slave relay · Heater · Test switch<span class="src">자료2 p.12</span></figcaption></figure><figure><img loading="lazy" alt="수업 화면 — 파랑: Detector circuit / 보라: Alarm circuit(relays) / 빨강: 경고등" src="powerplant2-images/pdf2-p13.webp"><figcaption>수업 화면 — 파랑: Detector circuit / 보라: Alarm circuit(relays) / 빨강: 경고등<span class="src">자료2 p.13</span></figcaption></figure></div>
+
+<h2>3) 광전지 계통 <span class="en">Optical Fire Detection System</span></h2>
+<div class="note"><b>= 불꽃 감지기. 반드시 불꽃이 있어야만 감지됨</b></div>
+<div class="card green"><p><span class="k">불꽃 감지기</span>라고도 하는 광학센서는 <b>탄화수소 불꽃</b>으로 인해 발생하는 눈에 띄는 특정 <span class="k">방사선 방출의 존재를 감지</span>하면 경보. <span class="src">박스</span></p></div>
+<p class="en"><span class="tag skip">나머진 몰라도 됨</span> 화재 방사선 → 탐지기 전면과 창에 충돌 → 필터(단단한 파장의 방사선만 통과) → 방사선이 온도를 미세하게 상승시켜 열전 전압 발생 → 증폭기·분석 회로에서 처리. 탄화수소 불꽃 소스의 박자 기호에 맞춰져 있어 백열등·햇빛 같은 잘못된 경보 원인은 무시.</p>
+<div class="figs"><figure><img loading="lazy" alt="광전지/연기 감지 — In clean air vs With smoke, Light beam·Photo-cell·Light catcher" src="powerplant2-images/pdf2-p14.webp"><figcaption>광전지/연기 감지 — In clean air vs With smoke, Light beam·Photo-cell·Light catcher<span class="src">자료2 p.14</span></figcaption></figure></div>
+
+<h2>4) 공기압 화재탐지 계통 <span class="en">Pneumatic Thermal Fire Detection</span></h2>
+<div class="card green"><p>공압식 감지기는 <span class="k">온도에 따라 가스의 팽창을 기반</span>으로 하며 감지 요소는 한쪽 끝에서 반응기 어셈블리에 연결된 닫힌 <span class="k">헬륨</span> 채움 튜브로 구성된다. <span class="src">박스</span></p></div>
+<ul><li>요소가 가열됨에 따라 관 내의 가스 압력은 <span class="k">알람</span> 임계 값에 도달할 때까지 증가 → 이 시점에서 <b>내부 스위치가 닫히고</b> 경보가 조종석에 보고된다.</li>
+<li class="en">Integrity switch: 헬륨 가스 압력으로 닫혀 있다가 가스 압력이 빠지면 열림 / Alarm switch: 평소 열림(normal open), 과열·화재 시 닫힘</li></ul>
+<div class="figs"><figure><img loading="lazy" alt="공기압 화재탐지 — Helium gas, Hydrogen-charged core, Integrity switch, Alarm switch" src="powerplant2-images/pdf2-p15.webp"><figcaption>공기압 화재탐지 — Helium gas, Hydrogen-charged core, Integrity switch, Alarm switch<span class="src">자료2 p.15</span></figcaption></figure><figure><img loading="lazy" alt="공기압 화재탐지 계통 실물과 클램핑 (Grommet · Clamp · Bracket · Heat-sensing element)" src="powerplant2-images/pdf2-p16.webp"><figcaption>공기압 화재탐지 계통 실물과 클램핑 (Grommet · Clamp · Bracket · Heat-sensing element)<span class="src">자료2 p.16</span></figcaption></figure></div>
+</section>
+
+<section class="page" data-page="fire-loop" data-title="연속 루프 탐지 계통" data-group="FIRE PROTECTION">
+<h1>나. 연속 루프 탐지 계통<span class="en">Continuous-loop Detector System — Fenwal · Kidde · Lindberg</span></h1>
+<ul>
+<li>대형 여객기는 대부분이 엔진의 화재 방지 계통으로 <span class="k">연속 루프 탐지 계통</span>을 채택하며, ① <b>펜월 연속 루프 계통</b>(fen-wall)과 ② <b>키드 연속 루프 계통</b>(kidde)이다. <span class="n">③ + Lindberg 계통</span></li>
+<li>이 계통에는 연속 열 감지기(continuous thermal sensing element)를 사용하며 그 이유는</li>
+</ul>
+<div class="card green"><p>* <span class="k">탐지 성능과 탐지 범위가 우수</span>하고 <span class="k">혹독한 환경에서도 정상적인 작동이 가능</span>하기 때문이다. <span class="src">박스</span></p>
+<div class="note">예) 특정 부분이 끊어지거나 단락돼도…</div></div>
+
+<h2>1) 펜월 연속 루프 계통 <span class="en">Fenwal Sensing Element System</span></h2>
+<ul><li>펜-월 감지기는 <b>니켈 금속선</b>(nickel wire)을 <b>공융 염</b>(eutectic salt)과 <b>세라믹</b>(ceramic) 물질로 채운 <b>인코넬 튜브</b>(inconel tube)의 중심을 관통하게 하고, 인코넬 튜브는 접지시키고 니켈 금속선은 조종 장치에 연결된다 → 조종 장치는 전원에 의해 작동.</li></ul>
+<div class="card green"><p>감지기의 어느 한 부분에서 <span class="hl">과열이 발생하면</span> <b>공융 염</b>(eutectic salt)과 세라믹 혼합물의 <span class="hl">전기 저항이 감소</span>되어 니켈 금속선과 인코넬 튜브 사이에 전류가 흐르게 된다. <span class="src">박스</span></p>
+<div class="note">공융염 — <b>온도 올라가면 저항 ↓</b></div></div>
+<ul><li>이 전류는 조종 장치에 의해 감지되어 출력 계전기(output relay)를 작동시키고 다양한 경고 신호를 발생시킨다.</li></ul>
+<div class="figs"><figure><img loading="lazy" alt="펜-월 연속루프 계통 — Sensing element loop, Test switch, Monitor/Test circuit, Control unit" src="powerplant2-images/pdf2-p18.webp"><figcaption>펜-월 연속루프 계통 — Sensing element loop, Test switch, Monitor/Test circuit, Control unit<span class="src">자료2 p.18</span></figcaption></figure></div>
+
+<h2>2) 키드 연속-루프 계통 <span class="en">Kidde Continuous-loop System</span></h2>
+<ul><li>인코넬 튜브 속에 <b>두 개의 금속선</b>이 있으며 튜브의 내부는 <b>서미스터 재료</b>(thermistor material)로 채워져 있다. 두 전선 중 하나는 튜브와 연결되어 접지, 다른 하나는 화재 탐지 조종 계통(fire detection control unit)과 연결된다.</li></ul>
+<div class="card green"><p><span class="k">서미스터</span>(thermistor)는 <b>낮은 온도에서 높은 전기 저항</b>을 갖고 있어 두 전선 사이를 절연시키는 절연체 역할을 하다가 <b>온도가 상승하면 전기 저항이 급격히 감소</b>되어 두 전선 사이에 회로를 형성하게 하여 신호를 발생시킨다. <span class="src">박스</span></p>
+<div class="note">공융염보다 저항이 빨리 사라짐</div></div>
+<ul><li>온도 변화에 매우 민감하여 <b>AIMS</b>(aircraft in-flight monitoring system)에 <b>나셀 온도</b> 자료를 전송하는데, 화재 탐지장치에서 발생할 수 있는 <b>거짓 정보(false alarm)</b>에 대한 가능성은 매우 적은 편이다.</li></ul>
+<div class="star"><b>이거는 기억해</b> — Kidde 구성: <b>Inconel tube · Thermistor core · Electrical conductors</b></div>
+<div class="figs"><figure><img loading="lazy" alt="키드 연속루프 계통 (✍ 이거는 기억해: Inconel tube / Thermistor core / Electrical conductors)" src="powerplant2-images/pdf2-p21.webp"><figcaption>키드 연속루프 계통 (<span class='n'></span> 이거는 기억해: Inconel tube / Thermistor core / Electrical conductors)<span class="src">자료2 p.21</span></figcaption></figure></div>
+
+<h2>3) Lindberg / Responder (Systron Donner) Fire Detector</h2>
+<ul><li>스테인리스-튜브 속에 채워진 압력 가스(<b>불활성 기체 or 헬륨 가스</b>)의 <b>팽창</b>에 의해 화재 탐지 <span class="n">여기(Stainless steel tube)에 불활성 기체가 들어감</span></li></ul>
+<div class="grid2">
+<div class="card blue"><h4>정상 상태</h4><p>Stainless Steel Tube 내부에는 가스가 채워져 있다. 화재가 발생하지 않은 정상적인 상황에서는 Pressure Switch의 <b>Diaphragm은 수축</b>된 상태이므로 회로를 접속시키지 않은 상태이다.</p></div>
+<div class="card red"><h4>화재 발생</h4><p>탐지기 주변 온도가 증가하여 튜브의 가스가 <b>팽창</b> → Pressure Switch의 <b>Diaphragm을 팽창</b>시켜 회로를 접속 → 조종실 화재 탐지 장치로 신호를 보내 경보음과 지시등(<b>ENG 1 OVERHEAT</b>)을 점등.</p></div>
+</div>
+<div class="figs"><figure><img loading="lazy" alt="Lindberg — 정상 상태 (Pressure switch · Gas-absorbing element) + B737 화재 패널" src="powerplant2-images/pdf2-p22.webp"><figcaption>Lindberg — 정상 상태 (Pressure switch · Gas-absorbing element) + B737 화재 패널<span class="src">자료2 p.22</span></figcaption></figure><figure><img loading="lazy" alt="Lindberg — 화재 발생 시 Pressure switch 접속 → ENG 1 OVERHEAT" src="powerplant2-images/pdf2-p23.webp"><figcaption>Lindberg — 화재 발생 시 Pressure switch 접속 → ENG 1 OVERHEAT<span class="src">자료2 p.23</span></figcaption></figure></div>
+</section>
+
+<section class="page" data-page="fire-maint" data-title="화재탐지기 장탈 · 점검 · 장착" data-group="FIRE PROTECTION">
+<h1>화재 탐지기 및 배선 정비 작업<span class="en">Fire Detector Removal · Inspection · Installation</span></h1>
+
+<h2>□□ 화재 탐지기 및 배선 장탈 작업 준비하기</h2>
+<ol>
+<li>전기 계통(electrical wiring system) 패널(P6-2)의 회로 차단기(circuit breaker)를 차단하고 안전 태그(safety tag)를 부착한다.</li>
+</ol>
+<div class="card green"><ol start="2"><li>팬 카울(fan cowl)을 연다.</li><li>역 추력 장치(thrust reverser)를 연다.</li><li>코어 카울(core cowl)을 연다.</li></ol></div>
+<div class="note">그림에서 동그라미: <b>Engine strut element · Upper fan element · Lower fan element</b> (+ Element surrounding engine core)</div>
+<div class="figs"><figure><img loading="lazy" alt="Engine Overheat and Fire Detection — 엔진 화재 탐지 계통 엘리먼트 위치" src="powerplant2-images/pdf2-p24.webp"><figcaption>Engine Overheat and Fire Detection — 엔진 화재 탐지 계통 엘리먼트 위치<span class="src">자료2 p.24</span></figcaption></figure></div>
+
+<h2>□□ 화재 탐지기 및 전기배선 장탈하기 <span class="tag skip">pass</span></h2>
+<ol class="en">
+<li>팬 화재 탐지기(fan fire detector)에서 배선 터미널을 분리</li><li>팬 화재 탐지기에 장착된 볼트 및 너트를 분리하여 팬 화재 탐지기를 장탈</li><li>팬 화재 탐지기의 전기배선(wire harness)에 장착된 클램프(clamp)를 분리하여 전기배선을 장탈</li><li>코어 화재 탐지기(core fire detector)에서 배선 터미널을 분리</li><li>코어 화재 탐지기에 장착된 볼트 및 너트를 분리하여 탐지기를 장탈</li><li>코어 화재 탐지기의 전기배선에 장착된 클램프를 분리하여 전기배선을 장탈</li></ol>
+<div class="figs"><figure><img loading="lazy" alt="팬 화재 탐지 계통 — Fan fire detector(L/H), wire harness, Pneumatic starter, Accessory gearbox" src="powerplant2-images/pdf2-p26.webp"><figcaption>팬 화재 탐지 계통 — Fan fire detector(L/H), wire harness, Pneumatic starter, Accessory gearbox<span class="src">자료2 p.26</span></figcaption></figure><figure><img loading="lazy" alt="코어 화재 탐지 계통 — Core fire detector(L/H)" src="powerplant2-images/pdf2-p27.webp"><figcaption>코어 화재 탐지 계통 — Core fire detector(L/H)<span class="src">자료2 p.27</span></figcaption></figure></div>
+
+<h2>□□ 화재 탐지기 및 전기배선 점검하기</h2>
+<ol>
+<li>화재 탐지기의 마모(chafing), 꼬임(kinked), 단선(cutting) 상태, 그로밋(grommet) 상태를 육안점검하고 이상 발견 시 수리한다.</li>
+<li>화재 탐지기 지지대(fire detector support)의 균열(crack), 클램프의 상태를 육안점검하고 이상 발견 시 수리한다.</li>
+<li>화재 탐지기의 청결 상태를 확인하고 이물질을 제거한다.</li>
+<li>화재 탐지기의 <span class="k">도통(continuity), 절연(insulation) 상태를 점검</span>한다.</li>
+<li>화재 탐지기 지지대의 균열, 클램프의 상태를 육안점검하고 이상 발견 시 수리한다.</li>
+<li>화재 탐지기의 전기배선(wire harness)의 <b>마모(chafing), 꼬임(kinked), 단선(cutting)</b> 상태를 육안 점검하고 이상 발견 시 수리한다.</li>
+<li>화재 탐지기의 전기 배선 클램프 상태를 육안점검하고 이상 발견 시 교환.</li>
+<li>화재 탐지기의 전기배선의 청결 상태를 확인하고 이물질을 제거한다.</li>
+<li>화재 탐지기의 전기배선의 <span class="k">도통(continuity), 절연(insulation) 상태를 점검</span>.</li>
+</ol>
+<div class="card purple"><h4>✍ 전선 개념 (손필기 그림)</h4>
+<ul><li>전선 단면: <b>conductor</b> → insulation된 jacket → <b>wire mesh(shield선)</b> → jacket · wire mesh는 <b>plug 바깥하고 접지되어 있음</b></li>
+<li>전선 점검 ① <b>도통체크</b>(continuity check) ② <b>절연저항 측정</b> ③ <b>Retention Test</b>: plug 속에 lock가 정상적으로 되어 있나</li>
+<li>* <b>intermittent 결함</b>(간헐적인) — 전선 가닥 하나가 늘어지거나 끊어지면 다른 전선들에도 영향을 미쳐 간헐적으로 안 되는 현상 발생</li></ul></div>
+<div class="figs"><figure><img loading="lazy" alt="전선 구조와 점검 항목 (손필기)" src="powerplant2-images/pdf2-p28.webp"><figcaption>전선 구조와 점검 항목 (손필기)<span class="src">자료2 p.28</span></figcaption></figure></div>
+
+<h2>□□ 화재 탐지기 및 전기배선 장착하기 <span class="tag skip">pass</span></h2>
+<ol class="en">
+<li>코어 화재 탐지기의 전기 배선을 클램프로 엔진 브라켓에 장착</li><li>코어 화재 탐지기를 볼트 및 너트로 엔진 브라켓에 장착</li><li>코어 화재 탐지기에서 배선 터미널을 연결</li><li>코어 화재 탐지기 지지대와 엔진 브라켓 사이의 접지 상태를 측정</li><li>팬 화재 탐지기 전기배선을 클램프로 엔진 브라켓에 장착</li><li>팬 화재 탐지기를 볼트 및 너트로 엔진 브라켓에 장착</li><li>팬 화재 탐지기에서 배선 터미널을 연결</li><li>팬 화재 탐지기 지지대와 엔진 브라켓 사이의 접지 상태를 측정</li></ol>
+<h2>□□ 화재 탐지기 및 전기배선 시험하기 · 항공기를 원래의 상태로 환원하기</h2>
+<div class="flow"><span>1. 코어 카울 닫기</span><i>→</i><span>2. 역추력 장치 닫기</span><i>→</i><span>3. 팬 카울 닫기</span></div>
+<p class="en">열 때(팬 카울 → 역추력 → 코어 카울)의 역순.</p>
+</section>
+
+<section class="page" data-page="fire-ext" data-title="엔진 소화 시스템" data-group="FIRE PROTECTION">
+<h1>엔진 소화 시스템<span class="en">9.2 Engine Fire Extinguishing System</span></h1>
+<ul>
+<li>형식 증명된 모든 운송용 항공기(Transport Category)는 <span class="k">두 개의 방출기를 구비</span>해야 하며, 각각의 방출구는 소화 용제를 적절하게 방출시킬 수 있도록 위치되어야 한다.</li>
+<li>그러나 APU, 연료 연소 가열기(Fuel Burning Heater), 연소 장비 설비는 <b>독립적인 일회용 소화 장비</b>를 사용할 수 있으나, 그 외의 화재 구역은 두 개의 방출기를 구비해야 한다.</li>
+</ul>
+<div class="figs"><figure><img loading="lazy" alt="운송용 항공기 엔진소화시스템 — 2개의 방출기(2번의 방출 기회): Forward/AFT bottle, Directional control valve, Thermal relief outlet" src="powerplant2-images/pdf2-p30.webp"><figcaption>운송용 항공기 엔진소화시스템 — 2개의 방출기(2번의 방출 기회): Forward/AFT bottle, Directional control valve, Thermal relief outlet<span class="src">자료2 p.30</span></figcaption></figure></div>
+
+<h2>9.2.1 소화 용제 <span class="en">Fire Extinguishing Agents</span></h2>
+<ul>
+<li>대부분의 엔진 화재방지시스템에 사용되는 고정형 소화기 시스템은 <span class="k">연소를 방해하는</span> <span class="hl">비활성기체</span>(Inert Agent)이며 이는 대기를 희석시키는 방식으로 설계되어 있다.</li>
+<li>대부분의 시스템은 구멍이 뚫린 튜브나 분사 노즐을 사용하여 소화 용액을 분사한다.</li>
+</ul>
+<div class="card green"><p>뛰어난 화재 진압 능력과 비교적 낮은 독성 때문에 소화용액으로 <span class="k">Halon 1301을 가장 많이 사용</span>하며 비부식성으로, 그것에 접하는 물질에 영향을 미치지 않으며, 방출되어도 세척할 필요가 없다. <span class="src">박스</span></p>
+<div class="note">대표적인 소화용액 → <b>CO₂, Halon</b></div></div>
+<p class="en">☞ Halon 1301은 소화용제로는 우수하지만 오존층(Ozone Layer)을 고갈시키기 때문에, 개발 중인 친환경 대체 물질(HCL-125 / FM200 : 군용으로 시험 중)의 개발이 완료될 때까지 한시적으로 사용.</p>
+
+<h2>9.2.2 터빈 엔진 지상 화재 예방</h2>
+<ul><li>많은 항공기의 경우 압축기, 테일 파이프, 또는 연소실로 쉽게 접근할 수 있는 방법이 있어야 하며 주로 해당 구역의 근접 도어를 사용한다.</li></ul>
+<div class="card green"><p>엔진 작동 중지(Shut-down) 또는 비정상 시동 시(False Start)에 발생하는 엔진 테일 파이프 화재는 <b>시동기를 이용</b>하여 엔진을 <span class="k">*모터링(Motoring)</span>하여 불어내면 <span class="k">화재를 진압</span>할 수 있다. <span class="src">박스</span></p></div>
+<ul><li>만약 화재가 진압되지 않는다면, 소화 용제를 테일 파이프로 방출시킬 수 있다.</li>
+<li>그렇지만, <i>냉각 효과</i>를 갖고 있는 <b>이산화탄소나 다른 용제를 과다하게 사용</b>하게 되면, <span class="hl">터빈하우징이 수축될 수 있으며 엔진의 강성이 약해진다.</span></li></ul>
+<div class="note"><b>모터링</b>: 점화하지 않고 Starter만 이용해 엔진 구동시켜 각 계통(연료·오일)을 점검하는 것 — 연료계통은 연료를 집어넣어야 함(Wet) · → <a href="#starting">모터링 챕터</a></div>
+
+<h2>9.2.3 용기 <span class="en">Containers</span></h2>
+<ul>
+<li>대용량 소화 용기(<b>HRD Bottle</b>)는 보통 <b>스테인리스 강</b>으로 제작되며 그 내부에 액체 <span class="k">할로겐</span> 소화 용제(Halon Extinguishing Agent)를 넣고 <b>질소(N₂ Gas)로 가압</b>된다. <span class="n">할론</span></li>
+<li>설계 상의 필요에 따라 티타늄을 포함하는 다른 대체 재질을 사용할 수 있지만 용기는 미국 운수부의 규격(DOT, Department of Transportation Specification)을 충족해야 한다.</li>
+</ul>
+<div class="card green"><p>대부분의 항공기 용기는 <span class="hl">무게를 가볍게 할 수 있는</span> <b>구 형태로 제작</b>(Spherical Design)되지만, 공간적 제약을 고려 시 실린더 형태도 사용 <span class="src">박스</span></p>
+<div class="note">크기 작으면서 많은 양을 넣을 수 있다</div></div>
+<div class="figs"><figure><img loading="lazy" alt="HRD Bottle — 이름표·충전 연결부·방출구·카트리지·주의 꼬리표·장착부·부품 표찰·용접부·압력계기 및 압력 스위치" src="powerplant2-images/pdf2-p33.webp"><figcaption>HRD Bottle — 이름표·충전 연결부·방출구·카트리지·주의 꼬리표·장착부·부품 표찰·용접부·압력계기 및 압력 스위치<span class="src">자료2 p.33</span></figcaption></figure><figure><img loading="lazy" alt="소화 용기 장착 실물" src="powerplant2-images/pdf2-p34.webp"><figcaption>소화 용기 장착 실물<span class="src">자료2 p.34</span></figcaption></figure></div>
+</section>
+
+<section class="page" data-page="quiz-fire" data-title="FIRE 학습문제" data-group="FIRE PROTECTION"><h1>학습문제풀이 — FIRE PROTECTION<span class="en">슬라이드에 실린 문제와 답 · 클릭하면 답이 열립니다</span></h1>
+<div class="card amber"><p>이 챕터의 학습문제는 <b>슬라이드에 답이 인쇄</b>되어 있어요. <span class="n"></span> 표시는 수업 필기입니다.</p></div>
+<details><summary>왕복 기관을 시동할 때 Induction System(흡기 계통)의 화재 진화는 어떻게 하는가?</summary><div class="ans">엔진을 계속 작동시키며 화재를 진화하고 만일 진화가 되지 않는다면 <b>기화기 공기 흡입구에 CO₂ 소화기로 소화액을 방출</b>시켜 진화.</div></details>
+<details><summary>엔진 화재에 가장 많이 사용되는 2가지 화재 진화제는?</summary><div class="ans"><span class="ok">① Halon 1301 ② CO₂</span><br><span class="n">CO₂ 쓰면 후처리가 더 복잡</span></div></details>
+<details><summary>Continuous Loop Fire Detection System이 파손되었다면 화재 탐지가 작동하는가?</summary><div class="ans"><span class="n">(Kidde 타입) 가능. 2개 있으니까</span><br>2개 loop의 중심선이 검출 회로에 연결되어 있어서 단선(Open Wire Cut)이나 단락(Short, 합선)으로 인한 급격한 <b>저항 변화</b>로 고장이 났음을 나타내지만 화재발생 시에는 화재를 탐지하여 경고한다.</div></details>
+<details><summary>Smoke Detector는 항공기 어디에 장착되는가?</summary><div class="ans">연기감지기는 승객 <b>수화물 실</b>과 <b>화물 칸</b>에 장착되어 있다.</div></details>
+<details><summary>Fire Extinguisher는 어디에 장착되어 있는가?</summary><div class="ans"><span class="n">파일론, 날개, APU → 항상 여기 있는 건 아님</span><br>Engine 주변, APU, Cargo 등의 위치에 진화제를 충전시킨 용기로 장착 <span class="n">가능한 엔진에 도달 시 접근 가능한 곳</span></div></details>
+<div class="star"><b>시험에 냄</b> ↓</div>
+<details><summary>Thermocouple Fire Detection System은 일반적으로 어떠한 과열상태에서 조종사에게 경고하여 주는가?</summary><div class="ans">열전대 화재 감지 장치는 화재로 인한 <span class="hl">급격한 온도 상승률에 기초</span>하여 작동되기 때문에 화재만 식별하나 <b>서서히 증가하는 과열 상태는 경고하지 못한다.</b></div></details>
+<details><summary>Thermal Switch Fire Detection System은 일반적인 과열 상태도 조종사에게 경고하여 주는가?</summary><div class="ans"><span class="n">No.</span><br><span class="hl">정해진 고온도</span>에서 전기 접점이 접속되도록 되어 있어 화재가 났을 때 조종사에게 화재를 경고하여 주나 <span class="hl">일반적인 과열 상태는</span> 접점이 접속되지 않아 <span class="hl">조종사에게 경고하여 주지 않는다.</span></div></details>
+<details><summary>Fire Detector(화재 탐지기)의 종류는?</summary><div class="ans"><span class="n">국부적 / 연속적</span><br>① 온도 상승률 탐지기 ② 과열 탐지기 ③ 연기 탐지기 ④ 일산화탄소 탐지기 ⑤ 복사 감지 탐지기 ⑥ 가연성 혼합기 탐지기 ⑦ 광섬유 탐지기 ⑧ 승무원 또는 승객에 의한 탐지</div></details>
+</section>
+
+<section class="page" data-page="insp-general" data-title="검사 공정 · 결함 용어" data-group="엔진정비 및 작동">
+<h1>검사 공정의 GENERALS · 결함 용어<span class="en">CHAPTER 10 엔진정비 및 작동 — 10.0</span></h1>
+<div class="card"><h4>학습과정내용</h4><p class="en">10.1 구조 검사 · 10.2 터빈엔진 정비 · 10.3 연소실 및 터빈 부분 검사 · 10.4 재조립 · 10.5 엔진의 정격추력 · 10.6 터빈엔진 계기 · 10.7 터빈엔진의 작동 · 10.8 엔진 정지 · 10.9 터빈엔진의 고장탐구 · 10.10 터보프롭엔진의 작동 · 10.11 터빈엔진의 교정 · 10.12 배기가스 온도계통에 대한 고장탐구 · 10.13 회전속도계에 대한 고장탐구</p><p class="en">※ 이번 수업자료는 10.3.5까지 다룸</p></div>
+
+<h2>10.0 검사 공정의 GENERALS</h2>
+<p>오버홀(overhaul) 시 엔진 부품에 대한 검사(inspection)는 다음의 <b>세 가지 범주</b>로 나눌 수 있다.</p>
+<div class="card green">
+<h4>❖ 육안 검사 (Visual)</h4>
+<ul><li>엔진 부품의 결함(defect)은 육안으로 발견하여 감항성(airworthiness) 여부를 판단할 수 있다.</li>
+<li>만약 부품이 육안 검사에 의해 감항성이 없다고 판단되면 추가 검사나 수리 없이 <b>부품을 폐기</b>한다.</li></ul>
+<h4>❖ 비파괴 검사 (Structural NDT)</h4>
+<ul><li>자성체(Magnetic parts)는 자분탐상방법(magnetic particle method)에 의해 쉽게 판정. 또한 <b>침투 탐상</b>(dye penetrate), 와전류(eddy current), 초음파(ultra sound), 엑스레이(X-ray) 검사 사용.</li>
+<li>이들 중 침투탐상검사와 와전류검사는 부품의 구조적 결함을 검사할 수 있고, 부품의 크기나 형상에 따라 적당한 검사방법을 적용한다.</li></ul>
+<h4>❖ 치수 검사 (Dimensional)</h4>
+<ul><li>정확한 측정 장비를 사용하여 엔진 부품의 치수 검사를 수행하고 실측한 자료를 매뉴얼에 명시된 허용 범위와 비교한다.</li></ul>
+</div>
+<div class="star"><b>시험에 냄</b> — 내부 검사: <b>와전류, X-ray, 초음파</b> / 색깔이 (나오는) <b>침투는 표면만</b> → <a href="#ndt">구조검사 챕터</a></div>
+
+<h2>10.0.1 육안 검사 <span class="en">Visual Inspection</span></h2>
+<ul><li>육안 검사는 모든 다른 검사 방법보다 <b>가장 먼저 수행</b>한다.</li>
+<li>후미지거나 구석진 부분의 결함은 금속 찌꺼기 부착물의 형태를 활용하여 감지될 수도 있기 때문에 <span class="hl">육안검사를 수행하기 전에 세척하지 않는다.</span> <span class="n">이게 핵심</span></li></ul>
+<div class="note">엔진에 많은 결함? → <b>nick, dent, burning</b></div>
+
+<h3>결함의 용어 <span class="tag skip">(1)~(4) pass</span></h3>
+<table>
+<tr><th style="width:150px">용어</th><th>뜻</th></tr>
+<tr><td>(1) 마모 <span class="en">abrasion</span></td><td>움직이는 부품 또는 표면의 이물질과의 마찰에 의해 물질의 <b>표면이 거칠어지거나 긁혀 닳아 없어진</b> 현상</td></tr>
+<tr><td>(2) 브리넬링 <span class="en">brinelling</span></td><td><b>베어링 마찰 면에 고 하중</b> 또는 힘이 작용하여 발생되는 둥글거나 또는 구면이 움푹 들어간 현상</td></tr>
+<tr><td>(3) 버닝 <span class="en">burning</span></td><td>과도한 <b>열에 의해 발생된 표면 손상</b>으로 부적절한 장착(fit), 윤활 불량, 또는 과열(over-temperature)로 인해 발생</td></tr>
+<tr><td>(4) 버니싱 <span class="en">burnishing</span></td><td>매끄럽고 <b>단단한 표면과 접촉하여 한쪽 표면이 연마(polishing)된 상태</b>. 금속의 변위나 제거는 없는 상태, 윤이나 광택을 내는 것</td></tr>
+<tr><td>(5) 버 <span class="en">burr</span></td><td>일반적으로 기계가공으로 인해 <b>날카롭거나 거친 금속 돌출부</b></td></tr>
+<tr><td>(6) 체이핑 <span class="en">chafing</span></td><td>약한 압력 하에서 두 부품 사이의 <b>마찰</b> 작용(rubbing action)에 의해 마모되는 현상</td></tr>
+<tr><td>(7) 치핑 <span class="en">chipping</span></td><td>과도한 응력 집중 또는 부주의한 취급에 의해 발생되는 <b>재료 조각이 떨어져 나감</b>, 혹은 재료가 깎인 현상 <span class="n">금속조각</span></td></tr>
+<tr><td>(8) 부식 <span class="en">corrosion</span></td><td>화학작용 또는 <b>전기화학작용</b>에 의한 금속 표면이나 내부에서 발생하는 재료의 상실. 부식 생성물은 기계적인 방법으로 쉽게 제거된다</td></tr>
+<tr><td>(9) 균열 <span class="en">crack</span></td><td>진동, 과부하, 내부 응력, 부적절한 조립 또는 피로(fatigue)에 의해 발생되는 재료의 부분적인 분리, 또는 <b>깨진 현상</b></td></tr>
+<tr><td>(10) 절단 <span class="en">cut</span></td><td>톱날, 끌(chisel), 빗나간 타격이나 기계적인 수단에 의해 비교적 길고 좁은 지역 위에 분명한 깊이로 발생된 <b>금속의 상실</b></td></tr>
+<tr><td>(11) 덴트 <span class="en">dent</span></td><td>둥근 물체에 부딪혀서 <b>표면이 작고 둥근 모양으로 움푹 들어간</b> 상태</td></tr>
+<tr><td>(12) 침식 <span class="en">erosion</span></td><td>그릿(grit) 또는 고운 모래(fine sand)와 같은 이물질의 기계적 작용에 의한 표면의 금속 손실</td></tr>
+<tr><td>(13) 박리 <span class="en">flaking</span></td><td>도금 또는 도장된 표면이 지나친 하중에 의해 금속의 작은 조각 또는 코팅이 떨어져 나간 현상</td></tr>
+<tr><td>(14) 프렛팅 <span class="en">fretting</span></td><td>일반적으로 상당한 단위 압력과 함께 두 부품 사이의 미세한 움직임으로 인한 표면 침식 상태</td></tr>
+<tr><td>(15) 마손 <span class="en">galling</span></td><td>금속이 한 부분에서 <b>다른 부분으로 전이</b>되는 심각한 상태. 제한된 상대적 움직임을 가지고 <b>하중이 큰 결합 부품의 약간의 움직임</b>에 의해 발생</td></tr>
+<tr><td>(16) 가우징 <span class="en">gouging</span></td><td>움직이는 <b>두 물체 사이에 낀 금속 조각</b>에 의해 금속이 전이되어 표면에 발생된 주름</td></tr>
+<tr><td>(17) 그루빙 <span class="en">grooving</span></td><td>부품의 <b>불안전한 얼라인먼트</b>에 의해 발생되는, 둥글고 매끄러운 가장자리를 갖는 우묵하게 들어간 현상</td></tr>
+<tr><td>(18) 인클루전 <span class="en">inclusion</span></td><td>금속의 일부분 내에 완전히 박혀 있는 외부물질이나 <b>이물질이 존재</b>하고 있는 현상</td></tr>
+<tr><td>(19) 찍힘 <span class="en">nick</span></td><td>대체로 공구와 부품의 부주의한 취급에 의해 발생되는 <b>V형태의 침하</b></td></tr>
+<tr><td>(20) 피닝 <span class="en">peening</span></td><td>표면의 연속된 무딘 침하</td></tr>
+<tr><td>(21) 픽업 / 스커핑 <span class="en">pick up or scuffing</span></td><td>불충분한 윤활, 불충분한 간격, 또는 이물질의 유입 등에 의해 금속이 한쪽 지역에서 다른 쪽 지역으로 밀리거나 눌린 현상</td></tr>
+<tr><td>(22) 피팅 <span class="en">pitting</span></td><td>표면의 부식(corrosion) 또는 접촉에 의해 발생되는 금속 표면에서의 <span class="k">불규칙한 모양의 작은 중공</span>. ☞ 일반적으로 표면의 부식 또는 미세한 기계적 치핑으로 인해 발생 <span class="n">= corrosion. 왕복엔진 실린더 안 or valve에서 많이 생김</span></td></tr>
+<tr><td>(23) 스코어링 <span class="en">scoring</span></td><td>움직이는 부품 또는 부주의한 조립·분해 기술 사이에 <b>이물질로 인한 깊은 긁힘(scratch) 자국</b> <span class="n">→ scratch 심한 거</span></td></tr>
+<tr><td>(24) 스크래치 <span class="en">scratches</span></td><td>작동 중 미세한 이물질의 존재 또는 취급 중 다른 부품과의 접촉으로 인해 깊고 폭이 다양한 <b>얇고 가는 선</b> 또는 자국</td></tr>
+<tr><td>(25) 얼룩 <span class="en">stain</span></td><td>전체 면적에서 부분적으로 눈에 띄게 다른 색으로의 변화, 혹은 다른 외관</td></tr>
+<tr><td>(26) 업세팅 <span class="en">up-setting</span></td><td>정상적인 윤곽이나 표면에서 벗어난 물질의 변위, 즉 <b>국부적인 부풀어 오름 또는 융기</b></td></tr>
+</table>
+</section>
+
+<section class="page" data-page="cleaning" data-title="세척 · Back-lash" data-group="엔진정비 및 작동">
+<h1>세척<span class="en">10.0.2 Cleaning · Ref. Back-lash</span></h1>
+<p>육안검사를 마치면 추가 정밀검사를 위해 부품에 대한 철저한 세척 필요.</p>
+<div class="card green"><h4>❖ 엔진 부품 세척 공정</h4>
+<ol><li><b>탈지 공정</b>: 오물과 찌꺼기, 즉 <span class="hl">연화 탄소를 제거</span></li>
+<li><b>디-카보나이징(de-carbonizing) 공정</b>: 솔질 또는 긁어 내기, 그리고 그릿-블라스팅(grit-blasting)을 통해 <b>단단한 탄소 부착물 제거</b> <span class="n">Al, Plastic, Sand blast..</span></li></ol></div>
+
+<h2>● 탈지 <span class="en">Degreasing</span> <span class="n">= 유성을 없앤다</span></h2>
+<ul><li>상업용 솔벤트에 부품을 담그거나 솔벤트를 부품에 발라 부품의 탈지 수행</li>
+<li>탈지 시 부식성의 혼합 기나 비누 성분을 함유하는 탈지 액이 사용된다면 이는 잠재적으로 <b>알루미늄과 마그네슘 부품에 부식</b>(corrosion)을 유발할 수 있으며, 엔진 운용 시 금속에 묻어 있는 성분에 의해 오일의 거품을 발생시킬 수도 있으므로 수분 혼합 용제를 사용할 때는 부품을 탈지 후 깨끗한 끓는 물에 충분히 그리고 완전히 헹구어야 한다.</li>
+<li>하지만 탈지 방법과 사용된 용제에 관계없이 <span class="k">세척된 부품은 부식을 방지하기 위해 곧바로 윤활유를 부품 표면에 고르게 바르거나 분무</span>한다.</li></ul>
+<div class="figs"><figure><img loading="lazy" alt="[그림 10-3] 탈지 탱크 (Typical solvent degreasing tank)" src="powerplant2-images/pdf2-p45.webp"><figcaption>[그림 10-3] 탈지 탱크 (Typical solvent degreasing tank)<span class="src">자료2 p.45</span></figcaption></figure></div>
+
+<h2>● 경화 탄소 제거 <span class="en">Removing Hard Carbon</span></h2>
+<ul><li>오물(dirt), 그리스(grease), 그리고 <span class="k">연화 탄소</span>(soft carbon) 등은 탈지 액(de-greasing solution)을 이용하여 제거하지만, 내부 표면에 거의 예외 없이 존재하는 <span class="k">경화 탄소</span> 부착물을 제거하기 위해서는 <b>탄소 제거제가 담겨 있는 가열된 탱크</b>에 부품을 담가 우선 경화 탄소를 분해시켜야 한다.</li></ul>
+<div class="card red"><h4>★ Caution</h4><p class="k">마그네슘 주조물의 탄소를 제거하기 위해 마그네슘을 강철과 동일 탱크에 담그면 마그네슘에 부식(corrosion)이 발생할 수 있으므로 동일한 탱크에 두 금속을 같이 담그지 않도록 한다.</p>
+<div class="note">마그네슘은 <b>별도로 처리</b>. 마그네슘강은 주로 어디 사용? → <b>G/B Case, Crankcase</b></div></div>
+<ul><li>탈지 후에 남아 있는 경화 탄소 부착물은 일반적으로 디-카보나이징 공정으로 대부분 분해되지만 완전히 제거하기 위해서는 보통 솔질, 긁어 내기, 또는 그릿-블라스팅을 이용한다. 가공 면이 손상되지 않도록 주의하며, 특히 <b>철 브러쉬와 금속 스크래퍼는 베어링이나 접촉면에는 사용하지 않는다.</b></li></ul>
+<div class="figs"><figure><img loading="lazy" alt="경화 탄소 부착물 (✍ Carbonized — anti-coke성이 떨어지면 이런 현상이 일어남)" src="powerplant2-images/pdf2-p46.webp"><figcaption>경화 탄소 부착물 (<span class='n'></span> Carbonized — anti-coke성이 떨어지면 이런 현상이 일어남)<span class="src">자료2 p.46</span></figcaption></figure></div>
+<ul><li>그릿-블라스팅을 위한 연마재로 모래, 쌀, 구운 밀, 플라스틱 알갱이, 유리구슬, 또는 호두껍질 등이 사용된다.</li>
+<li>블라스팅 전에 모든 가공 면은 완벽히 <b>마스킹</b>되어야 하고, 모든 열린 구멍은 단단히 <b>플러깅</b> 되어야 한다. 필요하다면 피스톤 링 홈에 대해서 그릿-블라스팅을 할 수 있지만, 홈의 바닥과 옆면으로부터 금속이 떨어져 나가지 않도록 주의. 하우징은 고무마개 등으로 모든 유로를 플러깅하여 이물질의 유입을 차단한다.</li>
+<li>마그네슘 부품은 페인트칠 전에 <b>중크롬산 처리</b>를 수행. (이하 생략)</li></ul>
+<div class="figs"><figure><img loading="lazy" alt="[그림 10-4] 그릿 블라스팅 장비 (Grit-blasting machine)" src="powerplant2-images/pdf2-p47.webp"><figcaption>[그림 10-4] 그릿 블라스팅 장비 (Grit-blasting machine)<span class="src">자료2 p.47</span></figcaption></figure></div>
+
+<h2># Ref. BACK-LASH 현상</h2>
+<div class="star"><b>Back-lash 기억해</b> — Gear1이 A에서 B로 회전할 때 Gear2로 힘이 전달되지 않는다.</div>
+<table>
+<tr><th>간격</th><th>용어 (필기)</th></tr>
+<tr><td>고정된 것들 사이 간격</td><td><b>Gap</b></td></tr>
+<tr><td>회전하는 것 ↔ 고정된 것 사이 간격</td><td><b>Clearance</b></td></tr>
+<tr><td>회전체 사이 간격</td><td><b>prag</b> <span class="unsure">(필기 그대로, 판독 불확실)</span></td></tr>
+<tr><td>기어 사이 간격</td><td><b>Back-lash</b> — 기어 사이에 유동성 유지를 위한 간격</td></tr>
+</table>
+<div class="note">* back-lash 작업하는 반 → <b>Non-rotating반 (IMC)</b> → <b>G/B반</b></div>
+<div class="figs"><figure><img loading="lazy" alt="BACK-LASH 현상 — 초기 위치 / Gear1이 A→B로 회전할 때 Gear2로 힘이 전달되지 않음" src="powerplant2-images/pdf2-p48.webp"><figcaption>BACK-LASH 현상 — 초기 위치 / Gear1이 A→B로 회전할 때 Gear2로 힘이 전달되지 않음<span class="src">자료2 p.48</span></figcaption></figure></div>
+</section>
+
+<section class="page" data-page="ndt" data-title="구조 검사 (NDT)" data-group="엔진정비 및 작동">
+<h1>구조 검사<span class="en">10.1 Structural Inspection — 비파괴검사(NDT)</span></h1>
+<ul><li>육안 검사 결과를 확인하는 최선의 방법으로 <b>염색 침투 탐상 검사</b>(Dye Penetrant), <b>와전류 검사</b>(Eddy Current), <b>초음파 검사</b>(Ultrasonic), <b>자분탐상검사</b>(Magnetic Particle), 그리고 <b>엑스레이 검사</b>(X-ray)와 같은 비파괴검사(NDT, Non-destructive Testing)를 활용한다.</li>
+<li>알루미늄 부품과 같은 <b>비(非)자성체</b>에 대해서는 <b>자분탐상검사를 제외</b>하고, 자성체에 대해 적용 가능한 모든 검사 방법을 활용할 수 있다.</li></ul>
+<table>
+<tr><th>검사</th><th>검사 범위</th><th>핵심</th></tr>
+<tr><td>침투탐상</td><td>표면</td><td>비다공성 재질, 형광은 블랙라이트</td></tr>
+<tr><td>와전류</td><td>표면 (+내부)</td><td>비접촉식, 도장 제거 없이</td></tr>
+<tr><td>초음파</td><td>내부</td><td>모든 재료, 한쪽 면만 노출되면 OK</td></tr>
+<tr><td>자분탐상</td><td>표면 + 표면 바로 밑</td><td>강자성체만, 검사 후 탈자</td></tr>
+<tr><td>X-ray</td><td>내부</td><td>금속·비금속, 비싸고 방사선 안전 문제</td></tr>
+</table>
+<p class="en">표는 아래 본문 내용을 비교용으로 정리한 것 (슬라이드에는 없음). 필기: "내부 검사 = 와전류, X-ray, 초음파 / 침투는 표면만".</p>
+
+<h2>10.1.1 염색 침투 탐상검사 <span class="en">Dye Penetrant Inspection</span></h2>
+<ul><li>염색침투탐상 검사는 <span class="hl">비(非)다공성 재질</span>(Nonporous Material)의 부품 <b>표면에 나타나는 결함</b>을 검출하기 위한 비파괴 시험의 한 가지 방법으로 알루미늄, 마그네슘, 황동, 구리, 주철, 스테인리스강, 그리고 티타늄과 같은 금속에서 신뢰성 있는 검사방법으로 사용된다.</li>
+<li>부품 표면의 갈라진 공간에 유입되어 잔류하는 침투 액을 사용하는 검사 방법으로 검사 결과를 명확하게 확인할 수 있다.</li>
+<li>염색침투 탐상검사는 침투 재료로 염색제를 사용하며, <b>형광침투 탐상검사</b>(Fluorescent Penetrant Inspection)는 침투 재료로 형광염료를 사용하여 가시도를 증대시킬 수 있다.</li>
+<li>☞ <span class="hl">형광염료 사용 시</span>, <span class="hl">자외선 원</span>(UV, Ultraviolet Light), 즉 <span class="hl">블랙-라이트</span>(Black Light)를 사용하여 검사한다. <span class="n">형광침투면 이 차이만 있음</span></li></ul>
+<div class="card green"><h4>❖ 침투 탐상 검사의 절차</h4>
+<div class="flow"><span>① 세척</span><i>→</i><span class="p">② 침투액(Penetrant) 도포</span><i>→</i><span>③ 여분 제거 (Emulsifier / Cleaner)</span><i>→</i><span>④ 건조</span><i>→</i><span class="p">⑤ 현상액(Developer) 도포</span><i>→</i><span>⑥ 검사·해석</span><i>→</i><span>⑦ 잔여 검사액·현상액 세척</span></div>
+<ol><li>금속 표면을 철저하게 세척한다.</li><li>침투 검사 액(Penetrant)을 도포한다.</li><li>제거 유화 제(Emulsifier) 또는 세척제(Cleaner)를 이용하여 여분의 침투 검사 액을 제거한다.</li><li>부품을 건조시킨다.</li><li>현상액(Developer)을 균일하게 도포한다.</li><li>검사 진행 과정 및 검사 결과를 해석한다.</li><li>검사 완료 후 검사 대상물 부위에 남아 있는 검사 액 및 현상액을 세척한다.</li></ol></div>
+
+<h2>10.1.2 와전류 검사 <span class="en">Eddy Current Inspection</span></h2>
+<ul><li>코일에 교류전류를 흘려주면 <span class="k">자기장이 발생</span>하게 되는데, 코일을 도체에 가까이 가져갈 때 전자유도에 의해 <b>도체 내부에 생기는</b> <span class="k">"맴돌이 전류"</span>를 와전류라 한다.</li>
+<li>와전류 탐상검사는 시험 체에 접촉하지 않는 <span class="hl">비접촉식 검사법</span>으로 다른 비파괴 검사법에 비해 자동 및 고속 탐상이 가능하며 각종 도체의 물리적 성질을 측정하고 표면 결함을 검출한다.</li>
+<li>프라이머(Primer), 페인트, 그리고 아노다이징 필름(Anodized Film)과 같은 <span class="hl">표면 처리된 부품 표면을 제거하지 않고도 수행</span>할 수 있어 부품 판정에 대해 신속하고 빠른 의사결정을 하는 데 효과적이다.</li></ul>
+<div class="figs"><figure><img loading="lazy" alt="와전류 원리 — Coil(✍ probe), Coil&#x27;s magnetic field, Eddy currents, Conductive material" src="powerplant2-images/pdf2-p51.webp"><figcaption>와전류 원리 — Coil(<span class='n'></span> probe), Coil&#x27;s magnetic field, Eddy currents, Conductive material<span class="src">자료2 p.51</span></figcaption></figure><figure><img loading="lazy" alt="와전류 탐상 장비" src="powerplant2-images/pdf2-p52.webp"><figcaption>와전류 탐상 장비<span class="src">자료2 p.52</span></figcaption></figure></div>
+
+<h2>10.1.3 초음파검사 <span class="en">Ultrasonic Inspection</span></h2>
+<ul><li>초음파검사는 <b>모든 종류의 재료에 적용이 가능</b>하며 소모품이 거의 없으므로 경제적인 검사 방법이다. 이를 위해 검사 표준 시험 편이 필요하며 검사 대상물의 <b>한쪽 면만 노출되면 검사가 가능</b>하며 판독이 객관적이다.</li>
+<li>탐상 원리에 따른 분류:</li></ul>
+<table>
+<tr><th style="width:170px">방법</th><th>내용</th></tr>
+<tr><td>(1) 펄스 반사법 <span class="en">Pulse-echo</span></td><td>부품 내부로 초음파 펄스를 송신하여, 내부나 저면에서 반사파를 탐지하는 방법으로 내부의 결함이나 재질 등을 조사</td></tr>
+<tr><td>(2) 투과 탐상법 <span class="en">Through Transmission</span></td><td>검사 대상물의 양면에 2개의 탐촉자(Transducer)를 — 한쪽은 펄스를 송신하고, 다른 한쪽에서 받은 투과 신호의 변화(결함 부위 투과 시 Echo 변함) 정도로 판정. <b>Pulse-echo 방법보다 감도가 덜하다.</b></td></tr>
+<tr><td>(3) 공진법 <span class="en">Resonance</span></td><td>공진 원리를 이용하여 양면이 매끈하고 평행한 대상물의 <b>두께를 측정</b>하기 위한 방법</td></tr>
+</table>
+<div class="figs"><figure><img loading="lazy" alt="펄스반사법 / 투과법 / 공진법" src="powerplant2-images/pdf2-p53.webp"><figcaption>펄스반사법 / 투과법 / 공진법<span class="src">자료2 p.53</span></figcaption></figure></div>
+
+<h2>10.1.4 자분탐상검사 <span class="en">Magnetic Particle Inspection</span></h2>
+<ul><li>자분탐상검사는 <span class="k">강자성체</span>로 된 시험 체의 <b>표면 및 표면 바로 밑</b>의 <span class="hl">불연속을 검출</span>하기 위하여 시험 체에 자장을 걸어 자화시킨 후 자분(Ferromagnetic Particles)을 적용하고, 누설자장으로 인해 형성된 자분의 배열 상태를 관찰하여 불연속의 크기, 위치 및 형상 등을 검사하는 방법이다.</li>
+<li>부품 표면에 존재하는 결함을 검출하는 방법으로, 침투탐상검사와 더불어 널리 적용되며 강자성체의 표면 결함 탐상에는 일반적으로 <b>침투 탐상검사보다 감도가 우수</b>하다.</li>
+<li>자속이 누설된 부분(Magnetic Field Discontinuity)에서는 N극과 S극이 생겨서 국부적인 자석이 형성되고 여기에 강자성체의 분말을 살포하면 자분은 결함 부분(Interruption)에 흡착되며 흡착된 자분 모양을 관찰하여 결함을 검출한다.</li></ul>
+<div class="star"><b>자분탐상 후 탈자.</b> probe를 더 가깝게 붙여서 자성을 더 강하게 해 탈자 → 탈자 후 <b>자장 제로 확인</b> · Crack은 자속에 <b>수직 방향</b>일 때 검출 ☆</div>
+<div class="note">장비 = <b>핸디마그나</b>(Handy Magna, 휴대용 요크형 자화기 제품명 · 일반 명칭 Yoke) · 탈자 안 해주면 통신장비에 영향 (→ <a href="#qeca">8.4 외부 점검</a>)</div>
+<div class="figs"><figure><img loading="lazy" alt="자분탐상 원리 — Yoke(✍ 핸디마그나), Probe, Crack indication(✍ 수직방향☆)" src="powerplant2-images/pdf2-p54.webp"><figcaption>자분탐상 원리 — Yoke(<span class='n'></span> 핸디마그나), Probe, Crack indication(<span class='n'></span> 수직방향☆)<span class="src">자료2 p.54</span></figcaption></figure></div>
+
+<h2>10.1.5 엑스레이검사 <span class="en">X-ray</span></h2>
+<ul><li>엔진 구성 부분의 구조적 짜임새(Structure Integrity)에 대한 판단이 필요할 때 활용되는 검사방법으로, 사용되는 엑스레이는 <b>금속 또는</b> <span class="k">비금속에 대해 불연속점(Discontinuity)을 검출</span>하여 결함을 판단한다.</li>
+<li>투과성 방사선을 검사하고자 하는 부품에 투영시켜 필름에 잠상(Invisible or Latent Image)을 생기게 하여 물체의 방사선 사진(Radiograph), 또는 엑스레이사진(Shadow Picture)을 생성한다.</li>
+<li>운반이 자유로운 장점이 있으며, 엔진 구성 부분의 모든 결함의 검출에 활용되고, 빠르고 신뢰도 있는 검사방법이긴 하나 <span class="k">검사 비용이 비싸며 방사선 안전 등의 해결해야 할 문제점</span>도 있다.</li></ul>
+<p class="en">슬라이드 만화: "사람으로 치면 건강검진 같은 거지"</p>
+</section>
+
+<section class="page" data-page="comp-maint" data-title="터빈엔진 정비 — 압축기" data-group="엔진정비 및 작동">
+<h1>터빈 엔진 정비 — 압축기<span class="en">10.2 Turbine Engine Maintenance · Compressor Section</span></h1>
+<div class="note"><b>crack은 용납 불가.</b> 나머진 blending or repair <span class="unsure">(필기 일부 판독 불확실)</span></div>
+<ul><li>가스터빈 엔진에 대한 정비 절차는 엔진에 따라 다양하지만 일반적으로 검사를 위한 목적으로 가스터빈 엔진을 구분하면 <span class="k">Cold Section과 Hot Section</span>으로 나눌 수 있다.</li>
+<li>본 장은 일반적인 개요를 설명하기 위한 목적이며, 실제 터빈 엔진 부품에 대한 검사 및 정비 행위는 해당 엔진 제작사의 오버-홀 매뉴얼을 따라야 한다.</li></ul>
+
+<h2>10.2.1 압축기 부분 <span class="en">Compressor Section</span></h2>
+<ul><li>압축기 블레이드의 손상은 엔진 고장의 원인 중에 큰 비중을 차지하기 때문에 압축기 또는 Cold Section의 정비는 매우 중요한 사항이다.</li>
+<li>대부분의 블레이드 손상은 터빈 엔진 공기 흡입구 안으로 빨려 들어오는 <b>FOD</b>에 의해 발생된다.</li>
+<li>압축기 안으로 유입된 다량의 공기(특히 지상에 가까운 공기)에 포함된 오물은 원심력에 의해 압축기 바깥부분으로 돌면서 압축기 케이싱, 베인, 그리고 블레이드의 표면에 퇴적되고 블레이드의 <b>공기 역학적인 효율 감소</b>로 인해 불충분한 압축 비와 높은 배기가스 온도를 유발하는 등 엔진 성능을 저하시키게 된다.</li>
+<li class="en">☞ 퇴적물에 의한 블레이드의 효율 감소는 결빙 상태로 날개에 나타내는 양력 감소의 특성과 유사하다. 이런 상황은 압축기 부품에 대한 주기적인 검사, 세척, 그리고 수리 등을 거쳐야만 해소될 수 있다.</li></ul>
+
+<h2>10.2.2 검사 및 세척 <span class="en">Inspection and Cleaning</span></h2>
+<ul><li>압축기 블레이드를 수리한 후에는 <b>자분 탐상검사(MPI) 또는 형광침투 탐상 검사(FPI)</b>를 수행하여 손상이 완전히 제거되었음을 확인해야 한다.</li>
+<li>모든 수리된 표면은 새로운 블레이드의 표면과 유사하게 매끄럽고 둥근 모양으로 마무리되어야 하며, <span class="k">균열은 크기와 위치를 불문하고 허용되지 않는다.</span></li>
+<li>원심형 엔진은 공기 흡입 스크린을 장탈 후 압축기 Inducer(<span class="k">Impeller Eye</span>)를 깨끗이 하고 점검한다.</li>
+<li>압축기를 천천히 회전시키면서 가이드(Guide) 및 선회 베인(<span class="k">Swirl Vane</span>), 특히 베인 끝 단(Outer &amp; Leading Edge) 등의 균열, 굽힘 여부를 검사한다.</li>
+<li>통상 압축기 Inducer는 엔진 외부 물질이 유입되면서 충돌로 잘 손상되는 부품이며 균열된 부품은 사용할 수 없다.</li></ul>
+<div class="figs"><figure><img loading="lazy" alt="원심식 압축기 — Impeller · Diffuser · Compressor manifold / Air outlet elbow with turning vanes" src="powerplant2-images/pdf2-p57.webp"><figcaption>원심식 압축기 — Impeller · Diffuser · Compressor manifold / Air outlet elbow with turning vanes<span class="src">자료2 p.57</span></figcaption></figure></div>
+
+<h2>10.2.3 블레이드의 손상 원인 <span class="en">Cause of Blade Damages</span></h2>
+<ul><li>고정되지 않고 떨어진 물건들이 실수로 또는 우연히 엔진 내부로 유입.</li>
+<li>필기구, 공구 그리고 손전등과 같은 외부 물질(FOD)이 엔진 안으로 빨려 들어가면 팬 블레이드를 손상시킬 수 있기 때문에 작동 중인 엔진 주위에서 작업 시 주머니에 어떤 물건도 휴대하지 말아야 한다.</li>
+<li>엔진 정비 작업 후 공구를 회수하지 않고 방치한 상태에서 엔진을 시동하게 되면 심한 손상을 초래할 수 있으므로 이를 방지하기 위해 <b>공구 점검 표(tool check list)</b>를 비치하고 점검한다.</li></ul>
+<div class="card green"><p>가장 확실한 방법은 시동 전 흡입구에 방치된 공구가 있는지 <span class="k">"1분 검사"</span>를 습관처럼 수행한다. <span class="src">박스</span></p></div>
+<ul><li>압축기 베인에 대해서는 굽힘을 펴는 행위(Straightening), 경 납땜, 용접, 연 납땜 등의 수행은 <b>금지</b>되며, 연마 포나 고운 줄, 혹은 숫돌을 이용하여 표면을 최소로 제거(<b>Blend out</b>)하여 수리한다.</li>
+<li>☞ <span class="hl">블렌딩(Blending) 수리의 목적</span>은 패임, 긁힘, 혹은 균열의 주변에 <span class="hl">집중된 응력을 해소</span>시키는 데 있다.</li></ul>
+<div class="figs"><figure><img loading="lazy" alt="[그림 10-4] 압축기 블레이드 손상 유형 (Dent · Galling · Score · Corrosion · Cracks · Scratches · Burr · Burn · Blend)" src="powerplant2-images/pdf2-p59.webp"><figcaption>[그림 10-4] 압축기 블레이드 손상 유형 (Dent · Galling · Score · Corrosion · Cracks · Scratches · Burr · Burn · Blend)<span class="src">자료2 p.59</span></figcaption></figure></div>
+<details><summary>[표 10-1] 블레이드 손상의 특징과 원인 <span class="tag skip">pass</span></summary><div class="ans"><table>
+<tr><th>용어</th><th>특징</th><th>가능한 원인</th></tr>
+<tr><td>Blend (브랜드)</td><td>끝단 or 표면 형상에 너덜하게 된 부분을 부드럽고 매끄럽게 수리함</td><td></td></tr>
+<tr><td>Bow (휨)</td><td>블레이드의 굽힘</td><td>외부물질과의 충돌(FOD)</td></tr>
+<tr><td>Burning (열손상)</td><td>과열의 영향으로 표면이 손상, 변색됨</td><td>과열</td></tr>
+<tr><td>Burr (거친 표면)</td><td>끝단이 까칠하고 너덜하게 됨</td><td>연삭 or 커팅 과정에서 발생</td></tr>
+<tr><td>Corrosion, Pits (부식)</td><td>표면이 붕괴되어 움푹 파인 형태</td><td>습기 등으로 인한 부식</td></tr>
+<tr><td>Crack (균열)</td><td>부분적인 절단(분리)</td><td>충격, 초과하중, 잘못된 과정으로 인한 과중한 스트레스 or 자재 결함</td></tr>
+<tr><td>Dent (패임)</td><td>작고, 매끄럽고 둥근 패임</td><td>무딘 물체 등과의 충돌</td></tr>
+<tr><td>Gall (마손)</td><td>인접 물체와의 마찰 영향으로 상대 물질이 달라붙음</td><td>심한 마찰</td></tr>
+<tr><td>Gouging (둥근 홈)</td><td>물체 표면의 일부가 떨어져 나감. 자르거나 뜯어지는 과정의 영향</td><td>상대적으로 큰 물체와의 충격 or 충돌</td></tr>
+<tr><td>Growth (늘어남)</td><td>블레이드가 늘어나고 짤록함</td><td>지속적인 과열과 원심력의 영향</td></tr>
+<tr><td>Pit (부식)</td><td>Corrosion(부식)과 동일함</td><td></td></tr>
+<tr><td>Profile (형상)</td><td>블레이드 형상 or 표면</td><td></td></tr>
+<tr><td>Score (깊은 긁힘)</td><td>깊은 스크래치</td><td>칩에 의한 표면 손상</td></tr>
+<tr><td>Scratch (긁힘)</td><td>좁고 얇게 긁힌 흔적</td><td>모래 or 고운 외부물질과의 접촉, 부주의한 취급</td></tr>
+</table></div></details>
+
+<h2>10.2.4 블렌딩 및 교환 <span class="en">Blending and Replacement</span></h2>
+<ul><li>속이 빈 베인(Hollow Vane)은 얇은 판과 같은 구조이기 때문에, 앞 전(Leading Edge)을 포함 오목 면(Concave Surface)과 볼록 면(Convex Surface) 등에 Airfoil의 블렌딩 수리에는 제한이 있다.</li>
+<li>날카롭거나 V형태가 아닌 <b>둥글고 완만한 작고 얕은 패임은 허용</b>된다. 그렇지만 손상된 부위에 균열 또는 찢겨진 부분이 없어야 한다.</li>
+<li>뒷전(Trailing Edge)의 손상은 만약 수리 후 용접 접합 선의 <b>1/3 이상</b>이 남아 있다면, 블렌딩(Blending) 수리가 가능하다. 또한 밝은 조명과 거울을 사용하여, 베인의 뒷전(T/E) 부위와 Airfoil에 대해 균열 또는 외부 물질에 의해 발생된 손상 등을 검사한다.</li>
+<li class="en">☞ 엔진 부품은 고가일 뿐 아니라 쉽게 확보할 수 있는 품목이 아니기 때문에 신기술을 적용한 수리 방법이 계속 개발되고 있다. 정비사는 항상 제작사의 최신 기술정보 및 수리 허용 범위를 참고해서 검사하고 수리해야 한다.</li></ul>
+<div class="figs"><figure><img loading="lazy" alt="[그림 10-1] 압축기 블레이드 수리 한계 (Area A Radius · B Concave/convex · C Edge · D Fillet · E)" src="powerplant2-images/pdf2-p62.webp"><figcaption>[그림 10-1] 압축기 블레이드 수리 한계 (Area A Radius · B Concave/convex · C Edge · D Fillet · E)<span class="src">자료2 p.62</span></figcaption></figure></div>
+</section>
+
+<section class="page" data-page="hot-section" data-title="연소실 및 터빈 검사" data-group="엔진정비 및 작동">
+<h1>연소실 및 터빈 부분 검사<span class="en">10.3 Combustion & Turbine Section Inspection</span></h1>
+<ul><li>연소실 케이스 분해 전 외부의 열 점 흔적, 배기가스 누설 혹은 변동에 대해 검사한다.</li>
+<li>연소실 외부 케이스 분해 후 연소실에 국부적인 과열, 균열 또는 마모 등에 대해 검사한다.</li>
+<li>연소실 부분과 터빈 부분을 포함하는 Hot Section은 엔진 형식에 따라 정해진 주기로 검사해야 한다.</li></ul>
+
+<h2>10.3.1 연소기 부분품에 대한 마킹 <span class="en">Marking</span></h2>
+<div class="card green">
+<ul><li>부품을 분해하거나 조립할 때 임의의 표식을 위해 사용되는 재료는 제작사의 권고사항을 따라야 하며, 터빈 블레이드와 디스크, 터빈 베인, 그리고 연소실 라이너와 같이 엔진의 <b>가스 경로(Gas Path)에 직접 노출</b>되는 부품 표식에는 <span class="k">마킹용 염료(Dye) 또는 백묵(Chalk)을 사용</span>한다.</li>
+<li>가스 경로에 직접 노출되지 않은 부품 표식에는 <b>흑색 연필</b>(Wax Marking Pencil)을 사용한다.</li>
+<li>그러나 <span class="hl">카본 함유 연필</span>(Carbon Alloy or Metallic Pencil)은 재료 강도의 감소와 균열을 유발하는 입자간 부식을 유발할 수 있기 때문에 <span class="k">사용이 금지</span>되어 있다.</li></ul></div>
+<table><tr><th>부품</th><th>마킹 재료</th></tr>
+<tr><td>Gas Path 직접 노출 (블레이드·디스크·베인·라이너)</td><td>Dye(염료) / Chalk(백묵)</td></tr>
+<tr><td>Gas Path 비노출</td><td>Wax Marking Pencil(흑색 연필)</td></tr>
+<tr><td class="k">금지</td><td class="k">Carbon Alloy / Metallic Pencil — 입자간 부식</td></tr></table>
+
+<h2>10.3.2 연소실 검사 및 수리</h2>
+<p>염색 침투 탐상 검사(Dye Penetrant) 혹은 형광 침투 탐상 검사(Fluorescent Penetrant)를 이용하여 연소실에 대해 다음 사항을 점검하고 수리에 필요한 조치를 한다. 다음과 같은 연소실 결함은 반드시 엔진 제작사 오버홀 매뉴얼에 따라 수리하고 결함 해소 여부를 확인해야 한다.</p>
+<ol><li>연소실 라이너(Liner)의 균열, 찍힘, 패임 등 검사</li>
+<li>연소실 하부의 연료 배출구에 대한 부식 여부 검사</li>
+<li>부주의로 바닥에 떨어뜨리거나 충격을 받은 연소실은 장시간 사용 시 작은 균열로 진전되어 위험한 상태에 도달할 수 있으므로 <b>미세한 균열도 철저하게 검사</b></li>
+<li>연소실의 일부가 집중된 열을 받아 국부적으로 변형된 형태가 나타날 수도 있으나, 그 형태가 구조를 약화시키거나 인접된 용접 부위로 진행되지 않으면 일반적으로 허용된다.</li>
+<li>연소실 라이너의 경미한 좌굴(<b>Buckling</b>)은 라이너 변형 바로잡기(Straightening)를 하여 수정될 수도 있으나, 라이너가 짧아지거나 경사지는 정도의 심한 좌굴은 수리되어야 한다. 연소실 라이너를 용접하여 수리하면 최대한 원래의 형태로 복원해야 한다.</li></ol>
+
+<h2>10.3.3 연료 노즐 및 서포터 <span class="en">Fuel Nozzle and Support Assemblies</span></h2>
+<ul><li>엔진 제작사에서 인가한 액체 세제를 이용하여 연료 노즐에서 모든 탄소 부착물(Deposit)을 세척하고 여과된 공기를 통과시키면서 부드러운 솔을 이용하여 유연해진 부착물(Softened Deposit)을 제거한다. 여과된 공기로 연료 노즐 어셈블리를 건조시킨 후 각 부분의 손상 여부를 검사한다.</li>
+<li><b>연료 노즐의 분사 특성상(Spray Characteristics) 노즐은 수리 대상이 아니므로 시도해서는 안 된다.</b></li>
+<li>일정한 압력의 액체를 노즐로 흐르게 하고 연료 노즐의 분사 패턴(Flow Pattern)을 검사하여 매뉴얼에 따라 적합한 후속 조치를 한다.</li></ul>
+
+<h2>10.3.4 터빈 디스크 검사 <span class="en">Turbine Disk Inspection</span></h2>
+<ul><li>터빈 디스크에 <b>균열은 어떠한 경우에도 허용되지 않으므로</b> 균열에 대한 검사는 매우 중요하다.</li>
+<li>터빈 디스크 &amp; 블레이드(일체형)에 대한 균열 검사 시 대부분 육안 검사를 수행하지만 침투탐상검사를 수행하는 경우도 있다.</li>
+<li>터빈 디스크에서 균열이 발견되면 디스크는 교환해야 하나 이물질의 충돌에 의해 발생된 경미한 긁힘 등은 사용 가능하다.</li></ul>
+
+<h2>10.3.5 Turbine Blade 검사</h2>
+<ul><li>터빈 블레이드는 일반적으로 압축기 블레이드와 같은 방식으로 검사되고 세척되지만 작동 시 <b>고온의 환경</b> 때문에 손상에 취약하다.</li>
+<li>밝은 조명과 확대경을 사용하여 터빈 블레이드 앞 전(Leading Edge)의 응력 파괴 균열과 변형에 대해 검사한다.</li>
+<li>응력 파괴 균열은 보통 Leading Edge 또는 Trailing Edge에서 <b>길이의 직각 방향</b>으로 미세하게 나타난다.</li>
+<li>과열에 의해 발생되는 변형은 파형처럼 나타나거나 혹은 앞 전을 따라가면 두께가 변한 것처럼 나타나기도 한다. 블레이드 앞 전은 전체 길이를 통하여 곧은 일직선이어야 하고 블렌딩 수리를 한 부분을 제외하면 일정한 두께를 유지해야 한다.</li>
+<li><b>제1단계 터빈 블레이드</b> 앞 전의 응력파괴균열이나 변형은 대부분 <b>과열</b>에 의해 발생된다.</li>
+<li>터빈 블레이드 과열 변형이 심하고 중간 부분이 짤록한 경우는 <b>"Over-Temperature Condition"</b> 상황을 의심하고 조직 검사를 추가로 실시하고 확인해야 한다.</li>
+<li>개별 블레이드에 대한 길이 변형(<b>Stretch</b>) 검사</li></ul>
+<div class="card"><h4>터빈 블레이드 찍힘(nick) 손상 한계 (그림)</h4>
+<ul><li>깊이 <b>0.008 inch 이상</b>으로 찍힌 블레이드는 사용불가 (단, 깊이가 0.006~0.012 inch이고 앞전·뒷전과 멀리 있는 부분은 사용가능)</li>
+<li class="k">면을 관통한 찍힘 손상은 수리 불가함. 사용 불가.</li>
+<li>앞전의 찍힘 손상은 수리는 가능하나, 완전한 브랜딩 수리가 되지 않으면 사용불가.</li>
+<li>볼록한 면에서의 찍힘 손상은 앞전·뒷전과 멀면 완전 브랜딩까지는 필요하지 않음</li>
+<li>팁 모서리 부분의 찍힘은 브랜딩 수리 가능</li>
+<li class="k">블레이드 뿌리부분 균열 점검. 뿌리부분 균열은 사용불가.</li>
+<li>뒷전의 찍힘 손상은 블레이드 뿌리 쪽이 아니면 브랜딩 수리가능. 블레이드 뿌리 쪽은 하중 영향으로 균열되기 쉬움.</li>
+<li>뒷전의 찍힘 손상은 수리는 가능하나, 완전한 브랜딩 수리가 되지 않으면 사용불가.</li></ul>
+<p class="en">보라색 박스(강조): "면을 관통한 찍힘 → 사용 불가", "뿌리부분 균열 → 사용불가"</p></div>
+<div class="figs"><figure><img loading="lazy" alt="터빈 블레이드 찍힘 손상 한계와 Tip curling 허용 범위" src="powerplant2-images/pdf2-p67.webp"><figcaption>터빈 블레이드 찍힘 손상 한계와 Tip curling 허용 범위<span class="src">자료2 p.67</span></figcaption></figure></div>
+</section>
+
 <div class="pager"><a id="prev" href="#"></a><a id="next" href="#"></a></div>
 </main>
 
@@ -1405,7 +1889,7 @@ figcaption .n::before{content:"✍ "}
 (function(){
   var pages=[].slice.call(document.querySelectorAll('.page'));
   var ids=pages.map(function(p){return p.dataset.page;});
-  var ICON={"FUEL": "⛽", "OIL": "🛢️", "AIR": "💨", "IGNITION": "⚡", "STARTING": "🔑", "엔진 장탈 및 교환": "🔧"};
+  var ICON={"FUEL": "⛽", "OIL": "🛢️", "AIR": "💨", "IGNITION": "⚡", "STARTING": "🔑", "엔진 장탈 및 교환": "🔧", "FIRE PROTECTION": "🧯", "엔진정비 및 작동": "🔍"};
   var nav=document.getElementById('nav'), html='', groups=[], gi=-1;
   pages.forEach(function(p){
     var g=p.dataset.group;
@@ -1417,7 +1901,7 @@ figcaption .n::before{content:"✍ "}
   });
   if(groups.length) html+='</div></div>';
   nav.innerHTML=html;
-  [].forEach.call(nav.querySelectorAll('.grp>button'),function(b){b.addEventListener('click',function(){b.parentNode.classList.toggle('open');});});
+  [].forEach.call(nav.querySelectorAll('.grp>button'),function(b){b.addEventListener('click',function(){b.parentNode.classList.toggle('closed');});});
   var prev=document.getElementById('prev'), next=document.getElementById('next');
   function label(p){return (p.dataset.group?p.dataset.group+' · ':'')+p.dataset.title;}
   function show(){
@@ -1426,7 +1910,7 @@ figcaption .n::before{content:"✍ "}
     var cur=pages[idx];
     pages.forEach(function(p,i){p.classList.toggle('active',i===idx);});
     [].forEach.call(nav.querySelectorAll('a'),function(a){a.classList.toggle('active',a.dataset.to===ids[idx]);});
-    [].forEach.call(nav.querySelectorAll('.grp'),function(g){var on=g.dataset.g===cur.dataset.group; g.classList.toggle('has-active',on); g.classList.toggle('open',on);});
+    [].forEach.call(nav.querySelectorAll('.grp'),function(g){var on=g.dataset.g===cur.dataset.group; g.classList.toggle('has-active',on);});
     if(idx>0){prev.style.visibility='visible';prev.href='#'+ids[idx-1];prev.textContent='← '+label(pages[idx-1]);}else{prev.style.visibility='hidden';}
     if(idx<pages.length-1){next.style.visibility='visible';next.href='#'+ids[idx+1];next.textContent=label(pages[idx+1])+' →';}else{next.style.visibility='hidden';}
     document.title=label(cur)+' — 동력장치 Ⅱ';

@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>헬리콥터 기말고사 정리</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f141b;
+  --panel:#151c26;
+  --card:#19222e;
+  --line:#26313f;
+  --text:#dde5ee;
+  --muted:#8c99aa;
+  --blue:#6cb4ff;
+  --amber:#f3b94d;
+  --mint:#5fd4a6;
+  --violet:#b8a0ff;
+  --red:#ff7b7b;
+  --side-w:288px;
+  --radius:10px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:'IBM Plex Sans KR',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;
+}
+a{color:var(--blue)}
+b,strong{font-weight:600}
+
+/* ---------- sidebar ---------- */
+.sidebar{
+  position:fixed;inset:0 auto 0 0;width:var(--side-w);
+  background:var(--panel);border-right:1px solid var(--line);
+  display:flex;flex-direction:column;z-index:50;overflow-y:auto;
+  transition:transform .25s ease;
+}
+.side-top{padding:20px 18px 14px;border-bottom:1px solid var(--line)}
+.home-btn{
+  display:flex;align-items:center;gap:8px;text-decoration:none;
+  padding:9px 12px;border:1px solid var(--line);border-radius:8px;
+  color:var(--text);font-size:14px;font-weight:500;background:var(--card);
+  transition:border-color .15s,background .15s;
+}
+.home-btn:hover{border-color:var(--blue);background:#1d2836}
+.home-btn svg{flex:none}
+.side-title{margin:16px 2px 0;font-size:17px;font-weight:700;line-height:1.35}
+.side-sub{margin:2px 2px 0;font-size:12.5px;color:var(--muted)}
+.nav{padding:10px 10px 28px;display:flex;flex-direction:column;gap:2px}
+.nav-group{margin:14px 10px 4px;font-size:12px;color:var(--muted);font-weight:500}
+.nav a{
+  display:flex;gap:10px;align-items:baseline;text-decoration:none;color:var(--text);
+  padding:8px 10px;border-radius:8px;font-size:14.5px;line-height:1.4;
+  border-left:3px solid transparent;
+}
+.nav a .n{flex:none;min-width:22px;white-space:nowrap;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.nav a:hover{background:#1c2633}
+.nav a.active{background:#1f2b3a;border-left-color:var(--blue);font-weight:600}
+.nav a.active .n{color:var(--blue)}
+.nav a .s{color:var(--amber);font-size:12px;margin-left:2px}
+
+.menu-btn{
+  display:none;position:fixed;top:12px;left:12px;z-index:60;
+  width:42px;height:42px;border-radius:10px;border:1px solid var(--line);
+  background:var(--panel);color:var(--text);cursor:pointer;
+  align-items:center;justify-content:center;
+}
+.menu-btn:focus-visible,.home-btn:focus-visible,.nav a:focus-visible,.pager a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.menu-btn{transition:left .25s ease}
+body.menu-open .menu-btn{left:calc(var(--side-w) + 12px)}
+.scrim{display:none;position:fixed;inset:0;background:rgba(5,8,12,.6);z-index:40}
+
+/* ---------- main ---------- */
+main{margin-left:var(--side-w);padding:48px 40px 96px}
+.page{display:none;max-width:860px;margin:0 auto}
+.page.active{display:block}
+.page-head{margin-bottom:28px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.page-head .ch{font-size:13.5px;color:var(--muted);margin-bottom:4px}
+.page-head h1{margin:0;font-size:30px;line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.page-head h1 .en{display:block;margin-top:4px;font-size:15px;font-weight:400;color:var(--muted);letter-spacing:0}
+.lead{color:var(--muted);margin:10px 0 0;font-size:15px}
+
+h2{margin:44px 0 14px;font-size:21px;font-weight:700;line-height:1.4;letter-spacing:-.01em}
+h2 .en,h3 .en{font-weight:400;color:var(--muted);font-size:.78em;margin-left:6px}
+h3{margin:0 0 8px;font-size:17px;font-weight:600;line-height:1.45}
+p{margin:0 0 12px}
+ul,ol{margin:6px 0 12px;padding-left:22px}
+li{margin:4px 0}
+li::marker{color:var(--muted)}
+
+/* emphasis from the source slides */
+.r{color:var(--red);font-weight:600}
+.hl{background:rgba(243,185,77,.24);color:#ffe4a3;padding:1px 5px;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.star{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:600;color:#1a1300;background:var(--amber);padding:1px 9px;border-radius:99px;vertical-align:middle;margin-left:8px;line-height:1.7}
+.en{color:var(--muted)}
+.k{font-weight:600}
+code,.mono{font-family:'IBM Plex Sans KR',monospace}
+
+/* cards */
+.card{
+  background:var(--card);border:1px solid var(--line);border-left:4px solid var(--blue);
+  border-radius:var(--radius);padding:16px 20px 10px;margin:14px 0;
+}
+.card.blue{border-left-color:var(--blue)}
+.card.amber{border-left-color:var(--amber)}
+.card.mint{border-left-color:var(--mint)}
+.card.violet{border-left-color:var(--violet)}
+.card.red{border-left-color:var(--red)}
+.card > h3{color:#fff}
+.card.blue > h3 .tag{color:var(--blue)}
+.tag{font-size:12.5px;font-weight:600;margin-right:8px;color:var(--muted)}
+.card.amber .tag{color:var(--amber)}.card.mint .tag{color:var(--mint)}.card.violet .tag{color:var(--violet)}.card.red .tag{color:var(--red)}
+
+/* handwritten notes */
+.note{
+  position:relative;margin:12px 0;padding:11px 16px 10px 16px;border-radius:8px;
+  background:rgba(108,180,255,.09);border:1px dashed rgba(108,180,255,.45);
+  font-size:15px;color:#cfe3fa;
+}
+.note::before{content:'필기';display:inline-block;margin-right:8px;font-size:11.5px;font-weight:700;color:#0d2036;background:var(--blue);padding:0 7px;border-radius:4px;line-height:1.6}
+.note.g{background:rgba(95,212,166,.09);border-color:rgba(95,212,166,.45);color:#d0f3e5}
+.note.g::before{background:var(--mint);color:#062318}
+.note.p{background:rgba(255,123,123,.09);border-color:rgba(255,123,123,.45);color:#ffd9d9}
+.note.p::before{background:var(--red);color:#2a0808}
+.note.warn{background:rgba(243,185,77,.09);border-color:rgba(243,185,77,.5);color:#f7e2b5}
+.note.warn::before{content:'확인';background:var(--amber);color:#2a1d00}
+
+.note.add{background:rgba(184,160,255,.08);border-color:rgba(184,160,255,.45);color:#e0d8ff}
+.note.add::before{content:'보충';background:var(--violet);color:#1a1030}
+
+/* flow chains */
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:10px 0 14px}
+.flow .st{background:#0f1720;border:1px solid var(--line);border-radius:7px;padding:4px 11px;font-size:14.5px}
+.flow .st.up{border-color:rgba(255,123,123,.55)}
+.flow .st.dn{border-color:rgba(108,180,255,.55)}
+.flow .st.end{border-color:var(--amber);color:#ffe4a3;font-weight:600}
+.flow .ar{color:var(--muted);font-size:14px}
+
+/* figures */
+figure.fig{margin:18px 0;background:#0b1017;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+figure.fig img{display:block;width:100%;height:auto;cursor:zoom-in;background:#fff}
+figure.fig figcaption{padding:9px 14px;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);line-height:1.6}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.figs figure.fig{margin:14px 0}
+.fig.sm{max-width:560px}
+
+/* tables */
+.tbl-wrap{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:var(--radius)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:520px}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#1b2532;font-weight:600;font-size:13.5px;color:#fff;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:500}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid2 .card{margin:0}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.chip{border:1px solid var(--line);background:#111a24;border-radius:99px;padding:3px 13px;font-size:14px}
+
+.formula{margin:14px 0;padding:14px 18px;background:#0f1720;border:1px solid var(--line);border-radius:var(--radius);text-align:center;font-size:18px;overflow-x:auto}
+
+.speedbar{margin:16px 0 8px;position:relative;height:54px}
+.speedbar .track{position:absolute;left:0;right:0;top:22px;height:10px;background:#0f1720;border:1px solid var(--line);border-radius:99px}
+.speedbar .seg{position:absolute;top:22px;height:10px;border-radius:99px}
+.speedbar .lab{position:absolute;top:36px;transform:translateX(-50%);font-size:12.5px;color:var(--muted);white-space:nowrap}
+.speedbar .lab.top{top:0;color:var(--text)}
+
+/* home tiles */
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:8px}
+.tile{display:block;text-decoration:none;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;transition:border-color .15s,transform .15s}
+.tile:hover{border-color:var(--blue)}
+.tile .t{font-weight:600;font-size:16px;line-height:1.4}
+.tile .d{margin-top:3px;font-size:13.5px;color:var(--muted);line-height:1.55}
+.tile .n{color:var(--blue);font-size:12.5px;font-weight:600;margin-bottom:2px}
+
+.legend{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 18px;margin:8px 0 0}
+.legend div{font-size:14.5px}
+
+/* pager */
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:56px;padding-top:22px;border-top:1px solid var(--line)}
+.pager a{flex:1;display:block;text-decoration:none;color:var(--text);border:1px solid var(--line);background:var(--card);border-radius:var(--radius);padding:12px 16px;min-width:0}
+.pager a:hover{border-color:var(--blue)}
+.pager a.next{text-align:right}
+.pager .lb{font-size:12.5px;color:var(--muted)}
+.pager .tt{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pager .ph{flex:1}
+
+/* lightbox */
+.lightbox{display:none;position:fixed;inset:0;background:rgba(5,8,12,.92);z-index:100;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.lightbox.on{display:flex}
+.lightbox img{max-width:100%;max-height:100%;background:#fff;border-radius:6px}
+
+/* ---------- responsive ---------- */
+@media (max-width:960px){
+  .sidebar{transform:translateX(-100%)}
+  body.menu-open .sidebar{transform:none;box-shadow:12px 0 40px rgba(0,0,0,.5)}
+  body.menu-open .scrim{display:block}
+  .menu-btn{display:flex}
+  main{margin-left:0;padding:70px 20px 72px}
+  .page-head h1{font-size:25px}
+}
+@media (max-width:640px){
+  .tiles,.grid2,.figs,.legend{grid-template-columns:1fr}
+  h2{font-size:19px}
+  .card{padding:14px 15px 8px}
+  .pager{flex-direction:column}
+  .pager a.next{text-align:left}
+}
+@media (prefers-reduced-motion:reduce){.sidebar{transition:none}}
+.u{text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:3px;text-decoration-thickness:1.5px}
+.hl.r{color:#ffb3b3;background:rgba(255,123,123,.2)}
+.hlg{background:rgba(140,153,170,.22);padding:1px 5px;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.slide{background:#121a24;border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px 8px;margin:14px 0}
+.slide .src{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+.slide h3{color:#fff}
+.slide p{font-size:15.5px}
+.note.hand{background:rgba(95,212,166,.06);border-color:rgba(95,212,166,.4);color:#d0f3e5}
+.note.hand::before{content:'필기 노트';background:var(--mint);color:#062318}
+.steps{counter-reset:s;list-style:none;padding-left:0}
+.steps>li{counter-increment:s;position:relative;padding-left:34px;margin:8px 0}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:24px;height:24px;border-radius:50%;background:#1f2b3a;border:1px solid var(--line);color:var(--blue);font-size:12.5px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.track{display:flex;align-items:flex-end;gap:14px;margin:10px 0 4px;padding:10px 14px;background:#0f1720;border:1px solid var(--line);border-radius:8px;width:max-content;max-width:100%}
+.track .b{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--blue);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--blue);font-weight:600}
+.track .b.up{transform:translateY(-14px);border-color:var(--red);color:var(--red)}
+.track .b.dn{transform:translateY(10px);border-color:var(--red);color:var(--red)}
+.track .lb{font-size:13px;color:var(--muted);margin-left:6px}
+</style>
+</head>
+<body>
+
+<button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false">
+  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+</button>
+<div class="scrim" id="scrim"></div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="side-top">
+    <a class="home-btn" href="https://johnyejin.github.io/maintenance/">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7.5 8 2.5l6 5M3.5 6.5V13.5h9V6.5M6.5 13.5V9.5h3v4"/></svg>
+      홈으로
+    </a>
+    <div class="side-title">헬리콥터 기말고사 정리</div>
+    <div class="side-sub">항공정비사과정 · 10~13주차</div>
+  </div>
+  <nav class="nav" id="nav">
+    <a href="#intro"><span class="n">홈</span>학습 가이드</a>
+    <div class="nav-group">진동 · Tracking &amp; Balancing</div>
+    <a href="#ch1"><span class="n">1</span>헬리콥터 진동</a>
+    <a href="#ch2"><span class="n">2</span>Tracking 방식과 장비</a>
+    <a href="#ch3"><span class="n">3</span>Tracking 절차 <span class="s">★</span></a>
+    <a href="#ch4"><span class="n">4</span>Balancing과 RPM 조절</a>
+    <div class="nav-group">동력전달계통 (Power Train)</div>
+    <a href="#ch5"><span class="n">5</span>동력전달계통 개요</a>
+    <a href="#ch6"><span class="n">6</span>MGB 모듈 · 기어 · 베어링</a>
+    <a href="#ch7"><span class="n">7</span>Tail Rotor 구동계통</a>
+    <a href="#ch8"><span class="n">8</span>Chip Detector · 윤활</a>
+    <a href="#ch9"><span class="n">9</span>Freewheel · Brake · Gust lock</a>
+    <div class="nav-group">유압계통 (Hydraulic)</div>
+    <a href="#ch10"><span class="n">10</span>유압계통 기초</a>
+    <a href="#ch11"><span class="n">11</span>UH-60 유압계통 <span class="s">★</span></a>
+    <div class="nav-group">마무리</div>
+    <a href="#summary"><span class="n">정리</span>한눈에 보는 비교표</a>
+  </nav>
+</aside>
+
+<main id="main">
+
+<!-- ===================== INTRO ===================== -->
+<!-- ===================== INTRO ===================== -->
+<section class="page" id="intro">
+  <header class="page-head">
+    <div class="ch">항공정비사과정 · 회전익 항공기 · 10~13주차</div>
+    <h1>헬리콥터 기말고사 정리<span class="en">Helicopter — Final Exam Study Guide</span></h1>
+    <p class="lead">Tracking &amp; Balancing(10~11주차), Power Train System(12주차), Hydraulic System(13주차) 슬라이드와 필기를 주제별로 다시 묶은 정리본입니다.</p>
+  </header>
+
+  <h2>표기 안내</h2>
+  <div class="card blue">
+    <div class="legend">
+      <div><span class="r">빨간 글씨</span> — 슬라이드에서 빨간색인 부분</div>
+      <div><span class="hl">노란 형광</span> — 슬라이드 하이라이트</div>
+      <div><span class="u">밑줄</span> — 슬라이드·필기 밑줄</div>
+      <div><span class="star">★ 중요</span> — 필기에서 별표·강조</div>
+      <div><span class="tag" style="color:var(--blue)">필기</span> 파란 점선 — 슬라이드 위 손글씨</div>
+      <div><span class="tag" style="color:var(--mint)">필기 노트</span> 초록 점선 — 따로 쓴 노트 페이지</div>
+      <div><span class="tag" style="color:var(--amber)">확인</span> — 판독이 애매하거나 원문끼리 다른 부분</div>
+      <div><span class="tag" style="color:var(--violet)">보충</span> — 이해를 돕는 추가 설명</div>
+    </div>
+  </div>
+
+  <h2>시험에서 짚은 부분</h2>
+  <div class="card red">
+    <ul>
+      <li>Tracking <b>작업조건</b> (무풍·정풍·6 knot, Trim tab 중립, Blade phasing 선행, Balancing은 Tracking 후) — 필기 “<b>오랄에서 중요</b>” <span class="star">★</span> → <a href="#ch3">3장</a></li>
+      <li><b>Flexible coupling</b>, <b>Fuzz burn-off detector</b>, IGB의 <b>Chip detector</b> — 슬라이드 별표 <span class="star">★</span> → <a href="#ch7">7장</a>·<a href="#ch8">8장</a></li>
+      <li><b>13주차 핵심</b>: LDI, WOW S/W, Logic Module, Open center·Closed center HYD SYS, (UH-60) HYD SYS → <a href="#ch10">10장</a>·<a href="#ch11">11장</a></li>
+      <li>UH-60 HYD SYS: #1은 1단계, #2는 2단계 / Pilot assist module 라인 / Backup은 <b>Utility module</b> <span class="star">★</span> → <a href="#ch11">11장</a></li>
+    </ul>
+  </div>
+
+  <h2>챕터 구성</h2>
+  <div class="tiles">
+    <a class="tile" href="#ch1"><div class="n">CH 1</div><div class="t">헬리콥터 진동</div><div class="d">진동 원인 부품, 극저주파·저주파·N/Rev·중주파·고주파</div></a>
+    <a class="tile" href="#ch2"><div class="n">CH 2</div><div class="t">Tracking 방식과 장비</div><div class="d">Stick·Flag·광반사·Strobe, Vibrex, 가속도계, Tip target</div></a>
+    <a class="tile" href="#ch3"><div class="n">CH 3 ★</div><div class="t">Tracking 절차</div><div class="d">작업조건, Ground idle/flight, Pitch change rod, Trim tab</div></a>
+    <a class="tile" href="#ch4"><div class="n">CH 4</div><div class="t">Balancing과 RPM 조절</div><div class="d">Spanwise·Chordwise, 무게 추가, Auto-rotation rpm</div></a>
+    <a class="tile" href="#ch5"><div class="n">CH 5</div><div class="t">동력전달계통 개요</div><div class="d">동력 흐름, Free turbine, Suspension bar, Nodal beam</div></a>
+    <a class="tile" href="#ch6"><div class="n">CH 6</div><div class="t">MGB 모듈 · 기어 · 베어링</div><div class="d">Input·Main·Accessory module, 기어 종류, 베어링 하중</div></a>
+    <a class="tile" href="#ch7"><div class="n">CH 7</div><div class="t">Tail Rotor 구동계통</div><div class="d">Drive shaft, Hanger bearing, Flexible coupling, IGB·TGB</div></a>
+    <a class="tile" href="#ch8"><div class="n">CH 8</div><div class="t">Chip Detector · 윤활</div><div class="d">MCD·전기식·Fuzz burn-off, BIT, Oil 계통, Clogging</div></a>
+    <a class="tile" href="#ch9"><div class="n">CH 9</div><div class="t">Freewheel · Brake · Gust lock</div><div class="d">Over running clutch, Rotor brake, Gust lock, T.T.O</div></a>
+    <a class="tile" href="#ch10"><div class="n">CH 10</div><div class="t">유압계통 기초</div><div class="d">Open/Closed center, Reservoir, 각종 Valve</div></a>
+    <a class="tile" href="#ch11"><div class="n">CH 11 ★</div><div class="t">UH-60 유압계통</div><div class="d">#1·#2·Backup, Transfer·Utility module, Logic module, LDI, WOW</div></a>
+    <a class="tile" href="#summary"><div class="n">정리</div><div class="t">한눈에 보는 비교표</div><div class="d">진동·Tracking 방식·Chip detector·베어링·유압 비교</div></a>
+  </div>
+</section>
+
+<!-- ===================== CH1 ===================== -->
+<section class="page" id="ch1">
+  <header class="page-head">
+    <div class="ch">CHAPTER 1 · 10주차</div>
+    <h1>헬리콥터 진동<span class="en">Helicopter Vibration Characteristics · Vibration Type</span></h1>
+  </header>
+
+  <h2>15-1. 헬리콥터 진동</h2>
+  <div class="slide">
+    <p>Helicopter는 고정익과 달리 날개가 회전하는 복잡한 구조로 인해 <span class="r">과도한 진동으로</span> <span class="r">회전 부품의 조기 마모 및 고장의 원인이</span> 되므로 기체의 진동 수준을 최소화하여 비행하는 것이 Helicopter의 안전성 및 부품 수명을 보장하기 위해 필수적이며</p>
+    <p><span class="r">진동의 원인이 되는 회전부품으로는</span> <span class="hl">Main rotor system</span>, <span class="hl">Tail rotor system</span>, Main gear box, <span class="hl">Engine 및 Oil cooler fan</span> 등이 있으며</p>
+    <p>기체에 전달되는 진동에는 Main rotor system에서 오는 Main rotor <span class="hl">vertical vibration</span> 및 <span class="hl">lateral vibration</span> 및 Tail rotor system에서 오는 고주파 진동이 있으며</p>
+    <p>이런 진동을 감소시키거나 제거하지 않으면 <span class="r">구조적 부품의 피로 현상 누적과 승무원 탑승감 저하, 계기 판독 어려움</span> 등이 있으므로 진동 해소를 위해서는 진동이 어떤 종류의 진동인지를 알아야 한다.</p>
+  </div>
+  <div class="note">vertical vibration ← <b>양력 불균형</b>에 의해</div>
+  <div class="note">Oil cooler fan: 회전익은 hovering하는 경우가 많아 <b>Oil 냉각이 힘듦</b>. T/R 가는 부분에 Cooler fan이 있어 (전기로) 돌리면서 위에 있는 공기를 빨아들여 냉각시키는 방법</div>
+
+  <h2>Vertical vs Lateral — Tracking과 Balancing</h2>
+  <div class="grid2">
+    <div class="card blue">
+      <h3><span class="tag">수직</span>Vertical vibration</h3>
+      <p>Blade 궤적이 어긋남(<b>Out of track</b>) → 양력 불균형</p>
+      <div class="track"><span class="b">1</span><span class="b up">2</span><span class="b">3</span><span class="b">4</span><span class="lb">out of track</span></div>
+      <p>⇒ <b>Tracking</b>으로 해결 (on track 맞추기)</p>
+    </div>
+    <div class="card amber">
+      <h3><span class="tag">수평</span>Lateral vibration</h3>
+      <p>Blade 무게 차이 → <b>원심력</b>에 의해 옆으로 흔들림</p>
+      <p style="font-size:14.5px">무게 120 · 100 · 100 · 100 → 1번만 새로 교체하고 나머지는 쓰던 blade일 때 무게차 생김<br>100 · 100 · 100 · 100 → balance</p>
+      <p>⇒ <b>Balancing</b>으로 해결 (unbalance를 balance로)</p>
+    </div>
+  </div>
+  <div class="note p">∴ <b>vertical 진동 없애주는 건 tracking</b>, <b>lateral 진동 없애주는 건 balancing</b>.</div>
+  <div class="note">tracking &amp; balancing: 진동 추적 및 감소</div>
+
+  <h2>15-2. 진동의 형태 <span class="en">Vibration type</span></h2>
+  <h3 style="margin-top:6px"><span class="hlg">1) 주파수에 따른 진동 (Frequency vibration)</span></h3>
+
+  <div class="card violet">
+    <h3><span class="tag">(1)</span>극 저주파 진동 <span class="en">Extreme low frequency</span></h3>
+    <ul>
+      <li>1회전 당 진동(1/Revolution vibration)이 <b>한번 미만</b></li>
+      <li>예) Main gear box 방식인 <b>Suspended gear box mount type(Bell206)</b>에서 Main rotor, Main rotor shaft, Gear box 계통에서 <b>초당 2-3회</b> 주기적으로 발생하는 진동 = <b>Pylon rock</b></li>
+      <li>이 진동을 흡수하기 위해 Gear box mount에 진동 흡수장치인 <b>Dampers</b>가 장착되어 있음</li>
+      <li>제자리 비행 시 Cyclic stick을 초당 약 1회 앞, 뒤로 이동하면 진동이 발생하다가 Cyclic stick 움직임을 멈추면 진동이 없어진다.</li>
+    </ul>
+  </div>
+
+  <div class="card blue">
+    <h3><span class="tag">(2)</span><span class="hl">저주파수 진동 (Low frequency vibration)</span></h3>
+    <p>1/Rev 및 2/Rev 진동은 Main rotor 회전 시에 발생. 1/Rev 진동은 Main rotor가 1회전 시에 1회씩 진동이 발생하는 것으로 수직 또는 수평 진동의 두 가지 유형이 있다.</p>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>구분</th><th>원인</th><th>해소</th></tr></thead>
+      <tbody>
+        <tr><td>(a) 수직진동<br><span class="en">Vertical vibration</span></td><td>어느 하나의 Blade가 다른 Blade에 비해 더 많은 양력 차이로 발생하는 궤적의 불일치 <span class="hl">(Out of track)</span>에서 오는 진동</td><td>Main rotor head 교환 및 Main rotor blade 등을 교환 시에는 <b>Main rotor tracking</b> 수행</td></tr>
+        <tr><td>(b) 수평진동<br><span class="en">Lateral vibration</span></td><td>Main rotor blade disk의 <b>질량 분포의 불일치</b>. Main rotor blade <span class="hl">가로방향 불평형(Span-wise unbalance)</span> 및 <span class="hl">세로 방향 불평형(Chord-wise unbalance)</span>에서 오는 진동</td><td><b>Main rotor balancing</b> 수행</td></tr>
+      </tbody>
+    </table></div>
+    <div class="note">Spanwise = Blade 길이 방향(Root → Tip) · Chordwise = Blade 폭 방향<br>lateral vibration [ span wise 불평형 / chord wise 불평형 → 이건 못 건드림 → 제작사로 보내야 함 ]</div>
+  </div>
+
+  <div class="card mint">
+    <h3><span class="tag">(c)</span>N(blade 수) per Rev vibration</h3>
+    <p>메인 로터 헤드에 장착된 Blade 수의 함수 관계로써 Blade가 4개가 장착되어 있으면 고유의 4/Rev(4 per revolution frequency)이고 5개가 장착되어 있으면 5/Rev 진동이 발생하는데</p>
+    <p>주 원인은 Blade가 회전하는 동안 Down-wash로 인해 상대풍이 변함에 따라 받음각이 변하게 되어 양력 불균형이 발생되는데 이를 해소하기 위해</p>
+    <ul>
+      <li>일어나는 <span class="hl">Blade flapping(blade up–down flapping)</span> 운동과</li>
+      <li>Blade 회전 시 <span class="hl">하향풍</span>(downwash)이 기체에 영향을 주는 기체 간섭(Airframe interference)으로 Blade root 부분이 Tip쪽보다 양력 발생이 적어 발생한다.</li>
+    </ul>
+    <div class="note">blade 수만큼 진동이 생김 — 한 바퀴 돌 때 진동이 몇 번 발생하는지. 예) blade 4개? → 4번 진동 발생<br>flapping → 얘네가 tail boom 건드림</div>
+    <div class="note">스케치: Rotor — Boom fairing — Tail Boom. 얘네가 <b>정밀공차볼트 4개</b>로 장착돼 있음 · *jig</div>
+  </div>
+
+  <div class="card red">
+    <h3><span class="tag">(3)</span><span class="r">중 주파 진동 (Medium frequency)</span></h3>
+    <ul>
+      <li>1회전 시 <b>4-6회</b> 진동(6000 ~ 12000 회/분) <span class="en">= 회전이 빠를 때</span></li>
+      <li>3개 이상 장착된 Blade 계통(Multi-bladed systems)에서 발생되는 구조적 손상, 또는 외부 부하로 인한 진동</li>
+      <li><span class="hl"><b>진동의 주 원인으로는 부품의 <span class="u">느슨한 장착 상태 (Loose hardware)</span> 또는 <span class="u">부품 마모</span></b></span> 등에서 오는 것이다.</li>
+    </ul>
+  </div>
+  <div class="card red">
+    <h3><span class="tag">(4)</span><span class="r">고 주파 진동 (High frequency vibration)</span></h3>
+    <ul>
+      <li>Tail rotor와 같이 고속으로 회전하는 Engine, <span class="hl">Oil cooler fan</span> 등에서 발생</li>
+      <li>관련 부품에 대해 장착상태, 부품 마모 및 베어링 유격여부 등을 교범에 따라 검사</li>
+    </ul>
+  </div>
+  <div class="card amber">
+    <h3><span class="tag">※ 요약</span>주파수별 진동 원인</h3>
+    <ul>
+      <li><span class="hl r">저 주파 진동</span>은 일반적으로 <b>Main rotor의 회전이 방해 받을 때</b> 발생 <span class="en">(필기: 저주파진동 = M/R에서 오는 진동)</span></li>
+      <li><span class="hl r">중 주파 진동</span>은 항공기 부품의 <b>장착상태 및 부품 마모</b> 여부 등으로 인해 발생</li>
+      <li><span class="hl r">고 주파 진동</span>은 <b>고속으로 회전하는 부품</b>에서 발생</li>
+    </ul>
+  </div>
+
+  <nav class="pager" data-for="ch1"></nav>
+</section>
+
+<!-- ===================== CH2 ===================== -->
+<section class="page" id="ch2">
+  <header class="page-head">
+    <div class="ch">CHAPTER 2 · 10주차</div>
+    <h1>Tracking 방식과 장비<span class="en">Tracking Methods · Vibration Equipment</span></h1>
+  </header>
+
+  <h2>15-3. Tracking(궤적점검) 방법과 절차</h2>
+  <div class="slide">
+    <h3>1) Tracking 방법</h3>
+    <p>Main rotor blade가 회전할 때 모든 Blade가 <b>같은 회전면 안에서</b> 움직이는지 Track을 검사하는 것으로 Blade가 Track을 벗어나면(Out of track) <b>1:1 수직 진동</b>이 발생하며 Main rotor head, Pitch control rod 및 Blade 교환 시에는 Tracking을 해야 한다.</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card violet">
+      <h3><span class="r">(1) Stick(막대) 방식</span></h3>
+      <p><span class="hl">지상에서만 가능</span>하며 물감을 고무조각에 묻혀 회전중인 Blade에 접촉시켜 Blade가 지나가는 Track을 비교하는 방식으로 한쪽 Blade만 닿았을 경우에는 다른 쪽 Blade의 정확한 위치 결정이 안 되는 단점이 있다.</p>
+      <div class="note">옛날 방법</div>
+    </div>
+    <div class="card violet">
+      <h3><span class="r">(2) Flag(깃발) 방식</span></h3>
+      <p><span class="hl">지상에서만 가능</span>하며 천으로 된 Flag에 Blade tip 쪽에 서로 다른 색깔로 칠을 하여 Blade에 닿게 하여 Blade 위치(높낮이)를 알 수 있다.</p>
+    </div>
+  </div>
+  <div class="note">(1)·(2) ⇒ <b>in-flight tracking 불가</b></div>
+  <div class="grid2">
+    <div class="card mint">
+      <h3><span class="hl r">(3) 광 반사 방식 (Light reflector method)</span></h3>
+      <p><b>지상 및 공중 모두 가능</b>하며 반사판을 Blade tip 쪽에 기내를 향하게 장착하여 불빛을 반사판에 비추어 회전하는 Blade track을 비교하여 조절할 수 있다.</p>
+      <div class="note">단위: <b>IPS</b></div>
+    </div>
+    <div class="card mint">
+      <h3><span class="r">(4) 전자 <span class="u">스트로브</span> 방식 (Electronic strobe method)</span></h3>
+      <p><b>지상 및 공중 모두 가능</b>하며 Blade tip 쪽에 반사판을 부착하여 Strobe beam을 발사하여 정확히 Track이 일치하는지를 판단해 조절하는 방법이다.</p>
+    </div>
+  </div>
+  <div class="note add">IPS(inch per second)는 진동 속도 단위로, 진동 분석 장비(Balancing)에서 진동 크기를 나타낼 때 많이 씁니다.</div>
+
+  <figure class="fig"><img src="helicopter-images/p02.jpg" alt="Flag tracking" loading="lazy"><figcaption>Flag Tracking — Pole, Handle, Curtain, Blade, chalk mark 위치(약 2 inches), 1/2" max spread · 필기: chalks for tip / masking tape / bungees springs, “so will fall”, “wrong side!”</figcaption></figure>
+
+  <figure class="fig"><img src="helicopter-images/p01.jpg" alt="Spot light tracking" loading="lazy"><figcaption>Vibrations — Correction of vibes (M/R &amp; T/R), If out of Track condition, Ground &amp; Flight: Use spotlight or strobe · Spotlight uses colored reflectors attached to blade · Light shows colored streaks and can see “altitude” difference between them</figcaption></figure>
+  <div class="note">(조종석 쪽) 앞에 카메라가 달려 있어서 진동 측정</div>
+
+  <h2>진동 측정 장비 <span class="en">Chadwick-Helmuth Vibrex® · ACES</span></h2>
+  <figure class="fig"><img src="helicopter-images/p15.jpg" alt="Vibrex system" loading="lazy"><figcaption>Example: Chadwick-Helmuth Vibrex® system — Strobex(Model 135M-11) + Balancer/Phazor · 필기: Strobex = 불빛이 나감, ③ = rpm 조절</figcaption></figure>
+
+  <div class="card blue">
+    <h3><span class="tag">Equipment</span>Accelerometers <span class="en">가속도계</span></h3>
+    <ul>
+      <li>Measure acceleration</li>
+      <li>Typically reported in g’s</li>
+      <li>More sensitive to higher frequencies</li>
+      <li>Directly related to force caused by unbalance</li>
+      <li>Used in balancing (after conversion to velocity or displacement)</li>
+    </ul>
+  </div>
+  <figure class="fig"><img src="helicopter-images/p03.jpg" alt="Sensor installation" loading="lazy"><figcaption>Installation — Sensor (ACES)</figcaption></figure>
+  <div class="note">가속도계 Accelerometer. 가로·세로 진동 측정하기 위해 가로로·수직으로 세워놓음</div>
+
+  <div class="figs">
+    <figure class="fig"><img src="helicopter-images/p05.jpg" alt="Tach source" loading="lazy"><figcaption>Installation — Tach Source: Magnetic pickup, Interrupter</figcaption></figure>
+    <figure class="fig"><img src="helicopter-images/p06.jpg" alt="Tip targets" loading="lazy"><figcaption>Installation — Tip Targets (인식표)</figcaption></figure>
+  </div>
+  <div class="note">Tach source: BAT하고 연결돼 있음. 전기로 작동. 회전할 때마다 여기(Interrupter가 Magnetic pickup)를 지나감. 얘가 balance를 맞춰줌</div>
+  <div class="note">Tip targets: 몇 번 blade가 지나갔는지 — blade 위치 파악을 위해 blade에 numbering 해주는 거</div>
+
+  <nav class="pager" data-for="ch2"></nav>
+</section>
+<!-- ===================== CH3 ===================== -->
+<section class="page" id="ch3">
+  <header class="page-head">
+    <div class="ch">CHAPTER 3 · 10~11주차</div>
+    <h1>Tracking 절차 <span class="star" style="font-size:14px">★ 오랄 중요</span><span class="en">Main Rotor Blade Tracking Procedure (369D Model)</span></h1>
+  </header>
+
+  <h2>(2) 작업조건 <span class="star">★ 오랄에서 중요</span></h2>
+  <div class="card red">
+    <ol style="list-style:none;padding-left:0">
+      <li>(a) <span class="hl">무풍</span>이어야 하고 항공기는 <span class="hl">정풍</span>이여야 하며 풍속은 <b>6 Knot</b>를 초과해서는 안 된다.</li>
+      <li>(b) 사용된 Blade는 <span class="hl">Trim tab</span>이 <b>중립위치(neutral position)</b>로 일치하는지 확인하고 그렇지 않으면 일치시킨다.</li>
+      <li>(c) 시동 시 또는 <span class="hl">Cyclic stick rocking</span>(Stick이 안 움직이는 현상) 또는 <span class="hl">Cyclic stick shake</span>(Stick이 떨리는 현상) 현상은 <span class="hl u">Blade phasing</span> 불량이므로 <span class="hl">Tracking 점검 시작하기 전에 Blade phasing 작업을 수행</span>해야 하며 <span class="hl">Main rotor system balancing은 Tracking 점검 완료 후에 수행</span>한다.</li>
+    </ol>
+    <div class="note">정풍 → why? airfoil이 정풍일 때 양력 발생이 좋음 · 6 knot 초과 → 안 그럼 흔들려 정확한 위치를 잡기 힘듦</div>
+    <div class="note">Blade phasing = 위치 잡아주는 거<br>Cyclic rocking: 공기역학적으로 힘에 의해 stick이 안 움직이는 거 · shake: 공기역학적 힘에 의해 stick이 막 떨리는 거</div>
+  </div>
+
+  <div class="card blue">
+    <h3><span class="tag">순서</span>Tracking Procedure</h3>
+    <ol class="steps">
+      <li><b>Ground Track</b> — idle rpm → FLT rpm</li>
+      <li><b>In-flight Track</b> (Hovering check → FWD flight tracking)</li>
+      <li><b>Balancing</b></li>
+      <li><b>Auto-Rotation rpm adjustment</b> → 이때 헬기 공회전수가 정해짐. 예) 325 rpm이면 325에 맞춰야 함</li>
+    </ol>
+  </div>
+
+  <h2>Pitch Links와 Blade Phasing</h2>
+  <figure class="fig"><img src="helicopter-images/p07.jpg" alt="Pitch links" loading="lazy"><figcaption>Data Acquisition and Making Adjustments — Pitch Links (Eurocopter SA330 Puma / AW139, AgustaWestland)</figcaption></figure>
+  <div class="note">M/R pitch housing → pitch각을 변경시키는 것 · M/R blade attachment bolt<br>pitch change rod(pitch change link) — 4개 rod를 똑같이 맞춰놓음(길이) · 한쪽이 길면? blade가 각을 갖게 됨</div>
+  <div class="note"><b>*M/R blade Phase(상)</b>: blade 4개가 90°(0·90·180·270)로 정확하게 장착돼야 함. 각을 맞추는 걸 <b>M/R blade(head) phasing</b>이라 함. 안 맞추면? 진동 발생</div>
+
+  <h2>(3) Main rotor blade tracking procedure <span class="en">369D MODEL</span></h2>
+  <div class="slide">
+    <p>● 어느 한 Blade와 다른 Blade에 의해 발생된 양력 불균형으로 인해 발생되는 <b>Vertical vibration</b>은 Blade가 회전하는 동안 공기 역학적으로 일치하면 Blade가 단일 Track 내에서 움직이게 되면 진동이 감소하며 부적절하게 <b>Pitch change rod 및 Trim tab 조절 불량</b>이 주 원인이 되므로 Main rotor control system의 작업을 했을 경우에는 Tracking &amp; Balancing을 수행하여야 한다.</p>
+  </div>
+
+  <h3 style="margin-top:22px"><span class="r">(a) Ground tracking</span></h3>
+  <p>● Helicopter 정비 후 처음 시동 시에 진동에 의한 손상을 최소화하는데 있으므로 Tracking 하기 전에 모든 Blade pitch change rod 길이 조절이 정확한지 확인하여야 한다.</p>
+
+  <div class="card blue">
+    <h3><span class="tag">①</span>지상 저 회전 궤적 점검 <span class="en">(Ground <span class="hl">idle rpm</span> tracking)</span></h3>
+    <ol style="list-style:none;padding-left:0">
+      <li>ⓐ 헬리콥터 <span class="hl">총 무게(Gross weight)를 교범에 따라 맞춘다</span>.</li>
+      <li>ⓑ 모든 <span class="hl">Pitch change rod 길이</span>는 Blade angle(받음각과 동일 시)을 변화시키므로 똑같이 맞추어야 하며 같지 않으면 길이를 조절한다.</li>
+      <li>ⓒ Main rotor rpm를 Idle speed로 조절한다.</li>
+      <li>ⓓ <span class="hl">Collective stick을 최대 하향(full down)</span>시켜 <span class="hl">Blade angle을 Flat pitch로</span> 한다.</li>
+      <li>ⓔ <span class="hl">Pitch change rod 조절</span>은 Rotor head에서의 Blade angle을 변화시켜 Blade 양력을 변화시키고 또한 비행속도 전반에 걸쳐 팁 경로 평면(tip path plane)이 변경되어 큰 항력 변화를 가져와 수평 방향 불균형을 초래해 수평 진동(lateral vibration)에 큰 영향을 주므로 Blade track을 보면서 Track이 불일치(out of track)하면 Pitch change rod 길이를 조절하여 Track을 일치(on track)시킨다.</li>
+    </ol>
+    <div class="note">Collective full down = <b>평피치</b> → 양력 발생 X. Flat pitch: 양력 없이 회전만 시키는 것</div>
+    <div class="note p">∴ <b>idle rpm은 pitch change rod로 조절</b></div>
+  </div>
+
+  <div class="card mint">
+    <h3><span class="tag">ⓕ</span>Pitch change rod 조절 방법</h3>
+    <ul>
+      <li>Track을 일치시키기 위해 Blade를 올리려면 Pitch change rod를 <b>1/6 돌리면(one flat)</b> Blade가 약 <b>1/4 inch</b> 올라가고</li>
+      <li>반대로 1/6 돌리면 Pitch change rod 길이가 짧아져 Blade가 약 1/4 inch 내려가며</li>
+      <li>Pitch change rod end bearing 움직임이 자유로워야 하며 <b>Jam nut를 조인 후에 Safety wire</b>을 한다.</li>
+    </ul>
+    <div class="track"><span class="b">1</span><span class="b up">2</span><span class="b">3</span><span class="b">4</span><span class="lb">e.g. ②가 높을 때 → 2번 pitch change rod를 짧게</span></div>
+    <div class="note">rod end bearing / rod 스케치 — rod 짧게 하려면 bearing 조이면 됨, rod 길게 하려면 bearing 풀기</div>
+  </div>
+
+  <div class="card amber">
+    <h3><span class="tag">②</span><span class="r">Ground <b>flight</b> rpm tracking (그림 15-2)</span></h3>
+    <ol style="list-style:none;padding-left:0">
+      <li>ⓐ Collective stick을 <span class="hl">Full down</span>하여 blade angle을 <span class="hl">Flat pitch</span>로 한다.</li>
+      <li>ⓑ Manual에 따라 Main rotor rpm(NR/N2 rpm)을 <span class="hl">Flight rpm으로 증가</span>시킨다.</li>
+      <li>ⓒ Track이 불일치하면 Track이 허용치 이내일 때까지 <b>Blade trim tab</b>을 조절해야 하며 허용치는 Reflector 직경의 <b>1/4 Inch</b>이므로 이내이면 제자리 비행을 하면서 Blade track이 변하였는지를 확인한다(Hover verification)</li>
+    </ol>
+    <p style="font-size:15px">※ One full reflector diameter가 1/2 inch이므로 tip cap reflector가 1/2 inch 정도 차이가 나면 Blade tip은 1/4 inch 정도 올라가거나 내려간 상태가 되므로 Track이 불일치된 상태이다.</p>
+    <div class="note">idle rpm tracking 완료 후 실시. 이땐 속도가 빨라서 pitch change rod로 하면 변화가 엄청 커서 <b>trim tab으로 조절</b> · ②blade 높다? → <b>down bending</b></div>
+  </div>
+
+  <div class="card violet">
+    <h3><span class="tag">㉠</span>Blade trim Tab 조절</h3>
+    <p>● Blade trim Tab 조절은 공기 역학적으로 Blade의 비틀림과 양력을 변화시키고 고속에서는 Tip 경로 평면이 변화되므로 작은 항력 변화로 인해 Lateral vibration에 약간의 영향을 주며 Blade를 올리려면 Trim tab을 중심 위치에서 위쪽으로 <b>Bending up</b> 반대로 내리려면 Trim tab을 중심 위치에서 아래쪽으로 <b>Bending down</b> 한다.</p>
+    <p>㉡ Trim tab을 조절할 때 <span class="hl">과도한 Bending</span>은 Blade tip 쪽에서 <span class="hl">De-bonding 현상이 발생</span>하므로 중립위치를 중심으로 <b>5도 이상</b> 위, 아래쪽으로 구부려서는 안되며 Trim tab 조절 후 Collective stick이 가벼워지는 현상(Collective stick up-load) 또는 무거워지는 현상(Collective stick down load)이 일어날 수 있으나 Track 점검 과정에서 해소될 수도 있다.</p>
+    <div class="note">De-bonding → trim tab이 bonding(접착) 돼 있음. <b>습기에 취약</b></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card blue">
+      <h3><span class="tag">Trim Tab</span>Tab bending</h3>
+      <p>운용하다 보면 up·down bending 됨. 공기 LE → TE, upbending → 비행기 올라감</p>
+      <ul>
+        <li><b>up</b>: 양력 작은 blade를 올리려면 up bending</li>
+        <li><b>down</b>: 양력 큰 blade를 내리려면 down bending</li>
+      </ul>
+      <p>⇒ 이렇게 해서 track 맞춤</p>
+    </div>
+    <div class="card blue">
+      <h3><span class="tag">11주차 필기</span>Tab down의 효과</h3>
+      <p>2번 trim tab down bending → tab down → T/E ↑ → L/E ↓ (Blade 내려감)</p>
+      <p>상승시키려면 up bending</p>
+    </div>
+  </div>
+
+  <figure class="fig"><img src="helicopter-images/p17.jpg" alt="Trim tab bending zones" loading="lazy"><figcaption>[Trim Tab bending 방법] Blade stations 93~164, Tab zones A~E · A: High RPM ground tracking and up to 110 knots in flight · B: 110–130 knots in flight · C: Medium speed flight tracking 130–145 knots · D: High speed flight tracking 145–152 knots · Tab bending tools(Shock cord, Pointer, Bender, 각도기)</figcaption></figure>
+  <div class="note add">NOTES 1: 쓰지 않는 Tab zone은 곧고 중립·평행 상태로 유지 · NOTE 2: Zone D의 과도한 bending을 피하기 위해 필요할 때만 보조로 사용</div>
+
+  <h3 style="margin-top:24px"><span class="hlg">(b) Hovering track verification (Check)</span></h3>
+  <div class="slide">
+    <p>● 지상 궤적점검은 블레이드를 Flat pitch 상태에서 수행하였지만 제자리 비행에서는 Helicopter가 Blade angle을 갖고 양력을 발생시켜 Helicopter를 상승한 상태이므로 비행 중 궤적점검(Forward flight tracking)을 하기 전에 제자리 비행 시에 Track 변화를 확인하여야 하며</p>
+    <p>Track의 큰 변화는 Blade lead-lag 운동으로 인한 수평 진동의 원인인 <b>Blade chord-wise balance</b>이 허용치를 벗어난 것으로 비행중 Track점검 시에 해소될 수 있으므로 <b>Pitch change rod 또는 Blade trim tab을 조절해서는 안 되며</b></p>
+    <p>비행 중 점검 완료 후인 수직 진동이 없을 경우에 수행해야 하며 과도한 수평 진동이 발생한 경우에만 수정을 한다.</p>
+  </div>
+  <div class="note">→ unbalance하고 관련. <b>check하고 끝내고 조절하지 마라.</b></div>
+  <div class="note g">trim tab 비행 중 조절 불가!</div>
+
+  <h2>11주차 필기 정리 — Tracking</h2>
+  <div class="card mint">
+    <ol class="steps">
+      <li><b>Ground Tracking</b> → Collective stick full down(flat pitch). 평피치 상태에서 rpm만 바꿔줌
+        <ul>
+          <li>idle rpm → <b>pitch change rod</b> 길이 조절 (②가 높으면 2번 pitch change rod 길이 짧게)</li>
+          <li>FLT rpm → <b>trim tab</b> 조절 (②가 높으면 2번 trim tab down bending)</li>
+        </ul></li>
+      <li><b>Hovering Check</b> → 조절하지 않음(참고용). chordwise unbalance blade 찾으려고 하는 거임 → 이건 제작사에 보내야 함. ① 위험하고 ② 1번 하면 2번 내려옴(공기역학적인 거에 의해) ⇒ 하지 마.</li>
+      <li><b>FWD Flight tracking</b> — trim tab 조절. 속도가 빠르면 root 쪽 trim tab, 저속(60 knot 이하)이면 tip 쪽 trim tab 조절</li>
+      <li><b>Balancing</b> → <a href="#ch4">4장</a></li>
+      <li><b>Auto rotation rpm check</b> → <a href="#ch4">4장</a></li>
+    </ol>
+    <div class="note hand">↳ 요 2개(Ground idle rpm, Auto rotation rpm)만 <b>pitch change rod</b>로 조절</div>
+    <div class="note hand">60 knots → <b>V<sub>NE</sub> Speed</b> (never exceed): 최고 속도, 초과할 수 없는 속도<br>L/E 부분 손상 막기 위해 설치해 놓은 steel 판 → <b>abrasion strip</b></div>
+    <div class="note warn">필기에 “60 knots → Vne Speed”로 적혀 있습니다. 일반적으로 V<sub>NE</sub>는 60 knots보다 훨씬 큰 값이라, 수업에서 어떤 맥락으로 말한 숫자인지 확인해 보세요.</div>
+  </div>
+
+  <nav class="pager" data-for="ch3"></nav>
+</section>
+
+<!-- ===================== CH4 ===================== -->
+<section class="page" id="ch4">
+  <header class="page-head">
+    <div class="ch">CHAPTER 4 · 10~11주차</div>
+    <h1>Balancing과 RPM 조절<span class="en">Balancing · Auto-rotation RPM Adjustment</span></h1>
+  </header>
+
+  <h2>Balancing</h2>
+  <div class="card amber">
+    <h3><span class="tag">개념</span>unbalance된 걸 balance 맞춰주는 것</h3>
+    <p>Horizontal(lateral) 진동은 <b>blade 무게 차이</b> 때문 → 원심력에 의해 무거운 blade가 전진익이 되면 옆으로 튕겼다 들어옴. unbalance된 걸 balance 맞추면 됨.</p>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Balancing</th><th>방법</th></tr></thead>
+      <tbody>
+        <tr><td>Chordwise B.</td><td><b>손대면 안 됨</b> (제작사로)</td></tr>
+        <tr><td>Spanwise B.</td><td><b>tip cap에 weight 추가</b></td></tr>
+      </tbody>
+    </table></div>
+    <div class="note hand">스케치: M/R Blade Attachment Bolt → 여기 weight를 집어넣음. weight 추가 후 <b>Sealing Compound</b>(부식 안 되게) · tip 쪽에 weight 추가(tip cap 안에)</div>
+  </div>
+
+  <div class="card blue">
+    <h3><span class="tag">무게중심</span>CG 맞추기 (2개 구함)</h3>
+    <ul>
+      <li>① lateral ② longitudinal — 가로보다 세로가 범위가 큼</li>
+      <li>CG 맞추는 법: 1. 무게에 안 맞는 장비 먼저 제거 2. 없다! → 가벼운 쪽에 무게를 심음(거리 먼 쪽에)</li>
+    </ul>
+  </div>
+  <div class="note add">Accelerometer는 unbalance가 만드는 힘에 비례하는 가속도를 재고, 이를 속도(IPS)·변위로 바꿔 Balancing에 씁니다(<a href="#ch2">2장</a> Accelerometers 슬라이드).</div>
+
+  <h2>Auto-rotation RPM 조절 <span class="en">pitch change rod로 조절</span></h2>
+  <div class="card mint">
+    <p>예) 350 rpm으로 돌아야 하는데 355 rpm 나옴 →</p>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>목표</th><th>Pitch change rod</th><th>Rod end bearing</th></tr></thead>
+      <tbody>
+        <tr><td>rpm <b>낮추려면</b></td><td><b>길게</b></td><td>풀어</td></tr>
+        <tr><td>rpm <b>빠르게</b> 하려면</td><td><b>짧게</b></td><td>조여</td></tr>
+      </tbody>
+    </table></div>
+    <div class="flow"><span class="st">pcr 길게</span><span class="ar">→</span><span class="st up">pitch각 커짐</span><span class="ar">→</span><span class="st end">rpm ↓</span></div>
+  </div>
+
+  <nav class="pager" data-for="ch4"></nav>
+</section>
+<!-- ===================== CH5 ===================== -->
+<section class="page" id="ch5">
+  <header class="page-head">
+    <div class="ch">CHAPTER 5 · 12주차</div>
+    <h1>동력전달계통 개요<span class="en">Power Train System — Main Rotor Transmission · Tail Rotor</span></h1>
+  </header>
+
+  <h2>제10장. POWER TRAIN SYSTEM</h2>
+  <div class="slide">
+    <p>● Engine 전방에 장착되어 Engine 동력을 구동각도를 변화시키는 Spiral <span class="u">bevel gear</span> 및 <span class="u">Planetary gear</span>로 구성되어 Main rotor gear box(Transmission)는 Main rotor drive shaft를 통해 최적의 Main rotor 회전수로 감소시켜 Main rotor blade를 구동하여 양력을 발생시켜 동체에 전달하며 또한 Tail rotor drive shaft을 통해 Intermediate gear box, Tail gear box, Tail rotor blade를 회전시키고 <span class="hl">Oil cooler</span> fan, Hydraulic pump, AC generator을 구동하는 동력 전달계통을 말한다.</p>
+  </div>
+  <div class="note">bevel gear → <b>방향</b> 바꿔주는 거 · Planetary gear → <b>감속</b>을 위해 사용. Sun gear에 M/R shaft 물려 있음<br>엔진 회전 &gt; M/R shaft 회전수 → 감속시켜줘야 함</div>
+
+  <div class="card blue">
+    <h3><span class="tag">●</span>동력전달 계통</h3>
+    <div class="flow">
+      <span class="st">Engine 동력</span><span class="ar">☞</span>
+      <span class="st up">Main gear box</span><span class="ar">☞</span>
+      <span class="st up">Main rotor drive shaft</span><span class="ar">☞</span>
+      <span class="st end">Main rotor system → 양력을 동체에 전달</span>
+    </div>
+    <div class="flow">
+      <span class="ar">☞</span><span class="st up">Tail rotor drive shaft</span><span class="ar">☞</span>
+      <span class="st up">Intermediate gear box</span><span class="ar">☞</span>
+      <span class="st up">Tail gear box</span><span class="ar">☞</span>
+      <span class="st">Tail rotor Blade 구동</span><span class="ar">→</span>
+      <span class="st end">Tail rotor thrust 발생</span>
+    </div>
+    <div class="flow">
+      <span class="ar">☞</span><span class="st up">Oil cooler fan</span><span class="st">Hydraulic pump</span><span class="st">AC generator 구동</span>
+    </div>
+    <div class="note">Intermediate gear box ↓ 조그만 비행기는 없음 · Tail gear box ↓ <b>감속</b></div>
+  </div>
+
+  <div class="figs">
+    <figure class="fig"><img src="helicopter-images/p32.jpg" alt="Power train schematic" loading="lazy"><figcaption>Main rotor · Engine(s) · Main rotor gearbox · Tail rotor driveshaft · Intermediate gearbox · Tail rotor gearbox · Tail rotor</figcaption></figure>
+    <figure class="fig"><img src="helicopter-images/p23.jpg" alt="UH-60 power train" loading="lazy"><figcaption>6. POWER TRAIN SYSTEM — Main transmission, No.1/No.2 engine high speed shaft, Accessory modules, Oil cooler, Tail rotor drive shafts, Intermediate·Tail rotor gear box</figcaption></figure>
+  </div>
+
+  <h2>필기 노트 — [동력전달 계통]</h2>
+  <div class="card mint">
+    <div class="grid2">
+      <div>
+        <p><b>MGB</b></p>
+        <ul>
+          <li>Input module — NO1: L/H, NO2: R/H (엔진 2개니까 각 모듈도 2개씩 있음)</li>
+          <li>Main module</li>
+          <li>Accessory module — generator, HYD pump 구동</li>
+        </ul>
+      </div>
+      <div>
+        <p><b>G/B</b></p>
+        <ul>
+          <li>MGB, TGB — 거리 멀어서 긴 Drive shaft로 연결돼 있음</li>
+        </ul>
+      </div>
+    </div>
+    <figure class="fig"><img src="helicopter-images/p25.jpg" alt="Free turbine sketch" loading="lazy"><figcaption>[프리터빈] 필기 스케치 — M/R Head·Blade, M/R Driveshaft, MGB(Main module·Input module), Power Turbine(N2), Free Wheeling Unit, Oil cooler, T/R Driveshaft, TGB, T/R Blade</figcaption></figure>
+    <div class="note hand"><b>Free Wheeling Unit</b> → 비상시 동력 차단해주는 장치 (<a href="#ch9">9장</a>)</div>
+  </div>
+
+  <h2>Free Turbine <span class="en">프리터빈</span></h2>
+  <figure class="fig"><img src="helicopter-images/p24.jpg" alt="Arriel 1 cutaway" loading="lazy"><figcaption>Turbomeca Arriel 1 — Compressor stage(1 axial, 1 centrifugal), Annular combustion chamber, 2-stage gas generator turbine, Single-stage power turbine, Reduction gear, Power output shaft 6,000 rpm(→ MGB)</figcaption></figure>
+  <div class="note">&lt;프리터빈&gt; 동력 전달을 위한 터빈만 있는 타입 · 장점: 시동 출력이 낮음</div>
+  <figure class="fig"><img src="helicopter-images/p31.jpg" alt="Free turbine counter rotation" loading="lazy"><figcaption>Free turbine (Angular momentum) — Compressor와 Turbine 회전 방향</figcaption></figure>
+  <div class="note">Comp’ + Turbine 반대로 도는 이유: 토크가 생김, 진동 생김</div>
+  <div class="note add">같은 방향으로 돌면 각운동량(토크 반작용)이 한쪽으로 쌓여 진동이 커지므로, 반대 방향으로 돌려 서로 상쇄한다는 뜻입니다.</div>
+
+  <h2>MGB 장착과 진동 흡수</h2>
+  <figure class="fig"><img src="helicopter-images/p28.jpg" alt="Main rotor and MGB" loading="lazy"><figcaption>Blade Sleeve, Blade Damper, Swashplate, Lift Housing, Suspension Bar, No 1 Engine Input, Barbeque Plate, MGB Main Module, Main Rotor Hub And Shaft, Pitch Change Rod, Flared Housing, MGB Epicyclic Module, Tail Rotor Drive Coupling, MGB Accessory Drive Modules</figcaption></figure>
+  <div class="note">Suspension Bar ← 진동 완화해주는 지지대 · (No 1 Engine Input) free wheeling unit 거쳐서 여기로 옴</div>
+  <div class="figs">
+    <figure class="fig"><img src="helicopter-images/p34.jpg" alt="MGB suspension" loading="lazy"><figcaption>Suspension bar(4 bars), Flexible suspension, Articulated coupling, Freewheel, Engine — Changes in direction of lift vector</figcaption></figure>
+    <figure class="fig"><img src="helicopter-images/p33.jpg" alt="Nodal beam" loading="lazy"><figcaption>Nodal beam — Vertical excitation, Transmission, A-frame, Node, Weight, Fuselage attachment · 필기: 진동 흡수 장치</figcaption></figure>
+  </div>
+
+  <div class="card violet">
+    <h3><span class="tag">Bearing</span>Laminated Rubber Bearings <span class="en">Replace ball/roller bearings</span></h3>
+    <ul>
+      <li>High loads</li>
+      <li>Oscillation (진동)</li>
+      <li>Long life</li>
+      <li>No lubrication</li>
+      <li>Now common for helicopters</li>
+    </ul>
+    <div class="note p">~(이런) 식으로 되어 있구나~를 알아두기.</div>
+  </div>
+  <figure class="fig"><img src="helicopter-images/p35.jpg" alt="Laminated rubber bearing" loading="lazy"><figcaption>Elastomeric(laminated rubber) bearing — Torsional shear, Misalignment shear, Axial compression</figcaption></figure>
+
+  <nav class="pager" data-for="ch5"></nav>
+</section>
+
+<!-- ===================== CH6 ===================== -->
+<section class="page" id="ch6">
+  <header class="page-head">
+    <div class="ch">CHAPTER 6 · 12주차</div>
+    <h1>MGB 모듈 · 기어 · 베어링<span class="en">Main Gear Box Modules · Gears · Bearings</span></h1>
+  </header>
+
+  <h2>UH-60 Powertrain 회전수</h2>
+  <figure class="fig"><img src="helicopter-images/p27.jpg" alt="UH-60 powertrain rpm" loading="lazy"><figcaption>Hydraulic pump module 7188 RPM, Generator 11809 RPM, Engine input speed 20900 RPM, Freewheeling 5750 RPM, Main module 258 RPM, Tail drive shaft 4116 RPM, Pylon drive shaft 3319 RPM, Tail gear box 1190 RPM</figcaption></figure>
+  <div class="note">Gen 2개 있음 · 동력이 M/R로(Main shaft ↑) · (빨간 원) <b>Accessory module</b> · 동력이 Main Module로 · (Tail drive shaft) 중간에 oil cooler 있음</div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>POWERTRAIN (ALL RPMS AT 100%)</th><th>IN</th><th>OUT</th></tr></thead>
+    <tbody>
+      <tr><td>Main gear box — Input module</td><td>20900</td><td>5750</td></tr>
+      <tr><td>Main gear box — Main module</td><td>5750</td><td>258</td></tr>
+      <tr><td>Intermediate gear box</td><td>4116</td><td>3319</td></tr>
+      <tr><td>Tail gear box</td><td>3319</td><td>1190</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>MGB 모듈</h2>
+  <figure class="fig"><img src="helicopter-images/p30.jpg" alt="MGB exploded" loading="lazy"><figcaption>“The MGB transmits the power from the engines to the rotors while reducing the rotation speed.” — Engine 1·2 23000 rpm → 6011 → 2405 → 820 → 265 rpm, RH/LH accessories, to the rear transmission 4919 rpm · 필기: Main module, Input module, Accessory module(Oil pumps)</figcaption></figure>
+  <figure class="fig"><img src="helicopter-images/p57.jpg" alt="UH-60 MGB modules" loading="lazy"><figcaption>UH-60 — Accessory module(No.1·No.2), Main module, Input module, Built in test, Caution/Advisory lights · 필기: HYD Pump랑 AC Generator 돌려줌</figcaption></figure>
+  <figure class="fig"><img src="helicopter-images/p26.jpg" alt="MGB planetary gear" loading="lazy"><figcaption>MGB 내부 (View looking aft) — Input bevel gear(Engine speed), Freewheel unit, First/Second stage bevel·pinion gear, First/Second stage planetary·sun gear, Fixed ring gear, Main rotor shaft, Tail take-off gear, Rotor brake disc, Hoist pump gear (All RPM values are 100% N2 input speed)</figcaption></figure>
+
+  <div class="card amber">
+    <h3><span class="tag">(3)</span>Accessory module (보조 모듈)</h3>
+    <p>Accessory module은 각 input module의 전면에 장착되어 자동회전 시(Auto-rotation), 엔진 완속 시(idle speed) 또는 엔진 정지 시 계기, 무전기(radio), 전기로 작동되는 연료 펌프(electrical fuel pumps)를 작동하기 위해 NO 1, 2 <span class="hl">교류 발전기를 구동</span>하고, 독립적인 두 개의 비행 제어 계통(flight control servo system)에 유압을 제공하는 NO 1, NO 2 <span class="hl">유압 펌프 모듈을 구동</span>하며</p>
+    <p>메인 로터 속도 센서<span class="hl">(main rotor speed sensor)</span>는 collective stick을 상승, 하강 시에 <span class="hl">회전수 변화를 감지</span>하며 DEC(digital engine control/전자 엔진 제어 장치)에 신호를 제공하여 일시적인 메인 <span class="hl">로터 회전수 증감 현상(Transient droop response)</span>에 대응하여 항상 일정한 회전수를 유지하도록 하며 <span class="hl">각 모듈은 동일하여 상호 교환이 가능</span>하다.</p>
+    <div class="note"><b>*Anticipator = M/R Droop Compensator</b><br>– FCU Governor하고 바로 연결돼 있음<br>– rpm 조절 (← 연료량 조절해)<br>– M/R 회전수 증감</div>
+    <div class="note">IPC에서 보면 remark란에 “20241/2 interchangeable”로 적혀 있으면 상호 교환 가능</div>
+  </div>
+
+  <h2>기어 <span class="en">Types of gears</span></h2>
+  <figure class="fig"><img src="helicopter-images/p47.jpg" alt="Types of gears" loading="lazy"><figcaption>Spur, Helical, Spiral bevel, Spur bevel, Rack-and-pinion, Worm, Planetary(Internal gear, Planet pinion, Sun gear and shaft, Planet-pinion carrier), Hypoid · 필기: Spiral 치차가 경사져 있음</figcaption></figure>
+  <figure class="fig sm"><img src="helicopter-images/p38.jpg" alt="Spiral bevel gear" loading="lazy"><figcaption>&lt;베벨기어&gt; Spiral bevel gear</figcaption></figure>
+
+  <h2>베어링 <span class="en">Bearing loads</span></h2>
+  <figure class="fig"><img src="helicopter-images/p48.jpg" alt="Bearing loads" loading="lazy"><figcaption>Bearing loads — Radial load F<sub>r</sub>, Axial load F<sub>a</sub>, Combined load</figcaption></figure>
+  <div class="card blue">
+    <h3><span class="tag">필기</span>Bearing</h3>
+    <ul>
+      <li><b>주목적</b>: 회전체 지지</li>
+      <li><b>Bearing load</b>: 모든 베어링은 <b>Radial(원주방향)</b> load 걸림 · <b>Thrust(Axial)</b> load: 축방향</li>
+    </ul>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>종류</th><th>접촉</th><th>특징</th><th>하중</th></tr></thead>
+      <tbody>
+        <tr><td>① Plain</td><td>면접촉</td><td>왕복엔진 Crank shaft · <b>고부하</b>(충격에 잘 견딤) · 저속</td><td>Radial load 견딤</td></tr>
+        <tr><td>② Roller</td><td>선접촉</td><td>Straight / Tapered 2종류 · <b>중부하</b> · 중속</td><td>Radial + (Taper만) Axial</td></tr>
+        <tr><td>③ Ball</td><td>점접촉</td><td><b>저부하</b> · 고속에 사용</td><td>Radial + Axial</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <figure class="fig"><img src="helicopter-images/p49.jpg" alt="Bearing types" loading="lazy"><figcaption>Roller bearing(outer race · inner race) · Ball bearing · Tapered roller bearing</figcaption></figure>
+
+  <nav class="pager" data-for="ch6"></nav>
+</section>
+
+<!-- ===================== CH7 ===================== -->
+<section class="page" id="ch7">
+  <header class="page-head">
+    <div class="ch">CHAPTER 7 · 12주차</div>
+    <h1>Tail Rotor 구동계통<span class="en">Tail Rotor Drive Shaft · Intermediate · Tail Gear Box</span></h1>
+  </header>
+
+  <h2>4) Tail rotor drive shaft <span class="en">(그림 11-3)</span></h2>
+  <div class="slide">
+    <p>Main gear box의 Tail out-put shaft로부터 Intermediate gear box를 거쳐 Tail rotor gear box로 동력을 전달하며 재질은 원형 형태로 Aluminum 또는 Stainless steel로 제작되어</p>
+    <p><span class="r">정적, 동적균형(Static, Dynamic balancing)</span>이 이루어진 것으로 각각의 <span class="r">축은 상호교환이 가능</span>하며</p>
+    <p><span class="r">소형기에는 긴 단일축(Long drive shaft)으로,</span></p>
+    <p><span class="r">대형기에서는 여러 개의 짧은 축(Short drive shaft)으로 구성되어 4 개 구역으로 나누어져 있으며</span></p>
+    <p><span class="r">점성 진동 흡수 베어링(Viscous damped bearings)이 장착되어 6 개 부분으로 구성되며</span></p>
+    <p><span class="r">Oil cooler fan을 구동하고 Tail gear box에 연결되어 테일 로터에 회전력을 전달한다.</span></p>
+  </div>
+
+  <div class="card amber">
+    <h3><span class="tag">(1)</span><span class="hl">Tail rotor drive shaft damper / Viscous damper bearing (Hanger bearing)</span></h3>
+    <p>Tail rotor drive shaft damper spring 장력(Tension)을 조절하여 <span class="r">회전 중 출렁거림을 방지</span>하며 Hanger bearing은 Tail rotor drive shaft를 지지해주는 역할을 한다.</p>
+  </div>
+  <div class="card red">
+    <h3><span class="tag">(2)</span><span class="hlg r">Flexible coupling (Thomas coupling)</span> <span class="star">★</span></h3>
+    <p>축과 축 사이를 연결해주며 Universal joint 기능을 대신하여 <span class="hl r">회전력 전달, 비틀림</span> 및 <span class="hl r">충격 하중을 흡수</span>하고 <span class="star">★</span> 비행 중에 순간적인 Main gear box 움직임에 의해 발생되는 <span class="hl r">축의 미세한 축이 어긋나는 현상(Misalignment)을 흡수</span>한다.</p>
+    <div class="note">*Misalignment 현상: 돌풍 같은 게 생기면 축 중심이 안 맞는 비틀어지는 현상 발생 → Flexible coupling 사용</div>
+  </div>
+
+  <figure class="fig"><img src="helicopter-images/p40.jpg" alt="Tail rotor drive shafts" loading="lazy"><figcaption>Long Shaft – Aluminum Alloy(소형기) · Short Rear Shaft – Aluminum Alloy(중대형기 UH-60) · T/R Driveshaft Damper · Coupling Flange · Tail Rotor Drive Shaft Assembly</figcaption></figure>
+  <div class="note">(회전체니까 Static·Dynamic Balancing 다 함) · T/R Drive Shaft: 가볍고 긴 축<br>Support ← 흔들거림 막아주려고 베어링 장착 → <b>T/R Driveshaft Damper</b><br>Short rear shaft ↳ 길게 하면 휘니까 조그만 봉을 마디마디 연결시킴. <b>Flexible coupling</b>으로 연결됨</div>
+  <div class="figs">
+    <figure class="fig"><img src="helicopter-images/p41.jpg" alt="Flexible coupling" loading="lazy"><figcaption>&lt;Flexible Coupling&gt;</figcaption></figure>
+    <figure class="fig"><img src="helicopter-images/p42.jpg" alt="Tail rotor drive shaft assembly" loading="lazy"><figcaption>Tail Rotor Drive Shaft Assembly — Engine output shaft(엔진 출력축), Flexible couplings, Forward stainless steel / Middle·Rear light aluminum alloy drive shaft, No.1 bearing is at the rear</figcaption></figure>
+  </div>
+
+  <h2>5) Tail gear box / Transmission</h2>
+  <div class="card blue">
+    <h3><span class="tag">(1)</span>Intermediate Gear box <span class="en">58° 중간 기어 박스 (그림 11-4)</span></h3>
+    <p>회전 각도를 약 58°로 변경하며 Main gear box에서 Tail gear box까지 Shaft 속도를 <b>3319 RPM</b>으로 감소시켜 회전력을 전달하고 <span class="hl r">Tail gear box와 같이 Oil이 없어도 <b>30분</b>간 순항 비행을 할 수 있다</span>.</p>
+    <p><b>(a) 구성품</b> — 입력 쪽(Input housing): Input gears, Flanges · 중간 쪽(Center housing): Idler gear, Oil pump, Oil level sight glass, Breather type oil filler, <span class="hl">Chip detector</span><span class="star">☆</span>, drain valve, Oil pressure switch · 출력 쪽(Output housing): Output gears, Flanges</p>
+    <p><b>(b) 기능</b> — Tail boom과 Tail rotor pylon(Vertical stabilizer 기능) 사이의 각도와 일치하도록 Tail rotor drive shaft 방향을 42도로 변경하고 1 : 1의 기어 비(Gear ratio)를 제공하며 <span class="r">입력 축과 출력 축은 <span class="hl">Flexible coupling으로 연결</span></span>되어 있으며 <span class="hl r">윤활작용은 공평식의 Splash-lubricated wet sump type</span>이다.</p>
+    <div class="note warn">같은 슬라이드 안에서 각도가 앞에서는 “약 58°”, 기능에서는 “42도”로, 감속은 “3319 RPM으로 감소”와 “1 : 1 기어 비”로 서로 다르게 적혀 있습니다. 원문 그대로 옮겼으니 교재 기준을 확인해 보세요.</div>
+  </div>
+
+  <div class="card mint">
+    <h3><span class="tag">2)</span>Tail rotor gearbox <span class="en">(그림 11-5)</span></h3>
+    <ul>
+      <li>Tail gear box housing 재질은 <b>마그네슘</b></li>
+      <li>Vertical stablator/Fin(수직 안정판) 상부에 위치하여 구동 각도를 <b>105°</b>로 변경하여 <b>1190 RPM</b>으로 감소시켜 Tail rotor head에 동력 전달</li>
+      <li>Tail rotor blade 제어 장치인 Tail rotor head가 장착되어 회전력 전달 및 Tail rotor blade pitch를 제어</li>
+      <li>Tail rotor blade는 span 길이가 Main rotor blade보다 작아서 <span class="hl">더 높은 회전 속도로 회전해야 하며</span></li>
+      <li>윤활방법은 <b>Self-contained wet sump</b> 형식</li>
+      <li>주요 구성품: Oil sight gage, Vented filler cap, Magnetic chip detector</li>
+    </ul>
+  </div>
+  <figure class="fig"><img src="helicopter-images/p44.jpg" alt="Tail rotor gear box" loading="lazy"><figcaption>Tail rotor Gear Box Cut Away(Servo, Servo shaft to pitch change beam, Input driveshaft, Output shaft) · Tail Rotor Gear Box Chip Detection(Oil filler cap, Oil level sight glass, Electrical magnetic chip plug → 시각+음성 경고)</figcaption></figure>
+
+  <nav class="pager" data-for="ch7"></nav>
+</section>
+<!-- ===================== CH8 ===================== -->
+<section class="page" id="ch8">
+  <header class="page-head">
+    <div class="ch">CHAPTER 8 · 12주차</div>
+    <h1>Chip Detector · 윤활계통<span class="en">Chip Detection · BIT · Oil System · Clogging Indicator</span></h1>
+  </header>
+
+  <h2>Chip Detector</h2>
+  <div class="card red">
+    <h3><span class="tag">필기</span>&lt;Chip Detector&gt; 3종류</h3>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>종류</th><th>특징</th></tr></thead>
+      <tbody>
+        <tr><td>① MCD</td><td>옛날 거. <b>착륙 후에만</b> 알 수 있는 방법</td></tr>
+        <tr><td>② Electric Chip Detector</td><td>Cockpit에 Caution &amp; Warning 점등해 알려줌. Size 얼마 이상은 MGB 분해해야 함. 이하면 cleaning 후 비행</td></tr>
+        <tr><td>③ Fuzz Burn-off Detector</td><td><b>30초 동안 태움</b>. 안 타면 큰 거니까 랜딩해야 함</td></tr>
+      </tbody>
+    </table></div>
+    <div class="note">②·③ ← <b>비행 중 알 수 있게</b> 함 · Gear나 Bearing, 경고등 들어오면 바로 랜딩해야 함</div>
+  </div>
+
+  <div class="slide">
+    <h3>(1) 종류</h3>
+    <p><span class="r">(a) Magnetic chip detector</span></p>
+    <p><span class="r">(b) Electrical chip detector</span></p>
+    <p><span class="hlg"><b>철 입자가 양극(+,-)에 접촉이 되면 주의등이 점등되어 조종사에게 금속 탐지를 알려준다.</b></span></p>
+    <p><span class="hl r">(c) Fuzz burn-off detector</span> <span class="star">☆</span></p>
+    <p>작은 금속조각으로 인한 오류 경고를 방지하기 위해 <span class="r">30 second time delay relay</span>가 있어서 작은 금속은 태워버리고 태워지지 않으면 Module별로 CHIP 주의등이 나타나며 CHIP DET라고 표시된 Upper console에 있는 회로 차단기를 통해 직류 필수 분기점(DC essential bus)에서 전원을 공급받는다.</p>
+    <h3 style="margin-top:14px"><span class="hl r">2) Built in test (BIT)</span></h3>
+    <p><span class="r">Chip detector의 회로 정상작동 유무를 <span class="hl">자체진단기능</span>으로써</span></p>
+    <p><span class="r">BIT 회로는 전원이 처음 공급될 때 각각의 Chip detector 회로를 자동으로 점검하며</span></p>
+    <p><span class="hl">점검 중에는</span> Caution/Advisory(주의, 권고 등) panel에서 금속 탐지기 주의 <span class="hl">권고등은 점등</span>되고 정상적으로 완료되면 소등된다.</p>
+  </div>
+  <div class="note">(BIT 중 권고등 점등) ↳ <b>고장 아님</b></div>
+
+  <figure class="fig"><img src="helicopter-images/p46.jpg" alt="UH-60 instrument panel" loading="lazy"><figcaption>UH-60 계기판 — XMSN temp sensor, XMSN oil temp, Main XMSN oil press switch, XMSN oil press sensor, Central display unit, SDC No.2, Master warning panel, Caution/Advisory panel(MAIN XMSN OIL PRESS)</figcaption></figure>
+
+  <h2>Oil Cooler</h2>
+  <div class="figs">
+    <figure class="fig"><img src="helicopter-images/p29.jpg" alt="MGB oil cooler" loading="lazy"><figcaption>Oil Cooler, Oil cooler lines, MGB case, Filter bowl assembly, MGB oil pumps · 필기: T/R Driveshaft가 얘(oil cooler fan)를 구동시켜줌</figcaption></figure>
+    <figure class="fig"><img src="helicopter-images/p58.jpg" alt="Oil cooler photo" loading="lazy"><figcaption>Oil Cooler</figcaption></figure>
+  </div>
+
+  <h2>&lt;윤활계통&gt;</h2>
+  <figure class="fig"><img src="helicopter-images/p56.jpg" alt="Transmission lubrication" loading="lazy"><figcaption>Mast, Planetary gear sets, Ring gears, Input driven gear, Input pinion, Main drive shaft, Freewheeling unit, Hydraulic pump drive, Offset gear, Hydraulic pump &amp; tachometer drive, Tail rotor drive(short shaft), Oil pump, Transmission(sump), 42 degree gear box, Tail rotor</figcaption></figure>
+
+  <h2>필기 노트 — &lt;Oil 계통&gt; <span class="en">HYD · Fuel도 같은 구조</span></h2>
+  <figure class="fig"><img src="helicopter-images/p59.jpg" alt="Oil system sketch" loading="lazy"><figcaption>Tank → pressure/supply sys(line) → (Thermal static valve, Oil cooler) → Bearing·Gear → scavenge/return sys(line) → Tank · Vent/Breather sys</figcaption></figure>
+  <div class="card mint">
+    <ul>
+      <li><b>Pressure sys(line) = Supply sys(line)</b> · <b>Scavenge sys(line) = Return sys(line)</b></li>
+      <li><b>Vent sys. / Breather sys.</b> → 대기하고 통해 있어 일정 압력 되면 열려 공기 빼줌 — 고온이니까 공기 참(vapor)</li>
+      <li><b>연료만 return sys이 없고</b> Oil, HYD는 다 있음</li>
+    </ul>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Tank</th><th>Cooler 위치</th></tr></thead>
+      <tbody>
+        <tr><td>Hot Tank</td><td>Cooler가 <b>supply</b> 쪽에 위치</td></tr>
+        <tr><td>Cold Tank</td><td>Cooler가 <b>return line</b>에 위치</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>Thermal Static Valve</b>: 온도를 감지해 일정 온도 이하면 Bypass, 이상이면 냉각</p>
+  </div>
+
+  <h2>Clogging Indicator</h2>
+  <figure class="fig"><img src="helicopter-images/p60.jpg" alt="Clogging indicator" loading="lazy"><figcaption>Clogging Indicator — “After any flight where the FUEL FILTER caution light has illuminated, whether it remained illuminated or not, always check for a ‘popped’ indicator button. This reveals a true bypass situation. If the bypass indicator is found ‘popped’, refer to the Turbomeca engine manual.”</figcaption></figure>
+  <div class="note p"><b>POP OUT</b> — 정상이면 들어가 있다가 막히면 튀어나옴</div>
+  <div class="flow">
+    <span class="st">Filter 막히면</span><span class="ar">→</span>
+    <span class="st up">inlet Pressure &gt; outlet P</span><span class="ar">↓</span>
+    <span class="st up"><span class="hl">Differential Pressure S/W</span></span><span class="ar">↓</span>
+    <span class="st end">cockpit에 warning</span>
+  </div>
+
+  <nav class="pager" data-for="ch8"></nav>
+</section>
+
+<!-- ===================== CH9 ===================== -->
+<section class="page" id="ch9">
+  <header class="page-head">
+    <div class="ch">CHAPTER 9 · 12주차</div>
+    <h1>Freewheel · Rotor Brake · Gust Lock<span class="en">Freewheeling Unit · Main Rotor Brake · Gust Lock · T.T.O</span></h1>
+  </header>
+
+  <h2><span class="r">6) Freewheeling unit (Over running clutch)</span> <span class="en">(그림 11-6)</span></h2>
+  <div class="card blue">
+    <ul>
+      <li>Engine output shaft와 Main gear box input shaft 사이에 <b>Engine 수만큼</b> 장착</li>
+      <li>Main rotor rpm가 Engine 회전수보다 클 경우(Engine 정지 시) Main rotor &amp; Tail rotor가 자동회전 하도록 정지된 Engine과 <b>자동 분리</b>하여</li>
+      <li>일정고도와 전진 비행 속도가 있으면 <span class="hl">자동회전(Auto-rotation)에 의해 안전하게 지상에 착륙할 수 있도록</span> 하는 장치</li>
+      <li>작동원리는 동일하지만 작동방법에 따라 <b>Roller type, Sprag type</b>으로 분류</li>
+    </ul>
+  </div>
+  <figure class="fig"><img src="helicopter-images/p50.jpg" alt="Freewheeling unit" loading="lazy"><figcaption>Powered / Freewheeling · Sprag-Type One Way Clutch — “A one-way sprag clutch consists of a hub and drum separated by figure-eight-shaped metal pieces called sprags. The sprags are shaped so that they lock between the races when a race is turned in one direction only.”</figcaption></figure>
+  <div class="note p">안쪽 = <b>엔진축</b>(Input shaft) · 바깥쪽 = <b>G/B축</b>(Output shaft = mission) · sprag</div>
+  <figure class="fig sm"><img src="helicopter-images/p55.jpg" alt="Tail take-off assembly" loading="lazy"><figcaption>Tail Take-off Assembly (T.T.O) — Free Wheel Gear</figcaption></figure>
+
+  <h2><span class="r">7) Main rotor brake</span> <span class="en">(그림 11-7)</span></h2>
+  <div class="card amber">
+    <ul>
+      <li>Engine output shaft와 Main gear box input shaft 사이에 장착</li>
+      <li>Engine 정지 시에 Main rotor 정지에 필요한 시간을 단축</li>
+      <li>관성에 의한 힘으로 인해 <span class="hl">일정 회전수까지 감소된 후에 작동</span>시켜야 하며 <span class="en">(필기: idle 이하에서 작동)</span></li>
+      <li>Brake control lever의 Micro-switch는 Brake가 작동할 때는 <b>Engine 시동 회로를 차단</b>하는 기능이 있어서 해제시킨 후에 작동시켜야 하며</li>
+      <li><span class="hl">유압 계통의 작동유를 사용하지 않고 별도로 작동유를 저장할 수 있는 Reservoir를 갖고 있다</span></li>
+    </ul>
+    <div class="note">지상에서 엔진 시동 끄려고 할 때 냉각 효과 증대를 위해 일정 시간 동안 idle rpm에 뒀다가 cut-off 시켜야 함</div>
+  </div>
+  <div class="figs">
+    <figure class="fig"><img src="helicopter-images/p51.jpg" alt="Rotor brake" loading="lazy"><figcaption>Rotor Brake — Rotor brake disc, Rotor brake assemble · 필기: 브레이크 잡으면 얘가 Disc를 꽉 잡음. 유압으로 작동됨</figcaption></figure>
+    <figure class="fig"><img src="helicopter-images/p53.jpg" alt="Rotor brake lever" loading="lazy"><figcaption>Rotor brake lever (AgustaWestland) — Pumping limit position, Brake position, Off position, Pumping action, Spring loaded latch and lock device</figcaption></figure>
+  </div>
+  <div class="note warn">p.53 그림에는 필기로 “&lt;Gust Lock&gt;”이라고 적혀 있지만, 그림 속 레버에는 <b>ROTOR BRAKE</b>라고 쓰여 있고 Pumping action으로 작동하는 브레이크 레버입니다. 그래서 Rotor brake 쪽에 넣었습니다.</div>
+
+  <h2><span class="r">8) Gust lock</span> <span class="en">(그림 11-8)</span></h2>
+  <div class="card red">
+    <ul>
+      <li>Main gear box의 Tail rotor drive shaft 쪽에 장착</li>
+      <li><span class="hl"><span class="u">지상 주기 시 돌풍으로 인해 Blade가 회전하여 동체에 부딪혀서 일어나는 손상을 방지하기 위한 잠금장치</span></span></li>
+      <li>조종석 천장(Cabin ceiling)에 있는 Gust lock control handle로 제어</li>
+      <li>Micro-switch는 Release button을 누른 후 작동해야 하며 작동 시에는 Micro-switch plunger가 눌려져서 Gust lock <span class="u">주의등이 점등</span>되고 정지 시에는 Plunger가 해제되어 <span class="u">주의등이 꺼진다</span>.</li>
+    </ul>
+  </div>
+  <figure class="fig"><img src="helicopter-images/p52.jpg" alt="Gust lock warning system" loading="lazy"><figcaption>Gust Lock System — GUST LOCK WARNING SYSTEM SCHEMATIC (No.1 PRI DC bus, Unlocked/Locked, Gust lock caution light, Tail takeoff flange, Gust lock handle)</figcaption></figure>
+  <figure class="fig"><img src="helicopter-images/p54.jpg" alt="Gust lock photos" loading="lazy"><figcaption>&lt;Gust lock&gt;</figcaption></figure>
+
+  <nav class="pager" data-for="ch9"></nav>
+</section>
+<!-- ===================== CH10 ===================== -->
+<section class="page" id="ch10">
+  <header class="page-head">
+    <div class="ch">CHAPTER 10 · 13주차</div>
+    <h1>유압계통 기초<span class="en">Open / Closed Center Hydraulic System · Reservoir · Valves</span></h1>
+  </header>
+
+  <h2>“Open Center Hydraulic system”</h2>
+  <figure class="fig"><img src="helicopter-images/p61.jpg" alt="Open center hydraulic system" loading="lazy"><figcaption>Open Center Hydraulic system — A(작동 안 할 때) / B(작동 중): Reservoir, Pump, Relief valve, Directional control valves(Selector valve), Actuator · Suction / Pressure / Return</figcaption></figure>
+  <div class="card blue">
+    <h3><span class="tag">슬라이드</span><span class="r">A. 작동하지 않을 때</span></h3>
+    <ul>
+      <li><span class="r">System에 압력이 없다</span></li>
+      <li><span class="r"><b>직렬</b>로 연결</span></li>
+      <li><span class="r">System의 지속적인 가압 제거</span></li>
+      <li><span class="r">압력이 점차 증가하므로 <span class="hl">Pressure surge로 인한 충격 거의 없다</span></span></li>
+      <li><span class="r"><span class="hl">순간 압력을 사용불가</span>로 속도 느리며 즉각적인 반응이 필요한 <span class="hl">Closed Hydraulic Systems이 가장 널리 사용</span>된다</span></li>
+    </ul>
+    <div class="note">직렬연결 · 개방형 · 특징 → System에 압력이 항상 작용 → 단점<br>Relief valve ← 시스템 압력보다 높으면 계통 보호, valve open돼 return시켜 · Directional control valve = selector valve<br>순간 압력 사용불가 ← 계속 압력 작용하기 때문에<br><b>항공기에 open 안 쓰고 Close sys 사용</b></div>
+    <div class="note warn">필기 “System에 압력이 항상 작용”은 슬라이드 “작동하지 않을 때 System에 압력이 없다”와 반대로 읽힙니다. 수업에서 한 말을 다시 확인해 보세요.</div>
+    <div class="note add">Open center에서는 작동하지 않을 때도 펌프 유량이 selector valve 가운데를 지나 Reservoir로 <b>계속 순환</b>합니다(압력은 거의 0). 필기의 “항상 작용”은 이 <b>유량이 항상 흐른다</b>는 뜻일 수 있습니다. 압력이 미리 걸려 있지 않으니 작동 순간에 압력을 바로 쓸 수 없어 반응이 느린 것입니다.</div>
+  </div>
+
+  <h2>&lt;Close HYD SYS&gt; <span class="en">close sys는 병렬연결</span></h2>
+  <figure class="fig"><img src="helicopter-images/p62.jpg" alt="Closed hydraulic system" loading="lazy"><figcaption>Selector valve (closed) A, (operating) B·C, Actuating unit, Reservoir, Pump, Relief valve · Static / Suction / Pressure / Return</figcaption></figure>
+  <div class="card amber">
+    <ul>
+      <li><span class="r"><b>Actuator는 병렬 연결</b></span></li>
+      <li><span class="hl"><b>Constant delivery pump</b> : <span class="u">Pressure regulator</span>로 압력조절</span></li>
+      <li><span class="hl"><b>Variable displacement pump</b> : Pressure compensator가</span> 자동으로 Output 조절</li>
+      <li><span class="r">Relief valve — Regulator 고장 시 Back up 역할</span></li>
+    </ul>
+    <div class="note">위 두 펌프의 <b>차이 알아두기</b><br>Pressure regulator ← open sys엔 없음 · 시스템 압력이 높으면 빼주고 낮으면 넣어주고<br>Variable displacement pump ← 출력량이 일정하지 않기 때문에 압력이 불안정해 상황에 따라 보상 필요</div>
+  </div>
+
+  <h2><span class="r">2) 유압계통 장점 및 단점</span></h2>
+  <div class="grid2">
+    <div class="card mint">
+      <h3><span class="tag">(1)</span>장점</h3>
+      <ul>
+        <li>(a) 유압은 가볍고, 설치가 쉽고, 검사가 간단하고 유지 보수가 쉽다</li>
+        <li>(b) 유압 작동은 유체 마찰로 인한 손실이 거의 없으며 100% 효율적이다</li>
+      </ul>
+    </div>
+    <div class="card red">
+      <h3><span class="tag">(2)</span>단점</h3>
+      <ul>
+        <li>(a) 작동유 누출로 인해 전체 계통이 작동 불능 상태가 될 수 있다</li>
+        <li>(b) 계통에 이물질에 오염이 되면 장치가 오작동 할 수 있다</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2><span class="r">(c) 주요 구성품 기능</span> <span class="en">(그림 12-4)</span></h2>
+  <div class="card violet">
+    <h3><span class="r">① Baffle / fin</span></h3>
+    <p>Reservoir 내부에 위치하며 내부의 <span class="u">작동유 유동으로 Return 계통에 작동유에 기포가 발생되는 것을 방지</span>하며 기포 발생은 공기로 인해 Pump 방출 압력이 감소하고 <span class="u">작동유 부족으로 Pump 고장</span>을 방지하기 위해 공기가 작동유와 함께 계통으로 들어가지 않도록 소용돌이 및 Surge 현상을 방지한다</p>
+    <div class="note">*Baffle, Fin → Ram air가 바로 cooling fin으로 갈 수 있게 해줌</div>
+  </div>
+  <div class="card red">
+    <h3><span class="r">② Standpipe</span> <span class="star">★ Standpipe 역할</span></h3>
+    <p>주 계통이 정상 작동 시에는 Standpipe 높이보다 높은 위치에서 작동유를 공급받으나 <span class="r">작동유 누설로 EDP(Engine-driven pump)가 더 이상 작동유를 공급할 수 없을 때 Standpipe 높이보다 낮은 위치에 저장된 작동유를 공급할 수 있도록 ACMP(Alternating current motor-driven pump)가 있다</span></p>
+    <div class="note">주요 계통으로만 유압 보냄</div>
+  </div>
+  <figure class="fig"><img src="helicopter-images/p65.jpg" alt="Reservoir" loading="lazy"><figcaption>Reservoir — Connection for vent line or pressurizing line, Filler neck·cap·fastener, Normal fluid level, Finger strainer, Fin, Baffle, Standpipe, Glass sight gauge, Connection for return line / main system pump / emergency system pump</figcaption></figure>
+
+  <h2>필기 노트 — 유압 부품</h2>
+  <div class="card mint">
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>부품</th><th>내용</th></tr></thead>
+      <tbody>
+        <tr><td>*HYD hand pump</td><td>최후의 수단, 비상시 사용 · 직선형, 회전식</td></tr>
+        <tr><td>*Check valve</td><td>단방향 / 양방향 2종류 있음</td></tr>
+        <tr><td>*Priority valve</td><td>비상시 중요도에 따라 중요한 곳에 먼저 작동유 보냄. 특히 조종면(Flight Control 계통) · UH-60의 경우 Logic Module(시스템)이 알아서 계산해줌 · L/G sys에 사용</td></tr>
+        <tr><td>*Sequence valve</td><td>L/G sys에 사용</td></tr>
+        <tr><td>*HYD Fuse</td><td>문제 있으면 차단해버림</td></tr>
+      </tbody>
+    </table></div>
+    <div class="note hand">*UH-60 — 날개, tail boom이 접힘. 항공모함에 들어가는 경우 → <b>Main rotor Folding System</b></div>
+  </div>
+
+  <div class="card blue">
+    <h3><span class="r">Quick Disconnect Valves</span></h3>
+    <ul>
+      <li>Quick disconnect valves는 hydraulic lines에 설치되어 장치를 제거할 때 <b>유체가 손실되는 것을 방지</b>한다</li>
+      <li>이러한 밸브는 power pump의 바로 상류와 하류에 있는 system의 압력 및 흡입 라인에 설치된다</li>
+      <li>Pump 제거 외에도 Power pump와 연결된 hydraulic test stand를 System에서 분리할 수 있다</li>
+      <li>이러한 valve units은 System에 설치할 때 Nut로 결합된 두 개의 상호 연결 sections으로 구성된다</li>
+      <li>각 valve units에는 piston과 poppet assembly가 있다</li>
+      <li>이들은 장치가 분리되면 닫힌 위치로 spring load된다 (그림 10)</li>
+    </ul>
+  </div>
+  <figure class="fig sm"><img src="helicopter-images/p67.jpg" alt="Quick disconnect valve" loading="lazy"><figcaption>Figure 10. A hydraulic quick-disconnect valve — Spring, Poppet, Piston</figcaption></figure>
+
+  <nav class="pager" data-for="ch10"></nav>
+</section>
+
+<!-- ===================== CH11 ===================== -->
+<section class="page" id="ch11">
+  <header class="page-head">
+    <div class="ch">CHAPTER 11 · 13주차</div>
+    <h1>UH-60 유압계통 <span class="star" style="font-size:14px">★ 13주차 핵심</span><span class="en">UH-60 Hydraulic System · Logic Module · LDI · WOW Switch</span></h1>
+  </header>
+
+  <div class="card red">
+    <h3><span class="tag">필기</span>13주차 핵심</h3>
+    <div class="chip-row">
+      <span class="chip">LDI</span><span class="chip">WOW S/W</span><span class="chip">Logic Module</span><span class="chip">Open center · Close center HYD SYS</span><span class="chip">HYD SYS</span>
+    </div>
+  </div>
+
+  <h2>필기 노트 — &lt;UH-60 HYD SYS&gt;</h2>
+  <figure class="fig"><img src="helicopter-images/p69.jpg" alt="UH-60 hydraulic system hand diagram" loading="lazy"><figcaption>필기 다이어그램 — NO1 Pump/Reservoir → NO1 Transfer Module → Primary servo(Lateral·Aft·Forward 1st stage) / Tail rotor 1st stage · NO2 Pump/Reservoir → NO2 Transfer Module → 2nd stage · Utility Module ← Backup HYD Pump · Pilot Assist Module</figcaption></figure>
+
+  <div class="card red">
+    <h3><span class="tag">중요한 건</span><span class="star">✿</span></h3>
+    <ul>
+      <li>✿ <b>#1에서 나오는 건 다 1단계(1st stage)로 들어감. #2는 2단계(2nd stage)로.</b></li>
+      <li>✿ <b>Pilot assist module</b> 각 라인들 어디로 가는지</li>
+      <li>✿ <b>Backup은 Transfer module이 아니라 Utility module</b></li>
+    </ul>
+  </div>
+
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>계통</th><th>방식</th><th>공급처</th></tr></thead>
+    <tbody>
+      <tr><td>① NO1 HYD SYS</td><td><b>Basic (Analog)</b> → 조종사 load 감소 · AFCS하고 연관 X</td><td>T/R, M/R(<b>LAF</b>: Lateral · Aft · Forward) <b>1st stage</b></td></tr>
+      <tr><td>② NO2 HYD SYS</td><td><b>Digital</b> computer · <b>AFCS</b> 제어</td><td>Primary servo <b>2nd stage</b>, Pilot assist module, T/R 2nd stage(평상시 Shutoff V/V로 차단)</td></tr>
+      <tr><td>③ Backup SYS</td><td>배분해주는 게 <b>Utility module</b></td><td>Backup HYD pump · APU 작동하는 데 Backup SYS가 사용됨</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note hand">엔진 2개니까 sys이 2개 · Accessory Module에서 → Pump, Generator 구동 → Pump가 유압을 보내주면 이게 #1 HYD SYS<br>1st, 2nd → 중요하기 때문에 2개로 나눠줌. 백업용</div>
+
+  <div class="grid2">
+    <div class="card blue">
+      <h3><span class="tag">Primary servo</span>Cyclic System</h3>
+      <ul>
+        <li>Lateral(좌우) · Aft(후) · Forward(전) — 각각 2nd / 1st stage</li>
+        <li>TF Module에서 1st로 들어감</li>
+        <li>Shutoff valve: open / close</li>
+        <li>Rod and Bearing → 이걸로 Rigging, 길이 조절</li>
+      </ul>
+    </div>
+    <div class="card blue">
+      <h3><span class="tag">Tail rotor</span>1st / 2nd stage</h3>
+      <ul>
+        <li>2nd = <span class="r">최후의 보루</span></li>
+        <li>2nd는 항상 비어 있음. 항상 1단계만 쓴다. 문제 생기면 2단계 쓰려고 비워둠</li>
+        <li><b>Tail Rotor Shutoff V/V</b>: <span class="r">평상시엔 막아놓고 2nd로 유압 안 들어감. NO1 HYD SYS Fail되면 open</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card violet">
+    <h3><span class="tag">Pilot Assist Module</span>여기부터 AFCS (AutoPilot, Computer) <span class="en">— AFCS에 의해 관장됨</span></h3>
+    <div class="grid2">
+      <ul>
+        <li>Yaw SAS Actuator</li>
+        <li>Yaw Boost</li>
+        <li>Roll SAS Actuator</li>
+        <li>Pitch SAS Actuator</li>
+        <li>Pitch/Trim Actuator</li>
+        <li>Pitch Boost Servo</li>
+        <li>Collective Boost Servo</li>
+      </ul>
+      <div>
+        <p><span class="hl">1000 psi (normal)</span> — 압력 낮춰서 보냄 (보통 3000 psi)</p>
+        <p>⇓ <b>roll Boost만 빠짐</b></p>
+        <p>이거는 1단계 2단계 없음. out되면 수동으로 작동돼야 함</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card mint">
+      <h3><span class="tag">*SAS</span>Stability Augmentation System</h3>
+      <p>안정성 보완장치 — <b>3축에 대한 안정성 증가장치</b></p>
+    </div>
+    <div class="card mint">
+      <h3><span class="tag">비교</span>Actuator vs Servo</h3>
+      <p>둘 다 작동기이긴 한데</p>
+      <ul>
+        <li><b>Actuator</b> — 유압에 의해 단순 움직이는 거</li>
+        <li><b>Servo</b> — 신호 받고 움직임</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note hand">Utility Module → “<b>Logic Module</b>” 각 센서에서 데이터를 받아 판단해서 NO1 fail이면 valve 열어서 1st에 공급</div>
+
+  <figure class="fig"><img src="helicopter-images/p68.jpg" alt="UH-60 hydraulic leak in #2 primary servo" loading="lazy"><figcaption>UH-60 HYDRAULIC SYSTEM — LEAK IN #2 PRIMARY SERVO (#2 PRIMARY SERVO SWITCH ISOLATED) · 필기: #1 HYD SYS(위), #2 HYD SYS(아래)</figcaption></figure>
+  <div class="note g">1단계 살아 있으니까 2로 들어갈 필요 X</div>
+
+  <h2><span class="r">11-4. Logic module</span> <span class="en">= 컴퓨터. 여러 라인에서 신호를 받아 판단</span></h2>
+  <div class="card blue">
+    <ul>
+      <li>(a) 유압 계통을 <span class="hl">지상 점검 시와</span> 좌, 우 Relay panel에 2개의 Logic module로 구성되어 유압 계통을 제어하며</li>
+      <li>Logic module 출력은 조종사에게 고장을 알리는 Cautions/Advisories light를 점등시키고</li>
+      <li><span class="hl">계통 고장 시에는 하나 이상의 Valve를 정지시킨다</span> <span class="en">(필기: 문제 있는 라인)</span></li>
+      <li>(b) <span class="hl">Pressure switch</span>, <span class="hl">Fluid level switch</span>, <span class="hl">Control switch</span>로부터 유압계통에 대한 작동 상태 정보를 감시하여 Cautions/Advisories light을 점등시키고</li>
+      <li>Pressure switch는 <span class="hl">WOW(weight on wheel) switch</span><span class="star">☆</span>에 의해 비행 중에는 작동하지 않는다</li>
+    </ul>
+    <div class="note">WOW → L/G 쪽에 있음. 비행 중에 L/G up/down 안 되게 하는 스위치. Wheel에 부하 걸려 있으면 작동, 안 걸려 있으면 작동 X</div>
+    <div class="note">*Servo shutoff switch → guard 돼 있음. 누르면 그쪽 차단됨</div>
+  </div>
+
+  <h2><span class="hlg r">11-5. Leak detection isolation system</span> <span class="en">LDI</span></h2>
+  <div class="note">새는 데 있으면 작동유 차단해 leak 방지</div>
+  <div class="card amber">
+    <p>L.D.I. 계통은 1, 2 단계 및 Back up system으로 구성되며 Back up pump 및 Shut off valve 작동은 Logic module을 통해 자동으로 수행된다.</p>
+    <ol style="list-style:none;padding-left:0">
+      <li>1) 작동유 손실을 방지하여 비행 제어 계통을 보호하고 좌, 우 Relay panel의 <b>Logic module에</b> 의해 제어되며 Pressure switch 및 Fluid level sensors를 사용하여 Primary pump pressure, Tail rotor servo, Pilot assist servo의 pump 작동유량을 Monitoring하고
+        <ul>
+          <li>예) ● Reservoir fluid level switch는 <span class="u">유체 손실이 감지되면</span></li>
+          <li>Logic module은 <span class="u">Shut off valve를 작동</span>시켜 누출을 차단하고</li>
+          <li><span class="u">Back up pump를 작동</span>시키며 “RSVR LOW” <span class="u">Caution light를 점등</span>하고</li>
+          <li>누설이 계속되고 NO 1, NO 2 단계 Primary servo에서 누출이 발생 시에는 해당 Shut off switch를 작동시킨다</li>
+        </ul>
+      </li>
+      <li>2) L.D.I. 점검 계통 전원은 NO 2 “SERVO CONTR”로 표시된 Circuit breaker를 통해 No. 2 DC primary bus에서 공급되며 DC essential bus는 “BACKUP HYD CONTR”로 표시된 Circuit breaker를 통해 전달되며 <span class="r">HYD LEAK TEST switch를 Test 위치에 놓으면 L.D.I. 계통을 전기적으로 점검을 수행한다</span></li>
+    </ol>
+  </div>
+
+  <h2><span class="r">11-6. WOW (weight on wheel) switch</span></h2>
+  <div class="card red">
+    <ul>
+      <li><span class="r">왼쪽 Main landing gear에 위치</span>하며</li>
+      <li><span class="hl r">지상 점검(Ground check) 시에만 작동</span> 가능하며</li>
+      <li><span class="hl r">비행 중 Hydraulic leak tests를 수행을 방지</span>하며</li>
+      <li><b>누출</b> 점검 작동 시에는 <span class="u">‘BACK-UP RSVR LOW’ CAUTION LIGHT이 점등</span>되며</li>
+      <li>WOW switch는 <b>비행</b> 중일 때는 BACK UP HYD PUMP switch 위치에 관계없이 <span class="u">Back up pump를 자동으로 작동</span>시키고 Back up pump thermal switch를 비활성화 한다</li>
+    </ul>
+  </div>
+  <figure class="fig"><img src="helicopter-images/p73.jpg" alt="WOW switch" loading="lazy"><figcaption>WOW Switch — Main landing gear(Shock strut, Proximity sensor, Target position: strut fully compressed, Link shown with gear fully extended) · Nose landing gear(Prox Sw, Shock strut, Upper torque arm)</figcaption></figure>
+  <figure class="fig"><img src="helicopter-images/p75.jpg" alt="Hydraulic switches" loading="lazy"><figcaption>Hydraulic Switches(BACKUP HYD PUMP, HYD LEAK TEST/RESET) · Miscellaneous Switch Panel · Servo Shutoff Switch</figcaption></figure>
+
+  <nav class="pager" data-for="ch11"></nav>
+</section>
+<!-- ===================== SUMMARY ===================== -->
+<section class="page" id="summary">
+  <header class="page-head">
+    <div class="ch">정리</div>
+    <h1>한눈에 보는 비교표<span class="en">Quick Comparison Tables</span></h1>
+    <p class="lead">각 장의 내용을 시험 직전에 훑어보기 좋게 표로 모았습니다. 표 안의 내용은 모두 슬라이드·필기에서 가져왔습니다.</p>
+  </header>
+
+  <h2>진동 종류 <a href="#ch1" style="font-size:14px;font-weight:400">→ 1장</a></h2>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>구분</th><th>횟수</th><th>원인 · 예</th><th>대책</th></tr></thead>
+    <tbody>
+      <tr><td>극 저주파</td><td>1회전 당 1번 미만 (초당 2-3회)</td><td>Pylon rock (Suspended G/B mount, Bell206)</td><td>G/B mount의 Dampers</td></tr>
+      <tr><td>저주파 — 수직</td><td>1/Rev</td><td>Out of track (양력 차이)</td><td><b>Tracking</b></td></tr>
+      <tr><td>저주파 — 수평</td><td>1/Rev</td><td>Span-wise / Chord-wise unbalance (질량 분포)</td><td><b>Balancing</b></td></tr>
+      <tr><td>N per Rev</td><td>Blade 수만큼</td><td>Downwash로 받음각 변화 → Flapping, 기체 간섭</td><td>—</td></tr>
+      <tr><td>중 주파</td><td>1회전 4-6회 (6000~12000회/분)</td><td>Loose hardware, 부품 마모</td><td>장착상태·마모 점검</td></tr>
+      <tr><td>고 주파</td><td>—</td><td>T/R, Engine, Oil cooler fan 등 고속 회전 부품</td><td>장착상태·마모·베어링 유격 교범 검사</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Tracking 방식 <a href="#ch2" style="font-size:14px;font-weight:400">→ 2장</a></h2>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>방식</th><th>지상</th><th>공중</th><th>특징</th></tr></thead>
+    <tbody>
+      <tr><td>(1) Stick(막대)</td><td>○</td><td>✕</td><td>물감 묻힌 고무조각 접촉, 옛날 방법, 한쪽만 닿으면 위치 결정 불가</td></tr>
+      <tr><td>(2) Flag(깃발)</td><td>○</td><td>✕</td><td>Blade tip에 서로 다른 색 칠, Flag에 닿게 함</td></tr>
+      <tr><td>(3) 광 반사</td><td>○</td><td>○</td><td>반사판을 기내 향하게 장착, 불빛 비춰 비교 (단위 IPS)</td></tr>
+      <tr><td>(4) 전자 스트로브</td><td>○</td><td>○</td><td>반사판 + Strobe beam 발사</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Tracking 단계별 조절 수단 <a href="#ch3" style="font-size:14px;font-weight:400">→ 3장</a></h2>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>단계</th><th>조건</th><th>조절</th></tr></thead>
+    <tbody>
+      <tr><td>Ground idle rpm</td><td>Collective full down(Flat pitch), Idle speed</td><td><b>Pitch change rod</b> (1/6 회전 = 약 1/4 inch)</td></tr>
+      <tr><td>Ground flight rpm</td><td>Flat pitch, Flight rpm(NR/N2)</td><td><b>Trim tab</b> (허용치: Reflector 직경의 1/4 inch, ±5° 이내)</td></tr>
+      <tr><td>Hovering check</td><td>제자리 비행</td><td><b>조절하지 않음</b> (참고용, chordwise 확인)</td></tr>
+      <tr><td>FWD flight tracking</td><td>전진 비행</td><td>Trim tab (고속 root 쪽, 저속 tip 쪽)</td></tr>
+      <tr><td>Balancing</td><td>Tracking 완료 후</td><td>Spanwise: tip cap weight / Chordwise: 손대지 않음</td></tr>
+      <tr><td>Auto-rotation rpm</td><td>—</td><td><b>Pitch change rod</b> (길게 → rpm↓, 짧게 → rpm↑)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Gear Box 회전수 · 각도 <a href="#ch6" style="font-size:14px;font-weight:400">→ 6·7장</a></h2>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Gear box</th><th>IN → OUT (rpm)</th><th>특징</th></tr></thead>
+    <tbody>
+      <tr><td>MGB Input module</td><td>20900 → 5750</td><td>NO1 L/H, NO2 R/H, Freewheel 포함</td></tr>
+      <tr><td>MGB Main module</td><td>5750 → 258</td><td>Planetary gear 감속, Sun gear에 M/R shaft</td></tr>
+      <tr><td>Intermediate G/B</td><td>4116 → 3319</td><td>약 58°(기능 설명에선 42°), Oil 없이 30분 순항, Chip detector</td></tr>
+      <tr><td>Tail G/B</td><td>3319 → 1190</td><td>105°, 마그네슘 housing, Self-contained wet sump</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Chip Detector <a href="#ch8" style="font-size:14px;font-weight:400">→ 8장</a></h2>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>종류</th><th>언제 알 수 있나</th><th>특징</th></tr></thead>
+    <tbody>
+      <tr><td>Magnetic (MCD)</td><td>착륙 후</td><td>옛날 방식</td></tr>
+      <tr><td>Electrical</td><td>비행 중</td><td>철 입자가 양극(+,-)에 접촉 → 주의등 점등</td></tr>
+      <tr><td>Fuzz burn-off ☆</td><td>비행 중</td><td>30 second time delay relay, 작은 금속은 태움, 안 타면 CHIP 주의등</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>베어링 <a href="#ch6" style="font-size:14px;font-weight:400">→ 6장</a></h2>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>종류</th><th>접촉</th><th>부하 · 속도</th><th>하중</th></tr></thead>
+    <tbody>
+      <tr><td>Plain</td><td>면</td><td>고부하 · 저속</td><td>Radial</td></tr>
+      <tr><td>Roller</td><td>선</td><td>중부하 · 중속</td><td>Radial + (Taper만) Axial</td></tr>
+      <tr><td>Ball</td><td>점</td><td>저부하 · 고속</td><td>Radial + Axial</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Open vs Closed Center <a href="#ch10" style="font-size:14px;font-weight:400">→ 10장</a></h2>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>구분</th><th>Open center</th><th>Closed center</th></tr></thead>
+    <tbody>
+      <tr><td>연결</td><td>직렬 (개방형)</td><td>Actuator 병렬</td></tr>
+      <tr><td>작동 안 할 때</td><td>System에 압력 없음</td><td>압력 유지</td></tr>
+      <tr><td>장점</td><td>Pressure surge 충격 거의 없음</td><td>즉각적인 반응</td></tr>
+      <tr><td>단점</td><td>순간 압력 사용 불가 → 속도 느림</td><td>—</td></tr>
+      <tr><td>압력 조절</td><td>Pressure regulator 없음</td><td>Constant delivery pump + Pressure regulator / Variable displacement pump + Pressure compensator, Relief valve는 Back up</td></tr>
+      <tr><td>항공기</td><td>안 씀</td><td><b>가장 널리 사용</b></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>UH-60 유압계통 <a href="#ch11" style="font-size:14px;font-weight:400">→ 11장</a></h2>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>계통</th><th>방식</th><th>공급</th></tr></thead>
+    <tbody>
+      <tr><td>#1 HYD SYS</td><td>Analog, AFCS 연관 X</td><td>Primary servo(LAF)·T/R <b>1st stage</b></td></tr>
+      <tr><td>#2 HYD SYS</td><td>Digital, AFCS 제어</td><td>Primary servo <b>2nd stage</b>, Pilot assist module</td></tr>
+      <tr><td>Backup SYS</td><td>Utility module이 배분</td><td>Backup HYD pump (APU 작동에도 사용)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note add">Open vs Closed 표의 Closed center 칸 일부(“압력 유지”, “즉각적인 반응”)는 슬라이드 문장(“즉각적인 반응이 필요한 Closed Hydraulic Systems이 가장 널리 사용”)을 표 형태로 옮기면서 보충한 표현입니다.</div>
+
+  <nav class="pager" data-for="summary"></nav>
+</section>
+
+
+
+</main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-label="이미지 확대"><img alt=""></div>
+
+<script>
+(function(){
+  var pages = Array.prototype.slice.call(document.querySelectorAll('.page'));
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('#nav a'));
+  var ids = pages.map(function(p){return p.id;});
+  var titles = {};
+  navLinks.forEach(function(a){
+    var id = a.getAttribute('href').slice(1);
+    var clone = a.cloneNode(true);
+    var s = clone.querySelector('.s'); if(s) s.remove();
+    var n = clone.querySelector('.n'); var num = n ? n.textContent : '';
+    if(n) n.remove();
+    titles[id] = {num:num, text:clone.textContent.trim()};
+  });
+
+  function show(id){
+    if(ids.indexOf(id) === -1) id = 'intro';
+    pages.forEach(function(p){ p.classList.toggle('active', p.id === id); });
+    navLinks.forEach(function(a){
+      var on = a.getAttribute('href') === '#' + id;
+      a.classList.toggle('active', on);
+      if(on) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+    });
+    var t = titles[id];
+    document.title = (id === 'intro' ? '' : (t.num && !isNaN(t.num) ? t.num + '. ' : '') + t.text + ' · ') + '헬리콥터 기말고사 정리';
+    window.scrollTo(0,0);
+    requestAnimationFrame(function(){ window.scrollTo(0,0); });
+    closeMenu();
+  }
+
+  function currentId(){ return (location.hash || '').replace('#','') || 'intro'; }
+  window.addEventListener('hashchange', function(){ show(currentId()); });
+
+  // pager (prev / next)
+  document.querySelectorAll('.pager').forEach(function(pg){
+    var id = pg.getAttribute('data-for');
+    var i = ids.indexOf(id);
+    var prev = ids[i-1], next = ids[i+1];
+    function label(x){ var t = titles[x]; return (t.num ? (isNaN(t.num) ? t.num + ' · ' : t.num + '장 · ') : '') + t.text; }
+    var html = '';
+    html += prev ? '<a class="prev" href="#'+prev+'"><div class="lb">이전</div><div class="tt">'+label(prev)+'</div></a>' : '<span class="ph"></span>';
+    html += next ? '<a class="next" href="#'+next+'"><div class="lb">다음</div><div class="tt">'+label(next)+'</div></a>' : '<span class="ph"></span>';
+    pg.innerHTML = html;
+  });
+
+
+  // mobile menu
+  var btn = document.getElementById('menuBtn');
+  function openMenu(){ document.body.classList.add('menu-open'); btn.setAttribute('aria-expanded','true'); }
+  function closeMenu(){ document.body.classList.remove('menu-open'); btn.setAttribute('aria-expanded','false'); }
+  btn.addEventListener('click', function(){ document.body.classList.contains('menu-open') ? closeMenu() : openMenu(); });
+  document.getElementById('scrim').addEventListener('click', closeMenu);
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ closeMenu(); lb.classList.remove('on'); } });
+
+  // image lightbox
+  var lb = document.getElementById('lightbox'), lbImg = lb.querySelector('img');
+  document.querySelectorAll('figure.fig img').forEach(function(img){
+    img.addEventListener('click', function(){ lbImg.src = img.src; lbImg.alt = img.alt; lb.classList.add('on'); });
+  });
+  lb.addEventListener('click', function(){ lb.classList.remove('on'); });
+
+  show(currentId());
+  if('scrollRestoration' in history) history.scrollRestoration='manual';
+  window.addEventListener('load', function(){ window.scrollTo(0,0); setTimeout(function(){ window.scrollTo(0,0); }, 0); });
+})();
+</script>
+</body>
+</html>
