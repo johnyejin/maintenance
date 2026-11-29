@@ -1,0 +1,2368 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>항공기 기관실습 I · 구술 시험 정리</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d1218; --panel:#121922; --card:#17202b; --card2:#1c2734; --line:#253242; --line2:#2f3f52;
+  --txt:#dbe3ee; --sub:#a9b6c7; --mute:#7f8ea1;
+  --blue:#5aa9ff; --amber:#ffb547; --green:#5fd39a; --red:#ff6b6b; --purple:#b48cff; --cyan:#4fd1e0; --orange:#ff8f5a; --yellow:#e8cf6a;
+  --c-q:#ffb547; --c-cyl:#ff8f5a; --c-ign:#e8cf6a; --c-prop:#5fd39a; --c-gt:#4fd1e0; --c-eec:#b48cff;
+  --sbw:290px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:'IBM Plex Sans KR',system-ui,sans-serif;font-size:15.5px;line-height:1.72;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+code,.mono{font-family:'IBM Plex Mono',monospace;font-size:.9em}
+
+/* ---------- sidebar ---------- */
+.sidebar{position:fixed;top:0;left:0;bottom:0;width:var(--sbw);background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;z-index:40;transition:transform .25s ease;padding:18px 14px 40px}
+.sidebar::-webkit-scrollbar{width:6px}.sidebar::-webkit-scrollbar-thumb{background:var(--line2);border-radius:3px}
+.brand{padding:4px 8px 14px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.brand .t1{font-weight:700;font-size:16px;letter-spacing:-.2px}
+.brand .t2{font-size:12px;color:var(--mute)}
+.home-btn{display:flex;align-items:center;gap:8px;margin:0 0 14px;padding:9px 12px;border:1px solid var(--line2);border-radius:10px;color:var(--txt);font-size:13.5px;font-weight:500;background:var(--card)}
+.home-btn:hover{border-color:var(--blue);color:var(--blue)}
+.nav-q{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;font-weight:600;color:#1a1206;background:linear-gradient(135deg,#ffc56b,#ff9f3a);margin-bottom:14px}
+.nav-q.active{box-shadow:0 0 0 2px #fff3 inset}
+.nav-q:hover{filter:brightness(1.07)}
+.grp{margin:14px 0 4px;padding:0 8px;font-size:11.5px;font-weight:600;letter-spacing:.6px;color:var(--mute);display:flex;align-items:center;gap:7px;text-transform:uppercase}
+.grp i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.nav a.lk{display:block;padding:6px 10px 6px 23px;border-radius:8px;color:var(--sub);font-size:13.6px;line-height:1.45;position:relative}
+.nav a.lk:hover{background:var(--card);color:var(--txt)}
+.nav a.lk.active{background:var(--card2);color:#fff;font-weight:500}
+.nav a.lk.active::before{content:"";position:absolute;left:9px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:var(--accent,var(--blue))}
+
+/* ---------- topbar (mobile) ---------- */
+.topbar{display:none;position:sticky;top:0;z-index:30;background:rgba(18,25,34,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 14px;align-items:center;gap:12px}
+.menu-btn{background:var(--card);border:1px solid var(--line2);color:var(--txt);border-radius:9px;width:40px;height:38px;font-size:18px;cursor:pointer}
+.topbar .tt{font-weight:600;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.backdrop{display:none;position:fixed;inset:0;background:#0008;z-index:35}
+.backdrop.show{display:block}
+
+/* ---------- main ---------- */
+.main{margin-left:var(--sbw);min-height:100vh}
+.wrap{max-width:980px;margin:0 auto;padding:34px 34px 80px}
+.page{display:none}
+.page.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+.ph{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:22px}
+.ph .kick{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;letter-spacing:.5px;color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);padding:2px 10px;border-radius:99px}
+.ph h1{font-size:27px;line-height:1.3;margin:10px 0 6px;letter-spacing:-.4px}
+.ph h1 .en{font-size:15px;color:var(--mute);font-weight:400;margin-left:6px}
+.ph .meta{font-size:12.8px;color:var(--mute)}
+.ph .meta b{color:var(--sub);font-weight:500}
+.ph .excl{margin-top:8px;font-size:12.8px;color:#ffb3b3;background:#ff6b6b14;border:1px solid #ff6b6b33;border-radius:8px;padding:6px 10px}
+
+h2{font-size:19.5px;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--accent);line-height:1.35;letter-spacing:-.2px}
+h2 .en{font-size:13.5px;color:var(--mute);font-weight:400;margin-left:4px}
+h3{font-size:16px;margin:22px 0 8px;color:#fff}
+h3 .en{font-size:12.5px;color:var(--mute);font-weight:400}
+p{margin:8px 0}
+ul,ol{margin:6px 0;padding-left:22px}
+li{margin:3px 0}
+li::marker{color:var(--mute)}
+b,strong{color:#fff;font-weight:600}
+.en{color:var(--mute);font-weight:400}
+.hl{background:linear-gradient(transparent 58%,#ffb54740 58%);padding:0 2px}
+.k{color:var(--accent);font-weight:600}
+.src{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--mute);border:1px solid var(--line2);border-radius:5px;padding:0 5px;margin-left:4px;vertical-align:1px;white-space:nowrap}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:12px 0}
+.card>.ct{font-size:12px;font-weight:700;letter-spacing:.4px;margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.c-def{border-left:4px solid var(--blue)} .c-def>.ct{color:var(--blue)}
+.c-star{border-left:4px solid var(--amber);background:linear-gradient(90deg,#ffb5470f,var(--card) 40%)} .c-star>.ct{color:var(--amber)}
+.c-note{border:1px dashed #5fd39a66;border-left:4px solid var(--green);background:#5fd39a0a} .c-note>.ct{color:var(--green)}
+.c-warn{border-left:4px solid var(--red)} .c-warn>.ct{color:var(--red)}
+.c-tip{border-left:4px solid var(--purple)} .c-tip>.ct{color:var(--purple)}
+.note{color:#9fe3c0}
+.note::before{content:"✍ ";opacity:.8}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid2>.card,.grid3>.card{margin:0}
+
+/* tables */
+.tw{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--card2);color:#fff;font-weight:600;font-size:13px;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.c,th.c{text-align:center}
+td:first-child{min-width:96px}
+
+/* flow */
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:12px 0}
+.flow .st{background:var(--card2);border:1px solid var(--line2);border-radius:9px;padding:7px 11px;font-size:13.5px;line-height:1.4;max-width:230px}
+.flow .st b{display:block;font-size:12px;color:var(--accent);font-weight:600}
+.flow .ar{align-self:center;color:var(--mute);font-size:15px}
+
+/* term list */
+dl.terms{display:grid;grid-template-columns:minmax(120px,auto) 1fr;gap:6px 16px;margin:10px 0}
+dl.terms dt{font-weight:600;color:#fff}
+dl.terms dt .en{display:block;font-size:12px}
+dl.terms dd{margin:0;color:var(--sub)}
+
+/* bit bar */
+.bits{display:flex;border:1px solid var(--line2);border-radius:8px;overflow:hidden;margin:12px 0;font-size:12.5px;text-align:center}
+.bits div{padding:8px 4px;border-right:1px solid var(--line2);line-height:1.35}
+.bits div:last-child{border-right:none}
+.bits small{display:block;color:var(--mute);font-family:'IBM Plex Mono',monospace;font-size:11px}
+
+/* pager */
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:18px;border-top:1px solid var(--line)}
+.pager a{flex:1;max-width:48%;border:1px solid var(--line2);border-radius:10px;padding:10px 14px;color:var(--sub);font-size:13.5px;background:var(--card)}
+.pager a:hover{border-color:var(--accent);color:#fff}
+.pager a small{display:block;color:var(--mute);font-size:11.5px}
+.pager a.nx{text-align:right;margin-left:auto}
+
+/* ---------- Q&A ---------- */
+.qa-tools{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 12px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line2);background:var(--card);color:var(--sub);border-radius:99px;padding:4px 12px;font-size:13px;cursor:pointer;font-family:inherit}
+.chip:hover{color:#fff}
+.chip.on{background:var(--cc,#fff);border-color:var(--cc,#fff);color:#111;font-weight:600}
+.tools2{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+.btn{border:1px solid var(--line2);background:var(--card2);color:var(--txt);border-radius:8px;padding:5px 11px;font-size:12.8px;cursor:pointer;font-family:inherit}
+.btn:hover{border-color:var(--blue)}
+.cnt{margin-left:auto;font-size:12.5px;color:var(--mute)}
+.qsec{margin:26px 0 8px;font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px;color:var(--cc)}
+.qsec::after{content:"";flex:1;height:1px;background:var(--line)}
+details.qa{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--cc);border-radius:10px;margin:8px 0;overflow:hidden}
+details.qa[open]{border-color:var(--line2);border-left-color:var(--cc)}
+details.qa summary{list-style:none;cursor:pointer;padding:11px 14px 11px 14px;display:flex;gap:10px;align-items:flex-start;font-weight:500}
+details.qa summary::-webkit-details-marker{display:none}
+details.qa summary .qn{flex:none;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--cc);border:1px solid color-mix(in srgb,var(--cc) 45%,transparent);border-radius:6px;padding:1px 6px;margin-top:2px}
+details.qa summary .qt{flex:1}
+details.qa summary .st{color:var(--amber);font-size:13px;flex:none;margin-top:2px}
+details.qa summary::after{content:"＋";color:var(--mute);flex:none;margin-left:6px}
+details.qa[open] summary::after{content:"－"}
+details.qa .ans{padding:2px 18px 14px 46px;color:var(--sub);border-top:1px dashed var(--line);font-size:14.6px}
+details.qa .ans b{color:#fff}
+details.qa .ans .go{display:inline-block;margin-top:6px;font-size:12.5px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.8px;color:var(--mute);margin:8px 0 4px}
+.legend span b{color:var(--amber)}
+
+@media (max-width:900px){
+  .sidebar{transform:translateX(-100%);box-shadow:none}
+  .sidebar.open{transform:none;box-shadow:10px 0 40px #0009}
+  .topbar{display:flex}
+  .main{margin-left:0}
+  .wrap{padding:20px 16px 70px}
+  .ph h1{font-size:22px}
+  .grid2,.grid3{grid-template-columns:1fr}
+  dl.terms{grid-template-columns:1fr}
+  dl.terms dd{margin-bottom:6px}
+  details.qa .ans{padding-left:16px}
+  .qa-tools{top:59px}
+}
+</style>
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="t1">항공기 기관실습 I</div>
+    <div class="t2">구술 시험 정리 · 김원식 교수님</div>
+  </div>
+  <a class="home-btn" href="https://johnyejin.github.io/maintenance/">🏠 홈으로 (maintenance)</a>
+  <nav class="nav" id="nav">
+    <a class="nav-q" href="#questions" data-accent="var(--c-q)">★ 구술 예상 문제</a>
+
+    <div class="grp"><i style="background:var(--c-cyl)"></i>왕복엔진 실린더</div>
+    <a class="lk" href="#cyl-overview" style="--accent:var(--c-cyl)">왕복엔진 개요 · 분류 · 구조</a>
+    <a class="lk" href="#cyl-cylinder" style="--accent:var(--c-cyl)">실린더 헤드 · 배럴</a>
+    <a class="lk" href="#cyl-piston" style="--accent:var(--c-cyl)">피스톤 · 피스톤 링</a>
+    <a class="lk" href="#cyl-bore" style="--accent:var(--c-cyl)">실린더 내경 측정</a>
+
+    <div class="grp"><i style="background:var(--c-ign)"></i>왕복엔진 점화계통</div>
+    <a class="lk" href="#ign-timing" style="--accent:var(--c-ign)">점화시기 개요 · 외부점화시기</a>
+    <a class="lk" href="#ign-internal" style="--accent:var(--c-ign)">내부점화시기(E-gap) · 마그네토</a>
+    <a class="lk" href="#ign-maint" style="--accent:var(--c-ign)">점화계통 정비 · 마그네토 시기조절</a>
+
+    <div class="grp"><i style="background:var(--c-prop)"></i>프로펠러 정비</div>
+    <a class="lk" href="#prop-basic" style="--accent:var(--c-prop)">프로펠러 기초 · 재료 · 깃 수/직경</a>
+    <a class="lk" href="#prop-pitch" style="--accent:var(--c-prop)">명칭 · Blade Angle · Pitch</a>
+    <a class="lk" href="#prop-forces" style="--accent:var(--c-prop)">프로펠러에 작용하는 힘</a>
+    <a class="lk" href="#prop-cs" style="--accent:var(--c-prop)">형식 · 정속 프로펠러 · Governor</a>
+
+    <div class="grp"><i style="background:var(--c-gt)"></i>가스터빈 CH10 정비·운영</div>
+    <a class="lk" href="#gt-ndt" style="--accent:var(--c-gt)">10.1 구조검사 (비파괴검사)</a>
+    <a class="lk" href="#gt-shop" style="--accent:var(--c-gt)">엔진 정비 체계 · Shop Visit</a>
+    <a class="lk" href="#gt-comp" style="--accent:var(--c-gt)">10.2 압축기 검사 · 손상 · 블렌딩</a>
+    <a class="lk" href="#gt-hot" style="--accent:var(--c-gt)">10.3–10.4 Hot Section · 재조립</a>
+    <a class="lk" href="#gt-oper" style="--accent:var(--c-gt)">10.5–10.13 정격추력 · 계기 · 작동</a>
+
+    <div class="grp"><i style="background:var(--c-eec)"></i>Engine Control System (EEC)</div>
+    <a class="lk" href="#eec-control" style="--accent:var(--c-eec)">Control System · Surge/Stall</a>
+    <a class="lk" href="#eec-vsv" style="--accent:var(--c-eec)">Bleed · VSV/VBV · Surge Margin</a>
+    <a class="lk" href="#eec-air" style="--accent:var(--c-eec)">Engine Air System (ATA 75)</a>
+    <a class="lk" href="#eec-fadec" style="--accent:var(--c-eec)">FADEC/EEC 개요 · 디지털 개념</a>
+    <a class="lk" href="#eec-fault" style="--accent:var(--c-eec)">EEC Fault Definition</a>
+    <a class="lk" href="#eec-mode" style="--accent:var(--c-eec)">Control Mode (EPR vs N1)</a>
+    <a class="lk" href="#eec-comp" style="--accent:var(--c-eec)">EEC 구성품 · EPP · 센서 · PMA</a>
+  </nav>
+</aside>
+<div class="backdrop" id="backdrop"></div>
+
+<div class="main">
+  <div class="topbar"><button class="menu-btn" id="menuBtn" aria-label="메뉴 열기">☰</button><div class="tt" id="topTitle">구술 예상 문제</div></div>
+  <div class="wrap">
+
+<!-- =================== 구술 예상 문제 =================== -->
+<section class="page" data-page="questions" data-title="구술 예상 문제" style="--accent:var(--c-q)">
+  <div class="ph">
+    <span class="kick">★ ORAL EXAM</span>
+    <h1>구술 예상 문제</h1>
+    <div class="meta">PDF 5종(실린더 · 점화계통 · 프로펠러 · 가스터빈 CH10 · EEC) 본문 + 필기 기반. 질문을 먼저 소리 내서 답해보고 펼쳐서 확인하세요.</div>
+    <div class="excl">정리에서 제외한 범위 — EEC p.14 · p.21–36 · p.38–45 · p.55–59 / 프로펠러 p.69–98 · p.111–162 / 가스터빈 p.60–65(마킹, "구술엔 안나옴")</div>
+  </div>
+
+  <div class="qa-tools">
+    <div class="chips" id="qChips">
+      <button class="chip on" data-f="all" style="--cc:#fff">전체</button>
+      <button class="chip" data-f="star" style="--cc:var(--amber)">★ 필기 강조</button>
+      <button class="chip" data-f="cyl" style="--cc:var(--c-cyl)">실린더</button>
+      <button class="chip" data-f="ign" style="--cc:var(--c-ign)">점화계통</button>
+      <button class="chip" data-f="prop" style="--cc:var(--c-prop)">프로펠러</button>
+      <button class="chip" data-f="gt" style="--cc:var(--c-gt)">가스터빈</button>
+      <button class="chip" data-f="eec" style="--cc:var(--c-eec)">EEC</button>
+    </div>
+    <div class="tools2">
+      <button class="btn" id="openAll">모두 펼치기</button>
+      <button class="btn" id="closeAll">모두 접기</button>
+      <span class="cnt" id="qCount"></span>
+    </div>
+  </div>
+  <div class="legend"><span><b>★</b> = 필기에 "구술에서 물어봄", "이것만 알면 됨", "이 정도는 기억해", ★ 등이 있던 항목</span></div>
+
+  <div id="qList">
+
+  <!-- ===== 실린더 ===== -->
+  <div class="qsec" data-s="cyl" style="--cc:var(--c-cyl)">왕복엔진 실린더 · 피스톤</div>
+
+  <details class="qa" data-s="cyl" style="--cc:var(--c-cyl)"><summary><span class="qn">C1</span><span class="qt">실린더 정비 실습의 목표와 세부 내용은?</span></summary><div class="ans">
+  <b>목표</b>: 실린더의 역할과 구조, 피스톤의 역할과 구조를 알고 실린더 정비작업을 실습.<br>
+  <b>세부</b>: ① 실린더 역할과 구성 – 실린더 내경 측정 ② 피스톤 링 갭 측정 – End Gap & Side Gap ③ 실린더 압축시험 목적 – 압축시험기 원리·종류, 시험 절차, 실린더 탈·부착.<br>
+  <span class="note">내경 측정 공구: 내경 마이크로미터, 텔레스코핑 게이지, 보어 게이지</span>
+  <a class="go" href="#cyl-overview">→ 개요 페이지</a></div></details>
+
+  <details class="qa" data-s="cyl" style="--cc:var(--c-cyl)"><summary><span class="qn">C2</span><span class="qt">왕복엔진이란? 다른 이름은?</span></summary><div class="ans">
+  왕복 운동하는 <b>피스톤</b>을 써서 <b>기체(Gas)의 압력을 회전운동</b>으로 바꾸는 엔진. 피스톤 엔진, 항공기에서는 <b>Reciprocating Engine</b>이라고도 함.<br>
+  <span class="note">왕복 = 피스톤 = Reciprocating. 요즘은 가스터빈엔진을 '제트엔진'이라고 잘 안 부름(제트엔진은 초기 터보제트를 가리킴).</span></div></details>
+
+  <details class="qa" data-s="cyl" style="--cc:var(--c-cyl)"><summary><span class="qn">C3</span><span class="qt">프로펠러기 엔진으로서 왕복엔진과 터보프롭엔진을 비교하면?</span></summary><div class="ans">
+  <b>터보프롭</b>: 출력 대비 크기·무게가 훨씬 작고 가벼움. 고출력일수록 왕복엔진은 너무 무겁고 커져 장착 곤란.<br>
+  <b>왕복엔진</b>: 소출력으로 만들기 쉽고 저렴. 소출력 터보프롭은 만들기 어렵고 비쌈.<br>
+  → 대체로 <b>400마력(300 kW) 이하는 왕복엔진, 그 이상은 터보프롭</b>.</div></details>
+
+  <details class="qa" data-s="cyl" style="--cc:var(--c-cyl)"><summary><span class="qn">C4</span><span class="qt">왕복엔진의 분류 방식(실린더 배열, 냉각 방법)을 말해보세요.</span></summary><div class="ans">
+  <b>실린더 배열</b>(크랭크케이스 중심): 직렬형(In-line), V형, 대향형(Opposed), 성형(Radial).<br>
+  <b>냉각</b>: 수냉식 – Cylinder jacket에 냉각수, Radiator로 열교환(Water jacket, Ethylene glycol) / <b>공냉식</b> – 냉각핀(cooling fin)으로 표면적 증가, 핀 사이로 공기 유도. 항공용 왕복엔진은 대부분 공냉식.<br>
+  공냉식 장점: 같은 마력의 수냉식보다 가볍다 · 기온이 낮아도 영향이 적다 · 총격에도 영향을 적게 받는다.</div></details>
+
+  <details class="qa" data-s="cyl" style="--cc:var(--c-cyl)"><summary><span class="qn">C5</span><span class="qt">대향형(O-type) 엔진의 특징은?</span></summary><div class="ans">
+  2열 실린더가 크랭크축 중심으로 서로 마주보고 장착(Flat engine), 양쪽 피스톤이 Single crankshaft에 연결 → <b>진동이 적음</b>. O-320/O-360/O-470. 수평 또는 수직으로 장착(공랭식은 후부 실린더 냉각효율 감소). <b>마력당 중량비가 낮고 전면 면적이 작아</b> 유선형 → 오늘날 경항공기 대부분이 채택(100–400 mph).<br>
+  <span class="note">출력에 따라 실린더 개수 조절. 엔진 모델명 O-470: O = Opposed, 470 = 배기량(in³)</span></div></details>
+
+  <details class="qa" data-s="cyl" style="--cc:var(--c-cyl)"><summary><span class="qn">C6</span><span class="qt">실린더의 Head / Barrel / Flange / Skirt는 각각 무엇인가요?</span></summary><div class="ans">
+  <span class="note">Head: 연소가 일어나는 부분 · Barrel: 몸통, 피스톤이 내부에서 상하 왕복하는 부분 · Flange: 크랭크케이스에 실린더를 장착하는 부분 · Skirt: 대향형은 길고, 성형은 짧다.</span><br>
+  왕복엔진 기본 부품: 크랭크케이스, 실린더, 피스톤, 커넥팅로드, 밸브, 밸브작동기구, 크랭크샤프트.</div></details>
+
+  <details class="qa" data-s="cyl" style="--cc:var(--c-cyl)"><summary><span class="qn">C7</span><span class="qt">실린더 어셈블리의 구비조건과 구성요소는?</span></summary><div class="ans">
+  <b>구비조건</b>: ① 내부압력에 견딜 강도 ② 경량화를 위한 경금속 ③ 냉각을 위한 우수한 열전도성 ④ 제작·검사·유지가 쉽고 저렴.<br>
+  <b>구성요소</b>: 실린더 배럴, 실린더 헤드, 밸브 가이드, 밸브 시트, 냉각 핀, 점화플러그 부싱, 밸브 로커암 지지. 가장 중요한 것은 실린더 헤드와 배럴.</div></details>
+
+  <details class="qa" data-s="cyl" style="--cc:var(--c-cyl)"><summary><span class="qn">C8</span><span class="qt">실린더 헤드와 배럴은 어떻게 결합하나요?</span></summary><div class="ans">
+  헤드(Al 합금)와 배럴(강철)은 재질이 달라 한 번에 만들 수 없으므로 따로 만들어 결합. <b>헤드를 가열해 팽창</b>시키고 <b>배럴을 냉각해 수축</b>시킨 후 조립 → 상온이 되면 헤드는 수축, 배럴은 팽창하며 <b>기밀접합(gastight joint)</b>이 됨. 나사(Threaded)로도 결합.<br>
+  <span class="note">헤드는 오븐에서 열을 가해 팽창, 배럴은 드라이아이스에 넣어 수축 → 식으면 Tight fit(열박음, Shrink joint)</span></div></details>
+
+  <details class="qa" data-s="cyl" style="--cc:var(--c-cyl)"><summary><span class="qn">C9</span><span class="qt">실린더 헤드의 재질과 내부 모양, 그 이유는?</span></summary><div class="ans">
+  열전도성이 우수하고 가벼운 <b>알루미늄 합금을 단조(forged) 또는 주조(die-cast)</b>. 내부는 <b>반구형(semispherical)</b> – 강도가 높고 배기가스를 신속·완전하게 배출. 공랭식은 오버헤드 밸브(OHV) 형식.<br>
+  <span class="note">단조: 두드려서 단단하게 / 주조: 녹여서 틀에 부어 만듦</span></div></details>
+
+  <details class="qa" data-s="cyl" style="--cc:var(--c-cyl)"><summary><span class="qn">C10</span><span class="qt">헬리코일 인서트(Heli-Coil insert)란?</span></summary><div class="ans">
+  실린더 헤드의 점화플러그 장착 구멍에 넣는 <b>스테인리스강 코일형 나사산</b>. 구형은 청동·강철 부싱을 수축접합했지만 최근 실린더에는 헬리코일 점화플러그 인서트를 많이 사용.</div></details>
+
+  <details class="qa" data-s="cyl" style="--cc:var(--c-cyl)"><summary><span class="qn">C11</span><span class="qt">실린더 냉각핀의 특징은?</span></summary><div class="ans">
+  Al 합금은 주조가 쉽고 깊고 좁은 핀 가공이 쉬움. 냉각 개선 = <b>핀 두께↓, 깊이↑ → 전체 면적↑</b>. 핀 base 0.090" → tip 0.060"으로 테이퍼. <b>배기 쪽이 더 뜨거워 냉각핀이 더 많음</b>. 냉각핀은 수리·서비스 한계가 있음.<br>
+  <span class="note">Head 쪽 핀은 두껍고 길고, 배럴 쪽은 얇고 짧음</span></div></details>
+
+  <details class="qa" data-s="cyl" style="--cc:var(--c-cyl)"><summary><span class="qn">C12</span><span class="qt">실린더 배럴의 재질과 표면경화(질화처리)를 설명하세요.</span></summary><div class="ans">
+  마찰 손상이 쉬운 곳이라 고강도 <b>강철(steel alloy) 단조</b>. 내부는 표면경화 – 고온의 강철을 암모니아나 시안화물 가스에 노출시켜 질소가 약 0.025" 흡수 → 질화철(iron nitride) 형성 = <b>질화처리(Nitriding)</b>.<br>
+  마모되면 <b>크롬도금</b>으로 원형 재생 가능. 크롬도금 실린더에는 <b>주철링만</b> 사용(크롬 링 X).<br>
+  <span class="note">질화 → 내마모성↑. 실린더를 깎아서 경화층이 벗겨지면 크롬도금 처리</span></div></details>
+
+  <details class="qa" data-s="cyl" style="--cc:var(--c-cyl)"><summary><span class="qn">C13</span><span class="qt">호닝, 초크보어, 스퀘어 실린더란?</span></summary><div class="ans">
+  <b>호닝(honing)</b>: 실린더 벽을 정확한 치수로 가공, 시운전 동안 링이 자리 잡도록 십자무늬 – 윤활유가 잘 흡수되도록 숫돌로 갈아줌. <span class="note">최고 단계의 다듬질</span><br>
+  <b>초크보어(choke bored)</b>: 열팽창과 마모를 고려해 <b>상부 직경을 하부보다 작게</b>(헤드 쪽이 더 뜨거워 더 팽창).<br>
+  <b>스퀘어 실린더</b>: 행정 길이(stroke) = 보어(bore).</div></details>
+
+  <details class="qa" data-s="cyl" style="--cc:var(--c-cyl)"><summary><span class="qn">C14</span><span class="qt">피스톤의 재질과 설계 조건은?</span></summary><div class="ans">
+  대부분 <b>알루미늄 합금(AMS 4140) 단조</b>, 주조는 Alcoa 132. 이유: 가볍고 열전도성 높고 베어링 특성 우수. 바깥에 링 홈(groove), 안쪽엔 오일로 열을 전달하는 냉각핀.<br>
+  피스톤 간 무게 차 <b>1/4 oz(7.09 g) 이내</b>. 피스톤이 실린더보다 열팽창이 커서 <b>실린더 직경보다 0.02 in 작게</b>.</div></details>
+
+  <details class="qa" data-s="cyl" style="--cc:var(--c-cyl)"><summary><span class="qn">C15</span><span class="qt">피스톤 헤드 / 스커트 모양에 따른 분류는?</span></summary><div class="ans">
+  <b>헤드</b>: 평형(flat, 가장 많이 사용), 오목형(recessed – 밸브 간섭 방지), 컵형(concave), 볼록형(dome – 압축비·BMEP 높음).<br>
+  <b>스커트</b>: 트렁크형, 슬리퍼형(강도 약하고 마모 저항↓ → 고출력엔진엔 안 씀).</div></details>
+
+  <details class="qa" data-s="cyl" style="--cc:var(--c-cyl)"><summary><span class="qn">C16</span><span class="qt">캠 그라운드 피스톤이란? 타원형으로 만드는 이유는?</span><span class="st">★</span></summary><div class="ans">
+  피스톤 핀에 <b>수직 방향 직경이 큰 타원형</b> 피스톤. 엔진 초기 시동 시 피스톤이 흔들리지 않고 똑바로 움직이게 하려는 것. 측면추력(side thrust)으로 마모가 커지지만, <b>작동온도에 도달하면 열팽창으로 원형</b>이 되어 맞춤이 좋아짐 → 예열 중 피스톤 slap 감소, 정상 작동온도에서 정확한 치수 유지.<br>
+  <span class="note">★ 고출력 엔진에 많이 사용</span></div></details>
+
+  <details class="qa" data-s="cyl" style="--cc:var(--c-cyl)"><summary><span class="qn">C17</span><span class="qt">피스톤 링의 역할(기능)과 재질은?</span></summary><div class="ans">
+  기능: ① 가스 누설 방지(연소실 압력 유지, 기밀) ② 실린더 벽의 오일 조절 ③ 피스톤 열을 실린더 벽으로 전달 ④ 왕복운동 유지 ⑤ 실린더와 직접 접촉을 막는 베어링 역할.<br>
+  재질: 고온 탄성 유지되는 <b>고급 주철(회주철)</b>. 일부는 크롬도금 연강 상부 압축링 – <b>크롬 도금 링은 강 실린더에만</b>, 크롬 실린더엔 사용 불가.<br>
+  <span class="note">장탈착 시 전용 피스톤링 공구 필요</span></div></details>
+
+  <details class="qa" data-s="cyl" style="--cc:var(--c-cyl)"><summary><span class="qn">C18</span><span class="qt">압축링과 오일링의 종류를 설명하세요.</span></summary><div class="ans">
+  <b>압축링</b>: 피스톤 헤드 바로 아래 홈, 연소가스 누설 방지, 보통 2~3개. 단면: 직사각형, <b>테이퍼형</b>(벽에 bearing edge → 마찰↓, 기밀↑), 쐐기형.<br>
+  <b>오일 조절링</b>: 압축링 바로 아래, 벽의 유막 두께 조절, 여분 오일은 드릴 구멍으로 크랭크케이스로.<br>
+  <b>오일 스크레이퍼링</b>: 피스톤 스커트에 장착, 경사진 면(beveled face) – 상승 행정 시 링 위 오일 남김, 하강 시 크랭크케이스로.<br>
+  오일이 연소실에 많이 들어가면 탄소막 → 링 고착, 디토네이션, 조기점화, 오일 과소모.</div></details>
+
+  <details class="qa" data-s="cyl" style="--cc:var(--c-cyl)"><summary><span class="qn">C19</span><span class="qt">피스톤 링을 엇갈려 장착하는 이유와 Side Clearance의 의미는?</span></summary><div class="ans">
+  링 조인트를 <b>360° ÷ 링 수</b>로 엇갈려 장착 → 크랭크케이스로 새는 가스(blow-by) 방지. 조인트 형식: Butt, Step, Angle.<br>
+  <b>Side clearance</b>: 홈 안에서 링이 자유롭게 움직일 수 있는 측면 간격 – 중요하지만 압축가스가 샐 만큼 크면 안 됨(필러 게이지로 측정, 측정 전 홈 청소).<br>
+  <b>End gap</b>: 링 끝 간격 – 열팽창을 고려한 간격.</div></details>
+
+  <details class="qa" data-s="cyl" style="--cc:var(--c-cyl)"><summary><span class="qn">C20</span><span class="qt">실린더 내경 측정 목적과 필요 장비는?</span></summary><div class="ans">
+  엔진의 마모 상태를 확인하고 정비 여부를 결정. 다이얼 보어 게이지·텔레스코핑 게이지로 <b>상부·중부·하부</b> 내경 측정 → 편마모 확인.<br>
+  장비: Bore gauge(실린더형), Telescoping gauge, Micrometer(내측용) / Vernier calipers or Micrometer(외측용) / Stand. 소모품: 깨끗한 걸레, Cleaner, Engine oil.<br>
+  <span class="note">왕복운동하면서 마모 → 깎아내야 함</span></div></details>
+
+  <details class="qa" data-s="cyl" style="--cc:var(--c-cyl)"><summary><span class="qn">C21</span><span class="qt">실린더 보어 상부가 가장 많이 마모되는 이유는?</span></summary><div class="ans">
+  ① 폭발행정 상사점에서 가스압력이 링 뒷면에 작용해 <b>링 장력이 강해짐</b>.<br>
+  ② 상사점에서 피스톤 운동방향이 바뀌며 <b>속도가 0</b> → <b>유막이 거의 없어짐</b>.<br>
+  (실린더 마모는 상부가 많고, 크랭크축 방향보다 직각방향이 많음.) 마모 원인: 부식, 침식, 마찰마모, 점도·유성 불량, 피스톤 틈새 불량, 이음간극 불량, 링 장력 과다, 커넥팅로드 휨 → 고장: 피스톤 틈새 증가, 블로바이, 오일 연소실 침입·소모 증가, 압축압력·출력 저하, 피스톤 슬랩.</div></details>
+
+  <details class="qa" data-s="cyl" style="--cc:var(--c-cyl)"><summary><span class="qn">C22</span><span class="qt">오버사이즈 컬러 마킹을 설명하세요.</span></summary><div class="ans">
+  플랜지 부분 색 표시로 실린더 내경 정보 표시.
+  <div class="tw"><table><tr><th>Oversize</th><th>Color</th><th>비고</th></tr>
+  <tr><td>–</td><td>No color</td><td>Brand-new (신품)</td></tr>
+  <tr><td>–</td><td>Blue</td><td>Standard Nitriding (0.025" depth) – 질화(경화)처리</td></tr>
+  <tr><td>0.254 mm (0.010")</td><td>Green</td><td rowspan="3">보링으로 깎아낸 양</td></tr>
+  <tr><td>0.381 mm (0.015")</td><td>Yellow</td></tr>
+  <tr><td>0.508 mm (0.020")</td><td>Red</td></tr>
+  <tr><td>0.020" 이상</td><td>Orange</td><td>Chrome plating 후 표준 사이즈로 가공</td></tr></table></div>
+  <span class="note">0.01" · 0.015" · 0.02" 3단계로 깎아내고, 얼마나 깎았는지 표시하려고 color marking</span></div></details>
+
+  <details class="qa" data-s="cyl" style="--cc:var(--c-cyl)"><summary><span class="qn">C23</span><span class="qt">텔레스코핑 게이지 사용 순서와 주의사항은?</span></summary><div class="ans">
+  게이지 선택 → 잠금나사 풀고 로드를 눌러 구멍에 삽입 → 나사를 살짝 풀어 스프링으로 로드가 내벽에 밀착 → 잠금나사 조여 길이 고정 → 좌우로 살짝 흔들며(기울이며) 빼냄 → <b>외측 마이크로미터</b>로 측정(살짝 스치듯 지나가는 시점의 값, 최대 지름).<br>
+  주의: 뺄 때 각도를 너무 크게 하면 로드가 밀려 치수 변화 / 마이크로미터로 너무 세게 조이면 게이지가 휘거나 오차. (보어 게이지는 영점 맞추기 → 삽입 → 흔들며 <b>최소값</b> 읽기)</div></details>
+
+  <details class="qa" data-s="cyl" style="--cc:var(--c-cyl)"><summary><span class="qn">C24</span><span class="qt">Hydraulic lock 현상이란?</span></summary><div class="ans">
+  <span class="note">성형엔진을 장시간 세워두면 오일이 내려와 아래쪽 실린더(연소실)에 고여서 발생 가능. 액체는 압축되지 않으므로 시동 시 커넥팅로드 등 손상 위험.</span></div></details>
+
+  <!-- ===== 점화계통 ===== -->
+  <div class="qsec" data-s="ign" style="--cc:var(--c-ign)">왕복엔진 점화계통 · 마그네토</div>
+
+  <details class="qa" data-s="ign" style="--cc:var(--c-ign)"><summary><span class="qn">I1</span><span class="qt">점화시기의 두 종류(내부/외부)를 비교하고 관계를 설명하세요.</span></summary><div class="ans">
+  <b>외부점화시기</b> = 점화진각(Advanced Angle): 엔진(피스톤 위치)과 마그네토 E-gap을 맞추는 작업. 공구: Time Rite.<br>
+  <b>내부점화시기</b> = E-gap 각: 마그네토 자체 내부에서 회전자석 위치와 브레이커 포인트가 열리는 시점을 맞추는 작업. 공구: Timing Light.<br>
+  → 엔진 점화시기는 <b>내부와 외부 점화시기를 동시에 일치</b>시켜야 올바름(<span class="note">1번 실린더에 대해 동시에 일치</span>).</div></details>
+
+  <details class="qa" data-s="ign" style="--cc:var(--c-ign)"><summary><span class="qn">I2</span><span class="qt">왜 상사점 전(BTC)에 점화하나요? (점화진각)</span></summary><div class="ans">
+  <b>화염전달속도(Flame Propagation Speed)가 피스톤 운동속도보다 느려</b> 연소에 시간이 걸리므로, 상사점 이전에 점화해 상사점 지난 후(ATC) 약 10° 부근에서 최대압력이 걸리게 함 → 완전연소·연소효율 향상, 최대 압력으로 피스톤을 눌러 최대 효율.<br>
+  <span class="note">진각: 먼저 오는 것 / 지각: 늦게 오는 것</span></div></details>
+
+  <details class="qa" data-s="ign" style="--cc:var(--c-ign)"><summary><span class="qn">I3</span><span class="qt">E-gap(Efficiency gap)이란? 각도는?</span></summary><div class="ans">
+  회전자석이 <b>중립위치를 지난 후 접점(브레이커 포인트)이 열릴 때까지 돌아간 각도</b>. 자석의 극이 바뀌는 순간(중립위치) 몇 도 후에 접점을 떨어뜨려 1차 전류를 최대로 했다가 끊음 → 렌츠의 법칙으로 2차 코일에 최대 전압 유기, 가장 강한 스파크. 보통 <b>5~17°</b>. '내부점화시기'를 말함.<br>
+  <span class="note">회전자석 – 컨택 포인트가 막 떨어지는 순간까지 회전자석이 돌아간 각도 / Contact point가 열리면 내부점화시기가 맞은 것</span></div></details>
+
+  <details class="qa" data-s="ign" style="--cc:var(--c-ign)"><summary><span class="qn">I4</span><span class="qt">점화시기가 너무 빠르거나 늦으면?</span></summary><div class="ans">
+  <b>빠름(진각 과다)</b>: 상승 중인 피스톤에 연소력이 반대로 작용 → 출력 손실, 과열, 디토네이션, 조기점화. (아이들 불안정·노킹)<br>
+  <b>늦음(지각 과다)</b>: 연소 시간이 부족해 불완전연소 → 출력 감소, 가속 둔함.</div></details>
+
+  <details class="qa" data-s="ign" style="--cc:var(--c-ign)"><summary><span class="qn">I5</span><span class="qt">TDC와 TC의 차이, 피스톤 위치 지시기는 왜 필요한가요?</span></summary><div class="ans">
+  피스톤 위치 기준은 <b>상사점(TDC)</b>. TC(Top Center)는 타이밍 관점에선 가치가 거의 없음 – 피스톤이 움직이지 않는 <b>비이동구역(no-travel zone)</b>에서 크랭크축이 1~5° 변할 수 있기 때문. TC는 크랭크저널·크랭크핀·피스톤핀 중심이 일직선, 운동정지구역의 중앙.<br>
+  <span class="note">TDC의 주어는 피스톤, TC의 주어는 커넥팅로드(크랭크) – 다른 개념</span></div></details>
+
+  <details class="qa" data-s="ign" style="--cc:var(--c-ign)"><summary><span class="qn">I6</span><span class="qt">실린더 내 피스톤 속도는 어디서 0이고 어디서 최대인가요?</span></summary><div class="ans">
+  TC 부근 피스톤 상승속도 = <b>0</b>, 크랭크 90° 부근 = <b>최대</b>.<br>
+  <span class="note">크랭크축의 회전 각속도는 동일하지만 피스톤의 선속도는 다름 → 크랭크가 기울어져 있을 때 제일 빠름</span></div></details>
+
+  <details class="qa" data-s="ign" style="--cc:var(--c-ign)"><summary><span class="qn">I7</span><span class="qt">외부점화시기용 타이밍 마크는 어디에 있나요? (대향형/성형)</span></summary><div class="ans">
+  기준은 <b>1번 실린더</b> – 마그네토 장착 시 1번 실린더는 <b>압축행정</b>, 타이밍 마크 일렬.<br>
+  <b>대향형</b>: 프로펠러 플랜지(T/C, Advanced angle, Crankcase split line), 스타터 기어 허브/벨기어. <b>성형</b>: 감속기어(점검 플러그 제거) – 마크와 레퍼런스 사이 <b>깊이(depth)로 인한 오차</b>. 타이밍 디스크 & 포인터.<br>
+  기어 백래시 때문에 항상 <b>정상회전 방향</b>으로 돌려서 맞춤.<br>
+  <span class="note">프로펠러를 돌려서 Bottom line에 ① 상사점을 맞추고 ② 점화진각이 26°라면 프로펠러를 역회전해서 26°에 맞춤. 위쪽 선 말고 Bottom 선을 보는 것.</span></div></details>
+
+  <details class="qa" data-s="ign" style="--cc:var(--c-ign)"><summary><span class="qn">I8</span><span class="qt">1번 실린더가 압축행정인지 어떻게 확인하나요?</span></summary><div class="ans">
+  1번 실린더에서 접근하기 쉬운 점화플러그를 탈거하고, 정상회전 방향으로 프로펠러를 돌리면서 <b>점화플러그 홀에 엄지손가락</b>을 대어 압축공기가 느껴지면 압축행정.</div></details>
+
+  <details class="qa" data-s="ign" style="--cc:var(--c-ign)"><summary><span class="qn">I9</span><span class="qt">타이밍 라이트의 연결 방법과 작동 원리는?</span></summary><div class="ans">
+  접점(contact point)이 열리는 정확한 순간을 찾는 장비(일명 Magneto Synchronizer). 3개 도선, 녹/적 2개 라이트, on/off 스위치.<br>
+  <b>검정 가운데 도선(ground lead)</b> → 마그네토 케이스(접지), <b>다른 도선</b> → 브레이커 포인트 어셈블리의 1차 도선(도선 색 = 라이트 색).<br>
+  접점 닫힘: 전류가 접점으로 흘러 소등 / 열림: 변압기로 흘러 점등(반대 모델도 있음). 배터리가 약하면 오판. 장착 상태 점검 시 점화 스위치 <b>Both</b>.<br>
+  <span class="note">Timing light 선은 MAG의 P-lead(Primary)에 꽂음, 접지는 Ground plate</span></div></details>
+
+  <details class="qa" data-s="ign" style="--cc:var(--c-ign)"><summary><span class="qn">I10</span><span class="qt">마그네토 내부 구성품과 역할(콘덴서, 1·2차 코일 등)을 말해보세요.</span></summary><div class="ans">
+  회전자석, 코어·코일(1차 코일 – 적게 감음 / 2차 코일 – 많이 감음), 브레이커 포인트, 캠, <b>콘덴서</b>(1차 회로에 병렬 연결 – 아크에 의한 접점 손상 방지), 배전기(Distributor), 통기구(vent hole).<br>
+  <span class="note">약 24 V를 변압기에서 승압해 약 24,000 V로 내보냄 / 자속(Flux): 자기력선이 모여 있는 것 / Name plate에 회전방향(ROT Left/Right) 표시</span></div></details>
+
+  <details class="qa" data-s="ign" style="--cc:var(--c-ign)"><summary><span class="qn">I11</span><span class="qt">E-gap 위치를 확인하는 방법 3가지는?</span></summary><div class="ans">
+  ① 브레이커 캠 끝 <b>모서리 깎인 치차(chamfered tooth)</b>에 자를 대고 하우징 타이밍 마크와 일치 ② 타이밍 마크와 경사지게 잘린 기어를 맞춤 ③ <b>Timing pin</b>이 제자리에 있고 케이스 측면 <b>통기구로 보이는 적색 마크</b>가 정렬. 이때 브레이커 포인트가 막 열리기 시작해야 함.</div></details>
+
+  <details class="qa" data-s="ign" style="--cc:var(--c-ign)"><summary><span class="qn">I12</span><span class="qt">S-200 마그네토 E-gap 벤치 타이밍 절차와 포인트 간격은?</span></summary><div class="ans">
+  ① 타이밍 검사 플러그 제거, 페인트 칠한 치차가 창 중앙에 올 때까지 정상방향 회전 후 중립위치로 몇 도 되돌림 ② 타이밍 키트 장착, 포인터 영점 ③ 타이밍 라이트 연결, 포인터가 <b>10°</b>를 지시할 때까지 회전 = E-gap 위치, 여기서 포인트가 열리도록 조절 ④ 캠 팔로워가 캠 로브 최고점일 때 포인트 간격 <b>0.018 ± 0.006 in</b>(0.46 ± 0.15 mm). 조절 불가 시 교체.</div></details>
+
+  <details class="qa" data-s="ign" style="--cc:var(--c-ign)"><summary><span class="qn">I13</span><span class="qt">점화시기가 맞으려면 동시에 만족해야 할 4가지 조건은?</span></summary><div class="ans">
+  ① 1번 피스톤이 <b>압축행정 상사점 전 규정 각도</b> ② 마그네토 회전자석이 <b>E-gap 위치</b> ③ 차단기 접점이 1번 캠 로브에서 <b>막 열리기 직전</b> ④ 배전기 핑거가 <b>1번 실린더 전극과 정렬</b>.</div></details>
+
+  <details class="qa" data-s="ign" style="--cc:var(--c-ign)"><summary><span class="qn">I14</span><span class="qt">마그네토를 엔진에 장착하며 시기를 맞추는 절차는?</span></summary><div class="ans">
+  마그네토 내부 타이밍(E-gap) 먼저 확인 → 1번 실린더 압축행정, 규정 BTDC 각도에 크랭크축 설정(정상회전 방향으로 정지) → 마그네토 기준표지를 1번 점화위치에 고정해 장착, <b>slotted flange 중간</b>에 → 양쪽 마그네토에 타이밍 라이트 연결 → 포인트가 열릴 때까지 플랜지 슬롯에서 마그네토를 움직여 맞춤 → 너트 조임 → 프로펠러를 한 깃 역방향으로 돌렸다가 정방향으로 오며 규정 각도에서 <b>양쪽 포인트가 동시에</b> 열리는지 확인. (구형 엔진 일부는 staggered timing)</div></details>
+
+  <details class="qa" data-s="ign" style="--cc:var(--c-ign)"><summary><span class="qn">I15</span><span class="qt">점화계통에서 습기가 일으키는 결함은?</span></summary><div class="ans">
+  균열·헐거운 덮개를 통해 스며들거나 응결로 발생 → 절연물 전기저항 상실, 고전압 일부 접지로 출력 감소, 심하면 <b>플래시오버(flashover)</b>로 전 출력 소멸. 비행 중보다 <b>지상 작동 시</b> 주로 나타남.</div></details>
+
+  <details class="qa" data-s="ign" style="--cc:var(--c-ign)"><summary><span class="qn">I16</span><span class="qt">왕복엔진 시동 모터로 DC 직권형을 쓰는 이유는?</span></summary><div class="ans">
+  <span class="note">시동 특성이 좋기 때문 – 저속에서 토크가 크다.</span></div></details>
+
+  <!-- ===== 프로펠러 ===== -->
+  <div class="qsec" data-s="prop" style="--cc:var(--c-prop)">프로펠러 정비</div>
+
+  <details class="qa" data-s="prop star" style="--cc:var(--c-prop)"><summary><span class="qn">P1</span><span class="qt">정속구동(Constant Speed) 프로펠러의 작동 원리를 설명하세요.</span><span class="st">★ 구술</span></summary><div class="ans">
+  조종사가 선택한 엔진 회전수(RPM)가 유지되도록 <b>Speed Governor가 피치를 자동 조절</b>.<br>
+  • <b>Overspeed</b>(rpm↑): Flyweight가 벌어져 <b>Speeder spring 장력을 이기고 Pilot valve를 위로</b> 이동 → 오일 유로 변경 → 카운터웨이트 힘으로 <b>블레이드 각 증가(고피치)</b> → rpm 감소.<br>
+  • <b>Underspeed</b>(rpm↓): Speeder spring이 이겨 Pilot valve 아래로 → 부스터 펌프 오일이 프로펠러로 → <b>블레이드 각 감소(저피치)</b> → rpm 증가.<br>
+  • <b>On-speed</b>: Flyweight 원심력 = Speeder spring 힘, pilot valve가 포트를 막아 피치 유지.<br>
+  이륙 시 <b>Low pitch – High RPM</b>, 이륙 후·순항 <b>High pitch – Low RPM</b>. Feathering/Reverse로 전환 가능.<br>
+  <span class="note">Governor 내부 기어 축(엔진 구동)이 빨리 돌면 Flyweight가 벌어짐. 조종석 lever와 연결된 pulley로 speeder spring 장력 설정.</span>
+  <a class="go" href="#prop-cs">→ 정속 프로펠러 페이지</a></div></details>
+
+  <details class="qa" data-s="prop star" style="--cc:var(--c-prop)"><summary><span class="qn">P2</span><span class="qt">프로펠러의 종류(형식)를 말해보세요.</span><span class="st">★ 구술</span></summary><div class="ans">
+  <b>장착 위치</b>: Tractor(엔진 앞, 당김) / Pusher(엔진 뒤, 밂 – 예: 수상기, 라이트 플라이어).<br>
+  <b>피치 형식</b>: ① <b>고정피치</b>(Fixed) – 각 고정, 단순·저렴 ② <b>지상조정</b>(Ground Adjustable) – 지상에서 split hub 클램프 풀어 조정 ③ <b>조종(가변)피치</b>(Controllable) – 비행 중 변경: 2단 가변(Two-position, Low/High, 실린더 + 오일압력), <b>정속 프로펠러</b>(Constant speed, governor) → Feathering, Reverse pitch 가능.<br>
+  <span class="note">조종피치: 지상에서 변경 – 훈련용 / 비행 중 변경 – high/low 2단 변경</span></div></details>
+
+  <details class="qa" data-s="prop star" style="--cc:var(--c-prop)"><summary><span class="qn">P3</span><span class="qt">2-Blade와 3-Blade, 직경이 긴 프로펠러의 차이는?</span><span class="st">★ 구술</span></summary><div class="ans">
+  출력이 커지면 깃 수 2 → 4, 6개로 증가. 깃이 많으면 <b>작은 직경으로 큰 추력</b> 가능하지만 <b>추력 효율은 떨어짐</b>.<br>
+  <b>2-Blade</b>: <b>정지추력 효율이 좋아 이륙·저속 효율 좋음</b>, 고속에선 3-Blade와 큰 차이 없음, 단점은 <b>소음이 큼</b>.<br>
+  <b>3-Blade</b>: 최대 장점 <b>소음이 적음</b>, 같은 직경이면 2-Blade보다 큰 추력.<br>
+  <b>직경</b>: 클수록 효율↑. 그러나 제한 – ① <b>지면과의 간격(Ground Clearance)</b>(Pusher는 테일붐 간격) ② <b>Tip speed</b> – 팁이 음속을 넘으면 효율 급감 → 직경 제한 → 그래서 3-Blade를 씀. 커지고 고회전이면 팁 속도 과다로 효율 저하, Flutter, Vibration.<br>
+  <span class="note">지면에 가까우면 blade 손상, FOD 흡입 확률↑. 737NG(CFM56) 엔진 흡입구가 타원형인 것도 지면 간격 확보 때문 / 큰 경우 감속기어로 해소 / 가스터빈 = 고주파, 프로펠러 = 저주파</span></div></details>
+
+  <details class="qa" data-s="prop" style="--cc:var(--c-prop)"><summary><span class="qn">P4</span><span class="qt">프로펠러는 어떻게 추력을 만드나요? 제트엔진과의 차이는?</span></summary><div class="ans">
+  엔진 회전동력을 받아 공기를 뒤로 밀어내고 그 <b>반작용</b>으로 추력. 블레이드는 회전하는 날개(에어포일) – 양면 압력차로 앞쪽으로 양력(=추력). 회전동력의 약 <b>70–80%</b>가 추력으로.<br>
+  터보제트: <b>적은 질량</b>의 공기를 <b>크게</b> 가속 / 프로펠러: <b>많은 질량</b>을 <b>조금</b> 가속. <span class="note">추력 차이는 가속력과 공기양의 차이</span></div></details>
+
+  <details class="qa" data-s="prop" style="--cc:var(--c-prop)"><summary><span class="qn">P5</span><span class="qt">블레이드 재료(목재·금속·복합재)의 장단점은?</span></summary><div class="ans">
+  <b>목재</b>(단풍나무 24–48겹 합판, 도프·폴리우레탄 코팅): 싸고 제작 쉬움 / 약하고 마모·습기·충격에 약함. <span class="note">끝부분 LE 보호를 위해 가죽 같은 걸로 덧대져 있음</span><br>
+  <b>금속</b>(고급 Al 합금 6061 단조): 강하고 내구성 / 비쌈.<br>
+  <b>복합소재</b>(탄소섬유): 가볍고 강성·내구성 / 비싸고 손상 시 수리 거의 불가. <span class="note">침식 방지를 위해 LE에 스테인리스 같은 얇은 걸로 씌워 보호</span><br>
+  <span class="note">inboard보다 outboard 쪽에 손상이 많음 – 침식(Erosion: 물리적 깎임) / 부식(Corrosion: 화학적, 녹스는 것)</span></div></details>
+
+  <details class="qa" data-s="prop" style="--cc:var(--c-prop)"><summary><span class="qn">P6</span><span class="qt">프로펠러 각 부 명칭(Hub ~ Cuff)을 설명하세요.</span></summary><div class="ans">
+  Hub(중앙), Blade Shank(허브 부근 둥근 부분), Blade Butt(허브에 고정되는 부분, Root), Blade Tip(끝 약 6 inch), Chord line(LE–TE 직선), <b>Disk</b>(회전 시 가상의 회전면), <b>Track</b>(팁이 그리는 궤적), <b>Station</b>(허브 중심에서 6 inch마다), <b>Cuff</b>(생크를 덮는 에어포일 페어링 – 공력 손실 감소), Slip stream(후류).<br>
+  <span class="note">Feathering: 엔진 고장 시 프로펠러가 공기력으로 돌아(windmilling) 더 망가지지 않게 고정시키는 것</span></div></details>
+
+  <details class="qa" data-s="prop" style="--cc:var(--c-prop)"><summary><span class="qn">P7</span><span class="qt">Blade Angle(Pitch)이란? 어디서 측정하고 왜 비틀려 있나요?</span></summary><div class="ans">
+  <b>회전면과 Blade chord line이 이루는 각</b>. 보통 <b>42"~52" 지점</b>에 표시. 허브→팁으로 갈수록 각이 감소(<b>Pitch 분배</b>) – 허브 근처와 팁 부근을 지나는 공기 속도가 달라 뒤틀림 필요. 블레이드 각 1° 변화가 엔진 rpm에 큰 영향.<br>
+  <span class="note">두께는 얇아지고 피치각은 작아짐 = wash-in. Root나 Tip이나 회전수는 같지만(각속도 동일) 선속도가 다름</span></div></details>
+
+  <details class="qa" data-s="prop" style="--cc:var(--c-prop)"><summary><span class="qn">P8</span><span class="qt">블레이드 받음각(AOA)은? 비행속도가 빨라지면?</span></summary><div class="ans">
+  정지 상태: 회전면과 상대풍 방향 사이 각 / 전진 상태: chord line과 상대풍이 이루는 각. 상대풍 방향은 <b>항공기 속도와 rpm의 합성</b>으로 결정.<br>
+  <span class="note">AOA = Blade pitch angle − 유입각, tan(유입각) = 비행속도 / 회전속도 → 비행속도↑ → 유입각↑ → <b>AOA 작아짐</b>. 속도 0이면 유입각 0. 예) 비오는 날 차가 빠를수록 빗방울이 유리에 비스듬히 부딪힘</span></div></details>
+
+  <details class="qa" data-s="prop" style="--cc:var(--c-prop)"><summary><span class="qn">P9</span><span class="qt">기하학적 피치, 유효 피치, Slip이란?</span></summary><div class="ans">
+  <b>기하학적 피치(GP)</b>: 블레이드 1회전 시 전진할 수 있는 <b>이론적</b> 거리. <b>유효 피치(EP)</b>: 1회전 동안 항공기가 <b>실제로</b> 전진한 거리. <b>Slip</b> = (GP − EP) / GP × 100 (%). 공기는 강체가 아닌 유체라 EP는 GP보다 클 수 없음.<br>
+  <span class="note">공기는 압축성이라 미끄러져서 실제 pitch는 짧아짐</span></div></details>
+
+  <details class="qa" data-s="prop" style="--cc:var(--c-prop)"><summary><span class="qn">P10</span><span class="qt">피치를 직경의 75% 지점에서 측정하는 이유는?</span></summary><div class="ans">
+  ① 피치는 허브~팁이 조금씩 다른데 <b>75% 지점 피치가 평균 유효 피치와 대략 일치</b> ② 75% 지점은 충분히 넓어 폭과 높이를 정확히 측정 가능. 공식 pitch = 2.36 × diameter × height / width (2.36 = π의 75%).</div></details>
+
+  <details class="qa" data-s="prop star" style="--cc:var(--c-prop)"><summary><span class="qn">P11</span><span class="qt">프로펠러에 작용하는 5가지 힘은?</span><span class="st">★</span></summary><div class="ans">
+  ① <b>원심력 → 인장력</b>: 허브에서 바깥으로 빠져나가려는 힘, 가장 큼(f = mrω²). 그래서 Root로 갈수록 단면적을 크게. <span class="note">Root가 가장 큰 인장력을 받음</span><br>
+  ② <b>추력에 의한 굽힘력</b>: 팁이 앞으로 휘려는 힘(원심력이 다소 상쇄).<br>
+  ③ <b>토크에 의한 굽힘력</b>: 공기저항으로 회전 반대방향으로 휘려는 힘. Q = 716 × HP / n (m·kg).<br>
+  ④ <b>공기력 비틀림(ATF)</b>: 블레이드 각을 <b>크게(High pitch)</b> 하려는 경향.<br>
+  ⑤ <b>원심력 비틀림(CTF/CTM)</b>: 블레이드 각을 <b>작게(Low pitch)</b> 하려는 경향, rpm² 비례, ATF보다 훨씬 커서 <b>합성은 Low pitch 방향</b>.</div></details>
+
+  <details class="qa" data-s="prop" style="--cc:var(--c-prop)"><summary><span class="qn">P12</span><span class="qt">ATF가 블레이드 각을 키우는 이유는? (CP와 AC)</span></summary><div class="ans">
+  정상 조건에서 <b>압력중심(CP)</b>이 블레이드 LE 부근(회전축 앞)에 있어 공기력이 각을 증가시키는 방향으로 작용. 하강 비행 시 CP가 TE 쪽으로 이동해 회전축 뒤까지 가면 각을 감소시키는 경향.<br>
+  <span class="note">CP: 풍압중심 / AC(공력중심): chord line ¼ 지점에 고정. AC &lt; CP → (−) 모멘트, AC &gt; CP → (+) 모멘트. 받음각이 커질수록 CP는 LE 쪽으로 이동</span></div></details>
+
+  <details class="qa" data-s="prop" style="--cc:var(--c-prop)"><summary><span class="qn">P13</span><span class="qt">기체 자세를 방해하는 힘 4가지와 보정 방법은?</span></summary><div class="ans">
+  ① <b>토크</b>: 프로펠러 반대방향으로 동체가 Roll(지상에선 미끄러짐) → 반대 Roll/Rudder, 출력 올릴 땐 부드럽게. <span class="note">또는 수직안정판 자체를 오른쪽으로 약 3° 틀어둠, Dorsal fin</span><br>
+  ② <b>P-Factor</b>: 받음각이 있으면 올라가는/내려오는 블레이드의 공기 가르는 각이 달라 좌우 추력차 → Yaw → 반대 Rudder.<br>
+  ③ <b>자이로 효과</b>: 힘을 가하면 회전방향 90° 앞에서 작용 → Rudder로 상쇄.<br>
+  ④ <b>후류(Slip stream)</b>: 나선형 후류가 수직꼬리날개 한쪽을 밂 → Rudder 보정.</div></details>
+
+  <details class="qa" data-s="prop" style="--cc:var(--c-prop)"><summary><span class="qn">P14</span><span class="qt">Mode별 Pitch(Ground fine, Feather, Flat, Reverse)를 설명하세요.</span></summary><div class="ans">
+  <b>Forward pitch – Ground Fine</b>: 시동 시 저토크·시동 용이, 기관 동력손실 방지, 착륙거리 단축 <span class="note">(지상에서 low pitch + high rpm으로 설정)</span><br>
+  <b>Feather</b>(max forward, 약 90°): <span class="note">비행 중 엔진 정지 시 사용, windmilling 안 되도록</span><br>
+  <b>Flat</b>: <span class="note">공기를 막아버림, 착륙 시 사용, 착륙거리 단축</span><br>
+  <b>Reverse</b>: 음(−)의 각 → 역추력. <span class="note">Speed brake 같은 역할</span></div></details>
+
+  <details class="qa" data-s="prop" style="--cc:var(--c-prop)"><summary><span class="qn">P15</span><span class="qt">저출력/고출력 엔진에서 프로펠러 연결 방식은?</span></summary><div class="ans">
+  Low power: 크랭크축에 <b>직결</b> / High power: <b>감속기어(Reduction gear)</b>로 감속 – 고마력(고회전) 엔진은 팁 속도를 제한하기 위해. <span class="note">감속기어는 Nose section에 있음(유성기어에서 감속)</span><br>
+  예) 6,800 rpm 엔진 + 2.58:1 감속기어 → 최대 직경 약 60.5 in.</div></details>
+
+  <details class="qa" data-s="prop" style="--cc:var(--c-prop)"><summary><span class="qn">P16</span><span class="qt">프로펠러 블레이드 선속도를 계산해보세요. (Station 18, 1800 rpm)</span></summary><div class="ans">
+  V = 2πr × rpm = 2 × π × 18 × 1800 = 203,575 in/min → ÷ 63,360 × 60 = <b>192.7 mph</b>. Station 48에서는 514 mph. → R이 클수록 팁이 음속에 가까워져 효율 감소 → 고마력 엔진은 감속기어로 팁 속도 제한.</div></details>
+
+  <details class="qa" data-s="prop" style="--cc:var(--c-prop)"><summary><span class="qn">P17</span><span class="qt">CMM, LLP, TRP의 차이는? 프로펠러는?</span></summary><div class="ans">
+  <b>LLP</b>(Life Limit Part): 한계수명품 → 한계 도달 시 <b>Scrap(폐기)</b>, 수명은 ATA 05(Time limit)에 명시.<br>
+  <b>TRP</b>(Time Regulated Part): 주기 교환품 → <b>OVHL</b> 후 재사용, MPD(Maint' Planning Document)에 명시.<br>
+  둘 다 HT(Hard Time) 방식. LOG BOOK: History 관리(Record back to birth).<br>
+  <span class="note">프로펠러는 TRP. 지상비치용 로그북에 기재해야 하는 것: ① 프로펠러 ② 발동기 ③ APU</span></div></details>
+
+  <!-- ===== 가스터빈 ===== -->
+  <div class="qsec" data-s="gt" style="--cc:var(--c-gt)">가스터빈엔진 정비 및 운영 (CH10)</div>
+
+  <details class="qa" data-s="gt" style="--cc:var(--c-gt)"><summary><span class="qn">G1</span><span class="qt">비파괴검사(NDT) 종류를 말해보세요.</span></summary><div class="ans">
+  육안(VT), 침투탐상(PT – 염색/형광), 와전류(ET), 초음파(UT), 자분탐상(MT), 방사선(RT, X-ray), (열화상 IR), Borescope. 비자성체(Al 등)엔 <b>자분탐상 제외</b> 전부 가능.<br>
+  <span class="note">항공에서는 NDI, 산업계에선 NDT라고 함</span></div></details>
+
+  <details class="qa" data-s="gt" style="--cc:var(--c-gt)"><summary><span class="qn">G2</span><span class="qt">침투탐상검사 절차와 Dye check / FPI 차이는?</span></summary><div class="ans">
+  비다공성 재질 표면 결함(주로 crack). 대상: Al, Mg, 황동, 구리, 주철, 스테인리스, 티타늄.<br>
+  절차: ① 표면 세척 ② 침투액 도포 ③ 유화제/세척제로 여분 제거 ④ 건조 ⑤ 현상액 도포 ⑥ 검사·판독 ⑦ 후세척.<br>
+  염색(Dye) – 염색제 / 형광(FPI) – 형광염료 + 블랙라이트(UV).<br>
+  <span class="note">Dye check는 누구나 할 수 있지만 항공에선 정식 사용 인정 안 됨. FPI는 OK, 자격 있는 사람만 가능</span></div></details>
+
+  <details class="qa" data-s="gt" style="--cc:var(--c-gt)"><summary><span class="qn">G3</span><span class="qt">와전류검사의 원리와 장단점은?</span></summary><div class="ans">
+  코일에 교류 → 자기장 → 도체에 맴돌이 전류(와전류). <b>비접촉식</b>, 불연속부 관찰. 장점: 고속 자동화, 표면결함 감도 우수, 도장·아노다이징 제거 없이 가능, 좁은 틈·원격. 단점: 결함 종류·위치 판별 어려움, 깊은 내부 불가.<br>
+  <span class="note">휘트스톤 브리지 회로 활용 – crack 부분에 전류가 많이 생겨 브리지 저항값이 달라짐</span></div></details>
+
+  <details class="qa" data-s="gt" style="--cc:var(--c-gt)"><summary><span class="qn">G4</span><span class="qt">초음파검사의 원리와 방법은?</span></summary><div class="ans">
+  0.5~30 MHz 음파(압전효과), 음향 임피던스가 다른 경계에서 반사 → 반사 에너지량·시간·감쇠로 판단. 모든 재료, 소모품 거의 없음, <b>검사 표준시험편 필요</b>, 한쪽 면만 노출돼도 가능.<br>
+  방법: 펄스반사법(Pulse-echo), 투과법(Through Transmission), 공진법(Resonance).<br>
+  <span class="note">빨간 선을 넘으면 결함</span></div></details>
+
+  <details class="qa" data-s="gt" style="--cc:var(--c-gt)"><summary><span class="qn">G5</span><span class="qt">자분탐상검사의 원리, 자화 방향, 후처리는?</span></summary><div class="ans">
+  강자성체를 자화 → 결함부 누설자속에 자분이 흡착. 표면·근표면, 침투탐상보다 감도 우수. <b>결함 방향에 직각으로 자속</b>이 통과해야 함 → 종축자화(원주방향 균열), 원형자화(세로 균열) 조합.<br>
+  절차: 표면청소 → 자화방법 선택 → 자화·자분 적용 → 관찰 → <b>탈자(De-magnetizing)</b> → 기록.<br>
+  <span class="note">결함 부위에 철가루가 많이 모임, 내부결함은 자기력선이 살짝 틀어짐(내부결함은 어려움). 자성이 남으므로 반드시 탈자</span></div></details>
+
+  <details class="qa" data-s="gt" style="--cc:var(--c-gt)"><summary><span class="qn">G6</span><span class="qt">X-ray 검사와 보어스코프 검사의 특징은?</span></summary><div class="ans">
+  <b>X-ray</b>: 구조적 짜임새(Structure Integrity), 금속·비금속 불연속 검출, 운반 자유, 거의 모든 결함, 빠르고 신뢰 / 비싸고 방사선 안전 문제. <span class="note">자격자만 검사 가능</span><br>
+  <b>Borescope(BSI)</b>: 내시경으로 엔진 내부 상태 점검 – Light source, Light cable, Probe / Rigid, Flexible(Equipment형, Videoscope형). 엔진에 BSI port. <span class="note">광섬유가 들어 있어 빛이 이동</span></div></details>
+
+  <details class="qa" data-s="gt" style="--cc:var(--c-gt)"><summary><span class="qn">G7</span><span class="qt">On-wing과 Off-wing 정비, 엔진을 장탈하는 경우는?</span></summary><div class="ans">
+  <span class="note">On-wing: AMM 근거로 정비 / Off-wing(장탈): EMM(Overhaul Manual) 근거. 장탈하는 경우: On-wing에서 감당 불가한 결함 발견 시, Time control 할 때(다른 엔진으로 교체), LLP/TRP limit 직전 – LLP는 폐기, TRP는 overhaul 후 재사용</span></div></details>
+
+  <details class="qa" data-s="gt" style="--cc:var(--c-gt)"><summary><span class="qn">G8</span><span class="qt">Shop Visit 종류와 엔진 정비(오버홀) 절차를 말해보세요.</span></summary><div class="ans">
+  <span class="note">Shop visit – Quick Turn-around(간단 수리 후 사용) / Qualified Shop Visit(Heavy maint', 거의 overhaul급 – Major Flange Split: LPC·HPC·CC·HPT·LPT 연결 플랜지가 분리되면 Heavy maint')</span><br>
+  <div class="flow"><div class="st"><b>1</b>수리범위 확정<br>Work Scope</div><span class="ar">→</span><div class="st"><b>2</b>분해 Tear Down<br>External → Module → Piece Part Strip</div><span class="ar">→</span><div class="st"><b>3</b>세척</div><span class="ar">→</span><div class="st"><b>4</b>검사<br>Bench check · NDI · CMM(측정기)</div><span class="ar">→</span><div class="st"><b>5</b>판정<br>Serviceable / Repairable / Scrap</div><span class="ar">→</span><div class="st"><b>6</b>조립<br>Module → Engine → External</div><span class="ar">→</span><div class="st"><b>7</b>ENG Test<br>OK → Service</div></div></div></details>
+
+  <details class="qa" data-s="gt" style="--cc:var(--c-gt)"><summary><span class="qn">G9</span><span class="qt">Powerplant와 Engine, Bare Engine과 Complete Engine의 차이는?</span></summary><div class="ans">
+  <span class="note">Powerplant = ATA 71: 날개 pylon 앞에 있는 모든 것 / Engine = ATA 72. Basic(Bare) Engine: 엔진 그 자체(Bleed valve 같은 거 장착 X 상태 – 없어도 엔진 작동 가능) / Complete ENG = Bare ENG + LRU + External(Tube, Duct, Wiring…)</span></div></details>
+
+  <details class="qa" data-s="gt star" style="--cc:var(--c-gt)"><summary><span class="qn">G10</span><span class="qt">Cold Section과 Hot Section, CSI와 HSI는?</span><span class="st">★</span></summary><div class="ans">
+  검사 목적상 구분: <b>Cold Section</b>(흡입구·압축기) / <b>Hot Section</b>(연소실·터빈·배기).<br>
+  <span class="note">정비방식 HT의 CSI(Cold Section Inspection) / HSI(Hot Section Inspection): 정비 안정성·신뢰성·경제성 위해 – 100% scrap할 걸 30%만 scrap 가능. 예) 7,000 HR에 HSI OVHL, 14,000 HR에 CSI+HSI OVHL.<br>★ 정비방식의 CSI·HSI와 엔진 구분할 때 CS·HS는 다른 개념!</span></div></details>
+
+  <details class="qa" data-s="gt" style="--cc:var(--c-gt)"><summary><span class="qn">G11</span><span class="qt">압축기 블레이드 손상의 주원인과 오염의 영향은?</span></summary><div class="ans">
+  대부분 <b>FOD</b>(외부물질, ↔ IOD 내부물질). 지상 공기의 오물이 원심력으로 케이싱·베인·블레이드에 퇴적 → 공력효율↓ → 압축비 부족·EGT 상승(결빙 날개 양력 감소와 유사). 표면이 거칠면 경계층이 두꺼워져 효율↓, 필요 일 증가 → 주기적 검사·세척(Gas path water wash)·수리.<br>
+  예방: 주머니에 물건 휴대 X, Tool checklist, 시동 전 <b>"1분 검사"</b>.</div></details>
+
+  <details class="qa" data-s="gt" style="--cc:var(--c-gt)"><summary><span class="qn">G12</span><span class="qt">블레이드 손상 판정 3단계와 블렌딩(Blending)을 설명하세요.</span></summary><div class="ans">
+  <span class="note">① Serviceable limit(Allowance) 이하 → Continue-in-service ② Repairable limit → Blend repair ③ Scrap → ENG removal (예: within 25 FLT cycle remove)</span><br>
+  <b>Blending</b>: Nick·Scratch 등을 의도적으로 모재 제거 → 응력집중을 넓게 분산·감소. 블레이드 길이방향으로, 숫돌·줄·사포(전동공구 X). 베인은 Straightening·납땜·용접 금지. <b>Crack은 블렌딩 수리 불가</b>, 균열은 크기 불문 불허.<br>
+  규칙: 회전부품 블렌드 길이 ≥ 깊이 × <b>15</b>, 비회전 × <b>10</b>. 블렌드 후 육안검사 + <b>FPI</b>. Ti 티끌 화재 주의.<br>
+  <span class="note">블렌딩 기울기: rotating 12~18:1, non-rotating 8:1. 블렌딩 후 반드시: Shot-peening(stress relief), FPI(숏피닝보다 중요, 반드시)</span></div></details>
+
+  <details class="qa" data-s="gt" style="--cc:var(--c-gt)"><summary><span class="qn">G13</span><span class="qt">블레이드 손상 용어 몇 가지를 설명해보세요.</span></summary><div class="ans">
+  Burning(과열 손상·변색), Chafing(제한된 상대운동 마찰 – <span class="note">부비부비</span>), Chipping(조각이 떨어져 나감), Crack(부분 파단), <b>Dent</b>(둥근 함몰) vs <b>Nick</b>(날카로운 V형 패임), Erosion(가스·이물로 깎임 – <span class="note">LE 같은 곳</span>), Fretting corrosion, Galling(금속 이동), Grooving, Pitting, Scoring(<span class="note">Tight fit, Shrink joint – 억지로 끼워 맞춤</span>), Distortion(<span class="note">비틀어짐</span>), Blistering(<span class="note">코팅·페인팅에서 기포</span>).</div></details>
+
+  <details class="qa" data-s="gt" style="--cc:var(--c-gt)"><summary><span class="qn">G14</span><span class="qt">터빈 블레이드 냉각 방법과 Creep, 검사 포인트는?</span></summary><div class="ans">
+  <span class="note">① 내부에 공기 집어넣기 ② 재질 – 단결정 → creep 현상 방지 ③ TBC(Thermal Barrier Coating) = ceramic coating</span><br>
+  검사: 밝은 조명·확대경으로 LE의 <b>응력파괴균열</b>(LE/TE에서 길이 직각방향 미세) · 과열 변형(파형, 두께 변화). 1단 터빈 블레이드 LE 균열·변형은 대부분 과열. 중간이 잘록하면 Over-temperature 의심 → Stretch·경도·조직검사.</div></details>
+
+  <details class="qa" data-s="gt" style="--cc:var(--c-gt)"><summary><span class="qn">G15</span><span class="qt">터빈 블레이드 교환 시 Moment-weight란?</span></summary><div class="ans">
+  휠 균형 유지를 위해 <b>동일 모멘트-중량</b> 블레이드로 개별 교환. 맞지 않으면 <b>180° 반대편</b> 블레이드도 같은 값으로 교체. 값은 inch-ounce로 Fir-tree 뒷면에 표기. 교환 허용 수를 넘으면 전체 터빈어셈블리 교환.</div></details>
+
+  <details class="qa" data-s="gt" style="--cc:var(--c-gt)"><summary><span class="qn">G16</span><span class="qt">재조립 시 신품과 수리품 혼용 원칙은?</span></summary><div class="ans">
+  TBC 제거·재적용 과정에서 두께가 줄어 내열성↓ → 수리 횟수 제한. 원칙은 <b>신품과 수리품을 섞지 않음</b>. 부족하면 대부분 수리품 + 약간 신품, <b>가장 피해야 할 것은 대부분 신품에 수리품 추가</b>. 외부물질 유입 주의, 오버홀매뉴얼 준수, 조립 후 시운전.</div></details>
+
+  <details class="qa" data-s="gt" style="--cc:var(--c-gt)"><summary><span class="qn">G17</span><span class="qt">엔진 정격추력(Engine Rating) 종류는?</span></summary><div class="ans">
+  <b>Idle</b>(자립 회전 최저, Ground/Flight idle) · <b>Take-off</b>(최대 추력, 보통 <b>5분 이내</b>) · <b>Max Continuous</b>(시간제한 없음, 이륙의 약 <b>90%</b>, 필요시에만) · <b>Max Climb</b> · <b>Cruise</b>(SFC 최소, 이륙의 70~80%).</div></details>
+
+  <details class="qa" data-s="gt" style="--cc:var(--c-gt)"><summary><span class="qn">G18</span><span class="qt">EGT를 감시하는 이유와 TIT를 직접 측정하지 않는 이유는?</span></summary><div class="ans">
+  1단 터빈 인렛가이드베인 입구 온도(TIT)가 가장 중요하지만 <b>너무 높아 직접 측정 불가</b> → 터빈 출구에 <b>열전쌍(Thermocouple)</b>을 둘러 EGT로 간접 감시. EGT는 TIT에 비례 – Hot section 보호를 위해 필요 추력 범위에서 일정/약간 낮게. 과도한 EGT는 수명 단축, 낮은 EGT는 효율·추력 감소.</div></details>
+
+  <details class="qa" data-s="gt" style="--cc:var(--c-gt)"><summary><span class="qn">G19</span><span class="qt">터빈엔진 계기 종류와 EPR 정의, 터보프롭은?</span></summary><div class="ans">
+  EPR, 토크미터(터보프롭), 회전속도계(N1/N2, %RPM), EGT, 연료유량계(lb/hr – 무게 기준), 오일압력계(펌프 배출압), 오일온도계(펌프 입구 온도). Glass cockpit: Boeing <b>EICAS</b> / Airbus <b>ECAM</b>.<br>
+  <b>EPR = 터빈 배기 전압력(Pt7) / 엔진 입구 전압력(Pt2)</b>. 터보프롭은 제트 추력이 10~15%뿐이라 EPR 대신 <b>토크미터</b>(LB-FT 또는 %HP).</div></details>
+
+  <details class="qa" data-s="gt" style="--cc:var(--c-gt)"><summary><span class="qn">G20</span><span class="qt">Hot Start, Hung Start, No Start를 설명하세요.</span></summary><div class="ans">
+  성공적 시동의 첫 징후 = <b>EGT 상승</b>.<br>
+  <b>Hot start</b>: 시동 시 EGT가 한계 초과 – 연료조정장치 고장, 결빙, 압축기 실속 → 즉시 시동 중단.<br>
+  <b>Hung start</b>: 규정 시간 내 Idle rpm에 도달 못 하고 낮은 rpm에 머묾 – 시동기 출력 부족 등, EGT 계속 상승 위험 → 중단.<br>
+  <b>No start</b>: 규정 시간 내 시동 안 됨(rpm·EGT 상승 없음) – 시동기·점화·연료조정장치 고장, 연료 막힘.<br>
+  재시동 전 반드시 연료·점화 OFF 상태로 <b>Dry Motoring</b> → 잔류연료 배출.</div></details>
+
+  <details class="qa" data-s="gt" style="--cc:var(--c-gt)"><summary><span class="qn">G21</span><span class="qt">지상 시동 중 엔진 화재 시 조치는?</span></summary><div class="ans">
+  연료차단밸브 OFF → 화재가 꺼질 때까지 <b>Cranking(Motoring) 계속</b> → 안 꺼지면 크랭킹 중 CO₂를 인렛덕트 안으로(배출구엔 X) → 그래도 계속이면 모든 스위치 안전위치, 항공기 이탈 → 연료가 떨어지면 지상에도 CO₂.</div></details>
+
+  <details class="qa" data-s="gt" style="--cc:var(--c-gt)"><summary><span class="qn">G22</span><span class="qt">엔진 정지 전 Cool down이 필요한 이유는?</span></summary><div class="ans">
+  터빈케이스는 얇고 안팎으로 냉각돼 <b>빨리 수축</b>, 터빈휠은 육중해 <b>늦게 수축</b> → 심하면 케이스와 휠이 고착. 높은 추력 운전 후 정지 전 <b>5분 이상 Idle</b> 운전. 연료가압펌프는 스로틀/연료차단레버 OFF 후에 정지(펌프 윤활 위해).</div></details>
+
+  <details class="qa" data-s="gt" style="--cc:var(--c-gt)"><summary><span class="qn">G23</span><span class="qt">이륙추력 점검과 주변 환경 고려사항은?</span></summary><div class="ans">
+  스로틀을 EPR 계기의 <b>예상추력(Predicted)</b>에 맞춰 확인 – 이륙추력곡선(Thrust Setting Curve)/탑재 컴퓨터로 계산. 정지·안정 상태에서. 보통 이륙보다 조금 낮은 <b>Part Power</b>에서 점검.<br>
+  압축기 입구의 실측 온도·압력(True Barometric, 보정 기압 아님)이 중요, FADEC은 Tt2·압력 감지. TAT 반영, 상대습도는 거의 무관.</div></details>
+
+  <details class="qa" data-s="gt" style="--cc:var(--c-gt)"><summary><span class="qn">G24</span><span class="qt">터빈엔진 교정(Jetcal Analyzer)과 EGT 계통 고장탐구는?</span></summary><div class="ans">
+  수명에 영향: EGT, Cycle, RPM. <b>Jetcal Analyzer</b>(포텐셔미터·온도조절기·계기·스위치·프로브·케이블): 엔진 작동 없이 EGT 계통 기능점검, 열전쌍 도통·저항·절연·지시오차 점검, rpm 정확도(±0.1%) 점검. 사용 시 900 °C 초과 금지, 히터 프로브를 작동 엔진 배출구역에 두지 않음.<br>
+  EGT 고장탐구: 병렬 열전쌍 결함·오차·배선 저항·접지/합선 확인.</div></details>
+
+  <!-- ===== EEC ===== -->
+  <div class="qsec" data-s="eec" style="--cc:var(--c-eec)">Engine Control System (EEC/FADEC)</div>
+
+  <details class="qa" data-s="eec" style="--cc:var(--c-eec)"><summary><span class="qn">E1</span><span class="qt">Fly by Cable과 Fly by Wire의 차이는?</span></summary><div class="ans">
+  FBC: 케이블·풀리·로드 등 기계식 연결. FBW: 조종 입력을 <b>전기신호</b>로 컴퓨터에 전달해 액추에이터 구동 – 가벼운 터치·조이스틱으로 조작(1980년대 도입).<br>
+  <span class="note">FBC의 기능들이 FBW에선 컴퓨터에 다 통합됨. A330은 조이스틱 방식</span></div></details>
+
+  <details class="qa" data-s="eec" style="--cc:var(--c-eec)"><summary><span class="qn">E2</span><span class="qt">Thrust Control System과 Start Control System의 구성은?</span></summary><div class="ans">
+  Thrust Control: 엔진 출력 조절(연료 공급량) – Forward Thrust Lever, Reverse Thrust Lever.<br>
+  Start Control: Fuel Control switch(<span class="note">연료 Cutoff S/W</span>), Engine Auto start switch, Engine start switch, Ignition switch.<br>
+  <span class="note">TO/GA lever: 스로틀레버 위치 상관없이 바로 Takeoff 파워를 내줌</span></div></details>
+
+  <details class="qa" data-s="eec" style="--cc:var(--c-eec)"><summary><span class="qn">E3</span><span class="qt">Resolver의 역할과 TRA·TLA란?</span></summary><div class="ans">
+  Control stand의 <b>Position Resolver</b>가 스로틀레버 각 변위를 <b>전기신호로 변환해 EEC로</b> 보내 제어. TLA(PLA): 스로틀레버를 움직인 각도 / <b>TRA(Throttle Resolver Angle)</b>: 리졸버가 EEC로 보내는 각도 – Max까지 비례.<br>
+  <span class="note">EEC 연료량의 Primary Input은 TRA</span></div></details>
+
+  <details class="qa" data-s="eec" style="--cc:var(--c-eec)"><summary><span class="qn">E4</span><span class="qt">Engine Surge란? Recoverable과 Non-recoverable의 차이는?</span></summary><div class="ans">
+  엔진을 통한 <b>공기흐름의 방해</b>(종종 Compressor Stall이라고도). <b>Recoverable</b>: 방해받았다가 조치 없이 정상 복귀. <b>Non-recoverable</b>: EGT 상승·자동 감속, 복원에 조치 필요 – 보통 추력레버를 신속히 Idle로, 그래도 EGT가 한계 근접하면 엔진 정지 후 재시동. 둘 다 audible/inaudible 가능.<br>
+  <span class="note">Stall은 날개나 엔진 블레이드 하나하나의 날개 실속 얘기할 때, 엔진에선 보통 surge라는 말 사용. 가스터빈에서 서지는 압축기에서만 발생 / EGT Red line을 넘었다 = hit the red line / 블랙박스 = FDR + CVR</span></div></details>
+
+  <details class="qa" data-s="eec" style="--cc:var(--c-eec)"><summary><span class="qn">E5</span><span class="qt">Compressor Stall, Surge, Choked Flow를 구분하세요.</span></summary><div class="ans">
+  <b>Stall</b>: 블레이드 <b>AOA 과도</b> – 압축기 rpm이 통과 공기흐름보다 상대적으로 높을 때. 종류: Rotating(Propagating) stall, Individual blade stall(<span class="note">블레이드 하나하나에서</span>), Stall flutter(자려진동, <span class="note">stall 발생 시 블레이드 진동</span>).<br>
+  <b>Surge</b>: 압축기 통과 공기흐름의 <b>완전 정지 또는 역류</b>(Back pressure/Back flow) – 연소정지, 굉음, Flameout, Tailpipe flame, Bang, 구조 손상.<br>
+  <b>Choked flow</b>: Gas path 유량이 Mn = 1로 고착.<br>
+  <span class="note">AOA 0이어도 CL이 +인 이유? 캠버 때문. Stall은 약 8~12°에서</span></div></details>
+
+  <details class="qa" data-s="eec" style="--cc:var(--c-eec)"><summary><span class="qn">E6</span><span class="qt">압축기 실속 방지 계통 3가지는?</span></summary><div class="ans">
+  ① <b>Multi-Spool Engine</b> – 축 속도 제어(Single/Dual/Triple, 예 RR Trent는 3축 LP·IP·HP) <span class="note">Backflow 대책</span><br>
+  ② <b>Engine Bleed System</b> – Gas path airflow control, Bleed valve <span class="note">Choked flow 대책, 저속·시동 시</span><br>
+  ③ <b>VSV / VBV</b> – 로터 유입 공기 각도 제어.<br>
+  Bleed system 목적: 시동·Transient·Reverse 시 <b>Compressor Stability</b> 제공. PW4000: 2.5 Bleed(4단, fan stream), 2.95 Bleed(9단), Variable vane(IGV, 5·6·7단). <span class="note">압축기 입구 station 2, 출구 3</span></div></details>
+
+  <details class="qa" data-s="eec" style="--cc:var(--c-eec)"><summary><span class="qn">E7</span><span class="qt">VSV(Variable Stator Vane)의 목적과 작동 방식은?</span><span class="st">★</span></summary><div class="ans">
+  Stator vane 각도를 바꿔 HPC 첫 단 유입 공기가 실속을 일으키지 않도록 로터 유입각을 최적화 → 시동 특성 향상, Surge 방지(유량 조절·성능 최대화·서지 회복), 최적 성능.<br>
+  EEC가 N1, N2, Tt2에 따라 <b>Torque Motor</b>로 Servo fuel 제어 → Actuator 작동(Modulate), LVDT로 위치 피드백, <b>Fail-safe Open</b>. 스케줄: High RPM → More open / Low RPM → Less open / <b>Surge → Close</b>.<br>
+  <span class="note">움직이는 방식: ① Torque Motor ② Solenoid — 키워드 정도만 기억! Shutdown 되면 VSV 거의 닫아줌</span></div></details>
+
+  <details class="qa" data-s="eec" style="--cc:var(--c-eec)"><summary><span class="qn">E8</span><span class="qt">Surge Margin이란? 노후 엔진에서는?</span></summary><div class="ans">
+  Compressor map에서 <b>작동선(Operating/Working line)과 Surge line 사이 여유</b>. 가속선은 Surge line 쪽, 감속선은 반대쪽으로 움직임. 엔진 사용시간·HPT O/H에 따라 노후(Deteriorated) 엔진은 Surge line이 내려오고 작동선이 올라가 <b>Surge margin 감소</b>.</div></details>
+
+  <details class="qa" data-s="eec" style="--cc:var(--c-eec)"><summary><span class="qn">E9</span><span class="qt">Engine Air System(ATA 75)의 목적과 3가지 Airflow는?</span></summary><div class="ans">
+  흡입구 유입부터 배기 전까지의 airflow를 control하는 subsystem들. <b>Primary</b>(Core, gas generator) / <b>Secondary</b>(Fan bypass) / <b>Parasitic</b>(Cooling & Pressurizing). 가용 공기: −40~500 °C, ~460 psi.<br>
+  <span class="note">Parasitic: 엔진 내부 bearing compartment 실링 역할, cooling</span></div></details>
+
+  <details class="qa" data-s="eec star" style="--cc:var(--c-eec)"><summary><span class="qn">E10</span><span class="qt">Engine Airflow System의 기능 3가지를 말해보세요.</span><span class="st">★ 이 정도는 기억</span></summary><div class="ans">
+  ① <b>냉각</b>: Nacelle·External accessory cooling, Bearing compartment air cooling, Turbine case cooling, Turbine blade & vane cooling<br>
+  ② <b>엔진 Stability 향상</b>: Start & Stability bleed(2.9), Inter-compressor bleed(2.5), VSV<br>
+  ③ <b>항공기에 Air 제공</b>: Pneumatic supply(여압·공조), Engine starting, Anti-icing, Main bearing compartment sealing air</div></details>
+
+  <details class="qa" data-s="eec star" style="--cc:var(--c-eec)"><summary><span class="qn">E11</span><span class="qt">TCC(Turbine Case Cooling)의 목적과 기능은?</span><span class="st">★ 이것만 알면 됨</span></summary><div class="ans">
+  Fan air로 HPT/LPT outer case를 냉각해 <b>케이스를 수축(Shrink)</b>시키기 위함.<br>
+  기능: ① <b>Reduce Turbine Blade Tip Clearance</b> ② <b>Better Fuel Efficiency(TSFC 향상)</b> ③ <b>Increase LPT Case Life</b>.<br>
+  EEC가 ALT, N2에 따라 TCC Actuator T/M에 명령 → Servo fuel로 Actuator → TCC Cable → TCC Valve. (LPT: T/O·CLM·CRZ / HPT: CRZ)</div></details>
+
+  <details class="qa" data-s="eec" style="--cc:var(--c-eec)"><summary><span class="qn">E12</span><span class="qt">Thermatic Rotor(HPC Secondary Flow Control)와 TVBCA는?</span></summary><div class="ans">
+  <b>Thermatic Rotor</b>: HPC drum rotor 내부에 9단 bleed air로 가열 → 열팽창으로 HPC 블레이드 tip clearance를 tight하게 → 효율↑. <b>AD에 의해 De-activated</b>. <span class="note">사라진 기능, 요즘엔 안 씀</span><br>
+  <b>TVBCA</b>: <b>CRZ 시</b> HPT/LPT로 공급하는 <b>12단 냉각공기</b> 제어 → 성능 최적화. EEC가 ALT, N2에 따라 Muscle air(Ps3)로 밸브 작동, <b>Spring loaded OPEN(Fail-safe)</b>. <span class="note">Blade·vane internal cooling, 순항 때만 추가 공급</span></div></details>
+
+  <details class="qa" data-s="eec" style="--cc:var(--c-eec)"><summary><span class="qn">E13</span><span class="qt">Ps3 Filter와 Muscle Pressure란?</span></summary><div class="ans">
+  Ps3 = HPC 15단 bleed air(HPC discharge). Pneumatic valve들을 제어하는 <b>"MUSCLE PRESSURE"</b>로 사용 – 40 micron metal screen filter(5 psid self-bypass, cleanable, LRU)로 contamination 방지.<br>
+  <span class="note">공기·연료·오일 압력 = muscle pressure(servo pressure)</span></div></details>
+
+  <details class="qa" data-s="eec star" style="--cc:var(--c-eec)"><summary><span class="qn">E14</span><span class="qt">FADEC이란? EEC의 기능(Function)을 말해보세요.</span><span class="st">★ Highlight</span></summary><div class="ans">
+  <b>Full Authority Digital Engine Control</b> – EEC가 엔진 제어 권한 전부를 가짐. ATA 73(Fuel & Control) 중 Controlling system.<br>
+  목적: <b>Fuel Flow Scheduling & Metering</b>(모든 엔진 작동 조건에 필요한 연료량 제어), Cooling(엔진·IDG 오일), Diagnostic 정보.<br>
+  기능: ① Thrust control(시동·Idle·가감속·Climb/Max·Reverser) ② Surge protection(Stator vane, Bleed schedule) ③ Turbine rotor clearance & cooling ④ Over-limit protection(rotor speed, burner pressure) ⑤ 항공기와 Data interface ⑥ Starting & Ignition ⑦ Fault detection 지원(OMS, ECM) ⑧ Air/Oil/Fuel cooling & heating.<br>
+  <span class="note">엔진 Data를 항공기 컴퓨터에 넘김 → 항공기 상태에 따라 엔진 조절</span></div></details>
+
+  <details class="qa" data-s="eec" style="--cc:var(--c-eec)"><summary><span class="qn">E15</span><span class="qt">EEC 운영의 장점과 단점은?</span></summary><div class="ans">
+  <b>장점</b>: 연료효율↑, 자동 엔진 보호(Surge, Overspeed), 장기 Health monitoring·진단 데이터, 승무원 workload↓, TLA 대비 Linear 추력, <b>Throttle stagger 없음</b>.<br>
+  <b>단점</b>: 시스템 고장 시 <b>Manual Override 기능 없음</b> → <b>Dual Channel</b>로 보완.<br>
+  <span class="note">엔진을 쓰다 보면 엔진마다 성능이 달라져 TL을 엔진별로 다르게 조작해야 하는데, 자동 trim 기능으로 throttle lever 한 번에 조작 가능. 노브와 노브 차이가 반 개 이상 나는 걸 'Stagger 진다'고 함</span></div></details>
+
+  <details class="qa" data-s="eec" style="--cc:var(--c-eec)"><summary><span class="qn">E16</span><span class="qt">FADEC의 신뢰성을 높이는 방법과 관리 기능은?</span></summary><div class="ans">
+  신뢰성: <b>Two channel control(Cross talking)</b>, 자동 fault detection(진단), 자동 fault compensation, Redundant inputs/outputs. <span class="note">2개 컴퓨터는 독립적, redundant</span><br>
+  관리: Monitoring, Self-test, Fault isolation.</div></details>
+
+  <details class="qa" data-s="eec" style="--cc:var(--c-eec)"><summary><span class="qn">E17</span><span class="qt">FADEC 구성과 Fan case에 장착하는 이유는?</span></summary><div class="ans">
+  <b>냉각 효과</b>를 높이기 위해 Fan case에 장착. 구성품: EPP(DEP) receptacle, 충격흡수 연결장치(Shock mount), Pressure port, Ground strap, Handle. 2개 Channel(별도 microprocessor) A(DEP 연결)·B, <b>독립 전원(PMA)</b>, LRU. 3상 AC 또는 28 VDC, 40 W 이하, −54~102 °C, 27.5 lb(94").<br>
+  <span class="note">모든 선은 Bonding 처리 → 전위차 없애고 Radio interference 없애려고</span></div></details>
+
+  <details class="qa" data-s="eec" style="--cc:var(--c-eec)"><summary><span class="qn">E18</span><span class="qt">Digital System Input의 종류는?</span></summary><div class="ans">
+  <b>Analog</b>: 시간에 따라 연속 변하는 전압 → EEC 내부 A/D converter로 변환(예: T/R RVDT signal). <b>Discrete</b>: ON/OFF 상태(1, 0) – 스위치·릴레이. <b>Digital</b>: +10 V = HI(1), −10 V = LO(0) – 예: Air Data Computer.</div></details>
+
+  <details class="qa" data-s="eec" style="--cc:var(--c-eec)"><summary><span class="qn">E19</span><span class="qt">ARINC 429 Data Bus의 특징과 Word Format은?</span></summary><div class="ans">
+  Hi(1)/Null/Lo(0) 3상태, Bipolar form <b>32 bit</b>, Low 12–14.5 kbps / High 100 kbps, Self clocking, Word 사이 Null 4 bit, Bit 사이 ½ bit, ±10 V.<br>
+  Word: <b>Label 1–8</b>(정보 식별) · <b>SDI 9–10</b>(Source/Destination) · <b>Data 11–29</b>(29 = 부호) · <b>SSM 30–31</b>(정상/고장 경고) · <b>Parity 32</b>(유효성 – 1의 개수가 홀수가 되도록, 수신 시 홀수가 아니면 Invalid).</div></details>
+
+  <details class="qa" data-s="eec" style="--cc:var(--c-eec)"><summary><span class="qn">E20</span><span class="qt">EEC 컴퓨터 기본 구조(CPU, Memory)는?</span></summary><div class="ans">
+  CPU 3 section: Register, ALU, Control. Memory: <b>ROM</b>(프로그램), <b>RAM</b>(임시), <b>EEROM</b>(Software adjust·Fault data 저장 – <span class="note">ROM과 RAM의 중간</span>). Input: A/D converter, ARINC receiver / Output: D/A converter, ARINC transmitter.</div></details>
+
+  <details class="qa" data-s="eec" style="--cc:var(--c-eec)"><summary><span class="qn">E21</span><span class="qt">EEC Fault Detection 방법을 말해보세요.</span></summary><div class="ans">
+  <b>Circuit check – Wrap around</b>: Command fault(T/M·SOL까지, "Torque Motor Failed") / Feedback fault(LVDT·RVDT까지, "Position Disagree"). <span class="note">ping check</span><br>
+  <b>Input fault</b>: <b>Range test</b>(설정 범위 초과 – 배선 Open/Short) · <b>Rate test</b>(변화율 – Intermittent/Noisy) · <b>Cross check</b>(A·B 채널 입력 비교 – 장치보다 센싱 계통 결함 가능성 큼).<br>
+  <b>Position fault</b>: <b>Two-position check</b>(Open/Close 위치 – 솔레노이드 밸브) · <b>Track check</b>(Modulate 위치 – 2.5 Bleed, SVA 등이 명령 위치에 있는지). 엔진 작동 중 또는 GRD test power ON 시에만(시동 시 X).<br>
+  기타: <b>Fault Latching</b>(간헐 결함을 기억만, Fuel cut-off reset 시 clear), Internal fault, No message.</div></details>
+
+  <details class="qa" data-s="eec" style="--cc:var(--c-eec)"><summary><span class="qn">E22</span><span class="qt">T/M Wrap-around와 Solenoid Wrap-around의 차이는?</span></summary><div class="ans">
+  <b>T/M</b>: High·Low side <b>Current</b>를 설정값과 비교 – CPU 신호 → T/M driver가 ± 전류로 변환, Low side는 Ground. 명령 전류와 계산 전류 차이가 크면 Fault → 하네스 결함 또는 T/M 코일 Open/Short.<br>
+  <b>Solenoid</b>: High·Low side <b>Voltage</b>를 비교 – Gate array → Solenoid drive, High side 28 VDC / Low side Ground. Fault → 코일 회로 Open/Short 또는 EEC 내부 스위치 결함.</div></details>
+
+  <details class="qa" data-s="eec" style="--cc:var(--c-eec)"><summary><span class="qn">E23</span><span class="qt">EPR Mode와 N1 Mode의 차이는? 어느 엔진이 무엇을 쓰나요?</span></summary><div class="ans">
+  <b>EPR Mode</b>(Primary, Rated): TRA 입력 시 Mn·Tt2·Pt2·필요 Bleed로 EPR 명령값 산출 → FMU 연료 제어. Idle~Max까지 <b>TRA vs Thrust가 Linear</b>. P&W·RR 엔진.<br>
+  <b>N1 Mode</b>(Alternate, Un-rated): EPR 제어 불가 시 자동 전환(또는 스위치). TRA와 N1으로 연료 제어, TRA vs Thrust 관계가 계속 변함(Hydro-mechanical과 유사), Full forward 시 Over-boost 가능. Reverse는 N1 mode(Max reverse 87% N1). GE·CFM은 N1(Fan speed)을 기본으로 사용.<br>
+  EPR = 터빈 배출 전압력 / 압축기 입구 전압력 – 추력과 비례.<br>
+  <span class="note">EPR은 직선으로 비례, N1은 비례 X / N1 mode로 하면 EPR mode보다 연료를 더 씀 / 747-400 Takeoff target EPR 1.54, Idle EPR 1.00 / 뭐가 좋은지 GE에 물어봤는데 선택의 문제이지 뭐가 좋다는 건 없음</span></div></details>
+
+  <details class="qa" data-s="eec" style="--cc:var(--c-eec)"><summary><span class="qn">E24</span><span class="qt">N1 Mode로 바뀌는 원인과 전환 방식은?</span></summary><div class="ans">
+  원인: <b>Pt2, Tt2, Pt4.95, ALT 상실 & Pt2/Tt2 Probe heat 상실</b>, 잘못된 EEC Programming plug rating code, 수동 선택.<br>
+  Automatic reversion: <b>Bump-less transfer</b>(이전 추력 유지 / Down-trimmed N1 유지), "ALTN" light ON. Manual: Down-trimmed N1 유지 안 함. Mode recovery: 결함 제거 후 N1 → EPR 가능.</div></details>
+
+  <details class="qa" data-s="eec" style="--cc:var(--c-eec)"><summary><span class="qn">E25</span><span class="qt">FADEC이 Idle speed를 정할 때 고려하는 파라미터는?</span></summary><div class="ans">
+  N2(IDG cutout 방지), N2c2(일정한 taxi/approach 추력), Tfuel(노즐 coking 방지), Min N1(엔진 결빙 방지), Min Pb(항공기 bleed 지원), Min Wf/Pb(burner blow-out 방지), Min Wf(자립 운전). Ground idle = Minimum idle, Flight idle = Approach idle.</div></details>
+
+  <details class="qa" data-s="eec" style="--cc:var(--c-eec)"><summary><span class="qn">E26</span><span class="qt">EEC Programming Plug(EPP/DEP)의 기능은?</span></summary><div class="ans">
+  Engine thrust rating(모델·configuration), <b>EPR modification data</b>, 하드웨어 성능 패키지(S/N – 상태 감시), VSV schedule, 2.9 bleed valve 열전쌍 선택.<br>
+  EEC <b>Channel A</b>에 장착(B와 cross wired, cross talking). <b>EEC를 교환해도 EPP는 엔진(Fan case)에 남음</b>(랜야드). 미장착 시 Engine start 안 됨 – 시동 중 EPP가 없으면 FADEC은 N1 mode로 변환. 비행 중 장탈돼도 정상 운행(EEC 메모리에 저장).<br>
+  EPR modification: 엔진 간 EPR-추력 차 보정 – 16 class(PW4000-94"), +0.032 ~ −0.028, <b>Neutral = Class 9</b>. 추력 남으면 positive plug, 부족하면 negative plug.</div></details>
+
+  <details class="qa" data-s="eec" style="--cc:var(--c-eec)"><summary><span class="qn">E27</span><span class="qt">Command Components와 Feedback Components는?</span></summary><div class="ans">
+  <b>Command</b>(EEC → 엔진): <b>Torque Motor</b>(서보밸브 – 연속 위치 제어), <b>Solenoid</b>(On/Off).<br>
+  <b>Feedback</b>(엔진 → EEC): <b>LVDT</b>(직선 변위), <b>RVDT/Resolver</b>(회전 변위), <b>Thermocouple</b>, Switch.<br>
+  EEC wire color: CH-A <b>Blue</b>, CH-B <b>Green</b>, T/C <b>Yellow</b>, Airframe <b>Gray</b>.</div></details>
+
+  <details class="qa" data-s="eec" style="--cc:var(--c-eec)"><summary><span class="qn">E28</span><span class="qt">PMA(EEC Alternator)의 역할은?</span></summary><div class="ans">
+  A·B 채널에 <b>독립 전원</b> 공급(이 신호를 N2 속도 신호로도 사용: 주파수 × 2.837 = N2 rpm), 항공기에 독립 N2 신호, <b>약 5% N2</b>에서 3상 전원 공급, AC를 FADEC이 DC로 변환(94").</div></details>
+
+  <details class="qa" data-s="eec" style="--cc:var(--c-eec)"><summary><span class="qn">E29</span><span class="qt">Engine Data Plate에 기록되는 사항은?</span></summary><div class="ans">
+  Engine Model #, S/N, T/O Thrust rating, FAA/DGAC TC#, Engine Class #, EPR modification data, EGT Red line, Emission data.</div></details>
+
+  </div>
+  <div class="pager"></div>
+</section>
+
+<!-- =================== 실린더 1 =================== -->
+<section class="page" data-page="cyl-overview" data-title="왕복엔진 개요 · 분류 · 구조" style="--accent:var(--c-cyl)">
+  <div class="ph">
+    <span class="kick">왕복엔진 실린더 정비</span>
+    <h1>왕복엔진 개요 · 분류 · 구조 <span class="en">Reciprocating Engine</span></h1>
+    <div class="meta">출처: <b>실린더 정비 강의 사진 PDF</b> p.1–13 + 필기(p.10 노트)</div>
+  </div>
+
+  <h2>실습 목표 및 세부내용</h2>
+  <div class="card c-def"><div class="ct">실습 목표</div>실린더의 역할과 구조, 피스톤의 역할과 구조를 알고 실린더 정비작업을 실습한다.</div>
+  <ul>
+    <li><b>실린더 역할과 구성</b> – 실린더 내경 측정 <span class="note">내경 마이크로미터, 텔레스코핑 게이지, 보어 게이지</span></li>
+    <li><b>피스톤 링 갭 측정</b> – End-Gap &amp; Side-Gap</li>
+    <li><b>실린더 압축시험 목적</b> – 압축시험기의 기본 원리와 종류, 압축시험 절차, 실린더 탈·부착</li>
+  </ul>
+
+  <h2>왕복엔진이란</h2>
+  <p><b>왕복엔진</b>은 왕복 운동하는 <b>피스톤(Piston)</b>을 써서 <b>기체(Gas)의 압력을 회전운동</b>으로 바꾸는 엔진. 다른 말로 피스톤 엔진, 항공기에서는 <b>Reciprocating 엔진</b>. 제트엔진 등장 이전에는 항공기 전부가 왕복엔진을 쓰는 프로펠러기였다.</p>
+  <div class="card c-note"><div class="ct">✍ 필기</div>왕복 = 피스톤 = Reciprocating. 가스터빈엔진을 '제트엔진'이라는 말로 잘 안 씀 – 제트엔진은 초기 터보제트 엔진만 말함.</div>
+
+  <h3>소음·진동 특성 <span class="src">p.3</span></h3>
+  <div class="tw"><table>
+    <tr><th>엔진</th><th>특징</th><th>필기</th></tr>
+    <tr><td>왕복엔진(Radial)</td><td>폭발행정과 왕복운동이 포함 → 상대적으로 진동이 심하고 시끄러운 편</td><td class="note">저주파</td></tr>
+    <tr><td>가스터빈엔진</td><td>회전운동만 존재 → 진동 거의 없고 기계적 소음 비교적 조용. 터보제트는 배기가스 반동력으로 시끄러울 수 있음(고주파 소음은 거리에 따른 감쇠율이 큼)</td><td class="note">Jet stream과 정지된 대기의 마찰로 고주파 생성 / 가청주파수 18~22,000 Hz</td></tr>
+    <tr><td>왕복 디젤엔진</td><td>–</td><td class="note">소음·진동 발생</td></tr>
+  </table></div>
+
+  <h3>항공용 왕복엔진 vs 터보프롭 <span class="src">p.4</span></h3>
+  <div class="grid2">
+    <div class="card"><div class="ct" style="color:var(--c-cyl)">터보프롭엔진</div>출력에 비해 왕복엔진보다 크기·무게가 훨씬 작고 가볍다. 비슷한 무게면 출력이 몇 배. 고출력일수록 왕복엔진은 너무 무겁고 커서 장착 곤란.</div>
+    <div class="card"><div class="ct" style="color:var(--c-cyl)">왕복엔진</div>소출력으로 만들기 쉽고 가격이 저렴. 소출력 터보프롭은 만들기 어렵고 비싸다(5~600마력/440 kW급, 기본 몇십만 달러).</div>
+  </div>
+  <div class="card c-star"><div class="ct">★ 기준</div>대체로 <b>400마력(300 kW) 이하는 왕복엔진</b>, 그 이상은 터보프롭엔진을 쓴다.</div>
+
+  <h3>항공기 Engine의 특징 · 일반적인 요구사항 <span class="src">p.5–6</span></h3>
+  <ul>
+    <li>추진력은 가고자 하는 방향의 반대방향으로 작동하는 유체의 배기에 의해 얻어진다 (Newton 제3법칙).</li>
+    <li>왕복/터보프롭의 프로펠러는 <b>많은 양의 공기를 작은 속도 변화</b>로 가속. 터보팬·터보제트는 흡입 공기를 <b>큰 속도변화</b>로 가속.</li>
+    <li>요구조건: <b>효율성, 경제성, 신뢰성</b> – 낮은 연료소모율, 저렴한 조달비·유지비, 낮은 <b>마력당 중량비</b>, 오버홀까지의 내구성, 진동이 없고 광범위한 출력, 정비 접근성, 모든 기후에서 점화 가능한 점화계통, 적절한 혼합가스 공급 연료조절장치, 윤활계통·진동감쇠장치.</li>
+  </ul>
+
+  <h2>엔진의 분류 <span class="en">Types of Engine</span></h2>
+  <div class="grid2">
+    <div class="card c-def"><div class="ct">실린더 배열 (크랭크케이스 중심)</div>직렬형(In-line) · V형 · <b>대향형(Opposed)</b> · 성형(Radial)</div>
+    <div class="card c-def"><div class="ct">냉각 방법</div><b>수냉식</b> – Cylinder jacket에 냉각수 공급, 뜨거워진 냉각수는 Radiator로 열교환(Water jacket, Ethylene glycol)<br><b>공냉식</b> – 실린더·헤드에 냉각핀으로 표면적↑, 핀 사이로 공기 유도. 항공용 대부분 공랭식</div>
+  </div>
+  <p>공냉식 장점: 같은 마력의 수냉식보다 <b>가볍다</b> · 기온이 낮은 데서 작동해도 영향이 적다 · 총격에도 영향을 적게 받는다.</p>
+
+  <h3>대향형 또는 O-형 엔진 <span class="en">Opposed / O-type</span> <span class="src">p.8</span></h3>
+  <ul>
+    <li>2열 실린더가 크랭크축 중심으로 서로 마주보고 장착(Flat engine), 양쪽 피스톤은 Single crankshaft(pin)에 연결 → <b>진동이 적음</b>. Flat type: O-320, O-360, O-470.</li>
+    <li>수냉식·공냉식으로 제작, 수직 또는 수평 위치로 장착 – 공냉식은 후부 실린더 냉각효율 감소.</li>
+    <li><b>낮은 마력당 중량비</b>, 작은 전면 면적 → 유선형, 항력이 적고 진동이 적음 → 오늘날 경항공기 대부분이 채택(100–400 mph).</li>
+  </ul>
+  <div class="card c-note"><div class="ct">✍ 필기</div>출력에 따라 실린더 개수 조절, 냉각 측면 장점 · 대향형 &lt; 수평형 / 수직형 · 엔진 모델명 <b>O-470</b>: O = Opposed, 470 = 배기량(in³), I = Injection (연료계통 ① Float ② Injection ③ Direct)</div>
+
+  <h2>설계 및 구조 <span class="en">Design and Construction</span></h2>
+  <p>기본 주요부품: <b>크랭크케이스, 실린더, 피스톤, 커넥팅로드, 밸브, 밸브작동기구, 크랭크샤프트</b>. 각 실린더 헤드에는 밸브와 점화플러그가 있고, 밸브 하나는 흡기계통, 다른 하나는 배기계통으로 통함. 실린더 내부 피스톤은 커넥팅로드로 크랭크샤프트에 연결.</p>
+  <div class="card c-note"><div class="ct">✍ 필기 노트 (p.10)</div>
+    <dl class="terms">
+      <dt>Head</dt><dd>연소가 일어나는 부분</dd>
+      <dt>Barrel</dt><dd>몸통, 피스톤이 내부에서 상하 왕복하는 부분</dd>
+      <dt>Flange</dt><dd>크랭크케이스에 실린더를 장착하는 부분</dd>
+      <dt>Skirt</dt><dd>대향형 – 길다 / 성형 – 짧다</dd>
+    </dl>
+    * 실린더 내경 측정 이유: 왕복운동하면서 마모됨 → 깎아내야 함. 0.01" · 0.015" · 0.02" 3단계로 실린더를 깎아냄, 얼마나 깎았는지 표시하기 위해 color marking.<br>
+    * <b>Hydraulic lock</b> 현상 발생 가능 – 장시간 세워둔 경우 oil이 내려와서 실린더 하부에 고여 발생(성형).<br>
+    * 발달사: 성숙기 – 공랭식 등장·성형엔진 / 전환기 – 제트엔진으로의 전환, 수평대향형 엔진, 디젤엔진의 재조명 · 왕복엔진은 수평대향형을 주로 씀 · 디젤엔진은 가솔린에 비해 크기·무게가 크고 복잡
+  </div>
+
+  <h3>크랭크케이스 부분 <span class="en">Crankcase Sections</span> <span class="src">p.11–13</span></h3>
+  <ul>
+    <li><b>역할</b>: 엔진 본체를 지지하는 <b>토대(foundation)</b> – 크랭크축의 회전부위를 지지하는 베어링 및 베어링 지지대 포함. Stud &amp; Nuts joint <span class="note">엔진에 엄청 많이 씀</span></li>
+    <li>대향형·직렬형의 크랭크케이스는 일반적으로 원통형(cylindrical).</li>
+    <li><b>실린더 패드(cylinder pads)</b>: 실린더가 부착되는 베이스 – 캡 스크루, 볼트, 스터드로 장착되도록 정밀 가공. 크랭크케이스 결합면은 <b>개스킷 없이</b> 조인다. <span class="note">여기엔 가스켓 안 씀, O-ring은 씀</span></li>
+  </ul>
+  <div class="pager"></div>
+</section>
+
+<!-- =================== 실린더 2 =================== -->
+<section class="page" data-page="cyl-cylinder" data-title="실린더 헤드 · 배럴" style="--accent:var(--c-cyl)">
+  <div class="ph">
+    <span class="kick">왕복엔진 실린더 정비</span>
+    <h1>실린더 헤드 · 배럴 <span class="en">Cylinder Head &amp; Barrel</span></h1>
+    <div class="meta">출처: <b>실린더 정비 강의 사진 PDF</b> p.14–23 + 필기</div>
+  </div>
+
+  <h2>실린더 <span class="en">Cylinder</span></h2>
+  <p>엔진에서 동력이 발생되는 부분. 연소와 가스팽창이 일어나는 연소실 역할, 내부에 피스톤과 커넥팅로드. 연료의 화학적 열에너지를 기계적 에너지로 전환해 크랭크축을 회전시킴.</p>
+  <div class="grid2">
+    <div class="card c-def"><div class="ct">구비조건</div>① 내부압력(internal pressure)에 견디는 강도<br>② 중량을 줄이기 위한 경금속(lightweight metal)<br>③ 효율적 냉각을 위한 우수한 열전도성<br>④ 제작·검사·유지가 쉽고 저렴</div>
+    <div class="card c-def"><div class="ct">구성요소</div>① 실린더 배럴 ② 실린더 헤드 ③ 밸브 가이드 ④ 밸브 시트 ⑤ 냉각 핀 ⑥ 점화플러그 부싱 ⑦ 밸브 로커암 지지<br>→ 가장 중요한 것: <b>실린더 헤드와 배럴</b></div>
+  </div>
+  <p>외부 명칭: Intake/Exhaust valve, Intake/Exhaust manifold port, <b>Spark plug port</b>, <b>Fuel injector port</b>, Cylinder head, Cylinder barrel(냉각핀), Cylinder flange, Cylinder skirt, Mounting base.</p>
+
+  <h2>헤드와 배럴의 재질 · 결합 <span class="src">p.17</span></h2>
+  <div class="tw"><table>
+    <tr><th></th><th>실린더 헤드</th><th>실린더 배럴</th></tr>
+    <tr><td>재질</td><td>열전도성 우수·가벼운 <b>알루미늄 합금</b>을 단조(forged) 또는 주조(die-cast)</td><td>고강도 <b>강철(steel)</b> – 단조 강합금</td></tr>
+    <tr><td>형상/특징</td><td>내부 <b>반구형(semispherical)</b> – 강도↑, 배기가스 신속·완전 배출. 공랭식은 <b>OHV(overhead valve)</b></td><td>내부 표면경화(질화) – 피스톤·링에 의한 마모 방지</td></tr>
+  </table></div>
+  <div class="card c-star"><div class="ct">★ 기밀접합 (gastight joint)</div>조립 시 실린더 헤드는 <b>가열하여 팽창</b>, 배럴은 <b>냉각하여 수축</b>시킨 후 조립 → 가열 팽창된 헤드가 식으며 수축, 냉각 수축된 배럴은 상온에서 팽창 → <b>기밀접합</b>. 대부분의 실린더는 이렇게 알루미늄 헤드 + 강철 배럴로 구성. (나사접합 – threaded joint도 있음)</div>
+  <div class="card c-note"><div class="ct">✍ 필기</div>Head → Al, Barrel → 강철 · 단조 = 두드려서 단단하게, 주조 = 녹여서 틀에 부어 만듦 · Head·Barrel은 재질이 달라 한 번에 못 만들고 따로 만듦 → 기밀접합(Tight fit, 열박음) = Shrink joint · Threaded(나사가 나 있는) – 나사 있어야 안 풀림 · <b>Head: Oven에서 열을 가해 팽창 / Barrel: 드라이아이스에 넣어 수축 → 식으면 Tight fit</b></div>
+
+  <h2>실린더 헤드 <span class="en">Cylinder Head</span> <span class="src">p.18–20</span></h2>
+  <ul>
+    <li><b>목적</b>: 연료·공기 혼합가스 연소 공간 제공 + 적절한 냉각을 위해 더 많은 열전도율 제공. 압축행정 상사점 직전 점화 → 급격한 팽창·압력 → 폭발행정 동력.</li>
+    <li><b>재질(헤드 내 부품)</b>: 피스톤 왕복 → 고강도 강합금(SAE 4130/4140 크롬 몰리브덴강, 크롬 니켈 몰리브덴강).</li>
+    <li><b>구조</b>: 흡입·배기밸브 포트, 점화플러그, 흡입·배기밸브 작동장치, 점화플러그 부싱, 밸브가이드, 로커암 부싱, 밸브시트.</li>
+    <li>점화플러그 장착부: 구형은 청동·강철 부싱 수축접합, 최근에는 <b>스테인리스강 헬리코일 점화플러그 인서트(Heli-Coil spark plug insert)</b>. 밸브가이드는 수축(shrunk) 또는 나사(screwed)로 장착, 실린더 중심선과 비스듬한 각도. <span class="note">인서트 = 헬리코일, 코일 형태로 돼 있는 나사산</span></li>
+  </ul>
+  <h3>냉각핀 <span class="en">Cooling Fin</span></h3>
+  <ul>
+    <li>공랭식 헤드는 극한 온도 노출 → 충분한 핀 면적 + 빠른 열전도 금속. Al 합금은 주조가 쉽고 깊고 좁은 핀 가공이 쉬움, 가솔린 사에틸납(tetraethyl lead) 부식에 내성.</li>
+    <li>개선점: 핀의 <b>두께를 줄이고 깊이를 늘려</b> 전체 면적 크게 증가.</li>
+    <li>핀 base <b>0.090"</b> → tip <b>0.060"</b> 테이퍼. <b>배기 부분이 다른 부분보다 온도가 높아 냉각핀이 더 많음</b>. 냉각핀은 배럴의 일부로 기계 가공, 수리·서비스 한계가 있음.</li>
+  </ul>
+  <div class="card c-note"><div class="ct">✍ 필기</div>Head 쪽 핀은 두껍고 길고, 배럴 쪽은 얇고 짧음.</div>
+
+  <h2>실린더 배럴 <span class="en">Cylinder Barrel</span> <span class="src">p.21–23</span></h2>
+  <ul>
+    <li>피스톤이 작동하는 공간 → 마찰 손상이 쉬움 → 고강도 <b>강철</b>. 가벼우면서 고온 특성, 좋은 베어링 특성, 높은 인장강도.</li>
+    <li>단조 강합금 + 내부 <b>표면경화</b>: 고온 강철을 암모니아나 시안화물 가스에 노출 → 질소가 수천분의 일 인치(약 <b>0.025"</b>) 흡수 → <b>질화철(iron nitride)</b> = <span class="hl">질화처리(Nitriding)</span>.</li>
+    <li>마모 시 <b>크롬도금</b>으로 배럴 표면을 원형으로 재생. 크롬도금 실린더에는 <b>주철링만</b> 사용.</li>
+  </ul>
+  <div class="card c-note"><div class="ct">✍ 필기</div>질화 → 내마모성이 좋아짐(경화 처리, 표면처리) · 실린더를 깎아서 25/1000" 경화처리한 게 벗겨지면 크롬도금 처리</div>
+  <dl class="terms">
+    <dt>호닝 <span class="en">honing</span></dt><dd>실린더 벽을 정확한 치수로 가공하는 공정. 시운전 동안 링이 자리 잡도록 십자무늬 → 윤활유가 잘 흡수되도록 숫돌로 갈아주는 작업. <span class="note">최고 단계의 다듬질, 표면 아주 매끄럽게</span></dd>
+    <dt>나사접합 <span class="en">threaded joint</span></dt><dd>일부 배럴은 외부 한쪽 끝에 나사산 → 헤드에 나사접합</dd>
+    <dt>초크보어 <span class="en">choke bored</span></dt><dd>열팽창과 마모를 고려해 <b>상부 직경이 하부보다 작게</b> 제작(차가울 때 A &lt; B). <span class="note">헤드 쪽이 온도가 높아 더 팽창</span></dd>
+    <dt>스퀘어 실린더 <span class="en">square cylinder</span></dt><dd>행정 길이와 보어의 길이가 동일 <span class="note">행정 = 내경</span></dd>
+  </dl>
+  <div class="pager"></div>
+</section>
+
+<!-- =================== 실린더 3 =================== -->
+<section class="page" data-page="cyl-piston" data-title="피스톤 · 피스톤 링" style="--accent:var(--c-cyl)">
+  <div class="ph">
+    <span class="kick">왕복엔진 실린더 정비</span>
+    <h1>피스톤 · 피스톤 링 <span class="en">Piston &amp; Piston Ring</span></h1>
+    <div class="meta">출처: <b>실린더 정비 강의 사진 PDF</b> p.24–37 + 필기</div>
+  </div>
+
+  <h2>피스톤 구조 <span class="en">Piston Construction</span></h2>
+  <ul>
+    <li>수명을 최대한 길게 → 높은 작동온도·압력에 견뎌야 함.</li>
+    <li><b>재질</b>: 대다수 <b>알루미늄 합금(AMS 4140) 단조</b> 기계가공, 주조 피스톤은 <b>Alcoa 132</b>. 이유: 가볍고 열전도도 높고 베어링 특성 우수.</li>
+    <li>바깥 표면에 링 홈(groove), 안쪽에는 엔진오일로 열을 전달하는 냉각핀.</li>
+    <li>각 피스톤의 무게 차이 <b>1/4 oz (7.09 g)</b> 이내.</li>
+    <li>피스톤은 실린더보다 열팽창이 크므로 <b>실린더 직경보다 0.02 in 작아야</b> 함.</li>
+  </ul>
+  <p>명칭: Piston head/deck, Top·Second·Third land, Oil ring groove, Forced pin oiler, Wrist pin hole, Lock groove, Skirt, Bottom band, Slipper thickness, Tang. <span class="note">압축 ring 장착 / oil ring 장착 위치 구분</span></p>
+
+  <div class="grid2">
+    <div class="card c-def"><div class="ct">스커트 모양 분류</div><b>트렁크형</b>(trunk) / <b>슬리퍼형</b>(slipper) – 슬리퍼형은 강도가 약하고 마모 저항이 떨어져 현대 고출력엔진엔 안 씀</div>
+    <div class="card c-def"><div class="ct">헤드 모양 분류</div><b>평형</b>(flat) – 가장 많이 사용 / <b>오목형</b>(recessed) – 밸브 간섭 없도록 움푹 / <b>컵형</b>(concave) / <b>볼록형</b>(dome) – 같은 rpm에서 압축비·BMEP(제동평균유효압력) 높음</div>
+  </div>
+
+  <h2>캠 그라운드 피스톤 <span class="en">Cam Ground Piston</span> <span class="src">p.27</span></h2>
+  <div class="card c-star"><div class="ct">★ 필기: 고출력 엔진에 많이 사용</div>피스톤 핀에 <b>수직인 면으로 직경이 큰 타원형</b>.<br>
+  이유: 엔진 초기 시동 시 실린더 내부에서 피스톤이 흔들리지 않고 똑바로 움직이게 하기 위함.
+  <ul>
+    <li>측면 추력(side thrust)이 증대돼 마모가 증대되나, 작동온도에 도달하면 단면이 타원에서 <b>원형</b>이 되어 알맞은 맞춤(better fit).</li>
+    <li>즉 저온에서는 타원형, 작동온도에서 원형으로 변화 → 예열(warm up) 중 피스톤이 벽을 치는(slap) 경향 감소.</li>
+    <li>정상 작동온도에서 정확한 치수(correct dimension) 유지.</li>
+  </ul></div>
+
+  <h2>피스톤 링 <span class="en">Piston Ring</span> <span class="src">p.29–33</span></h2>
+  <p>연소실로부터 가스 압력 누출(leakage)을 방지하고, 연소실로 오일이 스며드는 것을 최소로 줄임. 홈에 장착되면 스프링 작용으로 실린더 벽에 지속적 압력 → 효과적인 가스 실(gas seal).</p>
+  <div class="grid2">
+    <div class="card c-def"><div class="ct">기능</div>✓ Gas 누설을 막아 연소실 압력 유지(기밀)<br>✓ Cylinder와 Piston의 Oil 조절<br>✓ Piston의 열을 실린더로 전달해 온도↓ <span class="note">열전달 기능도</span><br>✓ Piston의 왕복운동 유지<br>✓ 직접 접촉을 막는 Bearing 역할<br><b>필요 특성</b>: 기밀성, 내마모성, 내열성, 강인성, Oil 조절성·보유성</div>
+    <div class="card c-def"><div class="ct">재질 · 장착</div>실린더보다 천분의 몇 인치 작게 만들어 장착. 대부분 고온에서 탄성을 유지하는 <b>고급 주철</b> – 흑연 함유량이 많은 <b>회주철</b>. 일부는 <b>크롬도금 연강</b> 피스톤링을 상부 압축링으로.<br>⚠ 크롬 도금 압축링은 <b>강철 실린더 벽에만</b> – 크롬 실린더에는 사용 불가.<br><span class="note">장탈착: 전용 피스톤링 장탈착 공구 필요</span></div>
+  </div>
+  <h3>링 조인트와 간격</h3>
+  <ul>
+    <li>링 조인트는 원주에 <b>엇갈리게</b> 장착 – 360° ÷ 링 수 → 크랭크케이스 속으로 누설되는 가스 방지. 조인트: <b>Butt, Step, Angle</b>.</li>
+    <li><b>측면 간격(side clearance)</b>: 홈에서 링이 자유롭게 움직일 수 있게 하는 것이 중요, 그러나 압축가스가 새어 나갈 만큼 커서는 안 됨. 필러 게이지로 측정, 측정 전 홈 청소.</li>
+    <li><b>End Gap</b>: 링 끝 간격 – 열팽창을 고려. <span class="note">End-Gap 측정 / 열간극이 있어야 기밀작용 유지</span></li>
+  </ul>
+
+  <h2>링의 종류</h2>
+  <div class="grid3">
+    <div class="card"><div class="ct" style="color:var(--c-cyl)">압축링 Compression</div>피스톤 헤드 바로 아래 링 홈. 연소가스 누설 방지. 대부분 <b>2~3개</b>.<br>단면: <b>직사각형</b>, <b>테이퍼형</b>, <b>쐐기형</b>.<br>테이퍼형: 실린더 벽에 bearing edge → 마찰 감소, 더 좋은 기밀작용.</div>
+    <div class="card"><div class="ct" style="color:var(--c-cyl)">오일 조절링 Oil Control</div>압축링 바로 밑 홈(피스톤 핀 위). 실린더 벽 <b>유막 두께 조절</b>. 홈 안쪽 드릴구멍으로 여분 오일을 크랭크케이스로 → 피스톤핀 윤활. 한 홈에 2개 또는 분리 장착. <span class="note">안에 스프링이 들어 있음</span></div>
+    <div class="card"><div class="ct" style="color:var(--c-cyl)">오일 스크레이퍼링 Scraper</div>과도한 오일 소모 방지. 피스톤 스커트에 장착. 경사진 면(beveled face) – 경사면이 헤드 반대쪽이면 상승 행정 시 링 위 오일을 남기고, 하강 행정 시 조절링으로 크랭크케이스로.</div>
+  </div>
+  <div class="card c-warn"><div class="ct">⚠ 오일이 연소실로 많이 들어가면</div>연소실벽·피스톤헤드·점화플러그·밸브헤드에 두꺼운 탄소막 → 링 홈·밸브가이드에 들어가면 밸브·링 고착, <b>디토네이션, 조기점화</b>, 과도한 오일 소모의 원인.</div>
+  <p>피스톤 스커트: 피스톤 헤드를 안내하는 역할, 피스톤핀 보스(boss)와 연결.</p>
+  <div class="pager"></div>
+</section>
+
+<!-- =================== 실린더 4 =================== -->
+<section class="page" data-page="cyl-bore" data-title="실린더 내경 측정" style="--accent:var(--c-cyl)">
+  <div class="ph">
+    <span class="kick">왕복엔진 실린더 정비 · 실습</span>
+    <h1>실린더 내경 측정 <span class="en">Cylinder Bore Measurement</span></h1>
+    <div class="meta">출처: <b>실린더 정비 강의 사진 PDF</b> p.38–43 + 필기</div>
+  </div>
+
+  <p>엔진의 마모 상태를 확인하고 정비 여부를 결정하는 중요한 검사. 다이얼 보어 게이지와 텔레스코프 게이지로 실린더 <b>상부·중부·하부</b> 내경을 측정·분석 → 편마모 확인.</p>
+  <div class="grid3">
+    <div class="card"><div class="ct" style="color:var(--c-cyl)">필요부품</div>Cylinder</div>
+    <div class="card"><div class="ct" style="color:var(--c-cyl)">필요장비</div>Bore Gauge(실린더형), Telescoping Gage, Micrometer(내측용) / Vernier Calipers or Micrometer(외측용) / Stand</div>
+    <div class="card"><div class="ct" style="color:var(--c-cyl)">소모품</div>깨끗한 걸레, Cleaner, Engine Oil</div>
+  </div>
+
+  <h2>실린더 마모</h2>
+  <ul>
+    <li>피스톤 상하 왕복 → <b>상부 마모가 많고</b>, 크랭크축 방향보다 <b>직각방향</b> 마모가 많다.</li>
+  </ul>
+  <div class="card c-star"><div class="ct">★ 실린더 보어 상부가 가장 많이 마모되는 이유</div>① 폭발행정 상사점에서 가스압력이 링 뒷면에 작용해 <b>링 장력이 강해지는</b> 효과<br>② 상사점에서 피스톤 운동방향이 바뀌므로 <b>속도가 0</b> → <b>유막이 거의 없어짐</b></div>
+  <div class="grid2">
+    <div class="card"><div class="ct" style="color:var(--c-cyl)">마모 원인</div>부식, 침식, 마찰마모, 점도·유성 불량, 피스톤 틈새 불량, 이음간극 불량, 피스톤링 장력 과다, 커넥팅로드의 휨</div>
+    <div class="card"><div class="ct" style="color:var(--c-cyl)">마모에 의한 고장</div>피스톤 틈새 증가, 폭발가스 누출, 오일의 연소실 침입, 오일 소모량 증가, 압축압력 저하, 출력 저하, 피스톤 슬랩(사이드노킹)</div>
+  </div>
+
+  <h2>Standard Oversize Spec 및 Color Marking <span class="src">p.40</span></h2>
+  <p>공랭식 실린더의 오버사이즈 표시는 <b>플랜지 부분 색표시</b>. Oversize는 내경 기밀 유지와 출력저하 방지를 위해 적절한 크기로 유지되어야 함을 나타냄.</p>
+  <div class="tw"><table>
+    <tr><th>Oversize</th><th>Color</th><th>Remarks</th><th>필기</th></tr>
+    <tr><td>–</td><td>No Color</td><td>Brand-new (Production)</td><td class="note">이게 신품</td></tr>
+    <tr><td>–</td><td><span style="color:#6aa8ff">Blue</span></td><td>Standard Nitriding (0.025" depth)</td><td class="note">질화처리 → 경화처리된 것</td></tr>
+    <tr><td>0.254 mm (0.010")</td><td><span style="color:#5fd39a">Green</span></td><td rowspan="3">–</td><td class="note" rowspan="3">보링(깎아낸) 치수</td></tr>
+    <tr><td>0.381 mm (0.015")</td><td><span style="color:#e8cf6a">Yellow</span></td></tr>
+    <tr><td>0.508 mm (0.020")</td><td><span style="color:#ff6b6b">Red</span></td></tr>
+    <tr><td>0.020" 이상</td><td><span style="color:#ff9f3a">Orange</span></td><td>Oversize 시 Chrome Plating 후 표준 사이즈로 가공</td><td class="note">크롬도금</td></tr>
+  </table></div>
+
+  <h2>보어 게이지 <span class="en">Bore Gauge – 실린더형</span> <span class="src">p.41</span></h2>
+  <ul>
+    <li><b>용도</b>: 캘리퍼스·마이크로미터로 재기 힘든 깊고 작은 구멍의 안지름 측정 / 마이크로미터 단위까지 오차 확인 / 진원도·마모 상태 파악.</li>
+    <li><b>사용법</b>: ① <b>영점 맞추기</b> – 마이크로미터나 마스터 링으로 기준 치수 세팅 ② 실린더 안쪽에 게이지 넣기 ③ <b>최소값 읽기</b> – 살짝 흔들어 바늘이 가리키는 가장 작은 치수.</li>
+  </ul>
+  <h2>텔레스코핑 게이지 <span class="en">Telescoping Gauge</span> <span class="src">p.42–43</span></h2>
+  <p>구멍의 안지름이나 홈의 너비를 직접 잴 수 없을 때 크기를 <b>전사(복사)</b>해서 마이크로미터로 확인하는 비교 측정 기기.</p>
+  <div class="flow">
+    <div class="st"><b>1 선택</b>대략 크기에 맞는 규격 선택</div><span class="ar">→</span>
+    <div class="st"><b>2 삽입·확장</b>잠금나사 풀고 로드를 눌러 삽입 → 나사 살짝 풀어 스프링으로 내벽에 밀착</div><span class="ar">→</span>
+    <div class="st"><b>3 고정</b>바르게 밀착된 상태에서 잠금나사 조여 길이 고정</div><span class="ar">→</span>
+    <div class="st"><b>4 빼내기</b>좌우로 살짝 흔들며(기울이며) 빼냄</div><span class="ar">→</span>
+    <div class="st"><b>5 측정</b>양 끝을 <b>외측 마이크로미터</b>에 끼워 스치듯 지나가는 시점 값(최대 지름)</div>
+  </div>
+  <div class="card c-warn"><div class="ct">⚠ 주의사항</div>• 구멍에서 뺄 때 각도를 너무 크게 틀면 로드가 밀려 들어가 실제 치수가 달라질 수 있음<br>• 마이크로미터로 값을 잴 때 너무 큰 힘으로 조이면 게이지가 휘거나 오차 발생</div>
+  <div class="pager"></div>
+</section>
+
+<!-- =================== 점화 1 =================== -->
+<section class="page" data-page="ign-timing" data-title="점화시기 개요 · 외부점화시기" style="--accent:var(--c-ign)">
+  <div class="ph">
+    <span class="kick">왕복엔진 점화계통 정비</span>
+    <h1>점화시기 개요 · 외부점화시기 <span class="en">Ignition Timing / External Timing</span></h1>
+    <div class="meta">출처: <b>왕복엔진의 점화계통 정비 PDF</b> p.1–17, 35–41 + 필기</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card c-def"><div class="ct">점화계통 정비 – 실습목표</div>점화계통의 구성품과 작동원리·역할을 이해하고, 구성품 검사·조절 등을 정비. 세부: 점화계통 일반·종류, 마그네토 형식표시, 실린더 번호와 점화순서, 마그네토 축 속도, E-gap·접점, 1차 축전기, 배전기</div>
+    <div class="card c-def"><div class="ct">마그네토 정비 – 실습목표</div>마그네토 종류와 구성품 작동원리를 이해하고, 마그네토 조절 및 점화시기 조절. 세부: 마그네토 점검, 하니스 점검, 점화플러그 점검, 마그네토 탈·부착</div>
+  </div>
+
+  <h2>점화시기 <span class="en">Ignition Timing</span> <span class="src">p.6</span></h2>
+  <div class="tw"><table>
+    <tr><th>점화시기</th><th>Timing Mark</th><th>Tool</th><th>세부사항</th></tr>
+    <tr><td><b>외부점화시기</b><br><span class="note">엔진(피스톤 위치)과 마그네토 E-gap 위치를 맞추는 작업</span></td><td>Advanced Angle<br>(점화진각)</td><td>Time Rite</td><td>혼합가스가 점화되었을 때 <b>화염 전달속도가 피스톤 운동속도에 비해 시간이 걸리므로</b> 상사점 이전(BTC)에 점화 → 상사점 지난 후(ATC) 약 <b>10°</b> 부근에서 최대압력 → 완전연소·연소효율 향상</td></tr>
+    <tr><td><b>내부점화시기</b><br><span class="note">마그네토 자체 내부에서 회전자석 위치와 브레이커 포인트가 열리는 시점을 맞춤</span></td><td>E-gap Angle<br>(E 갭각)</td><td>Timing Light</td><td>회전자석의 정자속(static flux)이 철심을 흐를 때, 자석의 극이 변하는 순간(중립위치) 후 접촉점을 떨어뜨림(Open) → 1차 코일 전류 최대(렌츠의 법칙) → 2차 코일 유기 전압 최대</td></tr>
+  </table></div>
+  <div class="card c-star"><div class="ct">★ 핵심</div>엔진 점화시기는 <b>내부점화시기와 외부점화시기를 동시에 일치</b>시킴으로써 옳바르게 맞춰진다. <span class="note">1번 실린더에 대해 동시에 일치</span></div>
+  <div class="card c-note"><div class="ct">✍ 필기</div>
+    * <b>점화진각</b> → 속도를 맞출 수 있다. 피스톤 위치가 TDC 위치해 있으면 거의 상사점이기 때문에.<br>
+    * <b>화염전달속도(Flame Propagation Speed)</b>: 화염전달속도가 피스톤 속도보다 늦기 때문에 미리 상사점 전에 점화.<br>
+    * 최대연소·최대압력이 되게 해서 피스톤을 눌러 최대효율을 얻기 위해 상사점 전에 연소.<br>
+    * <b>TDC랑 TC랑 다른 거임</b> – TDC 주어: 피스톤 / TC 주어: 커넥팅로드 · 진각: 먼저 오는 거 / 지각: 늦게 오는 거<br>
+    * E-gap = Efficiency: 회전자석 – 컨택포인트가 막 떨어지는 순간까지 회전자석이 돌아간 각도
+  </div>
+
+  <h2>외부점화시기 <span class="en">External Timing of Magneto</span></h2>
+  <div class="card c-note"><div class="ct">✍ 필기 (실습기 엔진)</div>엔진 모델명 <b>O-470</b> – O: Opposed engine, 470: 배기량(in³), I: Injection(기화기 타입 ① Float ② Injection ③ Direct). 실린더 번호 1~6, Firing order·점화순서 표시, Rocker Arm Box(Continental), Data plate(Name plate), 프로펠러 Flange, 마그네토 부착 위치.</div>
+
+  <h3>Timing Reference Marks <span class="src">p.8, 35–37</span></h3>
+  <ul>
+    <li>마그네토의 점화시기를 맞추거나 점검할 때 <b>1번 실린더 기준</b>. 마그네토를 장착할 때 1번 실린더는 <b>압축행정</b>에 있어야 하고 타이밍 마크는 일렬로.</li>
+    <li>대부분의 왕복엔진은 내부에 timing reference mark – 제작사마다 다름. 시동기 기어 허브(starter gear hub)가 정확히 장착되면 마크가 시동기 마크와 일치.</li>
+    <li>시동기 기어 허브가 없는 엔진: <b>프로펠러 플랜지 가장자리</b> – T.C(Top Center) 마크가 1번 피스톤 상사점에서 크랭크케이스 <b>분할선(split line)</b>과 맞물림. 다른 마크는 상사점 전 각도.</li>
+    <li>프로펠러 감속기어에 각도 표시가 있는 엔진(성형): 감속구동기어 하우징 외부 플러그 제거 후 확인 – 마크와 레퍼런스 마크 사이 <b>깊이(depth)로 인한 작은 오차</b>.</li>
+    <li>시선과 표지 사이가 사각이 되면 크랭크축 위치를 잘못 맞출 우려. 기어 백래시 때문에 <b>항상 정상회전 방향</b>으로 시기를 잡는다.</li>
+  </ul>
+  <div class="card c-note"><div class="ct">✍ 필기 (대향형 – 프로펠러 플랜지)</div>Timing Mark on Propeller Flange: T/C(Top Center, 상사점), Advanced Angle, Crankcase Split Line(Reference)<br>프로펠러 돌려서 <b>Bottom line</b>에 ① 상사점을 맞춘다 ② 점화진각이 26°라면 프로펠러 역회전해서 26°에 맞춘다. 위쪽 선 말고 <b>Bottom 선</b>을 보는 거임.<br>* Starter 모터는 <b>DC 모터</b> 사용 – <b>직권형</b>. 이유? 시동 특성이 좋다, 저속에서 토크가 크다.</div>
+
+  <h3>Time Rite · Timing Disk <span class="src">p.13–17, 38</span></h3>
+  <ul>
+    <li><b>Time Rite</b> = <b>Piston Position Indicator</b> – 점화플러그 구멍에 장착해 피스톤 위치를 지시(Engine Arm &amp; Scale). <span class="note">타이밍 마크는 작아서 잘 안 보임 → 대형 엔진에서 주로 사용 / 성형엔진에서 주로 사용</span></li>
+    <li><b>Timing Plate – Timing Disk &amp; Pointer</b>: 크랭크축 플랜지에 임시 설치, 크랭크축 각도 눈금 + 포인터.</li>
+  </ul>
+
+  <h2>피스톤 위치 지시기 · 피스톤 속도 <span class="src">p.39–41</span></h2>
+  <ul>
+    <li>점화시기·밸브 개폐·연료분사 시기의 피스톤 위치는 <b>상사점(TDC) 기준</b>. TC(Top Center)와 혼동 X.</li>
+    <li>TC 위치의 피스톤은 타이밍 관점에선 거의 가치가 없음 – 크랭크축 각도가 <b>1~5°</b> 변해도 피스톤이 움직이지 않는 <b>비이동구역(no-travel zone)</b>이 있기 때문.</li>
+    <li>TC: 크랭크축 중심에서 최대 거리, 운동정지구역의 중앙 – 크랭크저널·크랭크핀·피스톤핀 중심이 일직선 → 피스톤에 가해지는 힘이 크랭크축을 움직일 수 없음.</li>
+  </ul>
+  <div class="card c-def"><div class="ct">피스톤 속도 (Piston Speed)</div>• TC 부근에서 피스톤 상승속도 = <b>ZERO</b><br>• 크랭크 90° 부근에서 상승속도 = <b>최대</b></div>
+  <div class="card c-note"><div class="ct">✍ 필기</div>* 피스톤 속도는 다르고, 크랭크축의 회전 각속도는 동일함 = 선속도 다르고, 각속도 동일 → 기울어져 위치해 있을 때 제일 빠름.</div>
+  <div class="pager"></div>
+</section>
+
+<!-- =================== 점화 2 =================== -->
+<section class="page" data-page="ign-internal" data-title="내부점화시기(E-gap) · 마그네토" style="--accent:var(--c-ign)">
+  <div class="ph">
+    <span class="kick">왕복엔진 점화계통 정비</span>
+    <h1>내부점화시기 · 마그네토 <span class="en">Internal Timing of Magneto (E-gap)</span></h1>
+    <div class="meta">출처: <b>왕복엔진의 점화계통 정비 PDF</b> p.18–30, 42–48 + 필기</div>
+  </div>
+
+  <h2>E-Gap Angle <span class="en">"Efficiency"</span> <span class="src">p.19, 48</span></h2>
+  <div class="card c-star"><div class="ct">★ E-gap</div>
+    • <b>중립위치와 접촉점이 열렸을 때 자석이 돌아간 사이 각도</b><br>
+    • 접촉점이 순간적으로 떨어질 때 가장 강한 스파크를 얻기 위해 중립위치 몇 도 후에 위치<br>
+    • "렌츠의 법칙" 이용, 약 <b>5~17°</b><br>
+    • E-gap 각은 점화시기 중 <b>'내부 점화시기'</b><br>
+    • 1차 회로 전류는 회전자석이 중립위치 통과 후 몇 도 더 회전할 때까지 자력선을 같은 방향으로 유지 → 고압 전류(High Tension Spark)를 얻는 데 활용. 마그네토 내부 <b>chamfered gear teeth</b> 위치로 확인.
+  </div>
+  <div class="card c-note"><div class="ct">✍ 필기</div>Contact point가 열리면 내부점화시기가 맞은 거임 · Full Register Position, Neutral Position · 자석이 회전하면서 붙었다 떨어졌다 하면서 전류 발생 · 24 V에서 유기시켜서 전압 승압시켜 24,000 V로 승압시켜 내보내줌(변압기, Transformer에서) · Flux(자속): 자기력선이 모여 있는 것 · overshoot 현상</div>
+
+  <h3>Breaker Assembly <span class="src">p.20</span></h3>
+  <ul>
+    <li>1차 코일에 전류가 없으면 코어의 Flux는 0(자석 중립위치) 후 반대방향으로 증가.</li>
+    <li>1차 전류가 만든 자기장은 Flux 변화를 막기 위해 코어에 자기장을 일시적으로 hold → "Resultant Flux" 곡선.</li>
+    <li>Contact point가 막 OPEN 되는 위치에 자석이 도달하는 순간 Magnet circuit에 상당한 stress.</li>
+  </ul>
+
+  <h2>마그네토 내부구조 <span class="src">p.21, 24</span></h2>
+  <dl class="terms">
+    <dt>회전자석 · 코어</dt><dd>회전하며 자속 변화 → 1차 코일 전류</dd>
+    <dt>1차 / 2차 코일</dt><dd><span class="note">1차 코일 – 적게 감아놓음 / 2차 코일 – 많이 감아놓음</span> → 승압</dd>
+    <dt>Breaker point (Contact point)</dt><dd>1차 회로 단속, 캠(Cam)에 의해 열림</dd>
+    <dt>Condenser</dt><dd><span class="note">1차 회로에 병렬로 연결돼 있음, Arc에 의한 손상을 방지</span></dd>
+    <dt>Distributor</dt><dd>배전기 – 고전압을 각 실린더 점화플러그로 분배</dd>
+    <dt>Vent hole</dt><dd><span class="note">통기를 위한 vent hole</span></dd>
+    <dt>P-lead</dt><dd>Primary lead – <span class="note">여기 Timing light MAG선 꽂음</span>, Ground plate – 접지 연결</dd>
+    <dt>Name plate</dt><dd><span class="note">ROT(회전방향) Left인지 Right인지 표시</span></dd>
+  </dl>
+
+  <h2>마그네토 형식 (제작사별) <span class="src">p.24–27</span></h2>
+  <div class="grid2">
+    <div class="card"><div class="ct" style="color:var(--c-ign)">Bendix 계열 (Bendix / TCM / CMI)</div>내구성 뛰어나고 오버홀·재사용성 높은 고급형. S-1200(대형, 고출력, 고고도·터보차저 – Continental IO-520, Lycoming O-540) / S-20·S-200(콤팩트) / D-2000·D-3000(<b>듀얼 마그네토</b> – 한 하우징에 독립 회로 2개, 무게·공간 절감). Impulse coupling형, Shower of Sparks(Retard breaker)형.</div>
+    <div class="card"><div class="ct" style="color:var(--c-ign)">Slick 계열 (Slick / Champion)</div>정비 편의성·밀폐형 베어링, 대중 표준. 6300 시리즈 – 6기통 GA 엔진에서 가장 대중적, 작고 가벼움. <b>임펄스 커플링</b>(시동 시 스프링 탄성으로 스파크 강화, 주로 Left) / <b>직접 구동</b>(Right) / Retard breaker형(Sure Start).</div>
+  </div>
+  <p>Timing Pin이 제자리에 있고 케이스 측면 <b>통기구(vent hole)</b>로 보이는 <b>적색 마크</b>가 정렬될 때 E-gap 정확 → 이때 브레이커 포인트가 막 열리기 시작. <span class="note">여기 맞추는 거임(chamfered tooth) · 이런 타입이 있구나~</span></p>
+
+  <h2>타이밍 라이트 <span class="en">Timing Light (Magneto Synchronizer)</span> <span class="src">p.22–23, 28, 42–43</span></h2>
+  <p>마그네토 접점이 열리는 <b>정확한 순간</b>을 결정. 두 형식 모두 라이트 2개(녹·적)와 외부 전선 3개, on/off 스위치.</p>
+  <div class="flow">
+    <div class="st"><b>검정 가운데 도선</b>'접지도선(ground lead)' → 마그네토 케이스</div><span class="ar">+</span>
+    <div class="st"><b>다른 도선</b>브레이커 포인트 어셈블리의 1차 도선 (도선 색 = 라이트 색)</div><span class="ar">→</span>
+    <div class="st"><b>관찰</b>스위치 ON, 두 라이트로 접점 열림/닫힘 확인</div>
+  </div>
+  <ul>
+    <li>접점이 <b>닫히면</b> 전류가 변압기가 아닌 접점을 통해 흐름 → <b>소등</b> / <b>열리면</b> 변압기로 흐름 → <b>점등</b> (반대로 작동하는 모델도 있음).</li>
+    <li>각 조명은 연결된 breaker point 세트에 의해 개별 작동. 약한 배터리는 판독 오류.</li>
+    <li>장착된 계통 점검 시 마그네토(점화) 스위치는 <b>"Both"</b>.</li>
+  </ul>
+  <div class="card c-note"><div class="ct">✍ 필기</div>이건 light 들어옴 · 여기 Timing light MAG선 꽂음(P-lead, Primary) · Ground Plate – 여기 MAG선 꽂음 · Condenser: 1차 회로에 병렬로 연결돼 있음, Arc에 의한 손상 방지 · 통기를 위한 Vent hole · Cam</div>
+
+  <h3>(자동차) 스트로보 타이밍 라이트 <span class="src">p.29–30</span></h3>
+  <ul>
+    <li>원리: 1번 실린더 플러그 와이어에 신호 클립 → 점화 시 섬광 → 회전 표식이 정지한 것처럼 보임 → 진각/지각 판별.</li>
+    <li>증상: 아예 안 깜빡임 – 플러그 와이어 신호 불량·1번 플러그 오염 / 아이들 불안정·노킹 – 점화 너무 빠름(진각 과다) → 늦춤 / 출력 저하·가속 둔함 – 너무 늦음(지각 과다) → 앞당김.</li>
+  </ul>
+  <div class="pager"></div>
+</section>
+
+<!-- =================== 점화 3 =================== -->
+<section class="page" data-page="ign-maint" data-title="점화계통 정비 · 마그네토 시기조절" style="--accent:var(--c-ign)">
+  <div class="ph">
+    <span class="kick">왕복엔진 점화계통 정비</span>
+    <h1>점화계통 정비 · 마그네토 시기조절 <span class="en">Maintenance &amp; Timing the Magneto</span></h1>
+    <div class="meta">출처: <b>왕복엔진의 점화계통 정비 PDF</b> p.31–34, 44–52</div>
+  </div>
+
+  <h2>점화계통 정비 및 검사 <span class="src">p.31</span></h2>
+  <p>정상 마모로 생길 수 있는 결함: 절연물질 파손·변질, 브레이커 포인트 마모·부식, 베어링·오일 시일 마모, 전기배선 연결 문제.</p>
+  <div class="card c-star"><div class="ct">★ 점화시기가 맞으려면 동시에 만족해야 할 4가지</div>
+  (1) 1번 실린더 피스톤이 <b>압축행정 상사점 전 규정 각도</b><br>
+  (2) 마그네토 회전자석이 <b>E-gap 위치</b><br>
+  (3) 차단기 접점이 1번 캠 로브에서 <b>열리기 직전</b><br>
+  (4) 배전기 핑거(distributor finger)가 <b>1번 실린더 전극과 정렬</b><br>
+  → 하나라도 동기화가 안 되면 점화시기가 벗어나 엔진 성능 감소</div>
+
+  <h2>점화시기가 빠르거나 늦을 때 <span class="src">p.32</span></h2>
+  <div class="grid2">
+    <div class="card c-warn"><div class="ct">빠름 (최적 위치 도달 전 점화)</div>상승 중인 피스톤에 연소력(full force of combustion)이 반대 방향으로 작용 → <b>출력 손실, 과열, 디토네이션, 조기점화</b></div>
+    <div class="card c-warn"><div class="ct">늦음 (최적 위치 지난 후 점화)</div>혼합기를 연소시킬 시간 부족 → <b>불완전연소</b> → 출력 감소</div>
+  </div>
+
+  <h2>습기 · 오진 <span class="src">p.33–34</span></h2>
+  <ul>
+    <li>습기는 균열(crack)·헐거운 덮개(loose cover)로 스며들거나 응결(condensation)로 발생. 저압→고압 재조절 시 공기순환으로 습한 공기 흡입.</li>
+    <li>엔진 냉각 시 응축 → 절연물질 전기저항 상실 / 소량도 오염되면 고전압 일부 접지 → 출력 감소 / 많으면 <b>플래시오버(flashover)</b>로 전 출력 소멸.</li>
+    <li>비행 중엔 작동온도가 높아 드묾 → <b>지상 작동 시</b> 더 나타남.</li>
+    <li>점화플러그가 결함 원인으로 오진되는 경우: 기화기 고장, 연료 불충분 분배, 과다한 밸브오버랩, 프라이머 누설, 아이들 속도·혼합기 부적절 → 플러그 교환으로 일시 개선되지만 재발.</li>
+  </ul>
+
+  <h2>마그네토 내부 점화시기 점검 <span class="src">p.44–45</span></h2>
+  <p>마그네토를 교환·장착하기 위해 준비할 때 첫째로 유의할 것은 <b>내부 타이밍(internal timing)</b>. E-gap 각도는 모델마다 다름.</p>
+  <ol>
+    <li><b>Chamfered tooth</b>: 브레이커 캠 끝 모서리 깎인 치차에 곧은 자를 대고 하우징 테두리 타이밍 마크와 일치 → E-gap 위치, 포인트가 막 열리기 시작.</li>
+    <li>타이밍 마크와 <b>경사지게 끝이 잘린 기어</b>를 맞춤.</li>
+    <li><b>Timing pin</b> 제자리 + 케이스 측면 <b>통기구</b>로 보이는 <b>적색 마크</b> 정렬.</li>
+  </ol>
+
+  <h2>고전압 마그네토 E-Gap 세팅 <span class="en">Bench Timing – S-200</span> <span class="src">p.46</span></h2>
+  <div class="flow">
+    <div class="st"><b>1</b>타이밍 검사 플러그 제거. 페인트 칠한 모서리 깎인 치차가 창 중앙에 올 때까지 정상방향 회전 → 중립위치로 몇 도 뒤로(자력으로 유지)</div><span class="ar">→</span>
+    <div class="st"><b>2</b>타이밍 키트 장착, 포인터 <b>영점</b></div><span class="ar">→</span>
+    <div class="st"><b>3</b>타이밍 라이트 연결, 포인터 <b>10°</b>까지 정상방향 회전 = E-gap 위치 → 여기서 포인트가 열리도록 조절</div><span class="ar">→</span>
+    <div class="st"><b>4</b>캠 팔로워가 캠 로브 최고점 → 포인트 간격 <b>0.018 ± 0.006 in</b> (0.46 ± 0.15 mm). 벗어나면 조절 후 재점검, 안 되면 교체</div>
+  </div>
+
+  <h2>고전압 마그네토의 엔진 시기 조절 <span class="en">Timing the Magneto to the Engine</span> <span class="src">p.49–52</span></h2>
+  <p>교환 시 고려할 두 요소: (1) 브레이커 포인트 조절을 포함한 <b>내부 타이밍</b>(최대 전위 전압) (2) 스파크가 발생하는 <b>크랭크축 위치</b>(보통 1번 실린더 압축행정).</p>
+  <ol>
+    <li>마그네토를 떼어낸 상태에서 내부 점화시기 조절·점검 – chamfered tooth가 timing window 중간에서 reference mark와 일치.</li>
+    <li>1번 실린더 점화플러그 탈거 → 정상회전 방향으로 프로펠러를 돌려 압축행정 확인(<b>플러그 홀에 엄지손가락</b>).</li>
+    <li>엔진 타이밍 마크로 규정 <b>BTDC 각도</b>에 크랭크축 설정(최종 움직임은 정상회전 방향).</li>
+    <li>마그네토 기준표지를 1번 점화위치에 고정한 채 구동축 장착 – 미세 타이밍을 위해 <b>slotted flange 중간</b>에.</li>
+    <li>양쪽 마그네토에 타이밍 라이트 연결 → 포인트가 열릴 때까지 플랜지 슬롯에서 마그네토를 움직임(슬롯이 부족하면 구동축을 몇 번 돌려 재장착).</li>
+    <li>장착너트를 살짝 조이고(맬릿으로 두드려 움직일 정도) 라이트로 열리는 순간 확인 후 조임.</li>
+    <li>프로펠러를 한 깃 역방향 → 정방향으로 규정 각도까지 → <b>양쪽 포인트가 동시에</b> 열리는지 확인(Magneto-to-Engine 동기화). 구형 엔진 일부는 <b>staggered timing</b>(각 마그네토 따로).</li>
+  </ol>
+  <div class="card c-def"><div class="ct">타이밍 라이트 연결 (엔진 장착 시)</div>케이스 오른쪽 라이트 = 오른쪽 마그네토 포인트, 왼쪽 = 왼쪽. 검정(접지) 도선은 엔진(유효 접지)에. 장착된 완전한 계통 점검 시 점화스위치 <b>Both</b> – 아니면 라이트가 포인트 열림을 표시하지 않음.</div>
+  <div class="pager"></div>
+</section>
+
+<!-- =================== 프로펠러 1 =================== -->
+<section class="page" data-page="prop-basic" data-title="프로펠러 기초 · 재료 · 깃 수/직경" style="--accent:var(--c-prop)">
+  <div class="ph">
+    <span class="kick">프로펠러 정비</span>
+    <h1>프로펠러 기초 · 재료 · 깃 수/직경 <span class="en">Propeller Basics</span></h1>
+    <div class="meta">출처: <b>프로펠러 정비 PDF</b> p.1–20 + 필기</div>
+  </div>
+
+  <div class="card c-star"><div class="ct">★ 필기: "구술에서 물어보는 거" (p.4)</div>
+  ① <b>정속구동 프로펠러 작동원리</b> ② <b>프로펠러 종류</b> ③ <b>프로펠러 2개·3개짜리인 거 or 긴 거 차이</b><br>
+  <a href="#prop-cs">→ 정속 프로펠러 · 종류</a> &nbsp;·&nbsp; <a href="#questions">→ 예상문제 P1–P3</a></div>
+
+  <div class="grid2">
+    <div class="card c-def"><div class="ct">실습목표</div>1. 종류·구성품 이해, 기능·관련부품 이해 및 조절능력, 장탈착<br>2. 수리방법·진동검사, 피치각을 각도기로 측정·조절</div>
+    <div class="card c-def"><div class="ct">학습목표</div>역할 / 명칭·종류·관련부품 / 작동원리 / 작용하는 힘 / <b>정속구동 프로펠러 작동원리</b> / 방빙 방법 / 점검·검사 방법</div>
+  </div>
+
+  <h2>프로펠러 추진 원리 <span class="en">Propeller Propulsion</span> <span class="src">p.7–12</span></h2>
+  <ul>
+    <li>기관으로부터 회전동력을 받아 공기를 뒤쪽으로 밀어내고 그 <b>반작용</b>으로 추력. 일반적으로 회전동력의 <b>70–80%</b>가 추력으로.</li>
+    <li>날개는 에어포일 – 회전으로 양면 압력차 → 많은 공기가 프로펠러 평면을 통해 가속 → 반작용 = 추력.</li>
+    <li>효율↑: 기체·기관에 맞는 형태·크기·피치, 정해진 사용범위 내에서.</li>
+  </ul>
+  <div class="grid2">
+    <div class="card"><div class="ct" style="color:var(--c-prop)">Turbojet</div>상대적으로 <b>적은 질량</b>의 공기를 흡입해 <b>크게</b> 가속</div>
+    <div class="card"><div class="ct" style="color:var(--c-prop)">Engine + Propeller</div><b>훨씬 많은 질량</b>의 공기를 <b>조금</b> 가속</div>
+  </div>
+  <div class="card c-note"><div class="ct">✍ 필기</div>jet와 prop 차이는 가속력과 공기양의 차이 · <b>Pusher 타입</b> → ex) 수상기 / <b>Tractor 타입</b> · 1903 라이트 플라이어: pusher type, 직사각형 모양, 프로펠러가 twist 되어 있음, 서로 반대방향으로 회전하는 두 개의 프로펠러(자이로스코프력 제거) · 풍차날개(wind mill): tip이 직사각형</div>
+  <p>라이트 형제: 12마력 가솔린 엔진, 지름 8.5 ft 적층 가문비나무 프로펠러 2개, 330 RPM, 효율 66%, 총 90 lb 추력으로 750 lb 비행기를 띄움. 고속의 얇은 프로펠러가 저속의 두꺼운 프로펠러보다 효율적임을 파악.</p>
+
+  <h2>Blade 재료 <span class="src">p.13–16, 68</span></h2>
+  <div class="tw"><table>
+    <tr><th>재료</th><th>내용</th><th>장점</th><th>단점</th></tr>
+    <tr><td><b>목재</b></td><td>물푸레·자작·벚·마호가니·호두·흰떡갈나무, 6–25 mm 합판 여러 겹, 습기 보호 도프(dope). 보통 단풍나무 24–48겹 + 폴리우레탄 코팅</td><td>싸고 제작 쉬움, 신뢰성</td><td>약해서 쉽게 손상·마모, 유지관리 까다로움</td></tr>
+    <tr><td><b>금속</b></td><td>고급 Al 합금(6061), 열처리 고강도 Al 합금 단일 바 단조 / 강</td><td>강하고 신뢰성·내구성</td><td>비쌈</td></tr>
+    <tr><td><b>복합소재</b></td><td>탄소섬유(경항공기에서 확대), 유리섬유 나일론, 나일론</td><td>가볍고 강성·내구성</td><td>비싸고 손상 시 수리 거의 불가</td></tr>
+  </table></div>
+  <div class="card c-note"><div class="ct">✍ 필기</div>목재: 습기·충격에 약하다 · 끝부분 leading edge 보호를 위해 가죽 같은 걸로 덧대져 있음 · 복합소재: 침식 방지를 위해 L/E에 스테인리스 같은 얇은 걸로 씌워서 보호 · <b>inboard보다 outboard 쪽에 손상이 많이 일어남</b> – 침식(Erosion): 물리적인 것 / 부식(Corrosion): 화학적인 것, 녹스는 것(산화) · 엔진 실린더 들어 있음 → 가변피치 프로펠러라는 걸 알 수 있음</div>
+
+  <h2>Basic Principles <span class="src">p.18</span></h2>
+  <ul>
+    <li>1개의 Hub에 2개 이상의 Blade 장착, Blade는 회전 Wing – 전방으로 양력 = 추력. 엔진 회전력이 프로펠러를 통해 추력으로.</li>
+    <li>추력을 좌우: 회전속도, 블레이드 각도, 에어포일 두께, 길이 등.</li>
+    <li><b>Low power Engine</b> – 크랭크축에 <b>직접 연결</b> / <b>High power Engine</b> – <b>감속기어</b>로 감속. <span class="note">감속기어가 있는 nose section, 유성기어 → 여기서 감속</span></li>
+  </ul>
+
+  <h2>★ 깃 수 · 직경 <span class="en">Blade Number &amp; Diameter</span> <span class="src">p.19–20</span></h2>
+  <h3>엔진 출력이 증가함에 따라 – Blade 개수 2 → 4, 6개로 증가</h3>
+  <ul>
+    <li>Blade 수가 많으면 <b>작은 직경으로 큰 추력</b>, 그러나 <b>추력 효율은 떨어짐</b>.</li>
+  </ul>
+  <div class="grid2">
+    <div class="card c-star"><div class="ct">2-Blade</div><b>정지추력 효율</b>이 좋아 <b>이륙·저속 효율이 좋다</b>.<br>고속으로 가면 3-Blade와 큰 차이 없음.<br>가장 큰 단점: <b>소음이 크다</b>.</div>
+    <div class="card c-star"><div class="ct">3-Blade</div>가장 큰 장점: <b>소음이 적다</b>.<br>같은 직경이면 2-Blade보다 <b>큰 추력</b>.</div>
+  </div>
+  <h3>Propeller 직경의 증가</h3>
+  <p>직경이 클수록 효율이 높지만 무조건 크게 할 수 없다.</p>
+  <ol>
+    <li><b>항공기 크기 – 지면과의 간격(Ground Clearance)</b>: Tractor는 지면, Pusher는 지면·테일붐과의 간격. <span class="note">이게 가까우면 지면과 닿아 blade 손상될 수 있음</span></li>
+    <li><b>Propeller Tip Speed</b>: 팁 속도가 <b>음속</b>을 넘으면 효율이 극단적으로 급감 → 회전속도에 따라 직경 제한. 예) 6,800 rpm + 2.58:1 감속기어 → 최대 직경 약 60.5 in. → 그래서 <b>3-Blade를 사용</b>.</li>
+  </ol>
+  <div class="card c-note"><div class="ct">✍ 필기</div>* 737NG(-600~-800)의 경우 엔진 흡입구가 타원형으로 되어 있음 – 어차피 엔진 아래쪽 흡입능력이 떨어지기도 하고 + 지면과의 간격 확보를 위해 · + 지면에 가까우면 FOD 흡입될 확률↑ · 큰 경우 → 감속기어를 둬서 해소 가능 · 가스터빈 – 고주파, 프로펠러 – 저주파 · 음속을 넘어설 경우 효율이 급감한다</div>
+  <div class="card c-def"><div class="ct">커지고 고회전에서 문제점 → 해결 장치</div>문제: Blade tip speed 과도 → 효율저하, <b>Fluttering</b>, <b>Vibration</b> <span class="note">(저주파 → 낮은 rpm)</span><br>해결: Blade pitch를 조종석에서 조절, <b>Flyweight가 장착된 Governor</b>로 회전속도를 일정하게 유지<br>▷ 이륙 시: <b>Low pitch – High RPM</b> &nbsp; ▷ 이륙 후: <b>High pitch – Low RPM</b> <span class="note">정속구동 프로펠러</span></div>
+  <div class="pager"></div>
+</section>
+
+<!-- =================== 프로펠러 2 =================== -->
+<section class="page" data-page="prop-pitch" data-title="명칭 · Blade Angle · Pitch" style="--accent:var(--c-prop)">
+  <div class="ph">
+    <span class="kick">프로펠러 정비</span>
+    <h1>명칭 · Blade Angle · Pitch <span class="en">Nomenclature &amp; Pitch</span></h1>
+    <div class="meta">출처: <b>프로펠러 정비 PDF</b> p.21–49 + 필기</div>
+  </div>
+
+  <h2>Propeller Blade 명칭 <span class="src">p.22–30</span></h2>
+  <dl class="terms">
+    <dt>Hub</dt><dd>Blade가 장착되는 중앙 부분</dd>
+    <dt>Blade Shank</dt><dd>Hub 부근의 둥근 부분</dd>
+    <dt>Blade Butt</dt><dd>Blade가 Hub에 고정되는 부분 (Blade Base / Root)</dd>
+    <dt>Blade Tip</dt><dd>Blade 끝 6 inch 정도 (Root에서 가장 먼 곳)</dd>
+    <dt>Chord Line</dt><dd>Leading edge와 Trailing edge를 잇는 일직선</dd>
+    <dt>Disk</dt><dd>회전 시 생성되는 가상의 회전면 <span class="note">회전할 때 그리는 가상의 면</span></dd>
+    <dt>Track</dt><dd>회전 시 Blade Tip이 그리는 궤적 <span class="note">tip이 그리는 궤적</span></dd>
+    <dt>Station</dt><dd>Hub 중심선 기준(Hub → Tip) <b>6 inch마다</b> 측정</dd>
+    <dt>Cuff</dt><dd>생크 부분을 덮어 공기역학적 손실을 줄이는 에어포일 형상 페어링</dd>
+    <dt>Slip stream</dt><dd>후류. <span class="note">프로펠러 돌 때 날개 상면 위로 흐르는 공기흐름 → 날개 상면에 저항 많은 재질로 처리(오돌토돌한)</span></dd>
+    <dt>Face / Back</dt><dd>Flat side(Face) / Cambered side(Back)</dd>
+  </dl>
+  <div class="card c-note"><div class="ct">✍ 필기</div>* <b>Feathering</b> – 엔진 고장 시 프로펠러가 공기력에 의해 돌기 시작하면 더 망가지니까 못 돌아가게 고정시켜놓는 거 · 정속구동 프로펠러 – 실린더 + 피스톤(사진) · Thread-less type / Threaded blade · 오른쪽 엔진은 추력 중심이 항공기 중심선에서 더 멀어 요축에 대한 lever arm이 더 큼</div>
+
+  <h2>Blade Station · 선속도 <span class="src">p.31–36</span></h2>
+  <div class="card c-note"><div class="ct">✍ 필기</div>root나 tip이나 회전수는 같다 = 각속도는 같다. But 선속도는 다름 · 두께가 얇아지고 피치각이 작아짐 = <b>wash-in</b> 됐다</div>
+  <div class="card c-def"><div class="ct">선속도 계산 (Station 18, 1800 rpm)</div>
+  V = 2πr × rpm = 2 × π × 18 × 1800 = 203,575 (in/min)<br>V = 203,575 ÷ 63,360 × 60 = <b>192.7 mph</b> &nbsp;·&nbsp; Station 48에서는 <b>514 mph</b><br>
+  R이 클수록 같은 rpm에서 팁이 음속에 가까워져 효율 감소 → 고마력(고회전) 엔진은 <b>감속기어</b>로 Blade Tip Speed 제한</div>
+
+  <h2>Blade Angle의 변화 · 받음각 <span class="src">p.37–38, 40–41</span></h2>
+  <ul>
+    <li>정지상태 받음각: 회전면과 상대 공기흐름 방향 사이의 각</li>
+    <li>전진상태 받음각: Blade chord line과 상대풍이 이루는 각</li>
+    <li>상대풍의 방향은 <b>항공기 속도와 rpm의 합성</b>으로 결정</li>
+  </ul>
+  <p>기호: α Angle of Attack, β Angle of Airflow, φ Blade Angle, V<sub>l</sub> Blade Speed, V Aircraft Speed, V<sub>t</sub> Relative Air Speed.</p>
+  <div class="card c-note"><div class="ct">✍ 필기</div>
+  <b>AOA = Blade pitch angle − 유입각</b> (AOA: 시위선 − 상대풍이 이루는 각)<br>
+  tan(유입각) = 비행속도 / 회전속도 → <b>비행속도↑ → 유입각↑</b>, 속도 0 → 유입각 0 → 비행속도가 빠르면 AOA가 작아짐<br>
+  정지상태에서 회전하는 상태 / 비행하는 상태 · 유입되는 공기<br>
+  ex) 비오는 날 차 타면, 정지 → 빗방울 수직으로 떨어짐, 속도 낼수록 앞유리에 비스듬히 부딪힘
+  </div>
+
+  <h2>Blade Angle(Pitch)란? <span class="src">p.39</span></h2>
+  <div class="card c-star"><div class="ct">★ 정의</div>• 프로펠러 Blade의 <b>회전면과 Blade Chord Line이 이루는 각</b><br>• 측정 위치: 보통 <b>42"~52" 지점</b>에 표시<br>• Hub → Tip 방향으로 감소 (<b>Pitch 분배</b>) – Hub 근처와 Tip 부근을 통과하는 공기 속도가 다르기 때문에 길이에 따라 뒤틀림 형상 필요<br>• Blade 각 1° 변화는 엔진 회전수에 대단히 큰 영향</div>
+
+  <h2>Mode별 Pitch 변화 <span class="src">p.42–45</span></h2>
+  <div class="tw"><table>
+    <tr><th>Pitch</th><th>내용</th><th>필기</th></tr>
+    <tr><td><b>Forward – Ground Fine</b></td><td>시동 시 저 토크, 시동 용이, 기관 동력 손실 방지, 착륙거리 단축</td><td class="note">지상에 있을 때 low pitch + high rpm으로 설정</td></tr>
+    <tr><td><b>Feather</b> (max forward)</td><td>Feathering 위치</td><td class="note">비행 중 엔진 정지 시 사용, wind milling 안 되도록 해주는 거</td></tr>
+    <tr><td><b>Flat</b></td><td>–</td><td class="note">공기를 막아버림, 착륙 시 사용, 착륙거리 단축</td></tr>
+    <tr><td><b>Reverse</b></td><td>음(−)의 각</td><td class="note">Speed brake와 같은 역할</td></tr>
+  </table></div>
+  <p>Blade Angle vs RPM: ▷ 이륙 시 <b>LOW Pitch – HIGH RPM</b> / ▷ 이륙 후 <b>HIGH Pitch – LOW RPM</b>. <span class="note">피치 변경 lever / 조절 lever</span></p>
+
+  <h2>Effective &amp; Geometric Pitch · Slip <span class="src">p.46–47</span></h2>
+  <div class="grid2">
+    <div class="card c-def"><div class="ct">기하학적 Pitch (GP)</div>Blade 1회전으로 Propeller가 전진할 수 있는 <b>이론적인</b> 거리</div>
+    <div class="card c-def"><div class="ct">유효 Pitch (EP)</div>Propeller가 1회전하는 동안 항공기가 <b>실제로</b> 전진한 거리</div>
+  </div>
+  <p>'Pitch'와 'Blade Angle'은 밀접한 관계, 혼용 가능. <b>Slip</b> = 기하학적 Pitch와 유효 Pitch의 차이 — 공기는 강체가 아니라 유체이므로 EP는 GP보다 클 수 없음.</p>
+  <div class="card c-star"><div class="ct">★ 공식</div><span class="mono">SLIP = (GP − EP) / GP × 100 (%)</span></div>
+  <div class="card c-note"><div class="ct">✍ 필기</div>미끄러짐 · 공기는 압축성이기 때문에, 전진할 때 슬립 때문에 실제 pitch는 짧아짐</div>
+
+  <h2>Measuring Pitch <span class="src">p.48–49</span></h2>
+  <ul>
+    <li>프로펠러를 테이블에 평평하게 놓고 허브에서 끝까지 거리의 <b>75% 지점</b>에 선 → 그 지점 Blade 폭(테이블 면 따라) 측정 → 앞·뒷면 높이 차 = 높이.</li>
+    <li><span class="mono">pitch = 2.36 × diameter × height / width</span> — 2.36은 π의 75%일 뿐.</li>
+  </ul>
+  <div class="card c-star"><div class="ct">★ 75% 지점에서 측정하는 이유</div>① 피치는 허브~끝까지 약간씩 다름(각 지점 속도에 최적화) → <b>75% 지점 피치가 대략 평균 유효 피치와 맞음</b><br>② 75% 지점은 충분히 넓어 블레이드 너비·높이를 꽤 정확하게 측정 가능</div>
+  <div class="pager"></div>
+</section>
+
+<!-- =================== 프로펠러 3 =================== -->
+<section class="page" data-page="prop-forces" data-title="프로펠러에 작용하는 힘" style="--accent:var(--c-prop)">
+  <div class="ph">
+    <span class="kick">프로펠러 정비</span>
+    <h1>프로펠러에 작용하는 힘 <span class="en">Forces Acting on Propeller</span></h1>
+    <div class="meta">출처: <b>프로펠러 정비 PDF</b> p.50–66 + 필기</div>
+  </div>
+
+  <h2>항공기에 작용하는 힘 <span class="src">p.50</span></h2>
+  <p>Lift / Gravity / Thrust / Drag. 수평력: <b>T &gt; D</b> 가속 전진 / <b>T = D</b> 등속 전진(수평비행) / <b>T &lt; D</b> 감속(수평 유지 못하고 하강 → 활공).</p>
+
+  <h2>★ 프로펠러에 작용하는 5가지 힘 <span class="src">p.51–61</span></h2>
+  <div class="card c-note"><div class="ct">✍ 필기</div>프로펠러 blade는 회전하는 동안 3가지 힘을 받음: ① 원심력 ② 굽힘력 ③ 비틀림력 → 세분하면 A. 원심력 B. 토크 굽힘력 C. 추력 굽힘력 D. 공기력 비틀림 E. 원심력 비틀림 · 토크에 의한 blade가 휘려고 하는 힘</div>
+
+  <div class="tw"><table>
+    <tr><th>힘</th><th>원인 · 내용</th><th>경향 / 설계 대응</th></tr>
+    <tr><td><b>① 원심력</b><br>Centrifugal Force</td><td>원심력에 의한 <b>인장력(Tensile stress)</b> – Hub 중앙에서 바깥으로 빠져나가려 함<br><span class="mono">f = mrω² = m(2π)²n²</span></td><td>강도 유지 위해 <b>Root로 갈수록 단면적 크게</b> 설계 <span class="note">root가 가장 큰 인장력을 받음 / 인장력이 가장 크다</span></td></tr>
+    <tr><td><b>② 추력 굽힘력</b><br>Thrust Bending</td><td>추력 발생으로 <b>Blade Tip이 앞쪽으로 휘려는</b> 힘</td><td>원심력에 의해 다소 감소, Tip으로 갈수록 Blade Angle을 작게 Twisting</td></tr>
+    <tr><td><b>③ 토크 굽힘력</b><br>Torque Bending</td><td>공기저항으로 <b>회전 반대방향</b>으로 휘려는 힘<br><span class="mono">Q = 716 × HP / n (m·kg)</span></td><td>Root로 갈수록 단면적 크게</td></tr>
+    <tr><td><b>④ 공기력 비틀림</b><br>ATF</td><td>회전 시 공기흐름 반작용으로 Blade 각을 크게 하려는 힘</td><td>항상 <b>High pitch</b> 경향 (High pitch moment)</td></tr>
+    <tr><td><b>⑤ 원심력 비틀림</b><br>CTF / CTM</td><td>원심력에 의해 Blade가 직각방향으로 틀리려는 힘, <b>rpm²에 비례</b></td><td>항상 <b>Low pitch</b> 경향. ATF보다 훨씬 커서 <b>합성 모멘트는 Low pitch 방향</b> = CTM</td></tr>
+  </table></div>
+
+  <h3>ATF와 CP / AC <span class="src">p.56</span></h3>
+  <p>상용 조건에서 <b>공력중심(CP)</b>이 Blade LE 부근 → 공기력은 Blade angle을 <b>증가</b>시키는 방향. 하강 비행 시 CP가 TE 쪽으로 이동해 회전축 후측까지 가면 각을 감소시키는 경향.</p>
+  <div class="card c-note"><div class="ct">✍ 필기</div>
+  CP(Center of Pressure): 풍압중심 / AC(Aerodynamic Center): 공력중심 → chord line ¼ 지점에 고정<br>
+  <b>받음각 커질수록 CP는 L/E 쪽으로 이동</b><br>
+  AC &lt; CP : ⊖ 모멘트 발생 &nbsp;/&nbsp; AC &gt; CP : ⊕ 모멘트 발생<br>
+  Centrifugal: 인장 · 굽힘 · 비틀림 / AOA 작아지게 하는 방향으로 작용(CTF) / AOA 크게 하는 방향으로 작용(ATF)
+  </div>
+  <div class="card c-def"><div class="ct">종합 (p.60 그림)</div>Aerodynamic twisting force <b>tries to increase</b> the blade pitch angle / Centrifugal twisting force <b>tries to decrease</b> the blade pitch angle.</div>
+
+  <h2>기체의 자세를 방해하는 힘 <span class="src">p.62–66</span></h2>
+  <div class="grid2">
+    <div class="card"><div class="ct" style="color:var(--c-prop)">1. 토크 (Torque)</div>엔진이 프로펠러를 돌리는 힘의 반작용으로 동체가 반대 방향으로 돌아가려 함. 비행 중엔 반대로 <b>Roll</b>, 이착륙 시엔 반대쪽으로 미끄러짐 → 반대 Roll·Rudder. 저속·고출력에서 영향 큼(이륙, 복행) → 스로틀을 부드럽게.<br><span class="note">or 수직안정판 자체가 오른쪽으로 틀어져 있음(3° 정도) or 동체와 수직안정판 사이 Dorsal Fin</span></div>
+    <div class="card"><div class="ct" style="color:var(--c-prop)">2. P-Factor</div>받음각이 있으면 <b>올라가는 blade와 내려오는 blade</b>가 공기를 가르는 각이 달라짐 → 좌우 추력 차 → <b>Yaw</b> → 반대 Rudder. 쌍발: 하강 블레이드가 가속 기류 → 우측 날개 양력↑, 방향타 조종력↓ → 록히드 일렉트라처럼 엔진 뒤 다수 수직안정판. <span class="note">or 수직안정판 살짝 틀어지게</span></div>
+    <div class="card"><div class="ct" style="color:var(--c-prop)">3. 자이로 효과 (Gyro Effect)</div>회전체는 관성으로 상태 유지 → 힘을 가하면 회전방향 <b>90° 직각방향</b>에 새로운 힘. 시계방향 회전 시 피치를 누르면 좌측 Yaw → 반대 Rudder.</div>
+    <div class="card"><div class="ct" style="color:var(--c-prop)">4. 후류 (Slip Stream)</div>프로펠러를 통과한 공기가 동체를 감싸며 <b>나선형</b>으로 흐름 → 수직꼬리날개 한쪽을 미는 효과 → Rudder로 보정.</div>
+  </div>
+  <div class="pager"></div>
+</section>
+
+<!-- =================== 프로펠러 4 =================== -->
+<section class="page" data-page="prop-cs" data-title="형식 · 정속 프로펠러 · Governor" style="--accent:var(--c-prop)">
+  <div class="ph">
+    <span class="kick">프로펠러 정비</span>
+    <h1>형식 · 정속 프로펠러 · Governor <span class="en">Constant-Speed Propeller</span></h1>
+    <div class="meta">출처: <b>프로펠러 정비 PDF</b> p.67–68, 99–110, 163 + 필기</div>
+    <div class="excl">제외: p.69–98 (Attachment Types "구술에 안나옴" ~ p.98 "여기까지 pass") · p.111–162 (p.111 "여기부터" ~ p.145/162 "여기까지 pass")</div>
+  </div>
+
+  <h2>★ Propeller의 분류 · 형식 <span class="src">p.67–68</span></h2>
+  <div class="grid2">
+    <div class="card c-def"><div class="ct">분류 (장착 위치)</div><b>Tractor</b> Propeller type – 엔진 앞에서 당김<br><b>Pusher</b> Propeller type – 엔진 뒤에서 밂 (ex. 수상기)</div>
+    <div class="card c-def"><div class="ct">형식 (피치)</div>• <b>Fixed Pitch</b> Propeller <span class="note">저속·훈련용</span><br>• <b>Adjustable Pitch</b> Propeller <span class="note">지상에서 변경 – 훈련용 / 비행 중 변경 – high/low 2단 변경</span><br>• <b>Controllable Pitch</b> Propeller → Constant Speed, Feathering, Reverse Pitch 가능</div>
+  </div>
+  <div class="card c-tip"><div class="ct">답변 정리용 (형식별 한 줄)</div>
+  <b>고정피치</b>: 피치 고정, 특정 속도에서만 최고 효율, 가볍고 단순·저렴<br>
+  <b>지상조정</b>: 엔진 정지 상태 지상에서 클램프·너트를 풀어 비행 목적에 맞게 피치 조정<br>
+  <b>2단 가변(Two-position)</b>: 비행 중 Low(이륙·착륙) / High(순항·강하) 중 선택, 실린더 + 엔진오일 압력<br>
+  <b>정속(Constant speed)</b>: Governor가 선택 rpm을 유지하도록 피치 자동 조절 + Feathering/Reverse</div>
+
+  <h2>Controllable-pitch · 정속구동 프로펠러 <span class="src">p.99</span></h2>
+  <p>운항 중 Pitch를 변화시킬 수 있어 <b>엔진 회전속도를 항상 일정</b>하게 하고 운항 조건에 따라 최고 효율이 되도록 Pitch를 변화시키는 고급형. 비행 중·엔진 작동 상태에서 <b>유압, 전기, 기계적</b> 장치로 Pitch 변경.</p>
+  <div class="card c-def"><div class="ct">비행 단계별</div>이륙 시 최대출력을 얻도록 <b>Blade각을 낮게</b> → 이륙 직후 각도를 크게 해 <b>엔진 과속 방지</b> → 순항고도에서 프로펠러 순항 rpm 유지</div>
+
+  <h2>★ Constant-Speed Propeller (Automatic) <span class="src">p.101–102</span></h2>
+  <ul>
+    <li>선택된 엔진 회전속도(RPM)가 유지되도록 <b>Speed Governor</b>가 Propeller Pitch를 자동 조절.</li>
+    <li>※ <b>rpm 감소 → Governor가 Blade각 감소 → rpm 증가</b> / <b>rpm 증가 → Blade각 증가 → rpm 감소</b>.</li>
+    <li>Feathering Pitch와 Reverse Pitch로 변환 가능.</li>
+  </ul>
+  <div class="card c-note"><div class="ct">✍ 필기</div>rpm에 따라 pitch각 자동으로 · 조정석 lever랑 연결된 pulley · 기어축 – 빨리 돌면 Flyweight가 벌어짐 · Flyweight</div>
+
+  <h2>★ Propeller Governor 작동 <span class="src">p.107–110</span></h2>
+  <div class="card c-star"><div class="ct">★ 작동 원리 (구술 대비 답변 흐름)</div>
+  <div class="flow">
+    <div class="st"><b>Overspeed</b>Propeller rpm↑</div><span class="ar">→</span>
+    <div class="st"><b>Flyweight</b>증가를 감지하고 벌어짐</div><span class="ar">→</span>
+    <div class="st"><b>Speeder Spring</b>장력을 이기고</div><span class="ar">→</span>
+    <div class="st"><b>Pilot Valve</b>위치를 위로 이동 → Oil Flow 유로 변경</div><span class="ar">→</span>
+    <div class="st"><b>Counterweight</b>Blade각 증가 → rpm 감소</div>
+  </div>
+  <div class="flow">
+    <div class="st"><b>Underspeed</b>rpm이 너무 감소</div><span class="ar">→</span>
+    <div class="st"><b>Speeder Spring</b>이 Flyweight를 이겨 Pilot valve ↓</div><span class="ar">→</span>
+    <div class="st"><b>Governor 오일</b>프로펠러로</div><span class="ar">→</span>
+    <div class="st"><b>Blade각 감소</b>→ rpm 증가</div>
+  </div>
+  <b>On-speed</b>: Flyweight 원심력과 Speeder spring 힘이 평형 → Pilot valve가 포트를 막아 피치 유지.</div>
+  <div class="grid2">
+    <div class="card"><div class="ct" style="color:var(--c-prop)">Pressure to decrease pitch type</div>Pilot valve가 오일압을 프로펠러로 보내 피치를 <b>감소</b>시키는 형식 (카운터웨이트가 증가 방향)</div>
+    <div class="card"><div class="ct" style="color:var(--c-prop)">Pressure to increase pitch type</div>오일압으로 피치를 <b>증가</b>시키는 형식</div>
+  </div>
+  <p>Hydraulic Propeller Governor 구성: Speed adjusting control lever, Adjusting worm, Lift rod, <b>Speeder spring</b>, <b>Flyweight</b>, Flyweight head, <b>Pilot valve</b>, Relief valve, Booster gear pump, Drive gear shaft.</p>
+  <div class="card c-note"><div class="ct">✍ 필기</div>OVERSPEED = 내가 세팅한 거보다 빨리 돌 때 · 요 밑에 Gear가 있음. Gear 돌면 pilot valve랑 flyweight 같이 돎.</div>
+
+  <h2>Blade Balance Check · 부품 관리 <span class="src">p.163</span></h2>
+  <ul>
+    <li><b>Component</b> · <b>CMM</b> – LLP(Life Limit Part): Hard Time Control Part / LOG BOOK: History 관리(Record of Back to birth) / Repair &amp; Inspection</li>
+  </ul>
+  <div class="card c-note"><div class="ct">✍ 필기 – 구분방법</div>
+  HT 방식 ┌ <b>LLP</b>(Life limit Part): 한계수명품 → Scrap(폐기) → ATA 05 (Time Limit)에 명시돼 있음<br>
+  　　　　└ <b>TRP</b>(Time Regulated Part): 주기교환품 → OVHL → MPD(Maint' Planning Document) – 제작사에서 발행<br>
+  <b>프로펠러는 TRP</b>임. 지상비치용 로그북에 기재해야 함 – 지상비치용 로그북: ① 프로펠러 ② 발동기 ③ APU<br>
+  Blade Balance Check = 평형검사
+  </div>
+  <div class="pager"></div>
+</section>
+
+<!-- =================== 가스터빈 1 =================== -->
+<section class="page" data-page="gt-ndt" data-title="10.1 구조검사 (비파괴검사)" style="--accent:var(--c-gt)">
+  <div class="ph">
+    <span class="kick">가스터빈엔진 정비 및 운영 · CH10</span>
+    <h1>10.1 구조검사 <span class="en">Structural Inspection – NDT</span></h1>
+    <div class="meta">출처: <b>가스터빈엔진 정비 및 운영 CH10 PDF</b> p.4–22 + 필기</div>
+  </div>
+
+  <p>교재: 항공정비사 표준교재(국토부) / 부교재: FAA AMT Handbook 2023, 항공기 왕복엔진. 목차 10.1 구조검사 ~ 10.13 회전속도계 고장탐구.</p>
+
+  <h2>비파괴검사 개요 <span class="src">p.5–7</span></h2>
+  <p>육안검사(VI) 결과를 확인하는 방법: 염색침투탐상(Dye Penetrant) · 형광침투(Fluorescent Penetrant) · 와전류(Eddy Current) · 초음파(Ultrasonic) · 자분탐상(Magnetic Particle) · 엑스레이(X-ray).</p>
+  <div class="card c-star"><div class="ct">★ 비파괴검사 (NDT)</div>알루미늄 같은 <b>비자성체</b>는 <b>자분탐상검사(MPI)를 제외</b>하고 모든 방법 활용 가능.<br><span class="note">= NDI. 산업계에서는 NDT라고 함 · 읽어봐~</span></div>
+  <ul>
+    <li>비파괴: 품목을 파괴·손상하지 않고 특성·성능 측정 → 신뢰도 확인, 사고 방지, 설계 도움, 정비·제조 통제, 비용↓, 품질 유지.</li>
+    <li>제한: 대개 특정 종류의 결함·상태만 밝혀냄 → 품목·상태·기대 정보에 따라 방법 선택.</li>
+    <li>파괴시험: 샘플을 파괴해 탄성·장력·전단 한계, 인성·강도 측정. <b>비파괴와 파괴는 상호보완</b>(대체 불가).</li>
+  </ul>
+  <div class="card c-note"><div class="ct">✍ 필기</div>Condition monitoring은 MSG-3에 들어감</div>
+
+  <h2>10.1.1 침투탐상검사 <span class="en">Dye Penetrant Inspection</span> <span class="src">p.8–12</span></h2>
+  <p><b>비다공성 재질</b> 부품 표면의 결함(주로 <b>crack</b>) 검출. 갈라진 공간에 유입·잔류하는 침투액 사용. 대상: 알루미늄, 마그네슘, 황동, 구리, 주철, 스테인리스강, 티타늄.</p>
+  <div class="grid2">
+    <div class="card"><div class="ct" style="color:var(--c-gt)">염색침투탐상</div>침투재료로 염색제</div>
+    <div class="card"><div class="ct" style="color:var(--c-gt)">형광침투탐상 (FPI)</div>형광염료 → 가시도↑, 자외선(UV) = <b>블랙라이트</b>로 검사</div>
+  </div>
+  <div class="flow">
+    <div class="st"><b>1</b>표면 철저히 세척 (Cleaner)</div><span class="ar">→</span>
+    <div class="st"><b>2</b>침투액(Penetrant) 도포</div><span class="ar">→</span>
+    <div class="st"><b>3</b>유화제/세척제로 여분 제거</div><span class="ar">→</span>
+    <div class="st"><b>4</b>건조</div><span class="ar">→</span>
+    <div class="st"><b>5</b>현상액(Developer) 균일 도포</div><span class="ar">→</span>
+    <div class="st"><b>6</b>검사·판독</div><span class="ar">→</span>
+    <div class="st"><b>7</b>후세척</div>
+  </div>
+  <div class="card c-note"><div class="ct">✍ 필기</div>염료테스트 종류 – 누구나 할 수 있음:<br>① <b>Dye check</b> – 항공에서는 정식 사용 인정 안 됨<br>② <b>형광침투검사(FPI)</b> – 이건 OK, 자격 있는 사람만 할 수 있음<br>→ 주로 crack 검사 · 세척 / 침투 / 현상액(Developer) / blacklight</div>
+
+  <h2>10.1.2 와전류검사 <span class="en">Eddy Current</span> <span class="src">p.13</span></h2>
+  <p>코일에 교류 → 자기장 → 도체에 가까이 가면 전자유도로 맴돌이 전류(와전류). <b>비접촉식</b>, 불연속부 관찰, 자동·고속 탐상, 물리적 성질 측정·표면결함 검출. 프라이머·페인트·아노다이징 제거 없이 수행 가능.</p>
+  <div class="grid2">
+    <div class="card"><div class="ct" style="color:var(--green)">장점</div>고속 자동화 / 표면결함 검출 우수 / 응용 넓음(좁은 틈, 원격)</div>
+    <div class="card"><div class="ct" style="color:var(--red)">단점</div>결함 종류·위치 판별 어려움 / 표면 아래 깊은 곳 불가</div>
+  </div>
+  <div class="card c-note"><div class="ct">✍ 필기</div>휘트스톤 브릿지 회로 활용 · Crack 부분에 특히 전류가 많이 생김 → crack에 갖다 대면 브릿지 회로 저항값 달라짐(날카로운)</div>
+
+  <h2>10.1.3 초음파검사 <span class="en">Ultrasonic</span> <span class="src">p.14–15</span></h2>
+  <ul>
+    <li>보통 <b>0.5~30 MHz</b> 음파(압전효과) – Probe → 재료 내부, 직진하다 <b>음향 임피던스</b>가 다른 경계에서 일부 반사.</li>
+    <li>반사 에너지량, 반사파 수신 시간, 투과 감쇠량으로 판단. 모든 재료, 소모품 거의 없어 경제적. <span class="hl">검사 표준시험편이 필요</span>, 한쪽 면만 노출돼도 가능, 판독 객관적.</li>
+    <li>분류: ① <b>펄스반사법</b>(Pulse-echo) ② <b>투과탐상법</b>(Through Transmission) ③ <b>공진법</b>(Resonance – 두께 측정).</li>
+  </ul>
+  <div class="card c-note"><div class="ct">✍ 필기</div>빨간 선 넘으면 결함</div>
+
+  <h2>10.1.4 자분탐상검사 <span class="en">Magnetic Particle</span> <span class="src">p.16–18</span></h2>
+  <p><b>강자성체</b> 표면·표면 바로 밑 불연속 검출. 자화 → 자분 적용 → 누설자장(Magnetic field discontinuity)에 N·S극 → 자분이 결함부(Interruption)에 흡착. 강자성체 표면 결함에는 침투탐상보다 감도 우수.</p>
+  <div class="card c-star"><div class="ct">★ 자속방향 설정</div>결함 검출을 위해 <b>결함방향에 직각으로 자속</b>이 통과해야 함 → 서로 직각인 자화 조합<br>• 종축자화(Longitudinal): 원주방향 균열 → 가로방향 자화<br>• 원형자화(Circular): 세로 균열 → 원주방향 자화</div>
+  <p>절차: 1 표면 청소 → 2 자화방법 선택(요크, 극간, 코일) → 3 자화·자분 적용(연속/잔류, 건식/습식) → 4 결함 관찰 → <b>5 탈자(De-magnetism)</b> → 6 기록·평가</p>
+  <div class="card c-note"><div class="ct">✍ 필기</div>이물을 여러 방향으로 돌려가면서 측정 · 결함 있는 부위에 철가루가 많이 모임 · 내부결함은 자기력선이 살짝 틀어짐, 내부결함은 어려움 · <b>후처리 – 자성이 남아 있게 되는데, 이 자성을 없애줘야 함. De-magnetizing(탈자)</b></div>
+
+  <h2>10.1.5 엑스레이 · 보어스코프 <span class="src">p.19–21</span></h2>
+  <div class="grid2">
+    <div class="card"><div class="ct" style="color:var(--c-gt)">X-ray</div>구조적 짜임새(Structure Integrity) 판단. 금속·비금속 불연속점 검출. 투과성 방사선 → 필름 잠상 → 방사선사진. 운반 자유, 거의 모든 결함, 빠르고 신뢰 / <b>비용 비싸고 방사선 안전</b> 문제. <span class="note">자격자만 검사 가능</span></div>
+    <div class="card"><div class="ct" style="color:var(--c-gt)">Bore Scope Inspection (BSI)</div>엔진 내부 구성품을 내시경으로 상태점검. Light source, Light cable, Probe / Rigid Probe / Flexible Probe(Equipment형·Videoscope형). <span class="note">안에 유리섬유(광섬유) 있음 → 덕분에 빛이 이동 · 보어스코프 넣을 수 있는 port들</span></div>
+  </div>
+
+  <h2>비파괴검사 주요방법 요약 <span class="src">p.22</span></h2>
+  <div class="tw"><table>
+    <tr><th>검사</th><th>약어</th><th>구분</th><th>대상 재료</th><th>민감도</th><th>현장 장점</th></tr>
+    <tr><td>육안</td><td>VT</td><td>표면</td><td>모든 재료</td><td>낮음</td><td>즉시·저비용, Borescope</td></tr>
+    <tr><td>침투탐상</td><td>PT / FPI</td><td>표면</td><td>비다공성</td><td>높음(표면)</td><td>간단, UV램프</td></tr>
+    <tr><td>자분탐상</td><td>MT / MPI</td><td>표면·근표면</td><td>자성체</td><td>높음</td><td>빠름, 건식/습식</td></tr>
+    <tr><td>와전류</td><td>ET / ECI</td><td>표면·근표면</td><td>전도성</td><td>중~높음</td><td>비접촉 스캔</td></tr>
+    <tr><td>초음파</td><td>UT / USI</td><td>내부</td><td>금속·복합재</td><td>높음(정량)</td><td>깊이 측정</td></tr>
+    <tr><td>방사선</td><td>RT</td><td>내부</td><td>대부분</td><td>중~높음</td><td>영상화</td></tr>
+    <tr><td>열화상</td><td>IR</td><td>표면(열)</td><td>대부분</td><td>중</td><td>비접촉·넓은 면적(박리, 복합재 층분리)</td></tr>
+  </table></div>
+  <div class="pager"></div>
+</section>
+
+<!-- =================== 가스터빈 2 =================== -->
+<section class="page" data-page="gt-shop" data-title="엔진 정비 체계 · Shop Visit" style="--accent:var(--c-gt)">
+  <div class="ph">
+    <span class="kick">가스터빈엔진 정비 및 운영 · CH10</span>
+    <h1>엔진 정비 체계 · Shop Visit <span class="en">Engine Maintenance Flow</span></h1>
+    <div class="meta">출처: <b>CH10 PDF</b> p.11(필기 노트 페이지), p.23</div>
+  </div>
+  <div class="card c-note"><div class="ct">✍ 이 페이지는 수업 필기 노트(p.11)를 정리한 것</div>슬라이드 본문이 아닌 손필기 페이지라 내용 그대로 옮겼어요.</div>
+
+  <h2>On-wing vs Off-wing</h2>
+  <div class="grid2">
+    <div class="card c-def"><div class="ct">On wing</div><b>AMM</b> 근거해 정비</div>
+    <div class="card c-def"><div class="ct">Off wing (장탈)</div><b>EMM</b> 근거 (Overhaul Manual)</div>
+  </div>
+  <h3>엔진 장탈하는 경우</h3>
+  <ul>
+    <li>On-wing에서 감당 불가능한 결함 발견 시</li>
+    <li>Time control 할 때 (다른 엔진으로 교체)</li>
+    <li>LLP limit 직전 장탈 → 폐기 / TRP limit 직전 장탈 → overhaul 후 재사용 <span class="src">C.5에 나와 있음</span></li>
+  </ul>
+
+  <h2>Off wing → Shop Visit</h2>
+  <div class="grid2">
+    <div class="card"><div class="ct" style="color:var(--c-gt)">Quick Turn-around</div>간단 수리 후 사용</div>
+    <div class="card"><div class="ct" style="color:var(--c-gt)">Qualified Shop Visit</div>Heavy Maint', 거의 overhaul급<br><b>Major Flange Split</b> (Major Flange가 분리되면 Heavy Maint') – LPC·HPC·CC·HPT·LPT 각각 연결된 부분의 Flange</div>
+  </div>
+
+  <h2>Shop 정비 절차</h2>
+  <div class="flow">
+    <div class="st"><b>1. 수리범위 확정</b>Work Scope</div><span class="ar">→</span>
+    <div class="st"><b>2. 엔진 분해 (Tear Down)</b>① External strip ② Module Level strip(모듈별로 나눔) ③ Piece Part Level strip</div><span class="ar">→</span>
+    <div class="st"><b>3. 세척</b></div><span class="ar">→</span>
+    <div class="st"><b>4. 검사</b>Table Inspection(Bench Check) · NDI · CMM(Computer Measuring Machine)</div>
+  </div>
+  <div class="flow">
+    <div class="st"><b>5. 판정</b>Serviceable → 부품창고로 보냄<br>Repairable → In-house repair(그 공장에서 바로 수리) / Out station(수리 가능한 곳으로 보냄)<br>Scrap → 폐기 + 부품 신청</div><span class="ar">→</span>
+    <div class="st"><b>6. 조립</b>Module → Engine → External</div><span class="ar">→</span>
+    <div class="st"><b>7. ENG Test</b>OK → Service<br>NO → 고장탐구 → Serviceable</div>
+  </div>
+
+  <h2>Powerplant vs Engine</h2>
+  <div class="tw"><table>
+    <tr><th>구분</th><th>ATA</th><th>내용</th></tr>
+    <tr><td>Powerplant</td><td>ATA 71</td><td>날개 pylon 앞에 있는 모든 것</td></tr>
+    <tr><td>Engine</td><td>ATA 72</td><td><b>Basic Engine(Bare Engine)</b>: 엔진 그 자체 – 예) Bleed valve 같은 거 장착 X 상태 (이거 없어도 엔진 작동 가능하니까)<br><b>Complete ENG</b> = Bare ENG + LRU + External(Tube, Duct, Wiring…) – Bleed valve 같은 거 다 장착했을 때</td></tr>
+  </table></div>
+
+  <h2>10.2 터빈엔진 정비 – Cold / Hot Section <span class="src">p.23</span></h2>
+  <p>검사 목적으로 가스터빈엔진을 구분하면 <b>Cold Section</b>(흡입구·압축기)과 <b>Hot Section</b>(연소실·터빈·배기). 실제 검사·정비는 반드시 해당 엔진 제작사의 오버홀매뉴얼을 따른다.</p>
+  <div class="card c-star"><div class="ct">★ 필기 (Cold Section Inspection)</div>
+  HT ┌ <b>CSI</b> (Cold Section Inspection)<br>　 └ <b>HSI</b> (Hot Section Inspection): 정비 안정성·신뢰성·경제성을 위해. 100% scrap할 거 30%만 scrap 가능<br>
+  <div class="tw" style="max-width:320px"><table><tr><th>14,000 HR 주기</th><th>CSI</th><th>HSI</th></tr><tr><td>0</td><td>OVHL</td><td>OVHL</td></tr><tr><td>7,000</td><td>×</td><td>OVHL</td></tr><tr><td>14,000</td><td>OVHL</td><td>OVHL</td></tr></table></div>
+  <b>★ 정비방식의 CSI, HSI랑 엔진 구분할 때 CS, HS랑 다른 개념임</b></div>
+  <div class="pager"></div>
+</section>
+
+<!-- =================== 가스터빈 3 =================== -->
+<section class="page" data-page="gt-comp" data-title="10.2 압축기 검사 · 손상 · 블렌딩" style="--accent:var(--c-gt)">
+  <div class="ph">
+    <span class="kick">가스터빈엔진 정비 및 운영 · CH10</span>
+    <h1>10.2 압축기 검사 · 블레이드 손상 · 블렌딩 <span class="en">Compressor Section</span></h1>
+    <div class="meta">출처: <b>CH10 PDF</b> p.24–57 + 필기</div>
+  </div>
+
+  <h2>10.2.1 압축기 부분 <span class="src">p.24–26</span></h2>
+  <ul>
+    <li>압축기 블레이드 손상은 엔진고장 원인 중 큰 비중 → Cold Section 정비 매우 중요.</li>
+    <li>대부분의 블레이드 손상은 흡입구로 빨려 들어오는 <b>외부물질(FOD)</b>. (FOD, Foreign Object Damage vs IOD) <span class="note">↳ Dent</span></li>
+    <li>지상 가까운 공기의 오물이 원심력으로 케이싱·베인·블레이드에 퇴적 → 공기역학적 효율↓ → <b>불충분한 압축비, 높은 EGT</b> → 성능 저하 (결빙 날개 양력 감소와 유사).</li>
+    <li>Airfoil 표면이 매끈하지 않으면 경계층이 두꺼워져 효율↓, 필요한 일(work input) 증가 → 주기적 <b>검사·세척(Water Wash)·수리</b>. 자주 세척할 경우 Maximum benefit, Gaspath water wash 빈도는 주기적 세척 고려.</li>
+  </ul>
+
+  <h2>10.2.2 검사 및 세척 <span class="src">p.27–30</span></h2>
+  <div class="card c-star"><div class="ct">★ 필기 – 판정 단계</div>
+  ① <b>Serviceable limit (Allowance)</b> – 이하면 <b>Continue-in-service</b><br>
+  ② <b>Repairable limit</b> → Blend repair <b>'Blending'</b><br>
+  ③ <b>Scrap</b> → ENG removal &nbsp;(ex. within 25 FLT cycle remove)</div>
+  <ul>
+    <li>축류형 압축기 블레이드의 경미한 손상은 <b>수리허용한계(Allowable Repair Limit)</b> 이내면 수리 가능.</li>
+    <li>길이방향 중간 이상(Tip 방향)의 둥근 손상은 허용범위 이내면 재사용 가능 / 중간 이하(Root 방향)는 극도의 주의.</li>
+    <li>수리는 숫돌·줄·사포로 <b>블레이드 길이방향</b>, 전동공구 X. 수리 후 자분탐상(MPI) 또는 형광침투(FPI)로 검사.</li>
+    <li>수리 표면은 신품처럼 매끄럽고 둥글게, <b>균열은 크기·위치 불문 불허</b>.</li>
+    <li>원심형 엔진: Air-inlet screen 장탈 → Inducer(Impeller eye) 청소·점검, 가이드·선회베인(특히 LE) 균열·굽힘. 균열 부품 사용 불가. <span class="note">LE, air inlet, air outlet</span></li>
+  </ul>
+
+  <h2>10.2.3 블레이드 손상원인 <span class="src">p.31–49</span></h2>
+  <ul>
+    <li>필기구·공구·손전등 같은 FOD가 빨려 들어가 Fan blade 손상 → 주머니에 물건 휴대 금지, <b>Tool Checklist</b>, 시동 전 <b>"1분 검사"(a Minute Inspection)</b>.</li>
+    <li>압축기 베인: 굽힘 펴기(Straightening), 경납땜·용접·연납땜 <b>금지</b> → 연마포·줄·숫돌로 표면 최소 제거(Blend out). 블렌딩 목적 = 패임·긁힘·균열 주변 <b>응력집중 해소</b>.</li>
+    <li>압축기 베인 부식(Corrosion, Pitting)은 허용범위만 넘지 않으면 문제없음.</li>
+  </ul>
+  <div class="tw"><table>
+    <tr><th>손상</th><th>정의</th><th>필기</th></tr>
+    <tr><td>Bend(Bow)</td><td>구조의 전반적 변형 – 불균일 열, 과도한 열·압력·응력</td><td></td></tr>
+    <tr><td>Blistering</td><td>도금·도장 표면이 모재에서 들뜸(박리·벗겨짐 동반)</td><td class="note">기포?가 생긴 거, 코팅·페인팅 등에서</td></tr>
+    <tr><td>Burning</td><td>과열로 인한 손상 – 변색, 재료 손실. 원인: 과열, 윤활 부족, 간극 불량, 비정상 화염</td><td class="note">Thermal Barrier Coating · base metal이 보이고 거기 crack 생긴 거</td></tr>
+    <tr><td>Chafing</td><td>상대운동이 제한된 부품 간 마찰</td><td class="note">부비부비</td></tr>
+    <tr><td>Chipping</td><td>작은 금속 조각이 떨어져 나감(부주의한 취급 등)</td><td class="note">떨어져 나간 상태</td></tr>
+    <tr><td>Corrosion</td><td>화학작용에 의한 표면 분해</td><td></td></tr>
+    <tr><td>Crack</td><td>부분 파단 – 과도한 응력, 과부하, Nick/Scratch 확장, 과열</td><td></td></tr>
+    <tr><td>Dent</td><td>기계적 충격·압력에 의한 표면 함몰(둥근 바닥)</td><td></td></tr>
+    <tr><td>Distortion</td><td>원래 윤곽의 과도한 변형</td><td class="note">비틀어짐</td></tr>
+    <tr><td>Erosion</td><td>뜨거운 가스, 이물(grit), 화학물질 흐름에 의한 재료 제거</td><td class="note">L/E 같은 곳</td></tr>
+    <tr><td>Fretting Corrosion</td><td>압착된 표면의 미세 상대운동 – 강철 적갈색(cocoa), Al 검은색</td><td></td></tr>
+    <tr><td>Galling</td><td>밀착 표면 간 금속 이동(마찰·프레팅 → 고접촉압)</td><td></td></tr>
+    <tr><td>Grooving</td><td>날카로운 모서리가 닳은 둥근 고랑</td><td></td></tr>
+    <tr><td>Nick</td><td>날카로운 V형 패임(부주의, 이물) – Dent와 구분</td><td></td></tr>
+    <tr><td>Pitting</td><td>작고 불규칙한 공동(부식·Chipping)</td><td></td></tr>
+    <tr><td>Scoring</td><td>깊은 긁힘(이동 부품 사이 이물)</td><td class="note">Tight fit, Shrink joint – 억지로 끼워 맞춤</td></tr>
+  </table></div>
+
+  <h2>10.2.4 블렌딩 및 교환 <span class="en">Blending and Replacement</span> <span class="src">p.50–57</span></h2>
+  <div class="card c-def"><div class="ct">Blending이란</div>Nick, Scratch 등 불규칙한 표면에 대해 <b>의도적으로 모재를 제거</b>하는 작업 → 침하된 표면을 얇고 부드럽게, 응력집중을 넓게 분산, 손상 부위의 응력집중 감소.</div>
+  <div class="card c-warn"><div class="ct">WARNING / CAUTION</div>• 수리 중 <b>Ti 티끌</b> 제거, 모아두지 말 것 – 화재<br>• 과도한 Blending은 수명·기능에 해로움 / 환기장치 있는 곳에서<br>• 최소압력 – 과도한 압력·속도는 Spark, Orange Peel 효과<br>• 열 축적 확인 – 손으로 만지기 너무 뜨거우면 식힐 것(취성) / 공구 청결 / 보호막</div>
+  <h3>Blending 규칙</h3>
+  <ol type="a">
+    <li><b>Cracks는 Blending으로 수리 불가</b></li>
+    <li>Non-Toleranced Enclose Area(모서리·접촉점·반대편)는 Blending 금지 – 명시 없으면 모든 방향 0.125 inch 추가</li>
+    <li>날카로운 충격 손상은 허용범위 안이라도 Blend 권장</li>
+    <li>매끈하고 연속적, 밑바닥이 둥글게 / 인접 손상은 합쳐서 하나로 / 깊이는 필요한 만큼만</li>
+    <li><b>회전부품 Blend 길이 ≥ 깊이 × 15</b>, <b>비회전부품 ≥ 깊이 × 10</b></li>
+    <li>Blend 후 <b>육안검사, FPI</b> / 표면은 원래 이상 매끄럽게 / Radius 교차 시 원래 Contour 복구 / 모서리 0.003–0.015" 날카로움 제거 / 원통·원주방향 구성품은 원주방향으로</li>
+  </ol>
+  <div class="card c-note"><div class="ct">✍ 필기</div>블렌딩 기울기 ┌ rotating part: <b>12~18 : 1</b> └ non-rotating: <b>8 : 1</b><br>
+  블렌딩 등 하고 반드시 해야 할 거: <b>Shot-Peening</b> – 모래·Al·플라스틱·유리 같은 걸로 때려줌 → <b>stress relief</b> / <b>FPI(형광침투)</b> – 숏피닝보다 중요, 반드시 해줘야 함</div>
+  <ul>
+    <li>속이 빈 베인(Hollow Vane)은 얇은 판 구조 → LE·오목면·볼록면 블렌딩 제한. 둥글고 완만한 얕은 패임은 허용(균열·찢김 없어야).</li>
+    <li>TE 손상은 수리 후 용접 접합선의 1/3 이상 남으면 블렌딩 가능.</li>
+    <li><b>Boro Blending (In-situ blending)</b>: 장착 상태에서 보어스코프 포트로 회전공구를 넣어 블렌딩. <span class="note">in-situation, 이걸로 갈아냄, 이거 하는 사람 돈 개 많이 벎</span></li>
+  </ul>
+  <div class="pager"></div>
+</section>
+
+<!-- =================== 가스터빈 4 =================== -->
+<section class="page" data-page="gt-hot" data-title="10.3–10.4 Hot Section · 재조립" style="--accent:var(--c-gt)">
+  <div class="ph">
+    <span class="kick">가스터빈엔진 정비 및 운영 · CH10</span>
+    <h1>10.3 연소실·터빈부분 검사 · 10.4 재조립 <span class="en">Hot Section &amp; Reassembly</span></h1>
+    <div class="meta">출처: <b>CH10 PDF</b> p.58–59, 66–79 + 필기</div>
+    <div class="excl">제외: p.60–65 부품 마킹(Marking/Identification) – 필기 "구술엔 안나옴"</div>
+  </div>
+
+  <h2>10.3 Hot Section 일반 <span class="src">p.58–59</span></h2>
+  <ul>
+    <li>연소실 케이스 분해 전: 외부 케이스의 <b>열점(Hot Spot)</b>, 배기가스 누설, 변형 검사. 분해 후: 연소실 국부 과열·균열·마모, 1단 노즐가이드베인·터빈 블레이드 균열·<b>뒤틀림(Warping)</b>·FOD.</li>
+    <li>Hot Section에서 가장 많은 결함은 <b>균열</b> – Serviceable·Repairable 한계는 오버홀매뉴얼 참고.</li>
+    <li>탈지: 유화액식(Emulsion-type) 세제(중성·비부식) 또는 솔벤트(건조 보관). Hot section은 정해진 주기로 검사.</li>
+  </ul>
+
+  <h2>10.3.2 연소실 검사·수리 <span class="src">p.66</span></h2>
+  <p>염색/형광 침투탐상으로 점검, 오버홀 매뉴얼에 따라 수리.</p>
+  <ul>
+    <li>라이너 양쪽에서 균열 2개가 진행·교차 → 조각이 떨어져 <b>터빈 손상</b> → 불허 / 라이너 전방 Air hole에서 시작한 균열은 조건부 허용 / 배플의 분리된 균열은 허용, 홀을 연결하는 균열은 불허 / 콘·스월베인 균열 허용.</li>
+    <li>연료 배출구(Fuel drain boss) 부식, 바닥 손상, 라이너 국부 변형(좌굴 → Straightening 가능) 등.</li>
+  </ul>
+  <h2>10.3.3 연료노즐 <span class="src">p.67</span></h2>
+  <p>승인된 액체 세제로 탄소 부착물(Deposit) 세척 → 여과공기 + 부드러운 솔 → 건조 후 손상 검사. <b>분사 특성상 노즐은 수리 대상이 아님</b>. 일정 압력 액체로 <b>분사패턴(Flow Pattern)</b> 검사.</p>
+
+  <h2>10.3.4–10.3.5 터빈 디스크 · 블레이드 <span class="src">p.69–72</span></h2>
+  <ul>
+    <li><b>디스크 균열은 어떤 경우에도 불허</b> → 교환. 경미한 긁힘은 Stoning &amp; Polishing 블렌딩.</li>
+    <li>터빈 블레이드는 고온 환경으로 손상에 취약. 밝은 조명·확대경으로 LE의 <b>응력파괴균열</b>과 변형 검사 – 응력파괴균열은 LE/TE에서 길이 <b>직각방향</b>으로 미세하게. 과열 변형은 파형 또는 두께 변화로.</li>
+    <li>LE는 전체 길이가 곧은 일직선·일정 두께. 1단 터빈 블레이드 LE의 균열·변형은 대부분 <b>과열</b>. <span class="note">* Creep 현상</span></li>
+    <li>과열 변형이 심하고 중간이 잘록 → <b>Over-Temperature</b> 의심 → 블레이드 길이변형(Stretch), 디스크 Stretch·경도 검사, 조직검사(제작사 의뢰).</li>
+  </ul>
+  <div class="card c-note"><div class="ct">✍ 필기 – 터빈 Blade Cooling</div>① 내부에 공기 집어넣기 ② 재질 – <b>단결정 → creep 현상 방지</b> ③ <b>TBC = Ceramic coating</b> (Thermal Barrier Coating)</div>
+
+  <h2>10.3.6 터빈 블레이드 교환 <span class="src">p.73–74</span></h2>
+  <ul>
+    <li>일반적으로 <b>모멘트-중량(Moment-weight)</b>을 적용해 개별 교환, 다수 교환 시 단계별·로터 전체 수 제한. 허용 수 초과 → 전체 터빈어셈블리 교환.</li>
+    <li>휠 균형 유지: 동일 모멘트-중량으로 교체, 맞지 않으면 <b>180° 정반대</b> 블레이드도 같은 값으로. 값은 <b>inch-ounce</b>로 Fir-tree 뒷면에 표기.</li>
+  </ul>
+  <h2>10.3.7–10.3.9 노즐베인 · 팁 간격 · 배기 <span class="src">p.75–77</span></h2>
+  <ul>
+    <li>노즐가이드베인: 경미한 Nick·Dent는 블렌딩, 손상 수량 초과 시 전체 교환. 배기노즐 장탈 상태에서 마지막 단 블레이드·노즐베인 검사 가능.</li>
+    <li><b>Tip Clearance</b>: 성능과 직결 → 규정 특수공구로 여러 장소 측정.</li>
+    <li>배기부분: 테일콘·배기노즐의 균열·비틀림·좌굴·열점 검사. <b>테일콘 열점</b>은 연료노즐·연소실 부적절 작동.</li>
+  </ul>
+
+  <h2>10.4 재조립 <span class="en">Reassembly</span> <span class="src">p.78–79</span></h2>
+  <ul>
+    <li>세척·정리 후 조립 순서대로 배열, 한곳의 작업장에서 완료. 부품번호·수량은 제작사 명세서와 일치. 안전결선·자동잠금너트·토크 등 <b>오버홀매뉴얼</b> 준수.</li>
+    <li>터빈 부품의 냉각 홀 등에 먼지·코터핀·안전결선 조각·와셔 유입 주의.</li>
+    <li>TBC 제거·재적용으로 두께가 줄어 내열성↓ → 수리 횟수 제한.</li>
+  </ul>
+  <div class="card c-star"><div class="ct">★ 신품 · 수리품 혼용 원칙</div>효율을 고려해 <b>신품과 수리품을 섞지 않는 것</b>이 원칙. 부족하면 대부분 수리품 + 약간의 신품. <b>가장 피해야 하는 경우: 대부분의 신품에 수리품을 추가</b>. 완료 후 조립 및 엔진 시험운전.</div>
+  <div class="pager"></div>
+</section>
+
+<!-- =================== 가스터빈 5 =================== -->
+<section class="page" data-page="gt-oper" data-title="10.5–10.13 정격추력 · 계기 · 작동" style="--accent:var(--c-gt)">
+  <div class="ph">
+    <span class="kick">가스터빈엔진 정비 및 운영 · CH10</span>
+    <h1>10.5–10.13 정격추력 · 계기 · 작동 · 고장탐구 <span class="en">Ratings, Instruments, Operation</span></h1>
+    <div class="meta">출처: <b>CH10 PDF</b> p.80–127</div>
+  </div>
+
+  <h2>10.5 엔진의 정격추력 <span class="en">Engine Ratings</span> <span class="src">p.80–88</span></h2>
+  <p>특정 운전 조건에서 제작사가 설정한 추력 성능 – 이륙·상승·순항 등 목적에 맞는 출력 기준.</p>
+  <div class="tw"><table>
+    <tr><th>Rating</th><th>내용</th></tr>
+    <tr><td><b>Idle</b></td><td>지상·비행 중 자립 회전 가능한 최저 회전. Ground Idle(Minimum) / Flight Idle(Approach)</td></tr>
+    <tr><td><b>Take-Off</b></td><td>이륙 시 최대 추력, 보통 <b>최대 5분 이내</b> 사용 제한</td></tr>
+    <tr><td><b>Max Continuous</b></td><td>시간 제한 없는 최대 출력, 이륙의 약 <b>90%</b> – 엔진 수명·안전을 위해 필요할 때만</td></tr>
+    <tr><td><b>Max Climb</b></td><td>상승 시 최대 출력(엔진에 따라 Max continuous와 같음)</td></tr>
+    <tr><td><b>Cruise</b></td><td>순항 – SFC가 가장 작은 출력, 이륙의 70~80%</td></tr>
+  </table></div>
+  <ul>
+    <li><b>TIT</b>(터빈입구온도): 터빈에 이용 가능한 에너지에 비례 / <b>EGT</b>: TIT와 비례 – 높으면 더 큰 에너지. TNGV 손상 시작 온도 이전까지 적용 → EGT는 필요 추력 범위에서 Hot section 보호 위해 일정·약간 낮게.</li>
+    <li>구형 엔진: 이륙 시 물 분사(Wet Takeoff Thrust) – 현재는 거의 사용 X.</li>
+    <li>EGT Margin: EGT Red line까지의 거리 – 노후 엔진일수록 감소(Flat rated temperature, worst case = pinch point).</li>
+  </ul>
+
+  <h2>10.6 터빈엔진 계기 <span class="src">p.89–99</span></h2>
+  <p>Analog / Glass Cockpit – Boeing <b>EICAS</b>(Engine Indicating and Crew Alert System), Airbus <b>ECAM</b>(Electronic Centralized Aircraft Monitoring).</p>
+  <div class="tw"><table>
+    <tr><th>계기</th><th>내용</th></tr>
+    <tr><td><b>EPR</b> 지시계</td><td>터보팬 추력 지시, 이륙 출력 설정. <b>터빈배기 전압력(Pt7) / 엔진입구 전압력(Pt2)</b></td></tr>
+    <tr><td><b>토크미터</b>(터보프롭)</td><td>제트 추력이 전체의 10~15%뿐 → EPR 대신 프로펠러축 토크 측정. 오일압력을 토크에 비례시켜 전기신호. LB-FT 또는 %HP</td></tr>
+    <tr><td><b>회전속도계</b></td><td>스풀 RPM, 보통 % RPM. 저압축 N1, 고압축 N2 → Overspeed 확인</td></tr>
+    <tr><td><b>EGT</b></td><td>TIT가 가장 중요하지만 너무 높아 직접 측정 불가 → 터빈 출구 <b>열전쌍</b>(평균값). 운전 상황·기계적 상태 감시</td></tr>
+    <tr><td><b>연료유량계</b></td><td>lb/hr – 대형기는 부피보다 무게가 중요. 소모량·잔류량 계산</td></tr>
+    <tr><td><b>오일압력계</b></td><td>엔진오일펌프 배출압력</td></tr>
+    <tr><td><b>오일온도계</b></td><td>오일펌프로 들어가는 오일 온도(Oil Inlet Temp.)</td></tr>
+  </table></div>
+
+  <h2>10.7 터빈엔진의 작동 <span class="src">p.100–110</span></h2>
+  <ul>
+    <li>터보팬은 출력조종레버 하나 – 레버 조절 = 연료조정장치가 연료 계량. 역추력은 Idle 아래(Below Idle)에서 시작.</li>
+    <li>시동 전: 흡입구 육안 점검, 압축기·터빈 회전 걸림 확인, 앞뒤 주기장 피해 주의. 시동 동력: 외부공기, APU(주로), Cross-feed bleed.</li>
+    <li>시동 순서: (1) 시동기가 압축기 회전 (2) 점화 (3) 연료밸브 Open. 로터 회전속도·오일압력·EGT 감시.</li>
+  </ul>
+  <div class="grid3">
+    <div class="card c-warn"><div class="ct">과열시동 Hot Start</div>시동 시 EGT가 허용한계(Starting Temp. Limit) 초과. 연료조정장치 고장, 결빙, 압축기 실속 등 → 징후 시 <b>시동 중단</b></div>
+    <div class="card c-warn"><div class="ct">결핍시동 Hung Start</div>규정 시간 안에 <b>Idle RPM 미도달</b>, 낮은 회전수에 머묾. EGT가 계속 상승 → 한계 도달 전 중단</div>
+    <div class="card c-warn"><div class="ct">시동불능 No Start</div>규정 시간 내 시동 안 됨 – 시동기·점화·연료조정장치 고장, 연료흐름 막힘</div>
+  </div>
+  <div class="card c-star"><div class="ct">★ 재시동 전</div>연료 밸브 OFF + 점화 OFF 상태로 <b>Dry Motoring</b> → 잔류연료 배출 후 재시동. 성공적 시동을 최초로 인지하는 방법 = <b>EGT 상승</b>.</div>
+  <h3>10.7.1 지상 엔진 화재 <span class="src">p.106</span></h3>
+  <p>연료차단밸브 OFF → 화재가 소멸될 때까지 <b>크랭킹(Motoring) 계속</b> → 안 되면 크랭킹 중 CO₂를 <b>인렛덕트</b> 안으로(배출구역 X) → 계속되면 스위치 안전위치, 항공기 이탈 → 떨어진 연료에 지상 CO₂.</p>
+  <h3>10.7.2–10.7.4 엔진 점검 · 이륙추력 점검 · 주변 환경 <span class="src">p.107–110</span></h3>
+  <ul>
+    <li>엔진 점검: 계기 지시치 확인 + 운전 조건과 비교. 안정 후 Idle에서 오일압력·회전속도·EGT 상호 비교.</li>
+    <li>이륙추력: 스로틀을 EPR 계기의 <b>예상추력(Predicted Thrust)</b>에 맞춤 – 이륙추력곡선/탑재 컴퓨터. 정지·안정 상태에서. 보통 이륙보다 조금 낮은 <b>Part Power</b>에서 점검(Part power stop/표시). FADEC은 이륙추력 설정 기능.</li>
+    <li>주변 환경: 압축기 입구의 실측 온도·압력(True Barometric – 관제소의 보정 기압과 다름), FADEC은 Tt2·압력 감지 / TAT 반영 / 상대습도는 터빈엔진 추력·연료유량·회전속도에 거의 영향 없음.</li>
+  </ul>
+
+  <h2>10.8 엔진 정지 <span class="en">Shutdown</span> <span class="src">p.111</span></h2>
+  <div class="card c-star"><div class="ct">★ Cool down 이유</div>터빈케이스는 얇고 안팎에서 냉각 → <b>빨리 수축</b> / 터빈휠은 육중 → <b>늦게 수축</b> → 냉각 불충분하면 케이스와 휠이 <b>고착</b>. 높은 추력으로 운전했으면 정지 전 <b>5분 이상 Idle</b>. 연료가압펌프는 스로틀·연료차단레버 OFF <b>이후</b> 정지(엔진구동 연료펌프·FCU 윤활 → Starvation 방지). 정지 후 30분 이내 오일량 점검.</div>
+
+  <h2>10.9–10.13 고장탐구 · 교정 <span class="src">p.112–127</span></h2>
+  <ul>
+    <li><b>고장탐구</b>: 증상에 대한 체계적 분석 – 계통 지식 + 논리적 추리. 표 10-2 / 터보프롭 표 10-3, 제작사 고장탐구 매뉴얼.</li>
+    <li><b>10.11 교정</b>: 수명 영향 요소 – EGT, Engine Cycle, RPM. 과도한 EGT는 터빈 수명 단축, 낮은 EGT는 효율·추력 감소 → 손상 없는 범위에서 가능한 높게. 과도한 회전속도 → 조기마모·파손.</li>
+    <li><b>Jetcal Analyzer</b>(휴대용 교정시험장치): 포텐셔미터, 온도조절기, 계기, 스위치, 프로브, 케이블, 어댑터.</li>
+    <li>분석기 용도: (1) 엔진 작동 없이 EGT 지시계통 기능점검 (2) 열전쌍 도통·저항·절연·지시오차 (3) rpm 정확도 (4) EGT와 rpm 상호 관계.</li>
+    <li>안전: 전위차계로 검류계 점검, 열전쌍 하니스 점검, 교류전원 시 안전접지, <b>900 °C(1,652 °F) 초과 금지</b>, 히터 프로브를 작동 엔진 배출구역에 두지 말 것.</li>
+    <li>10.11.4 저항·절연 점검 / 10.11.5 회전속도계 점검(± 0.1%, Magnetic pickup) / 10.12 EGT 고장탐구 – 병렬 열전쌍 결함, 오차, 저항회로 변화, 접지·합선 / 10.13 회전속도계 고장탐구.</li>
+  </ul>
+  <div class="pager"></div>
+</section>
+
+<!-- =================== EEC 1 =================== -->
+<section class="page" data-page="eec-control" data-title="Control System · Surge/Stall" style="--accent:var(--c-eec)">
+  <div class="ph">
+    <span class="kick">Engine Control System · 항공기기관실습 I</span>
+    <h1>Control System · Surge/Stall <span class="en">Control Mechanism &amp; Compressor Stall</span></h1>
+    <div class="meta">출처: <b>Engine Control System(EEC) PDF</b> p.1–20 + 필기</div>
+    <div class="excl">제외: p.14 Off-idle Surge·Rollback (필기 "pass. 이런 게 있구나~")</div>
+  </div>
+
+  <div class="card c-def"><div class="ct">학습 목표</div>Engine Control System / Compressor Surge Prevention System / Engine Airflow Control System / EEC(Electronic Engine Control)의 기능을 설명할 수 있다.</div>
+
+  <h2>Control Mechanism <span class="src">p.3–4</span></h2>
+  <div class="grid2">
+    <div class="card"><div class="ct" style="color:var(--c-eec)">Fly by Cable (FBC)</div>Control column → 케이블·텐션 레귤레이터·풀리 → Servo control actuator → Surface. 기계식 연결.</div>
+    <div class="card"><div class="ct" style="color:var(--c-eec)">Fly by Wire (FBW)</div>Side stick → 전기신호 → Flight Control Computer → Actuator. 1980년대 도입 – '전선으로 하늘을 난다'. 기계식 조종을 전기신호로 대체 → 가벼운 터치·조이스틱만으로 조작.</div>
+  </div>
+  <div class="card c-note"><div class="ct">✍ 필기</div>FBC의 노력(기능)이 FBW에서 컴퓨터에 다 통합됨 · A330은 조이스틱 방식 · Feedback · 힘이 비례해서 움직일 수 있게 함</div>
+
+  <h2>Thrust · Start Control (fly-by-cable) <span class="src">p.5–11</span></h2>
+  <div class="grid2">
+    <div class="card c-def"><div class="ct">Thrust Control System</div>Engine 출력 조절(<b>Fuel 공급량 조절</b>)<br>- Forward Thrust Lever<br>- Reverse Thrust Lever</div>
+    <div class="card c-def"><div class="ct">Start Control System</div>- Fuel Control switch <span class="note">연료 Cutoff S/W</span><br>- Engine Auto start switch<br>- Engine start switch<br>- Ignition switch</div>
+  </div>
+  <div class="card c-note"><div class="ct">✍ 필기 (B747-400 Control Stand, fly-by-wire)</div>
+  옛날엔 여기 Red등이 들어옴(Fuel control) · AUTOSTART ON/OFF<br>
+  <b>TO/GA lever</b>: 스로틀레버 위치 상관없이 바로 Takeoff 파워 내줌 · Forward/Reverse Thrust Levers<br>
+  <b>Position Resolvers for the Thrust Lever</b>: 각 변위의 변화량에 따라 이 양을 EEC로 보내 Control이 할 수 있게 함 – 전기신호로 바꿔 → <b>전기적인 신호로 변환해 EEC로</b> (Resolver – 여기가 돌아감)<br>
+  <b>Throttle Resolver Angle(TRA)</b> ↳ 이게 EEC로 가는 거 / TLA: 스로틀레버를 움직인 각도 · Max까지 비례적으로 움직여줌 · 출력 · Idle<br>
+  EEC Control S/W – 보통 Normal로 놓고 비행 · <b>Normal Mode = EPR mode</b> · <b>747-400 Takeoff Target EPR = 1.54, Idle일 때 EPR = 1.00</b><br>
+  P&amp;W·RR 엔진: EPR Mode control을 target으로 / GE 엔진: N1 Reference(Fan speed)를 target으로
+  </div>
+
+  <h2>Engine Surge <span class="src">p.13</span></h2>
+  <p>가장 단순한 형태에서 Engine Surge(종종 Compressor Stall이라고도 함)는 엔진을 통한 <b>공기흐름(Airflow)의 방해</b>.</p>
+  <div class="grid2">
+    <div class="card c-def"><div class="ct">Recoverable surge</div>압축기를 통한 정상 공기흐름이 방해받았다가 <b>아무런 조치 없이</b> 다시 정상으로 돌아오는 사건</div>
+    <div class="card c-warn"><div class="ct">Non-recoverable surge</div><b>EGT 상승</b>과 함께 자동 감속, 복원에 <b>조치 필요</b>. 일반적으로 추력레버를 신속히 Idle로 → 해소. 극단적으로 Idle인데도 EGT가 계속 상승해 한계 근접 → <b>엔진 중지 후 재시동</b></div>
+  </div>
+  <p>두 유형 모두 들을 수 있을(audible) 수도, 없을(inaudible) 수도 있다.</p>
+  <div class="card c-note"><div class="ct">✍ 필기</div>
+  Stall은 날개 or 엔진 blade 하나하나의 날개 실속 얘기할 때. 보통 엔진에선 <b>surge</b>라는 말을 사용. <b>가스터빈에서 서지는 압축기에서만 발생</b>.<br>
+  C<sub>L</sub>–AoA 그래프: AoA 0이어도 C<sub>L</sub> +인 이유? <b>캠버 때문</b> · 실속(stall)은 8~12°<br>
+  블랙박스 = FDR + CVR · EGT Red line을 넘었다 = hit the red line
+  </div>
+
+  <h2>압축기 실속 방지 계통 <span class="src">p.15–16</span></h2>
+  <div class="tw"><table>
+    <tr><th>현상</th><th>내용</th><th>필기</th></tr>
+    <tr><td><b>Compressor Stall</b></td><td>Compressor Blade의 <b>AOA가 과도</b>할 때. 압축기 RPM이 엔진을 통과하는 공기흐름보다 상대적으로 높을 때 발생<br>• Rotating Stall(Propagating stall)<br>• Individual Blade Stall<br>• Stall Flutter(self-excitation, Aeroelastic phenomenon)</td><td class="note">AOA = rpm과 airspeed의 합성 · blade 하나하나에서 발생하는 거 · stall 발생 시 blade가 진동</td></tr>
+    <tr><td><b>Compressor Surge</b></td><td>공기역학적 현상 – 공기흐름의 <b>완전한 정지</b> 또는 <b>역류</b>(Back Pressure/Back Flow). 연소정지·굉음, 심하면 구조 손상(Flameout / Tailpipe Flame / Bang sound)</td><td class="note">반대방향으로 돌아가려는 힘이 생김</td></tr>
+    <tr><td><b>Choked Flow</b></td><td>Gaspath의 Airflow rate(ṁ)가 <b>Mn = 1</b>로 고착되는 현상</td><td></td></tr>
+  </table></div>
+  <h3>방지 계통 3가지</h3>
+  <div class="grid3">
+    <div class="card"><div class="ct" style="color:var(--c-eec)">① Multi-Spool Engine</div>Engine Shaft Speed Control – Engine Core: Single, Dual, Triple shaft <span class="note">Backflow 대책</span></div>
+    <div class="card"><div class="ct" style="color:var(--c-eec)">② Engine Bleed System</div>Gas Path Airflow Control – Bleed Valve Mechanism <span class="note">Choked Flow 대책 · 보통 bleed valve – 저속, 시동 시</span></div>
+    <div class="card"><div class="ct" style="color:var(--c-eec)">③ VSV Control System</div>Compressor Rotor로 유입되는 공기의 흐름 각도를 Control – VBV(Variable Bleed Valve) system</div>
+  </div>
+  <div class="card c-note"><div class="ct">✍ 필기</div>3축: LP, Intermediate, HP (I.P Compressor) · RR – 트렌트(Trent) 700 엔진(Triple) · bleed valve</div>
+
+  <h2>Engine Bleed System <span class="src">p.20</span></h2>
+  <div class="card c-def"><div class="ct">목적</div>Engine Starting, Transient(<span class="note">상태가 바뀌는 시점</span>) 및 Reverse Thrust operation 시 <b>Compressor Stability</b>를 제공.</div>
+  <div class="tw"><table>
+    <tr><th colspan="2">종류 (PW4000 series)</th></tr>
+    <tr><td>2.5 Bleed Valve</td><td>4th stage Bleed air control (into the Fan stream) <span class="note">저속 시</span></td></tr>
+    <tr><td>2.95 Bleed Valve</td><td>9th stage Bleed air control (into the Fan stream) <span class="note">고속 시</span></td></tr>
+    <tr><td>Variable Vane system</td><td>IGV 및 5th, 6th, 7th STG position control <span class="note">Synchronizing ring</span></td></tr>
+  </table></div>
+  <div class="card c-note"><div class="ct">✍ 필기</div>압축기 입구 Station number: 2, 출구: 3 · (이후 2.5 / 2.95 / 2.9 Bleed 상세 슬라이드는 pass)</div>
+  <div class="pager"></div>
+</section>
+
+<!-- =================== EEC 2 =================== -->
+<section class="page" data-page="eec-vsv" data-title="Bleed · VSV/VBV · Surge Margin" style="--accent:var(--c-eec)">
+  <div class="ph">
+    <span class="kick">Engine Control System</span>
+    <h1>VBV · VSV · Surge Margin <span class="en">Variable Geometry</span></h1>
+    <div class="meta">출처: <b>EEC PDF</b> p.37, 46–54 + 필기</div>
+    <div class="excl">제외: p.21–36 (2.5 / 2.95 Bleed, "pass" + 대각선) · p.38–45 (2.9 Bleed, "여기부터 ~ 여기까지 pass") · p.55–59 (VSV 구성·SVA Scheduling, "여기부터 ~ 여기까지 pass")</div>
+  </div>
+
+  <div class="card c-note"><div class="ct">✍ 필기 (p.37 – 2.9 Bleed 그림)</div>공기·연료·오일 압력 = <b>muscle pressure (servo pressure)</b></div>
+
+  <h2>VBV, Variable Bleed Valve – CFM56 <span class="src">p.46</span></h2>
+  <p>CFM56 계열: Strut, Bleed door(12개), Bellcrank(12개), Actuation ring으로 구성된 VBV System.</p>
+  <div class="card c-note"><div class="ct">✍ 필기</div>Bleed valve 열리면 여기로 공기 나감 · <b>GE 엔진에선 Bleed valve를 Door 타입으로</b></div>
+
+  <h2>VSV, Variable Stator Vane Control <span class="src">p.47–48</span></h2>
+  <div class="card c-def"><div class="ct">목적</div>각도가 조절되는 Stator Vane으로서 각도를 변화시킴으로써 HPC 첫 단계에 유입되는 Air가 압축기 실속을 일으키지 않도록 Rotor Blade로의 <b>Air 유입각을 최적조건으로</b> 변화시킨다.
+  <ul>
+    <li>Engine 시동 특성 향상</li>
+    <li>Compressor Surge 방지 – Air Flow(량) 조절, 성능 최대화, Surge 발생 방지, Surge 발생 시 Recovery</li>
+    <li>최적의 Compressor Performance 확보</li>
+    <li>EEC에서 <b>N1, N2, Tt2</b>에 따라 <b>T/M</b> 조절 → Servo Fuel Control → Actuator 작동(Modulate)</li>
+    <li><b>Surge 감지 시 Vane을 약간 Close</b></li>
+  </ul></div>
+  <div class="card c-star"><div class="ct">★ 필기: "키워드 정도만 기억해"</div>움직이는 방식: ① <b>Torque Motor</b> ② <b>Solenoid</b> · Shutdown 되면 VSV 거의 닫아줌</div>
+  <div class="grid2">
+    <div class="card c-def"><div class="ct">기능 – EEC controlled</div>• Starting, Acceleration 및 Low power에서 position 조절 → <b>Stall Margin 확보</b><br>• <b>Fail Safe Open</b><br>• HPC IGV, 5·6·7단 vane position modulating (Position feedback to EEC, <b>LVDT</b>)</div>
+    <div class="card c-def"><div class="ct">Position SKD</div>• <b>High RPM</b> → More open (maximum air flow)<br>• <b>Low RPM</b> → Less open (minimum air flow)<br>• <b>Compressor surge</b> → <b>Close</b> (minimum air flow)</div>
+  </div>
+
+  <h2>Airflow – Surge Margin <span class="src">p.49–50</span></h2>
+  <div class="card c-def"><div class="ct">HPC Compressor Map — Operation에 따른 Surge Margin 변화</div>
+  가로 Air Flow(pps), 세로 HPC Pressure Ratio. <b>Surge Line</b> 위쪽 = Unstable area(Surge area). 그 아래 <b>HPC Operating Line(Steady State)</b> – T/O 지점까지. 동일 %RPM 선(Constant speed line: 60~100% N2).<br>
+  <b>Accel line</b>: 작동선 위쪽(Surge line 쪽)으로 이동 / <b>Decel line</b>: 아래쪽으로 이동.<br>
+  ✓ Working Line ✓ Constant Speed Line ✓ Surge Line</div>
+  <div class="card c-star"><div class="ct">★ Engine Time 및 HPT O/H에 따른 Surge margin 변화</div>New Engine: Surge Line(New HPC)과 Operating line 사이 margin이 큼(A) → <b>Deteriorated engine</b>: Surge Line이 내려오고(Deteriorated HPC) 작동선이 올라감(B) → <b>Surge Margin 감소</b>. <span class="note">퇴화된 엔진</span></div>
+
+  <h2>VSV 구성 <span class="src">p.51–54</span></h2>
+  <ul>
+    <li>Variable Stator Vane Stages: <b>IGV, 5, 6, 7단</b> (그 뒤 8~15단은 고정) / Hollow stator.</li>
+    <li>HPC Front Case assembly, <b>Synchronizing (Unison) Ring</b>, Arm, Sync ring runner assembly, Bellcrank.</li>
+    <li>Variable Vane System 블록: FADEC/EEC Alternator → FADEC/EEC → (Command) Fuel metering unit·Fuel pump → Stator vane actuator(T/M, LVDT) → Actuating rod → Bell crank → Unison rings → IGV·5·6·7. <b>Dual Feedback</b>.</li>
+  </ul>
+  <div class="pager"></div>
+</section>
+
+<!-- =================== EEC 3 =================== -->
+<section class="page" data-page="eec-air" data-title="Engine Air System (ATA 75)" style="--accent:var(--c-eec)">
+  <div class="ph">
+    <span class="kick">Engine Control System</span>
+    <h1>Engine Air System <span class="en">ATA 75</span></h1>
+    <div class="meta">출처: <b>EEC PDF</b> p.60–97 + 필기</div>
+  </div>
+
+  <h2>목적 · Three Airflows <span class="src">p.60–61</span></h2>
+  <p>Air system은 Air가 엔진 흡입구로 유입한 시점부터 배기구로 빠져나가기 전까지의 Airflow를 control하는 subsystems를 포함.</p>
+  <div class="grid3">
+    <div class="card"><div class="ct" style="color:var(--c-eec)">Primary Airflow</div>Gas generator path (Core)</div>
+    <div class="card"><div class="ct" style="color:var(--c-eec)">Secondary Airflow</div>Fan bypass airstream</div>
+    <div class="card"><div class="ct" style="color:var(--c-eec)">Parasitic Airflow</div>Cooling and Pressurizing Air <span class="note">엔진 내부 중 bearing compartment 실링 역할, cooling</span></div>
+  </div>
+  <p>Available Air Range: Temp −40 ~ 500 °C, Press ~460 psi. <span class="note">압축기에서 나오는 온도</span></p>
+
+  <h2>★ Airflow system 기능 <span class="src">p.63</span></h2>
+  <div class="card c-star"><div class="ct">★ 필기: "이 정도는 기억해"</div>
+  <b>1. 냉각</b> – Nacelle 및 엔진 External Accessory Cooling / 엔진 내부 Bearing Compartment Air Cooling / Turbine Case Cooling / Turbine Blade 및 Vane Cooling<br>
+  <b>2. 엔진 Stability 향상</b> – Start and Stability bleed(2.9 bleed) / Inter-Compressor bleed(2.5 bleed) / Variable Stator Vane(VSV)<br>
+  <b>3. 항공기에 Air 제공</b> – Pneumatic Air Supply(Cabin Pressurization, Air Conditioning) / Engine Starting / Anti-Icing / Engine Main Bearing Compartment Sealing Air Supply</div>
+  <p>Air System 블록도: Nacelle cooling, Eng air/oil heat exchanger, IDG air/oil heat exchanger, Fan, Stage 4(2.5 bleed), IGV·5·6·7 VSV, Stage 8/9(2.9 bleed), 12, 15 → ECS precooler, Over-boarding, Muscle air supply, Hydraulic tank pressurization, Turbine case cooling, Ignition system cooling, EEC alternator.</p>
+
+  <h2>Air System 구성 <span class="src">p.66</span></h2>
+  <ul>
+    <li>Turbine Case Cooling (TCC) System</li>
+    <li>HPC Secondary Flow Control (Thermatic Rotor) System <span class="note">↳ 얘도 압축기 안으로 들어가 clearance 맞춰주는 역할을 하는데, 요즘엔 안 씀</span></li>
+    <li>Turbine Vane &amp; Blade Cooling (TVBCA) System <span class="note">↳ Blade, vane internal cooling</span></li>
+    <li>Buffer Air Cooling (#3 BRG Cooling) System</li>
+  </ul>
+
+  <h2>★ Turbine Case Cooling (TCC) <span class="src">p.62, 67–73</span></h2>
+  <div class="card c-def"><div class="ct">목적</div>Fan Air를 이용해 HPT/LPT Outer Case를 Cooling → HPT/LPT Case <b>수축(Shrink)</b>시키기 위함.</div>
+  <div class="card c-star"><div class="ct">★ 기능 — 필기: "이것만 알면 됨"</div>
+  - <b>Reduce Turbine Blade Tip Clearance</b><br>
+  - <b>Better Fuel Efficiency (TSFC 향상)</b><br>
+  - <b>Increase LPT Case Life</b></div>
+  <div class="tw"><table>
+    <tr><th></th><th class="c">T/O</th><th class="c">CLM</th><th class="c">CRZ</th><th>Notes</th></tr>
+    <tr><td>LPT Case</td><td class="c">✓</td><td class="c">✓</td><td class="c">✓</td><td>For Reducing Tip clearance / For Case Life increasing</td></tr>
+    <tr><td>HPT Case</td><td class="c"></td><td class="c"></td><td class="c">✓</td><td>For Reducing Tip clearance <span class="note">이때만 사용한다~</span></td></tr>
+  </table></div>
+  <ul>
+    <li>EEC는 <b>ALT, N2</b>에 따라 TCC Actuator T/M에 command → Servo Fuel Control → TCC Actuator 작동.</li>
+    <li><b>TCC Cable</b>을 통해 TCC Valve 작동. (Take-off / Cruise / Shutdown &amp; Low power에 따라 Air shutoff valve 위치)</li>
+    <li>구성: Cooling inlet duct, TCC air valve actuator, HPT/LPT air shutoff valve, HPT/LPT case cooling manifolds, Cable adjuster.</li>
+  </ul>
+
+  <h2>HPC Secondary Flow Control <span class="en">Thermatic Rotor</span> <span class="src">p.74–75</span></h2>
+  <p>HPC Drum Rotor 내부에 <b>9단계 Bleed Air</b>를 공급 → Rotor 내부 Heating → Drum rotor assy 열팽창 → HPC Blade Tip Clearance를 tight하게 제어 → 압축기 효율·엔진 성능 증가.</p>
+  <div class="card c-warn"><div class="ct">☞ 본 기능은 AD에 의해 De-activated 됨</div><span class="note">사라진 기능 &lt;Thermatic Rotor&gt;</span></div>
+
+  <h2>Turbine Vane And Blade Cooling Air (TVBCA) <span class="src">p.76–95</span></h2>
+  <div class="card c-def"><div class="ct">목적</div><b>CRZ 시</b> HPT 및 LPT 부위로 공급하는 <b>12단계 Cooling Air</b>를 제어 → 엔진성능 최적화(Optimize engine performance). <span class="note">터빈 내부 cooling</span></div>
+  <ul>
+    <li>12th stage Air로 Turbine Blades &amp; Vanes Cooling.</li>
+    <li>EEC는 <b>ALT, N2</b>에 따라 <b>Muscle Air(Ps3)</b>를 Control해서 Valve 작동.</li>
+    <li>2TV: Continuously supply cooling air for internal cooling (12th) / 2TB &amp; 2TV: CRZ 시 Additional cooling air (EEC control).</li>
+    <li>Additional Airflow: 2ea TVBCA Air shutoff valve + 1ea TVC Air shutoff valve.</li>
+    <li><b>TVBCA Valve는 Spring Loaded OPEN (Failsafe)</b>.</li>
+    <li>Scheduling: Air OFF = Valves pressurized "CLOSED" / Air ON = Valves vented "OPEN" (N2 70.7%~92.9%, 15,000 ft 기준).</li>
+  </ul>
+
+  <h2>No.3 Bearing Buffer Air Cooler <span class="src">p.80–85</span></h2>
+  <p>PW4056/4168/4090: <b>12단 공기를 냉각</b>(Fan air)해서 No.3 Bearing 부위에 Buffer air로 공급 – Brush seals, Carbon seals, No.3 bearing cooling duct. (12th/15th stage air)</p>
+  <div class="card c-note"><div class="ct">✍ 필기</div>N1축 / N2축 · <b>뜨거운 연소실이 베어링에 영향을 미침</b>(No.3 Bearing) · B747(PW4056)</div>
+
+  <h2>Ps3 Filters <span class="src">p.96–97</span></h2>
+  <div class="card c-def"><div class="ct">목적</div>HPC discharge airflow(<b>Ps3</b>)의 contamination 방지.
+  <ul>
+    <li>Pneumatic Valve들을 제어하는 <b>"MUSCLE PRESSURE"</b>로 사용</li>
+    <li>40 Micron Metal Screen Filter (Self-bypassing at 5 psid), Cleanable</li>
+    <li>Solenoid 및 Valve에 uncontaminated air 공급</li>
+    <li>TTL 4ea (2ea – 11시 방향, 2ea – 1시 방향 / PW4000-94"), LRU</li>
+  </ul></div>
+  <p>Ps3 = HPC 15th STG Bleed Air. <span class="note">muscle air</span></p>
+  <div class="pager"></div>
+</section>
+
+<!-- =================== EEC 4 =================== -->
+<section class="page" data-page="eec-fadec" data-title="FADEC/EEC 개요 · 디지털 개념" style="--accent:var(--c-eec)">
+  <div class="ph">
+    <span class="kick">Engine Control System</span>
+    <h1>FADEC / EEC 개요 · 디지털 개념 <span class="en">Full Authority Digital Engine Control</span></h1>
+    <div class="meta">출처: <b>EEC PDF</b> p.98–128 + 필기 (p.98 필기 "★Highlight★")</div>
+  </div>
+
+  <div class="card c-star"><div class="ct">★ Highlight</div><b>FADEC</b> = Full Authority Digital Engine (Electronic) Control / <b>EEC</b> = Electronic Engine Control</div>
+
+  <h2>ATA 73 Engine Fuel &amp; Control <span class="src">p.100</span></h2>
+  <div class="tw"><table>
+    <tr><th>Distribution System (73-10)</th><th>Controlling System (73-20)</th><th>Indicating System (73-30)</th></tr>
+    <tr><td>Fuel Distribution System 73-11</td><td>Fuel Control System – <b>FADEC</b> 73-21<br>Functional FADEC Interfaces 73-25</td><td>Fuel Flow 73-31 / Fuel Temperature 73-32 / Fuel Filter Clogging warning 73-33</td></tr>
+  </table></div>
+
+  <h2>Engine Fuel and Control System 목적 <span class="src">p.101</span></h2>
+  <div class="card c-star"><div class="ct">★ 목적 (필기 형광펜)</div>
+  ◆ <b>Fuel Flow Scheduling 및 Metering</b> – <span class="hl">모든 엔진작동 조건에 대해 필요로 하는 연료량 제어</span><br>
+  ◆ <b>Cooling</b> – Engine Oil and IDG Oil cooling<br>
+  ◆ <b>Diagnostic Information</b> 제공 – 엔진 고장탐구에 필요한 정보<br>
+  Subsystem: Distribution / Controlling / Indicating</div>
+
+  <h2>EEC Function <span class="src">p.102</span></h2>
+  <div class="grid2">
+    <div class="card"><b>1) Thrust Control</b><br>엔진 시동 Power Control · Idle Speed Governing · Accel/Decel 자동제어 · Climb·Max power 자동 Control · Power Lever Pos에 따른 Power Control · Reverser Control</div>
+    <div class="card"><b>2) Compressor Surge Protection</b><br>Stator Vane Schedule 자동 제어 · Comp. Air Bleed Schedule 자동제어</div>
+    <div class="card"><b>3) Turbine Rotor CL &amp; Cooling Control</b><br>Rotor Clearance Control · Turbine Cooling Control</div>
+    <div class="card"><b>4) Engine Over-Limit Protection</b><br>Structural Protection (Rotor Speed &amp; Burner Press.)</div>
+    <div class="card"><b>5) Data Interface with Aircraft</b><br>엔진 Parameter Data 항공기 전달 (Display &amp; Recording) <span class="note">엔진 Data를 항공기 컴퓨터에 넘김 → 항공기 상태에 따라 엔진 조절</span></div>
+    <div class="card"><b>6) Starting &amp; Ignition Control</b></div>
+    <div class="card"><b>7) 엔진 Fault Detection 지원</b><br>On-Board Maintenance System 지원 · Engine Condition Monitoring (자체 Data 기록)</div>
+    <div class="card"><b>8) Air, Oil, Fuel Cooling &amp; Heating Control</b><br>Air Oil Cooler · Fuel Oil Cooler Bypass · Fuel/Oil Temp., Oil Press. Monitoring · P2/T2 Probe Heat · T4.95 Monitoring · IDG Oil Temp · VSCF Air/Oil Cooler · Nacelle Cooling</div>
+  </div>
+
+  <h2>EEC 운영 장/단점 <span class="src">p.103</span></h2>
+  <div class="grid2">
+    <div class="card c-def"><div class="ct">장점</div>• Better Fuel Efficiency<br>• Automatic Engine Protection (Surge, Overspeed 등)<br>• Long Term 엔진 Health Monitoring &amp; Diagnostic Data 제공<br>• 승무원 Workload 감소<br>• TLA 대비 <b>Linear</b>한 Thrust 값 산출<br>• <b>Throttle Stagger 없음</b> → trim 할 필요도 X</div>
+    <div class="card c-warn"><div class="ct">단점</div>• System 고장 시 <b>Manual Override 기능 없음</b><br>(<b>Dual Channel</b>로 보완)</div>
+  </div>
+  <div class="card c-note"><div class="ct">✍ 필기</div>엔진 사용하다 보면 엔진마다 성능 달라지는데, TL을 엔진별로 다르게 조작해야 함. But 자동 trim 기능이 있어 throttle lever 한 번에 조작 가능.<br>노브하고 노브 차이가 ½(반 개) 이상 차이 나는 걸 <b>Stagger 진다</b>고 함.</div>
+
+  <h2>FADEC 기능 · 신뢰성 <span class="src">p.104–108</span></h2>
+  <ul>
+    <li>EEC 제어 기능: Starting/Idle/Accel/Decel, Stability, Thrust control, Intake anti-ice, Thrust reverser. 항공기·엔진 구성품과 전기·유압·공압으로 인터페이스. 조종실 표시용 데이터 전송, <b>N1·N2·Burner pressure(Pb) 제한</b>으로 엔진 보호.</li>
+  </ul>
+  <div class="grid2">
+    <div class="card c-def"><div class="ct">신뢰성을 높이는 방법</div>• <b>Two channel control (cross talking)</b> <span class="note">2개 컴퓨터는 독립적, redundant</span><br>• Automatic fault detection (diagnostic)<br>• Automatic fault compensation<br>• Redundant inputs, outputs</div>
+    <div class="card c-def"><div class="ct">관리를 수월하게 하는 기능</div>• Monitoring<br>• Self-test<br>• Fault isolation</div>
+  </div>
+  <p>Engine Efficiency 향상: Compressor Bleed, VSV, Cooling Airflows / Engine Oil &amp; IDG Oil Cooling / Fuel Heating / Nacelle Cooling.</p>
+  <p>Simplification of operation: EPR·Rating을 고유 TLA 위치에서 달성 / Reduced crew workload / 환경 보상 / Linear thrust vs TLA / <b>Throttle stagger elimination</b> / 일정한 레버 감도 / 이륙 lapse rate 제어 / Full throttle에서 T/O·Max continuous 한계 / Reverse limit / Bleed extraction에 따른 rating 자동 조정.</p>
+
+  <h2>FADEC 구성 <span class="src">p.109–114</span></h2>
+  <ul>
+    <li>FADEC은 <b>Cooling 효과를 높이기 위해 Fan case에 장착</b>.</li>
+    <li>구성품: <b>EEC Programming plug (or DEP)</b> Receptacle <span class="note">EPP or Data Entry Plug → channel A에 연결돼 있음</span> · <b>충격흡수 연결장치</b> · Pressure Port · <b>Ground strap</b> <span class="note">모든 선은 Bonding 처리돼 있음 → 전위차 없애주려고 → Radio Interference 없애주려고</span> · Handle</li>
+    <li><b>2개의 Channel</b>(별도 Microprocessor): Channel 'A'(DEP) / Channel 'B'.</li>
+    <li><b>독립된 전원장치(PMA)</b>에서 공급. <b>LRU</b>(Line Replaceable Unit).</li>
+    <li>Key features: Shock/Vibration isolated, 13.5W × 18.6L × 3.35H in, 27.5 lb, 3상 AC 또는 28 VDC, 40 W 이하, OAT −54 ~ 102 °C, 2 ~ 17.5 psia.</li>
+    <li>내부: Channel A/B housing, Processor/Input module, Power supply/Output module, P2·P5 vibrating cylinder transducer, Protective shield, Mating connector.</li>
+  </ul>
+  <div class="card c-note"><div class="ct">✍ 필기 (p.111 사진)</div>DEP · Fan air · B737 · B777 · 충격흡수장치</div>
+
+  <h2>Digital Computer Concept <span class="src">p.115–121</span></h2>
+  <ul>
+    <li><b>Digital</b>: Incremental or Stepped Data. Digital Computer는 정보를 처리해 단계적 Output → 각 Device Control(on-off) 및 Communication.</li>
+    <li><b>Digital BUS</b>: Digital Device 사이 Data 통로 – 엔진 EEC는 <b>ARINC 429 BUS</b>.</li>
+  </ul>
+  <div class="tw"><table>
+    <tr><th>Input</th><th>내용</th><th>예</th></tr>
+    <tr><td><b>Analog</b></td><td>시간에 따라 변하는 Smooth Change Voltage → EEC 내 <b>A/D Converter</b>로 Digital 변환 <span class="note">Converter: Analog → Digital</span></td><td>Thrust Reverser RVDT</td></tr>
+    <tr><td><b>Discrete</b></td><td>ON/OFF Condition <span class="note">1, 0</span></td><td>Switch, Relay</td></tr>
+    <tr><td><b>Digital</b></td><td>+10 V : HI (Logic "1") / −10 V : LO (Logic "0")</td><td>Air Data Computer</td></tr>
+  </table></div>
+  <p>Output: Analog(N1 speed → Vibration monitor), Discrete(28 VDC → Solenoid valve), Digital(EPR → Aircraft indicating).</p>
+  <div class="grid2">
+    <div class="card c-def"><div class="ct">CPU</div>3 Section: Register, Arithmetic/Logic Unit, Control Section → Data 연산, 임시 저장, Timing·Control</div>
+    <div class="card c-def"><div class="ct">Memory</div><b>ROM</b>: Program 저장 / <b>RAM</b>: 임시 저장 / <b>EEROM</b>: Software Adjust 및 Fault Data 저장 <span class="note">ROM과 RAM 중간</span></div>
+  </div>
+  <p>Input Section: A/D Converter, ARINC Receiver / Output Section: D/A Converter, ARINC Transmitters.</p>
+
+  <h2>ARINC 429 Data Bus <span class="src">p.122–125</span></h2>
+  <ul>
+    <li>Hi(Logic 1), Null, Lo(Logic 0) 3개 중 하나로 표현.</li>
+    <li>각 Digital Data Word는 Bipolar Form의 <b>32 Electrical Pulse</b> <span class="note">32개 bit 가지고 있음</span>.</li>
+    <li>Transmission: Low 12,000~14,500 bits/sec / High 100,000 bits/sec. Self Clocking·Self Synchronizing.</li>
+    <li>Word 사이 Null 4 bits, Bit 사이 Null ½ bit. +10 V Hi / −10 V Lo / 0 V Null. Twisted pair, 차동전압.</li>
+  </ul>
+  <div class="bits">
+    <div style="flex:1.2"><b>Parity</b><small>32</small></div>
+    <div style="flex:1.4"><b>SSM</b><small>30–31</small></div>
+    <div style="flex:5"><b>DATA</b> (29 = 부호)<small>11–29</small></div>
+    <div style="flex:1.4"><b>SDI</b><small>9–10</small></div>
+    <div style="flex:3"><b>LABEL</b><small>1–8</small></div>
+  </div>
+  <dl class="terms">
+    <dt>LABEL (1–8)</dt><dd>Word 내 정보를 Identify</dd>
+    <dt>SDI (9–10)</dt><dd>Source/Destination Identifier – 두 개 이상의 LRU에서 유사한 Data 전송 시 구분</dd>
+    <dt>DATA (11–29)</dt><dd>29는 + / − 여부</dd>
+    <dt>SSM (30–31)</dt><dd>Status Matrix – Normal Operation, Failure Warning 여부</dd>
+    <dt>Parity (32)</dt><dd>Data Validity – "1" Set bit를 세서 짝수면 "1", 홀수면 "0" 기록(전체 홀수 패리티). 수신 측은 "1" 개수가 홀수가 아니면 Invalid</dd>
+  </dl>
+
+  <h2>EEC Interface · Block Diagram <span class="src">p.126–128</span></h2>
+  <p>EEC는 Electrical·Pneumatic으로 항공기·엔진과 연결 → Engine control, Efficiency, Reliability, Easier maintenance, Engine protection.<br>Fuel system: Aircraft system ↔ FADEC(Electronic subsystem) → Fuel metering unit / Torque motors &amp; solenoids → Electro-hydraulic actuators / Air handling valves(Hydraulic·Pneumatic subsystem) ← Pressure sensors.</p>
+  <div class="pager"></div>
+</section>
+
+<!-- =================== EEC 5 =================== -->
+<section class="page" data-page="eec-fault" data-title="EEC Fault Definition" style="--accent:var(--c-eec)">
+  <div class="ph">
+    <span class="kick">Engine Control System</span>
+    <h1>EEC Fault Definition <span class="en">Fault Detection Logic</span></h1>
+    <div class="meta">출처: <b>EEC PDF</b> p.129–143 + 필기(√ 표시 항목)</div>
+  </div>
+
+  <h2>Fault Definition Logic <span class="src">p.129</span></h2>
+  <div class="flow">
+    <div class="st"><b>INPUTS</b>Aircraft: TRA, FSOV Pos<br>Engine sensors: Pressure, Temperature, Speed(N1, N2)</div><span class="ar">→</span>
+    <div class="st"><b>EEC</b>Command signal → To CH A or B<br>Feedback signal ← To CH A &amp; B</div><span class="ar">→</span>
+    <div class="st"><b>OUTPUTS</b>EICAS/ECAM messages, Maintenance messages – Wrap around, Range/Rate, Disagree, Out of Position, No message</div>
+  </div>
+  <p>Muscle supply: Ps3, P fuel, P oil → Solenoid / Torque Motor → Actuator / Valve → LVDT/RVT, Resolver, Thermocouple (feedback). Ps3: HPC 15th STG Bleed Air.</p>
+
+  <h2>Fault Definition, Maintenance Message <span class="src">p.130</span></h2>
+  <div class="tw"><table>
+    <tr><th>분류</th><th>Check</th><th>필기</th></tr>
+    <tr><td>Circuit Check</td><td>Wrap Around Check</td><td class="note">ping check</td></tr>
+    <tr><td>Input Fault Detection</td><td>Range Test / Rate Test / Cross Check</td><td class="note">A, B 채널의 입력값 체크(Cross)</td></tr>
+    <tr><td>Position Fault Detection</td><td>Two-Position Check / Track Check</td><td></td></tr>
+  </table></div>
+
+  <h2>√ Wrap Around Check <span class="src">p.131–135</span></h2>
+  <div class="grid2">
+    <div class="card c-def"><div class="ct">COMMAND Fault</div>Output, Command Circuit Checks – <b>T/M or SOL까지</b> Wrap Around 상의 Fault<br>"Torque Motor Failed" or "Solenoid Failed"</div>
+    <div class="card c-def"><div class="ct">FEED BACK Fault</div>Input, Feedback Circuit Checks – <b>LVDT 또는 RVDT까지</b> Wrap Around 상의 Fault<br>"Position Disagree" or "Signal Disagree"</div>
+  </div>
+  <div class="tw"><table>
+    <tr><th></th><th>Torque Motor Wrap-Around</th><th>Solenoid Wrap-Around</th></tr>
+    <tr><td>비교 대상</td><td>High/Low Side의 <b>Current</b>를 설정값과 비교</td><td>High/Low Side의 <b>Voltage</b>를 설정값과 비교</td></tr>
+    <tr><td>Command</td><td>CPU 계산 Signal → T/M Driver → T/M Coil에 ± Current Command, Low Side Switch: Ground</td><td>CPU 계산 Signal → <b>Gate Array</b> → Solenoid Drive, High Side Switch: <b>28 VDC</b>, Low Side: Ground</td></tr>
+    <tr><td>Wrap-around</td><td>Hi·Lo Output Current 계산 비교 – Commanded vs Calculated 차이가 크면 Fault Message</td><td>High Side: 항공기 28 VDC Avail 여부 / Low Side Voltage를 CPU로 전달</td></tr>
+    <tr><td>Fault 의미</td><td>Wiring Harness Fault 또는 T/M Coil Open/Short</td><td>Solenoid Coil 회로 Fault(Open/Short) 또는 EEC 자체 High/Low Side Switch 결함</td></tr>
+  </table></div>
+
+  <h2>√ Input Fault Detection <span class="src">p.136–138</span></h2>
+  <div class="grid3">
+    <div class="card"><div class="ct" style="color:var(--c-eec)">RANGE Test</div>Input이 digital로 변환될 때 <b>Range Limit</b>와 비교 (Designed Lower/Upper Limit Over)<br>☞ <b>External Wire의 Open or Short</b> 판별에 효과</div>
+    <div class="card"><div class="ct" style="color:var(--c-eec)">RATE Test</div>digital 변환 시 <b>이전 sampling</b>과 비교 (미리 설정된 <b>변화율</b>)<br>☞ <b>Intermittent or Noisy Signal</b> 판별에 효과</div>
+    <div class="card"><div class="ct" style="color:var(--c-eec)">Cross Check</div>Local Channel과 Opposite Channel Input이 다를 때(A ≠ B)<br>☞ One or Both Sensing Device가 Incorrect Signal<br>☞ <b>Device 결함보다 Sensing System 결함 가능성 큼</b></div>
+  </div>
+
+  <h2>Fault Latching <span class="src">p.139</span></h2>
+  <p>Intermittent Faulty Input 시 불필요한 <b>Mode Cycling을 방지</b>하기 위해 Fault를 향후 참고토록 <b>기억만</b> 해두는 것.</p>
+  <ul><li>Sustained Failure(지정 Latch Time 이상 지속)는 Fault Annunciation 되어 Latch에서 제외</li><li><b>Fuel Cut-off Reset 시 Latch가 Clear</b></li></ul>
+
+  <h2>√ Position Fault Detection <span class="src">p.140–142</span></h2>
+  <p>Engine 작동 시에만 혹은 <b>GRD Test Power 'ON'</b> 시에만 Pos. check (시동 시 Check 안 함) – "Track Check Fault" or "Out of Position".</p>
+  <div class="grid2">
+    <div class="card c-def"><div class="ct">Two-Position Check</div>EEC가 <b>"OPEN/CLOSE" Pos.</b>이 올바른지 check<br>- FMU shutoff valve, FOC valve, HP Bleed valve 등<br>- Solenoid valve or Controlled valve(SFC or TVBCA)의 mechanical fault<br>- Faulty switch(or LVDT) feedback</div>
+    <div class="card c-def"><div class="ct">TRACK Check</div>Valve 또는 Actuator가 <b>Not In Commanded Pos</b>에 있을 때<br>- <b>Modulate Pos.</b> Check<br>- HYD Actuator(2.5 Bleed, SVA 등)가 Command signal에 올바르게 반응하는지</div>
+  </div>
+
+  <h2>Others <span class="src">p.143</span></h2>
+  <ul><li><b>INTERNAL Fault</b>: FADEC 자체 내부 결함</li><li><b>NO Message</b>: Parameter Shift 등 결함이 있으나 안 뜨는 경우</li></ul>
+  <div class="pager"></div>
+</section>
+
+<!-- =================== EEC 6 =================== -->
+<section class="page" data-page="eec-mode" data-title="Control Mode (EPR vs N1)" style="--accent:var(--c-eec)">
+  <div class="ph">
+    <span class="kick">Engine Control System</span>
+    <h1>Control Mode <span class="en">EPR Mode vs N1 Mode</span></h1>
+    <div class="meta">출처: <b>EEC PDF</b> p.144–158 + 필기</div>
+  </div>
+
+  <h2>Thrust Management &amp; Rating Control <span class="src">p.144–145</span></h2>
+  <ul>
+    <li>엔진 연소실에 전달되는 <b>연료량 Control</b> – EEC Command에 따라 <b>FMU</b>가 연료량 전달.</li>
+    <li>연료량의 <b>Primary Input은 TRA</b>(Thrust Resolver Angle).</li>
+    <li>EEC는 Setting된 <b>EPR에 도달되도록</b> 연료량 Adjust.</li>
+    <li>추가 고려: Accel/Decel Response, Transient &amp; Steady-State Stability, Engine Protection(N1, N2 &amp; Pb).</li>
+    <li>각 CH에는 Steady-State Power Setting을 위한 Two Control Mode: <b>EPR Mode – Primary</b> / <b>N1 Mode – Alternate</b>. <span class="note">EPR Mode 고장 시 N1 mode로</span></li>
+  </ul>
+  <p>블록: ALT·N2·Pb·Tt2·N1·Wf → Starting/Accel/Decel, EPR rating logic, Alternate mode, Limit protection(Pb, N1, N2), Idle control, Hardware/Software overspeed detection → Selector logic → Fuel metering unit·Overspeed solenoid.</p>
+
+  <h2>Engine Control Mode (P&amp;W) <span class="src">p.146</span></h2>
+  <div class="grid2">
+    <div class="card c-star"><div class="ct">Primary Mode : EPR Mode</div>☞ EPR Reference<br>☞ <b>Rated</b> Control Mode<br><span class="note">직선으로 비례함</span></div>
+    <div class="card c-star"><div class="ct">Alternate Mode : N1 Mode</div>☞ N1 Reference<br>☞ <b>Un-rated</b> Control Mode<br><span class="note">비례 X</span></div>
+  </div>
+  <div class="card c-note"><div class="ct">✍ 필기</div>기본 mode를 N1으로 하는 건 <b>GE 엔진</b></div>
+
+  <h2>EPR vs N1 <span class="src">p.147–149</span></h2>
+  <p>Thrust 측정 방법: (1) Test Cell Load Cell (2) Compressor Speed(RPM) or Percent RPM (3) <b>EPR</b>.</p>
+  <ul>
+    <li>추력은 지상 Test stand(cell)에서 직접 측정하는 것이 일반적 – 항공기 장착 상태에선 직접 측정이 실제적이지 못함 → 추력에 비례하는 parameter 사용.</li>
+    <li>원심식 압축기 터보제트·소형 축류식: <b>RPM</b>(추력에 근사 비례). 대형 엔진은 더 정확한 추력 필요 → 대부분 대형 터보제트·터보팬은 <b>EPR</b>을 계기화.</li>
+    <li><b>EPR = Turbine-discharge total pressure / Compressor inlet total pressure</b>. Total pressure = Static + Ram 효과. 3가지 중 EPR이 가장 빈번히 사용.</li>
+  </ul>
+  <div class="card c-def"><div class="ct">GE의 입장 (p.149)</div>N1이든 EPR이든 추력을 결정하는 모델일 뿐. 초기 제어계 설계에선 물리적 속도가 압력보다 정확히 측정됨 → GE와 CFM International에선 <b>Fan speed(N1)</b>가 표준. 어느 쪽이 더 낫다고 하기는 논쟁적.</div>
+  <div class="card c-note"><div class="ct">✍ 필기</div>뭐가 좋은 건지 GE에 물어봤대 ^^ – 선택의 문제이지 뭐가 좋다는 건 없음</div>
+
+  <h2>EPR Mode – Normal (Rated) <span class="src">p.150–153</span></h2>
+  <ul>
+    <li>TRA 입력 시 <b>Mn, Tt2, Pt2 및 Required Bleed</b>에 따라 EPR Commanded 값 산출 → FMU Fuel Control.</li>
+    <li>Ratings: T/O, G/A, Max Continuous, Max Climb, Idle.</li>
+    <li>Air Bleeds(Air Packs, Anti Icing, Surge Control, Turbine Cooling) 사용 고려.</li>
+    <li>설정된 Rating에 따라 Idle ~ T/O·G/A의 필요 EPR을 TRA 대비 계산.</li>
+    <li><b>Idle에서 Max Power까지 Linear한 TRA vs Thrust</b> 관계.</li>
+  </ul>
+  <p>EPR Ratings (TLA vs EPR): End of resolver reverse range → Idle → FWD idle(~40°) → Max climb → Max continuous/Flex T/O → Max T/O·G/A(~82°) → End of resolver FWD range.</p>
+
+  <h2>Idle Speed <span class="src">p.154</span></h2>
+  <div class="tw"><table>
+    <tr><th>Parameter</th><th>목적</th></tr>
+    <tr><td>N2</td><td>to prevent IDG cutout</td></tr>
+    <tr><td>N2c2</td><td>for constant taxi or approach thrust</td></tr>
+    <tr><td>Tfuel</td><td>nozzle coking protection</td></tr>
+    <tr><td>Min N1</td><td>engine icing protection</td></tr>
+    <tr><td>Min Pb</td><td>to support aircraft bleeds</td></tr>
+    <tr><td>Min Wf/Pb ratio</td><td>to prevent burner blow-out</td></tr>
+    <tr><td>Min fuel flow (Wf)</td><td>engine self-sustaining protection</td></tr>
+  </table></div>
+  <p>➢ <b>Ground Idle</b>: Minimum Idle / ➢ <b>Flight Idle</b>: Approach Idle</p>
+
+  <h2>Alternate Mode (N1 Mode) <span class="src">p.155–156</span></h2>
+  <ul>
+    <li>EPR Mode Control 불가 시 <b>자동적으로 N1 Mode</b>로 전환 / Flight Deck Switch로도 전환 가능.</li>
+    <li><b>Reverse Power는 N1 Mode</b> – Max. Reverse: <b>87% N1</b>.</li>
+    <li>N1 Mode에서 Fuel Flow는 <b>TRA와 N1 Speed</b>로 Control – N1을 맞추기 위해 Throttle 작동.</li>
+    <li>TRA vs Thrust 관계가 비행구간 전체에서 지속 변경 – <b>Hydro-Mechanical System Control과 유사</b>.</li>
+    <li>Thrust Lever Full Forward 시 <b>Over-boost 가능성</b>.</li>
+  </ul>
+  <div class="card c-note"><div class="ct">✍ 필기</div><b>N1 mode로 하면 EPR mode보다 연료를 더 씀</b></div>
+
+  <h2>Mode Switching <span class="src">p.157–158</span></h2>
+  <div class="grid2">
+    <div class="card c-def"><div class="ct">N1 Mode 변경 원인</div>➢ <b>Pt2, Tt2, Pt4.95, ALT Loss</b> &amp; Pt2/Tt2 Probe Heat Loss<br>➢ Incorrect EEC Programming Plug Rating Code<br>➢ Manual Selection</div>
+    <div class="card c-def"><div class="ct">전환 방식</div><b>Automatic Reversion</b>: <b>Bump-less Transfer</b>(이전 Thrust 유지 / Down Trimmed N1 유지), "ALTN" Light On<br><b>Manual Selection</b>: Down Trimmed N1 유지하지 않음<br><b>Mode Recovery (EPR Reset)</b>: 결함 제거 후 N1 → EPR Mode 가능</div>
+  </div>
+  <p>Mode switching 그래프: EPR / N1 / Idle – Delta N1 maintained upon automatic reversion to N1 mode, Max reverse 87% N1, Redline(N1 or N2 or Pb).</p>
+  <div class="pager"></div>
+</section>
+
+<!-- =================== EEC 7 =================== -->
+<section class="page" data-page="eec-comp" data-title="EEC 구성품 · EPP · 센서 · PMA" style="--accent:var(--c-eec)">
+  <div class="ph">
+    <span class="kick">Engine Control System</span>
+    <h1>EEC 구성품 · EPP · 센서 · PMA <span class="en">Components</span></h1>
+    <div class="meta">출처: <b>EEC PDF</b> p.159–193 + 필기</div>
+  </div>
+
+  <h2>EEC 외형 <span class="src">p.159–160</span></h2>
+  <p>EEC Programming plug connector, Handle, Test connector, Ground strap connection, Channel A·B electrical connectors(7 locations), Shock/vibration mount connectors(4), Pressure sensing ports(6).</p>
+
+  <h2>Major Elements of FADEC <span class="src">p.161–162</span></h2>
+  <p>Aircraft interface ↔ EEC ← Sensor inputs(Pressures, Temperatures, Speeds), EEC power. FMU: Fuel metering valve(Torque motor, Overspeed solenoid, LVDT) / Hydraulic actuator(Servo valve, Torque motor, LVDT) / Air valve(Solenoid valve, Position feedback).</p>
+  <div class="card c-note"><div class="ct">✍ 필기 (동그라미)</div><b>Fuel from Fuel pump</b> · <b>Muscle Air Pressure (Ps3)</b> · <b>Inlet Air</b> · Digital data</div>
+  <h3>EEC Control (Sensors / Feedback / Control) <span class="src">p.161</span></h3>
+  <div class="grid3">
+    <div class="card"><div class="ct" style="color:var(--c-eec)">Engine Sensors</div>T fuel, T oil, T3, T5(EGT), N1, T2, N2(Permanent Magnetic Alternator – Power)</div>
+    <div class="card"><div class="ct" style="color:var(--c-eec)">Feedback</div>LVDT or RVDT: Stator Vane, Turbine Case Cool, Engine Air/Oil heat exchanger, Bleed 2.5, Thrust Reverser Position, Fuel Metering Valve, Electrical interface / Thermocouple: Start/Stability Bleed</div>
+    <div class="card"><div class="ct" style="color:var(--c-eec)">Control</div>Torque motor: Bleed 2.5, Fuel metering unit, Stator vane, Turbine case cool, Eng Air/Oil HX / Solenoid: Fuel/Oil cooler by-pass, Start/Stability Bleed, Turbine vane cooling, Turbine blade &amp; vane cooling, IDG override</div>
+  </div>
+
+  <h2>Command / Feedback Components <span class="src">p.163–168</span></h2>
+  <div class="grid2">
+    <div class="card c-def"><div class="ct">COMMAND (EEC → 엔진)</div><b>Torque Motor</b> – 서보밸브를 연속 위치로 제어(Modulate)<br><b>Solenoid</b> – On/Off(2-position)</div>
+    <div class="card c-def"><div class="ct">FEEDBACK (엔진 → EEC)</div><b>Switch</b>, <b>RVT/Resolver</b>(회전 변위), <b>LVDT</b>(직선 변위, Probe), <b>Thermocouple</b>(온도)</div>
+  </div>
+  <h3>√ LVDT – Linear Variable Differential Transformer <span class="src">p.165</span></h3>
+  <p>구조: Stainless steel housing &amp; end caps, Coil assembly(Primary winding, A·B Secondary windings), High permeability <b>Nickel-iron core</b>, Epoxy encapsulation. 코어의 직선 위치에 따라 두 2차 코일의 유기 전압 차가 변함 → 위치 신호.</p>
+  <h3>Torque Motor · √ T/M Operation <span class="src">p.166–167</span></h3>
+  <p>Dual coil torque motor(Channel A·B), Flapper, Nozzle(adjust), Servo valve – Fuel return/inlet. 전류 방향에 따라 플래퍼가 움직여 노즐 유로를 바꿈 → Servo 압력 변화 → Valve 열림/닫힘/중간(Pump output decreasing/constant). 예: GTA 41-1 Stator Vane Actuator.</p>
+  <h3>√ EEC Wire <span class="src">p.168</span></h3>
+  <div class="tw"><table>
+    <tr><th>Wiring Color Code</th><th>Color</th></tr>
+    <tr><td>CH-A</td><td><span style="color:#5aa9ff">BLUE</span></td></tr>
+    <tr><td>CH-B</td><td><span style="color:#5fd39a">GREEN</span></td></tr>
+    <tr><td>T/C (Thermocouple)</td><td><span style="color:#e8cf6a">YELLOW</span></td></tr>
+    <tr><td>Airframe Circuit</td><td>GRAY ☞ 115 VAC wires</td></tr>
+  </table></div>
+  <p>Harness group: Engine fan(WF), Engine core(WC), Nacelle(WN).</p>
+
+  <h2>EEC Programming Plug (EPP) <span class="src">p.169–175</span></h2>
+  <div class="tw"><table>
+    <tr><th>ENG Type</th><th>CFM56</th><th>94"</th><th>100"</th><th>112"</th><th>GP7200</th><th>GE90-115B</th><th>GEnx</th></tr>
+    <tr><td>NOMEN</td><td>ID Plug</td><td>DEP</td><td colspan="2">EPP</td><td>DEP</td><td colspan="2">ENG Rating Plug</td></tr>
+  </table></div>
+  <div class="grid2">
+    <div class="card c-star"><div class="ct">★ EPP가 수행하는 일</div>✓ Engine Thrust Rating – Engine Model &amp; Configuration<br>✓ EPR modification data – Thrust Class number<br>✓ Engine Hardware Performance package – S/N(condition monitoring)<br>✓ Variable stator vane Schedule<br>✓ 2.9 Bleed valve thermocouple selection</div>
+    <div class="card c-def"><div class="ct">Function of EPP / DEP</div>• EEC <b>channel-A</b>에 장착, CH-B와 Cross Wired, Cross Talking → Data는 "A" Channel에 공급<br>• <b>EEC가 교환되어도 EPP는 Engine에 장착</b> – EEC 교체 시 분리, <b>Fan Case</b>에 부착(Lanyard)<br>• <b>EPP 미장착 시 Engine Start 안 됨</b> – 시동 중 미장착이면 FADEC은 N1 Mode로<br>• 비행 중 장탈 시 정상 운행 – EEC Memory에 정보 저장</div>
+  </div>
+
+  <h2>Engine Data Plate · EPR Modification <span class="src">p.176–178</span></h2>
+  <div class="grid2">
+    <div class="card c-def"><div class="ct">Engine Data Plate 기록 사항</div>✓ Engine Model # ✓ Engine S/N ✓ T/O Thrust Rating ✓ FAA/DGAC TC# ✓ Engine Class # ✓ EPR modification data ✓ EGT Red Line ✓ Emission data</div>
+    <div class="card c-def"><div class="ct">EPR modification Data</div>엔진 간 EPR/추력 관계의 미세한 차이를 보정하기 위해 지시 EPR에 <b>일정한 delta EPR bias</b>. PW4000-94": plug P/N마다 <b>16개 class</b>, Delta EPR <b>+0.032 ~ −0.028</b>, <b>Neutral = Class 9 (0.000)</b>.</div>
+  </div>
+  <p>Test cell에서 추력이 "excess"면 <b>positive class plug</b>, 적정 EPR에서 rated thrust 미달이면 <b>negative plug</b>.</p>
+
+  <h2>Pneumatic Connection · Probes <span class="src">p.179–188</span></h2>
+  <ul>
+    <li>EEC pneumatic lines: Pb, Pt2, Pt5(Pt4.95), Pamb, Paux, P2.5 – <b>Water Trap</b>(Pb Line). EEC Weight: 94" 27.5 lb / 100"·112" 52 lb(23.6 kg).</li>
+    <li><b>Pt2/Tt2 Probe</b>: T2 to EEC channel A(plus anti-icing power to probe)/B, P2 to EEC, P2·T2 inlet ports, airflow discharge.</li>
+    <li><b>Pt4.95/Tt4.95 Probe</b>: Exhaust gas pressure·temperature.</li>
+    <li><b>N1 Speed Sensor</b>: Dual coil transducer tip, A·B channel N1 &amp; T2.5 connector, P2.5 adapter, Packings, Classified spacer.</li>
+    <li><b>N1 Pickup</b>: No.1.5 bearing inner ring 근처 LPC/LPT coupling의 <b>Motional Pickup Wheel(60 teeth)</b>. <b>Gap specification</b>, Classified spacer(0 to 1 as required).</li>
+  </ul>
+
+  <h2>EEC Alternator (PMA) <span class="src">p.189–191</span></h2>
+  <div class="card c-star"><div class="ct">★ PMA – Permanent Magnet Alternator</div>
+  • "A"·"B" channels에 <b>독립 전원</b> 공급 – 이 신호는 <b>N2 speed signal</b>로도 사용 (Freq. × 2.837 = N2 rpm)<br>
+  • 항공기 계통에 독립 N2 신호 공급<br>
+  • 약 <b>5% N2</b>에서 FADEC에 <b>3상 전원</b> 공급<br>
+  • AC 전원을 FADEC이 DC로 변환 (94")</div>
+  <div class="tw"><table>
+    <tr><th>% N2 (rpm)</th><th>Minimum</th><th>Maximum</th></tr>
+    <tr><td>5% (500)</td><td>2.6 V P-P</td><td>3.8 V P-P</td></tr>
+    <tr><td>101% (10,000)</td><td>51.6 V P-P</td><td>80.6 V P-P</td></tr>
+  </table></div>
+  <p>구성: PMA rotor, PMA stator, Fan/2.5 cooling air inlet, Channel A·B harness, Main gearbox, Driveshaft. N2 + Power to FADEC A/B channel, N2 to flight deck.</p>
+  <div class="pager"></div>
+</section>
+
+  </div><!-- /wrap -->
+</div><!-- /main -->
+
+<script>
+(function(){
+  const pages=[...document.querySelectorAll('.page')];
+  const links=[...document.querySelectorAll('#nav a')];
+  const order=links.map(a=>a.getAttribute('href').slice(1));
+  const sidebar=document.getElementById('sidebar'), backdrop=document.getElementById('backdrop');
+  const topTitle=document.getElementById('topTitle');
+  const DEFAULT='questions';
+
+  // build prev/next pagers
+  pages.forEach(p=>{
+    const id=p.dataset.page, i=order.indexOf(id), pg=p.querySelector('.pager'); if(!pg) return;
+    const mk=(j,cls,lab)=>{ if(j<0||j>=order.length) return '';
+      const t=document.querySelector('.page[data-page="'+order[j]+'"]');
+      return '<a class="'+cls+'" href="#'+order[j]+'"><small>'+lab+'</small>'+(t?t.dataset.title:order[j])+'</a>'; };
+    pg.innerHTML=mk(i-1,'pv','← 이전')+mk(i+1,'nx','다음 →');
+  });
+
+  function closeMenu(){sidebar.classList.remove('open');backdrop.classList.remove('show');}
+  function route(){
+    let h=decodeURIComponent(location.hash.replace('#',''))||DEFAULT;
+    let target=document.querySelector('.page[data-page="'+h+'"]');
+    if(!target){h=DEFAULT;target=document.querySelector('.page[data-page="'+DEFAULT+'"]');}
+    pages.forEach(p=>p.classList.toggle('active',p===target));
+    links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+h));
+    topTitle.textContent=target.dataset.title||'';
+    document.title=(target.dataset.title?target.dataset.title+' · ':'')+'기관실습 I 구술 정리';
+    window.scrollTo({top:0,behavior:'instant'});
+    closeMenu();
+  }
+  window.addEventListener('hashchange',route);
+  route();
+
+  document.getElementById('menuBtn').addEventListener('click',()=>{sidebar.classList.toggle('open');backdrop.classList.toggle('show');});
+  backdrop.addEventListener('click',closeMenu);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
+
+  // Q&A filter
+  const qas=[...document.querySelectorAll('details.qa')];
+  const secs=[...document.querySelectorAll('.qsec')];
+  const chips=[...document.querySelectorAll('#qChips .chip')];
+  const cnt=document.getElementById('qCount');
+  let cur='all';
+  function applyFilter(){
+    let n=0;
+    qas.forEach(q=>{
+      const tags=q.dataset.s.split(' ');
+      const show= cur==='all' || tags.includes(cur) || (cur==='star' && q.querySelector('.st'));
+      q.style.display=show?'':'none'; if(show) n++;
+    });
+    secs.forEach(s=>{
+      const any=qas.some(q=>q.style.display!=='none' && q.dataset.s.split(' ')[0]===s.dataset.s);
+      s.style.display=any?'':'none';
+    });
+    cnt.textContent=n+'문항';
+  }
+  chips.forEach(c=>c.addEventListener('click',()=>{chips.forEach(x=>x.classList.remove('on'));c.classList.add('on');cur=c.dataset.f;applyFilter();}));
+  document.getElementById('openAll').addEventListener('click',()=>qas.forEach(q=>{if(q.style.display!=='none')q.open=true;}));
+  document.getElementById('closeAll').addEventListener('click',()=>qas.forEach(q=>q.open=false));
+  applyFilter();
+})();
+</script>
+</body>
+</html>
