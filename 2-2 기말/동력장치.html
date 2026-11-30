@@ -122,6 +122,15 @@ figcaption .n::before{content:"✍ "}
 #lb.on{display:flex}
 #lb img{max-width:96vw;max-height:86vh;background:#fff;border-radius:8px}
 #lb p{color:#dfe6ee;font-size:14px;margin:12px 0 0;text-align:center}
+
+/* 기말 출제 강조 */
+.exb{display:inline-block;font-size:11.5px;font-weight:700;color:#2a1d00;background:var(--amber);border-radius:20px;padding:1px 9px;margin-left:6px;text-decoration:none;vertical-align:2px;letter-spacing:0;line-height:1.6;white-space:nowrap}
+.exb:hover{filter:brightness(1.1)}
+h1 .exb{font-size:13px;vertical-align:5px}
+.exbox{background:rgba(255,200,87,.10);border:1.5px solid var(--amber);border-radius:10px;padding:8px 14px;margin:10px 0;color:#ffe9b8;font-size:14.5px}
+.exbox b{color:#fff}
+.exbox .exb{margin:0 6px 0 0}
+#sidebar nav a.hasx::after{content:"📝";margin-left:auto;font-size:11px;opacity:.85}
 @media(max-width:900px){
   #sidebar{transform:translateX(-100%);padding-top:62px} body.open #sidebar{transform:none} body.open #shade{display:block}
   #menuBtn{display:block} main{margin-left:0;padding:62px 18px 80px} .grid2{grid-template-columns:1fr}
@@ -152,6 +161,8 @@ figcaption .n::before{content:"✍ "}
   <div style="border:1px solid var(--line);color:var(--dim)"><span class="src" style="margin:0">박스</span> = 슬라이드에서 박스 친 부분</div>
   <div style="color:var(--mute);border:1px solid var(--line)">(?) 필기 판독이 불확실한 부분</div>
 </div>
+
+<div class="cards"><a href="#exam-review" style="border-color:var(--amber)"><b>📝 기말고사 문제 리뷰</b><span>교수님 리뷰 녹음 기반 — 객관식 21문항 + 주관식 정리</span></a></div>
 
 <h2>기말 — "알아둬야 하는 내용들"</h2>
 <div class="star">마지막 슬라이드 필기에 적힌 목록입니다. 해당 챕터로 바로 이동할 수 있어요.</div>
@@ -228,6 +239,260 @@ figcaption .n::before{content:"✍ "}
 <tr><td style="width:40px"></td><td><a href="#hot-section">연소실 및 터빈 검사</a></td><td>자료2 p.63–67</td></tr>
 </table>
 </section>
+
+<section class="page" data-page="exam-review" data-title="기말고사 문제 리뷰" data-group="">
+<h1>기말고사 문제 리뷰<span class="en">교수님 기말고사 리뷰 녹음 + 받아 적은 내용 · 객관식 21문항 + 주관식(OX 3 · 단답/서술 2)</span></h1>
+<p class="lead">교수님이 리뷰해 주신 순서 그대로 정리했어요. 문제를 누르면 정답 포인트와 해설이 열려요. 정확한 보기는 공개되지 않았으니, 보기에서 고를 때 기준이 되는 핵심만 정리했어요.</p>
+<div class="exbox"><span class="exb">📝 기말 N</span> 각 챕터 본문에도 이 배지로 출제 위치를 표시해 뒀어요. 사이드바에서 📝가 붙은 페이지에 출제 내용이 있어요. 배지를 누르면 이 페이지로 돌아와요.</div>
+
+<div class="legend">
+  <div style="border:1px solid var(--line)"><span class="tag w">녹음</span> 교수님이 리뷰에서 직접 말한 내용</div>
+  <div style="border:1px solid var(--line)"><span class="tag x">자료</span> 수업 자료(이 사이트 본문)에서 찾은 근거</div>
+  <div style="border:1px solid var(--line)"><span class="tag skip">추가</span> 수업 자료에 없어서 일반 내용으로 보충한 부분</div>
+</div>
+
+<div class="card amber"><h4>시험 구성</h4>
+<ul><li><b>객관식</b> — 아래 21개 주제 (트림 2~3문제, APU 2문제 포함)</li>
+<li><b>주관식</b> — OX 3문제 + 단답 또는 서술형 2문제 <span class="n">"주관식도 지금 얘기한 범주 내에 다 들어가니까 어려울 게 없어"</span></li>
+<li>교수님 총평: 대부분 <b>"예문(보기)을 보면 알 수 있는"</b> 문제 → 핵심 키워드를 정확히 알아두는 게 포인트</li></ul></div>
+
+<h2>객관식 21문항</h2>
+
+<details><summary>1. 시동 시 먼저 확인해야 하는 계기는? <span class="tag skip">뺄까 말까 고민 중</span></summary><div class="ans">
+<p><span class="ok">정답: 배기가스 온도계 (EGT)</span> <span class="tag w">녹음</span></p>
+<ul><li>문제 출제자의 정답이 <b>배기가스 온도</b>로 되어 있음. 교수님: "내가 안 고치면 그거를 체크하도록 해. 문제를 고친다 하더라도 정답은 그게 되도록 할게"</li>
+<li><b>오일 온도는 오답</b> — 시동은 1분 내외에 끝나는데 그 사이 오일 온도가 확 올라가지 않음</li>
+<li>교수님 개인 의견: 실제로는 RPM·오일 압력·연료 흐름을 동시에 훑어봄. 절차상으로는 RPM계가 더 타당할 수도 있지만, <b>시험 답은 EGT</b></li></ul>
+<p class="en"><span class="tag x">자료</span> 시동 중 EGT 곡선: Fuel ON → EGT 상승 → 최고 시동 EGT → Idle EGT. Hot start = EGT가 Redline 초과. 수업 필기의 "시동하면 제일 먼저 오일 압력계 확인"과 답이 다르니 주의! → <a href="#starting">시동 절차</a></p>
+</div></details>
+
+<details><summary>2. Dry Motoring에 대한 설명 <span class="tag w">녹음: "너무 쉽게 냈다"</span></summary><div class="ans">
+<p><span class="ok">핵심: 연료 공급과 점화를 모두 배제하고 시동기로만 엔진을 회전</span></p>
+<ul><li>목적: ① 엔진 Cool Down ② 시동 실패 시 잔존 연료 배출(Tail pipe에서 Fuel Fog가 안 나올 때까지) ③ AGB 장착 부품 구동·점검</li>
+<li>Wet Motoring = 점화 없이 <b>연료만</b> 공급 → 끝나면 <b>반드시 Dry Motoring</b></li>
+<li>함정 보기: "점화스위치 ON", "연료 공급" 같은 표현이 들어가면 Dry Motoring이 아님</li></ul>
+<p class="en"><span class="tag x">자료</span> → <a href="#starting">모터링 · 시동 절차</a></p>
+</div></details>
+
+<details><summary>3. 역추력장치(Thrust Reverser)의 공기역학적 차단 방식 설명</summary><div class="ans">
+<p><span class="ok">핵심: 블로커 도어(Blocker door)가 팬 덕트를 막고, 팬 공기를 캐스케이드 베인으로 돌려 앞쪽으로 분사</span></p>
+<ul><li><span class="tag w">녹음</span> 역추력장치는 <b>공기역학적 차단 방식</b>과 <b>기계적 차단 방식</b>이 있고, 일반적으로 공기역학적 방식을 많이 씀</li>
+<li><span class="tag w">녹음</span> "무슨 <b>배기가스를 차단</b>하겠어" → 공기역학적 방식 설명에 <b>배기가스 차단 = 오답</b></li>
+<li><span class="tag w">녹음</span> "<b>블록 도어가 열리는 거야 닫히는 거야</b>" → 보기의 동작 방향을 잘 읽기</li></ul>
+<div class="card"><p><span class="tag skip">추가</span> 이 내용은 이번 수업 PDF에 없어서 일반적인 역추력장치 내용으로 보충했어요.</p>
+<table><tr><th></th><th>공기역학적 차단 (Aerodynamic Blockage)</th><th>기계적 차단 (Mechanical Blockage)</th></tr>
+<tr><td>형식</td><td><b>Cascade type</b> — 고바이패스 터보팬</td><td><b>Clamshell type, Bucket(Target) type</b></td></tr>
+<tr><td>막는 것</td><td><b>팬 공기</b>(Fan duct)</td><td>엔진 뒤쪽의 <b>배기가스</b> 흐름</td></tr>
+<tr><td>작동</td><td>Translating sleeve가 뒤로 이동 → <b>블로커 도어가 펼쳐져 팬 덕트를 막음(닫음)</b> → 팬 공기가 Cascade vane으로 빠져 앞쪽으로 분사</td><td>배기 노즐 뒤에서 도어(바구니·조개 모양)가 펼쳐져 배기가스를 앞쪽으로 꺾음</td></tr></table>
+<p class="en">정리: 블로커 도어는 역추력 작동 시 <b>팬 덕트 쪽으로 펼쳐져 덕트를 닫는다</b>. 평상시(Stow)에는 덕트 벽에 접혀 있어 팬 공기가 그대로 뒤로 나감.</p></div>
+</div></details>
+
+<details><summary>4. 엔진 마운트에 대한 설명</summary><div class="ans">
+<p><span class="ok">핵심: 전방 마운트 = 수직 + 가로 + <b>추력</b> 하중 / 후방 마운트 = 수직 + 가로 하중</span> <span class="tag w">녹음: "전방 후방에 있었고… 한 번만 읽어보면 다 돼"</span></p>
+<ul><li>엔진 마운트는 <b>엔진을 지탱</b>하고 <b>추력을 항공기 구조물에 전달</b>, 대부분 <b>Stainless Steel</b></li>
+<li>진동 감쇠 마운트: 전방·후방에서 파워플랜트를 지탱하고 <b>엔진의 진동으로부터 기체 구조물을 격리</b>, 둘 다 <b>열팽창 흡수</b></li>
+<li>전방 마운트는 IMC(Intermediate Case)에, 후방 마운트는 TEC(Turbine Exhaust Case) 플랜지에 연결</li></ul>
+<p class="en"><span class="tag x">자료</span> 필기 "추력 — 시험에 나올 듯" → <a href="#rigging">8.10 엔진 마운트</a></p>
+</div></details>
+
+<details><summary>5. 연속 루프 탐지 계통 — "2개의 금속선"이 들어간 형식은?</summary><div class="ans">
+<p><span class="ok">정답: 키드(Kidde) 연속 루프</span> <span class="tag w">녹음: "2개의 금속선 이랬으니까 정답이 다 나오잖아"</span></p>
+<table><tr><th>형식</th><th>내부 구성</th><th>원리</th></tr>
+<tr><td><b>Kidde</b></td><td>인코넬 튜브 + <b>금속선 2개</b> + 서미스터 코어</td><td>서미스터: 저온에서 저항 높음(절연) → 온도 상승 시 저항 급감 → 두 전선 사이 회로 형성</td></tr>
+<tr><td>Fenwal</td><td>인코넬 튜브 + <b>니켈선 1개</b> + 공융염·세라믹</td><td>과열 시 공융염 저항 감소 → 니켈선과 튜브 사이 전류</td></tr>
+<tr><td>Lindberg</td><td>스테인리스 튜브 + <b>불활성 기체/헬륨</b></td><td>가스 팽창 → Pressure switch 다이어프램 팽창 → 회로 접속</td></tr></table>
+<p class="en"><span class="tag x">자료</span> 필기 "이거는 기억해: Inconel tube · Thermistor core · Electrical conductors" → <a href="#fire-loop">연속 루프 탐지 계통</a></p>
+</div></details>
+
+<details><summary>6. 연속 소화 시스템에 대한 설명</summary><div class="ans">
+<p><span class="ok">핵심: 방출기(소화 용기) 2개 → 1차 방출로 안 꺼지면 2차 방출, 즉 "2번의 방출 기회"</span> <span class="tag w">녹음: "연속 소화 시스템의 내용 중 해놨는데 이것도 예문을 눈치껏 보면 다 맞출 수 있다"</span></p>
+<div class="card"><p><span class="tag skip">참고</span> 수업 자료에는 "연속 소화 시스템"이라는 이름이 따로 없어요. 9.2 엔진 소화 시스템의 <b>"운송용 항공기는 두 개의 방출기, 2번의 방출 기회"</b> 내용이 이 이름에 해당하는 것으로 보고 정리했어요. 실제 운송용 항공기도 엔진마다 독립된 소화 병 2개를 조종사가 순서대로(연속으로) 방출할 수 있게 되어 있어요.</p></div>
+<h4>보기에서 맞는 설명으로 나올 내용</h4>
+<ul><li>형식 증명된 모든 <b>운송용 항공기</b>(Transport Category)는 <b>두 개의 방출기</b>를 구비 → <b>2번의 방출 기회</b></li>
+<li>첫 번째 용기를 방출해도 화재가 계속되면 <b>두 번째 용기를 이어서 방출</b> (같은 엔진에 연속 방출)</li>
+<li>전방 소화 용기(Forward bottle) · 후방 소화 용기(AFT bottle) → <b>제어 밸브(Directional control valve)</b>로 1번·2번 엔진, APU 중 방출할 곳을 선택</li>
+<li>각 방출구(Discharge nozzle)는 소화 용제를 적절하게 방출할 수 있는 위치에 있어야 함</li>
+<li><b>APU · 연료 연소 가열기 · 연소 장비</b>는 예외 → <b>독립적인 일회용 소화 장비</b> 사용 가능. 그 외 화재 구역은 방출기 2개</li></ul>
+<h4>같이 나올 수 있는 키워드</h4>
+<ul><li>소화 용제: 연소를 방해하는 <b>비활성 기체</b>로 대기를 희석 → <b>Halon 1301</b> 가장 많이 사용 (낮은 독성, 비부식성, 방출 후 세척 불필요)</li>
+<li>용기(HRD bottle): <b>스테인리스강</b>, 할론을 넣고 <b>질소(N₂)로 가압</b>, 무게를 줄이려고 <b>구 형태</b></li>
+<li>소화기 위치: 주로 <b>파일론, 날개</b>, 소형은 APU</li>
+<li>외부 방출구(Thermal relief outlet): 용기 과압 시 밖으로 방출</li></ul>
+<h4>틀린 보기로 나올 만한 것</h4>
+<ul><li>"화재 구역마다 방출기 1개면 된다" → X (운송용은 2개, 일회용 1개는 APU 등 예외만)</li>
+<li>"소화 용제는 연소를 촉진…", "Halon은 부식성이 있어 방출 후 세척" → X</li>
+<li>"방출은 한 번만 가능" → X (2번의 방출 기회)</li></ul>
+<p class="en"><span class="tag x">자료</span> → <a href="#fire-ext">9.2 엔진 소화 시스템</a> (자료2 p.30 그림: 2개의 방출기, 2번의 방출 기회)</p>
+</div></details>
+
+<details><summary>7. Electric wire나 hose·tube에 특히 많이 생기는 결함은?</summary><div class="ans">
+<p><span class="ok">유력: Chafing(체이핑) — 전선·튜브 / Cold-flow — 호스</span> <span class="tag w">녹음: "특정한 것에만 생기는 결함… 내가 반복적으로 얘기했던 거"</span></p>
+<ul><li><b>Chafing</b>: 약한 압력 하에서 두 부품 사이의 <b>마찰(rubbing)</b>로 마모. 필기 "chafing은 <b>진동</b>에서 많이 생김, 견고하게 하기 위해 클램핑". 전선(Wire)과 튜브 점검 항목 모두에 나옴</li>
+<li><b>Cold-flow</b>: <b>Clamp 압력에 의한 호스의 변형</b>. 호스에만 쓰는 용어라 "특정한 것에만 생기는 결함"에 딱 맞음 → 과다하면 호스 교체</li>
+<li>헷갈리기 쉬운 보기: Brinelling(베어링 마찰면), Burning(과열), Pitting(부식, 실린더·밸브)</li></ul>
+<p class="en"><span class="tag x">자료</span> → <a href="#qeca">8.4 외부 점검(부품별 점검 표)</a> · <a href="#insp-general">결함 용어</a></p>
+</div></details>
+
+<details><summary>8. 신뢰성 정비(신뢰성 관리)에 해당하는 정비 용어는?</summary><div class="ans">
+<p><span class="ok">핵심: Hard Time(HT)을 적용하지 않는 정비방식 → CM(Condition Monitoring)</span> <span class="tag w">녹음</span></p>
+<ul><li>교수님: "신뢰성 정비라는 건 <b>굳이 하드 타임을 적용하지 않는 거</b>. 하드 타임은 시간을 엄격히 해서 무조건 바꿔주는 것"</li>
+<li>MSG-2에서 선정된 정비방식 3가지</li></ul>
+<table><tr><th>방식</th><th>뜻</th></tr>
+<tr><td><b>HT</b> (Hard Time)</td><td>정해진 시간·횟수가 되면 상태와 관계없이 교환·오버홀 (예: LLP)</td></tr>
+<tr><td><b>OC</b> (On Condition)</td><td>정기 점검으로 상태를 보고 판단 → 기준 벗어나면 교환</td></tr>
+<tr><td><b>CM</b> (Condition Monitoring)</td><td>고장률·트렌드 등 데이터를 감시해 관리 → <b>신뢰성 관리 방식</b></td></tr></table>
+<p class="en"><span class="tag skip">추가</span> 보기에 OC와 CM이 같이 있으면 "신뢰성"이란 단어에는 CM이 대응해요. <span class="tag x">자료</span> → <a href="#removal">정비방식 · MSG</a></p>
+</div></details>
+
+<details><summary>9. 오버홀 시 엔진 부품 검사 <span class="tag skip">교수님: "너무 쉬워서 뺄게"</span></summary><div class="ans">
+<p><span class="ok">핵심: 육안 검사 · 구조 검사(비파괴) · 치수 검사의 3가지 범주</span></p>
+<ul><li><span class="tag w">녹음</span> "이건 또 너무 쉬운 문제여서 이것도 내가 뺄게" <span class="unsure">(녹음 인식 상태가 안 좋아 어느 문제를 빼는지 100% 확실하진 않음)</span></li>
+<li>육안 검사가 <b>가장 먼저</b>, 그리고 <b>육안 검사 전에 세척하지 않음</b> (금속 찌꺼기 부착 형태로 결함을 찾을 수 있으니까)</li></ul>
+<p class="en"><span class="tag x">자료</span> → <a href="#insp-general">검사 공정</a></p>
+</div></details>
+
+<details><summary>10. Thermocouple(열전쌍) 타입 화재 탐지 계통 <span class="tag w">녹음: "관심 있게 보세요라고 얘기했지"</span></summary><div class="ans">
+<p><span class="ok">핵심: 급격한 온도 상승률로 작동 → 서서히 올라가는 과열은 경고하지 못함</span></p>
+<ul><li>온도 상승률(rate of rise)에 기초 → <b>화재만 식별</b></li>
+<li>엔진이 <b>천천히 과열</b>되거나 <b>단락</b>이 발생하면 경고하지 않음</li>
+<li>구성: 열전쌍 · 릴레이 박스 · 경고등 / 회로: 검출기 회로 · 경보 회로 · 시험 회로</li>
+<li>비교: <b>Thermal switch</b>는 정해진 고온도에서만 접점 접속 → 일반 과열은 경고 X</li></ul>
+<p class="en"><span class="tag x">자료</span> 수업 필기 "시험에 냄" → <a href="#fire-spot">국부 감지기</a> · <a href="#quiz-fire">FIRE 학습문제</a></p>
+</div></details>
+
+<details><summary>11. 트림(Trim)과 리깅(Rigging)의 차이</summary><div class="ans">
+<p><span class="ok">핵심: 트림 = 성능 조정 / 리깅 = 기계적인 맞춤 → <b>리깅을 하고 난 다음에 트림</b> ⭐</span> <span class="tag w">녹음</span></p>
+<ul><li>교수님: "트림이나 리깅이나 다 조정하는 거예요. 트림은 <b>성능</b>에 대한 조정, 리깅은 <b>기계적인 맞춤</b>"</li>
+<li>"한마디로 얘기하자면 <b>리깅을 하고 난 다음에 트림을 해</b>. 그러면 답이 될 거야"</li>
+<li>리깅 예: Bell crank, Rod end, Cable drum 점검·조절 (대표적으로 VSV, 초창기 Cable &amp; Rod 시스템)</li>
+<li>트림 예: FCU의 Max·Idle RPM 조정, 전자식은 Min/Approach Idle, 2.5 Bleed, Takeoff EPR 등</li></ul>
+<p class="en"><span class="tag x">자료</span> 장착 마무리 마지막 단계도 "연료 컨트롤 링키지 조정 → 필요에 따라 미세 조정(Trim)" 순서 → <a href="#rigging">리깅 · 트림</a></p>
+</div></details>
+
+<details><summary>12. 트림 작업 시 필요한 환경·보정 <span class="tag w">녹음: 트림 관련 2~3문제</span></summary><div class="ans">
+<p><span class="ok">핵심: 화창하고 무풍, 바람이 있으면 정풍(Head wind) / 온도·압력 보정</span></p>
+<ul><li>트리밍은 <b>풍속과 습기</b>에 영향 → 가급적 <b>화창하고 무풍</b>, 바람이 있으면 <b>정풍 상태 유지</b></li>
+<li><b>배풍(Tail wind)</b>: 배출된 뜨거운 공기가 다시 흡입될 수 있어 X</li>
+<li><b>Icing condition</b>(외기 10℃ 이하, 비·눈·물기): 역효과 X</li>
+<li>엔진 시동 후 조정 전 <b>최소 5분 이상 안정</b></li>
+<li>파라미터는 <b>온도 및 압력에 대해 보정</b> → 정비교범 표(Chart)에서 그날의 목표값 찾고 허용 공차 범위 내로 조정</li></ul>
+<p class="en"><span class="tag x">자료</span> 수업 필기 "시험☆" → <a href="#rigging">8.8.2 연료 컨트롤 조절</a></p>
+</div></details>
+
+<details><summary>13. 나셀 — 윙 나셀과 엔진 나셀</summary><div class="ans">
+<p><span class="ok">핵심: 윙 나셀 = Fan cowl(2) + Reverser cowl(2) / 엔진 나셀 = Inlet cowl + Exhaust nozzle + Plug + Mounts</span> <span class="tag w">녹음: "플랜지 얘기 많이 했으니까"</span></p>
+<table><tr><th>윙 나셀 (Wing Nacelle)</th><th>엔진 나셀 (Engine Nacelle)</th></tr>
+<tr><td>날개 구조물에 장착된 나셀<br>엔진 외부의 오일·연료·유압·공압 도관, Linkage, 제어장치를 감쌈</td><td>날개 구조물과 분리되어 엔진에 조립되는 부분<br><b>엔진 플랜지로 연결</b></td></tr></table>
+<ul><li><b>Inlet cowl → A-flange에 장착</b></li>
+<li>Flange 역할: ① 면과 면이 닿는 부분 ② 위치 지정 ③ 외부 장착 부품을 Bracket으로 고정</li>
+<li>QECA(Boeing) = EBU(Airbus), Inlet cowl은 기체로 간주</li></ul>
+<p class="en"><span class="tag x">자료</span> 수업 필기 "시험에 나올 듯" → <a href="#qeca">QECA · 나셀</a></p>
+</div></details>
+
+<details><summary>14. 비파괴검사 — "시험 낸다"고 했던 것</summary><div class="ans">
+<p><span class="ok">핵심: 내부 검사 = 와전류 · X-ray · 초음파 / 침투탐상은 표면만</span> <span class="tag w">녹음: "내가 이거 시험 문제 낼 거야라고 얘기했던 거"</span></p>
+<table><tr><th>검사</th><th>범위</th><th>시험 포인트</th></tr>
+<tr><td>침투탐상</td><td>표면</td><td>비다공성 재질, 형광은 블랙라이트(UV)</td></tr>
+<tr><td>자분탐상</td><td>표면 + 바로 밑</td><td><b>강자성체만</b>(알루미늄 X), 검사 후 <b>탈자</b></td></tr>
+<tr><td>와전류</td><td>표면·내부</td><td>비접촉식, 도장 제거 없이 검사</td></tr>
+<tr><td>초음파</td><td>내부</td><td>모든 재료, 한쪽 면만 노출돼도 가능</td></tr>
+<tr><td>X-ray</td><td>내부</td><td>금속·비금속, 비싸고 방사선 안전 문제</td></tr></table>
+<p class="en"><span class="tag x">자료</span> 수업 필기 "시험에 냄 ☆ 내부검사: 와전류, X-ray, 초음파 / 색깔이 침투는 표면만" → <a href="#ndt">구조 검사(NDT)</a></p>
+</div></details>
+
+<details><summary>15. 화재가 발생했을 때 어떻게 조치하는가</summary><div class="ans">
+<p><span class="ok">핵심: 연료 차단 → 시동기로 계속 회전(모터링)시켜 불어냄 → 안 되면 소화제</span> <span class="tag w">녹음: "예문을 보면 '이런 거지' 하고 다 할 수 있어"</span></p>
+<ul><li>시동 중 화재: <b>연료를 차단하고 기관을 계속 회전</b>시킨다 (필기 "① 연료 차단 ② Dry motoring")</li>
+<li>Shut-down·False start 시 <b>테일 파이프 화재</b>: 시동기로 <b>모터링하여 불어내면 진압</b> → 안 되면 소화 용제를 테일 파이프로 방출</li>
+<li>CO₂ 등 냉각 효과가 있는 용제를 과다 사용하면 <b>터빈 하우징이 수축</b>, 엔진 강성 약화</li>
+<li>왕복기관 흡기계통 화재: 엔진을 계속 작동시키며 진화, 안 되면 기화기 공기 흡입구에 CO₂</li></ul>
+<p class="en"><span class="tag x">자료</span> → <a href="#fire-ext">9.2.2 지상 화재 예방</a> · <a href="#quiz-start">STARTING 학습문제</a></p>
+</div></details>
+
+<details><summary>16. 엔진 검사 시 Bird Strike가 있었다면 무엇을 봐야 하나</summary><div class="ans">
+<p><span class="ok">핵심: 정지(Sudden Stoppage)면 장탈 후 오버홀급 정비 / 급감속이면 외부·오일 금속입자 점검</span> <span class="unsure">(녹음에 "워드 스타크"로 들림 = Bird Strike)</span></p>
+<table><tr><th>엔진 정지 (Sudden Stoppage)</th><th>엔진 급감속 (Sudden Reduction in Speed)</th></tr>
+<tr><td>회전이 갑자기 정지·회전수 0 (대형 조류·조류 떼 흡입)<br>→ 회전체 편심, 기어 손상 → <b>필히 장탈하여 오버홀에 준하는 정비</b></td><td>일시 감속 후 정상 회복<br>→ ① 마운트 상태 ② <b>흡입구·배출구로 이상 여부</b> ③ 로터를 손으로 돌려 <b>Free Rotation</b> ④ <b>오일필터·오일 금속 입자</b> 점검 ⑤ 이상 없으면 시동 → 소리·진동·출력 확인 → 정지 후 금속 입자 재점검</td></tr></table>
+<ul><li>금속 입자: 덩어리(Heavy particle)면 장탈, 미세한 줄밥(Fine filing)이면 돌려서 재검출 여부 확인</li>
+<li>압축기 블레이드 손상 대부분이 FOD → Dent, Nick, Bow(휨) 확인, <b>균열은 크기·위치 불문 불허</b></li></ul>
+<p class="en"><span class="tag x">자료</span> → <a href="#removal">8.2.2~8.2.4</a> · <a href="#comp-maint">압축기 블레이드 손상</a></p>
+</div></details>
+
+<details><summary>17. APU 관련 2문제 <span class="tag w">녹음: "내가 계속 강조했던 거"</span></summary><div class="ans">
+<p><span class="ok">1순위: APU는 100%로 작동해야 정상 — On 아니면 Off</span></p>
+<ul><li>수업 필기 "<b>시험에 낼 거임</b> — APU는 100% 작동돼야 정상. on 아니면 off. 엔진처럼 몇 % rpm 이런 게 없음"</li>
+<li>APU는 <b>공압(Bleed air)과 전기</b>를 공급</li>
+<li>장탈·장착: <b>크래들(Cradle, 호이스트)</b>로 APU를 올리고 내림 → 마운트 볼트 연결</li>
+<li>APU 격실은 <b>화재방지 장치 필수</b>, 독립적인 일회용 소화장비 사용 가능</li>
+<li>APU 시동기: 주로 <b>Electric Starter</b>(소형 항공기·APU)</li>
+<li>APU bleed air는 메인 엔진 공기식 시동기의 공기원</li></ul>
+<p class="en"><span class="tag x">자료</span> → <a href="#qeca">8.5.1 APU</a> · <a href="#starter">시동기</a></p>
+</div></details>
+
+<details><summary>18. 화재 탐지 장치의 수감부로 사용되지 않는 것은?</summary><div class="ans">
+<p><span class="ok">핵심: 아래 목록에 없는 것을 고르기</span> <span class="tag w">녹음: "예문을 가만히 보면 아닌 게 확연하게 드러나"</span></p>
+<ul><li><b>국부 감지기 센서</b>: 열 스위치(Thermal switch), 열전쌍(Thermocouple), 광학(Optical, 불꽃 감지), 공기압(Pneumatic)</li>
+<li><b>연속 루프</b>: Fenwal, Kidde, Lindberg</li>
+<li><b>화재 탐지기 종류</b>: ① 온도 상승률 ② 과열 ③ 연기 ④ 일산화탄소 ⑤ 복사 감지 ⑥ 가연성 혼합기 ⑦ 광섬유 ⑧ 승무원·승객</li>
+<li>참고: 최근 항공기 화재 방지 시스템은 첫째 감지 방법으로 <b>승무원 관찰에 의존하지 않음</b></li></ul>
+<p class="en"><span class="tag x">자료</span> → <a href="#fire-intro">9.1</a> · <a href="#fire-spot">국부 감지기</a></p>
+</div></details>
+
+<details><summary>19. 장시간 비행(운용)하지 않는 엔진의 저장</summary><div class="ans">
+<p><span class="ok">핵심: 습기 → 부식 → 주기적 저장 정비, 습도 30% 이하 관리</span></p>
+<ul><li>저장 중이거나 장기간 비행하지 않는 엔진은 <b>습기</b>에 의해 <b>부식</b> → 주기적이고 적절한 저장 정비</li>
+<li>덮개를 하고 <b>습도 30% 이하</b> 장소, 지속적으로 습도 관리</li>
+<li>외부: 엔진 통으로 천막 씌움, race way 밀봉, 커버 / 내부: <b>실리카겔(탈수제)</b></li>
+<li>실리카겔 + 염화코발트: <b>30% 이하 파란색 / 60% 이상 핑크색</b>, 가열·건조하면 재사용</li>
+<li>장기 저장 예상 시 <b>엔진 장탈 전에 저장용 오일로 교체</b> 후 오일 압력 유지</li></ul>
+<p class="en"><span class="tag x">자료</span> → <a href="#rigging">8.11 엔진 저장 정비</a></p>
+</div></details>
+
+<details><summary>20. 일반적인 장탈·장착 절차의 방향 기준</summary><div class="ans">
+<p><span class="ok">핵심: 엔진을 뒤쪽에서 앞쪽을 향해 본 상태(Rear View) 기준, 12시에서 시작해 시계 방향</span> <span class="tag w">녹음: "어디서 봐서 어디 어디"</span></p>
+<ul><li><b>뒤 → 앞</b>을 보는 상태가 표준 방향 (Rear View, Looking Forward)</li>
+<li>위/아래 = 12시/6시, 오른쪽/왼쪽 = 3시/9시</li>
+<li>여러 개인 부품 번호: <b>12시에서 시작, 시계 방향(Clockwise)</b> (예: J47 연소실 #1~#8)</li></ul>
+<p class="en"><span class="tag x">자료</span> → <a href="#qeca">8.5 방향 기준</a></p>
+</div></details>
+
+<details><summary>21. 저장 방식 <span class="tag w">녹음: "저장 방식 중에서 내가 또 물어본다라고 얘기했지"</span></summary><div class="ans">
+<p><span class="ok">핵심: 중기 저장 = 30일 이상 90일 / 저장용 오일 MIL-C-6529</span></p>
+<table><tr><th>구분</th><th>기간</th><th>방법</th></tr>
+<tr><td>단기 (Active)</td><td>30일 이내</td><td>오일 계통을 165~200℉로 1시간 연속 유지 후 저장</td></tr>
+<tr><td class="k">중기 (Temporary)</td><td class="k">30일 이상 90일</td><td rowspan="2">엔진 오일 배출 → <b>저장용 오일(MIL-C-6529)</b>로 교체, 오일 압력 관리<br>중기 = 오일 + 컴파운드 / 장기 = 컴파운드만</td></tr>
+<tr><td>장기 (Indefinite)</td><td>90일 이상</td></tr></table>
+<p class="en"><span class="tag x">자료</span> 수업 필기 "중기를 시험에 낼 거임" → <a href="#rigging">8.11 엔진 저장 정비</a></p>
+</div></details>
+
+<h2>주관식</h2>
+<div class="card"><ul><li><b>OX 3문제</b> + <b>단답 또는 서술형 2문제</b></li>
+<li><span class="tag w">녹음</span> "주관식 문제도 지금 얘기한 범주 내에 다 들어가니까 어려울 게 없어… 다 쉽게 풀 수 있는 문제"</li></ul></div>
+
+<h3>OX 연습 <span class="tag skip">객관식 21문항과 겹치지 않는 주제로 만든 연습문제 · 실제 문제 아님</span></h3>
+<details><summary>펜월(Fenwal) 연속 루프는 과열되면 공융염의 전기 저항이 증가하여 경고 신호를 보낸다.</summary><div class="ans"><span class="ok">X</span> — 공융염·세라믹 혼합물의 저항이 <b>감소</b>해서 니켈선과 인코넬 튜브 사이에 전류가 흐른다. (→ <a href="#fire-loop">연속 루프</a>)</div></details>
+<details><summary>광학(Optical) 화재 감지기는 불꽃이 없어도 연기만으로 화재를 감지한다.</summary><div class="ans"><span class="ok">X</span> — 불꽃 감지기라고도 하며, 탄화수소 불꽃의 방사선을 감지하므로 <b>반드시 불꽃이 있어야</b> 감지된다. (→ <a href="#fire-spot">국부 감지기</a>)</div></details>
+<details><summary>압축기 블레이드의 블렌딩(Blending) 수리 목적은 패임·긁힘·균열 주변에 집중된 응력을 해소하는 것이다.</summary><div class="ans"><span class="ok">O</span> (→ <a href="#comp-maint">10.2.3</a>)</div></details>
+<details><summary>압축기 블레이드의 균열은 크기가 작으면 블렌딩 수리 후 사용할 수 있다.</summary><div class="ans"><span class="ok">X</span> — 균열은 <b>크기와 위치를 불문하고 허용되지 않는다</b>. (→ <a href="#comp-maint">10.2.2</a>)</div></details>
+<details><summary>연료 노즐은 분사 패턴이 불량하면 분해 수리하여 다시 사용한다.</summary><div class="ans"><span class="ok">X</span> — 분사 특성상 연료 노즐은 <b>수리 대상이 아니므로 시도하면 안 된다</b>. (→ <a href="#hot-section">10.3.3</a>)</div></details>
+<details><summary>가스 경로(Gas Path)에 노출되는 터빈 블레이드에는 카본 함유 연필로 마킹한다.</summary><div class="ans"><span class="ok">X</span> — Gas path 노출 부품은 <b>Dye(염료)나 Chalk(백묵)</b>. 카본 함유 연필은 입자간 부식을 일으켜 <b>사용 금지</b>. (→ <a href="#hot-section">10.3.1</a>)</div></details>
+<details><summary>경화 탄소를 제거할 때 마그네슘 부품과 강철 부품을 같은 탱크에 담가도 된다.</summary><div class="ans"><span class="ok">X</span> — 마그네슘에 부식이 생기므로 <b>같은 탱크에 담그지 않는다</b>. (→ <a href="#cleaning">세척</a>)</div></details>
+<details><summary>비계획 장탈율은 엔진 운영의 품질 지표이다.</summary><div class="ans"><span class="ok">O</span> (→ <a href="#removal">8.2 장탈 사유</a>)</div></details>
+<details><summary>SOAP는 오일 속 금속 성분의 양을 PPM 단위로 분석하여 엔진 상태를 판단한다.</summary><div class="ans"><span class="ok">O</span> — 특정 물질의 PPM 증가 = 마모·고장 임박 징조. (→ <a href="#removal">8.2.5</a>)</div></details>
+<details><summary>Back-lash는 회전하는 것과 고정된 것 사이의 간격을 말한다.</summary><div class="ans"><span class="ok">X</span> — 회전체↔고정체 사이는 <b>Clearance</b>. Back-lash는 <b>기어 사이</b> 유동성 유지를 위한 간격. (→ <a href="#cleaning">Back-lash</a>)</div></details>
+
+<h3>단답·서술 대비 키워드 <span class="tag skip">객관식과 겹치지 않는 주제</span></h3>
+<table><tr><th>예상 질문</th><th>답안 키워드</th></tr>
+<tr><td>QECA란 무엇인가</td><td>Quick Engine Change Assembly — Engine Bare + Engine Nacelle Items + Aircraft System Parts, 신속한 엔진 교환, Airbus는 EBU</td></tr>
+<tr><td>계획 장탈과 비계획 장탈</td><td>계획: HSI·CSI·OVHL 시기, LLP 수명 도래, Time staggering / 비계획: 운영 중 결함(엔진 정지, 온도·오일 소모량 한계 초과, 금속 입자 검출 등), 비계획 장탈율 = 품질 지표</td></tr>
+<tr><td>SOAP의 목적</td><td>오일 샘플 분석으로 금속 입자를 PPM으로 측정 → 고장 전 마모 판단, 안전성(신뢰성) 증대, 비용 절감</td></tr>
+<tr><td>엔진 부품 세척 공정</td><td>① 탈지(연화 탄소 제거) ② 디-카보나이징(솔질·긁기·그릿 블라스팅으로 경화 탄소 제거), 세척 후 바로 윤활유 도포</td></tr>
+<tr><td>블렌딩 수리의 목적</td><td>패임·긁힘·균열 주변의 집중된 응력 해소 (균열 자체는 불허)</td></tr>
+<tr><td>연소기 부품 마킹 재료</td><td>Gas path 노출: Dye·Chalk / 비노출: Wax marking pencil / 카본 함유 연필 금지(입자간 부식)</td></tr>
+<tr><td>Back-lash</td><td>기어 사이의 유동성 유지를 위한 간격 (Gap = 고정체 사이, Clearance = 회전체↔고정체)</td></tr>
+</table>
+</section>
+
 
 <section class="page" data-page="fuel" data-title="연료" data-group="FUEL">
 <h1>연료<span class="en">4-1. Gas Turbine Engine Fuel System — FUEL (PART 2.1~2.7)</span></h1>
@@ -512,7 +777,7 @@ figcaption .n::before{content:"✍ "}
 
 <div class="figs"><figure><img loading="lazy" alt="Fuel control assembly schematic hydro-mechanical" src="powerplant2-images/p32.webp"><figcaption>Fuel control assembly schematic hydro-mechanical<span class="src">p.32</span></figcaption></figure></div>
 <h3>② 전자식 통합 엔진제어장치 <span class="en">FADEC — Full Authority Digital Engine Control</span></h3>
-<div class="star">FADEC은 시험과도 연관된다 <span class="unsure">(필기 판독 불확실)</span></div>
+<div class="star">FADEC은 실속과도 연관된다</div>
 <ul>
 <li>가장 최신의 터빈엔진에서 연료유량을 제어하기 위해 개발.</li>
 <li>전자식 엔진제어장치(<b>EEC</b>)로 엔진 변수 정보를 공급하는 <span class="k">전자적인 신호를 이용</span>.</li>
@@ -587,7 +852,7 @@ figcaption .n::before{content:"✍ "}
 
 <h3>나. 종류</h3>
 <ul><li><b>광물성 유</b>: 초기에 사용. 원유의 정유과정에서 얻어 첨가제를 첨가하여 제조</li>
-<li><b>합성유</b>(Synthetic Lubricant) <span class="n">합성유 = 에스테르(인공물) + 첨가제</span></li></ul>
+<li><b>합성유</b>(Synthetic Lubricant) <span class="n">합성유 = 에스테르(알코올) + 첨가제</span></li></ul>
 <div class="card blue"><h4>합성유의 특징</h4>
 <ol>
 <li>높은 점도 지수 → 열 영향에 의한 작은 점도 변화</li>
@@ -637,14 +902,13 @@ figcaption .n::before{content:"✍ "}
 <h2>C. 윤활계통의 구성</h2>
 <table>
 <tr><th>계통</th><th>역할</th><th>Components</th></tr>
-<tr><td><b>Pressure Oil System</b></td><td>인체의 <b>동맥</b>. 적절한 압력·온도의 오일을 정해진 위치에 공급</td><td>Oil Tank / Main Oil pump / Main oil Filter &amp; Last Oil Filter(Strainer) / Oil Pressure Regulator / Fuel Oil Cooler(Heat Exchanger) / Oil Tube &amp; Oil Nozzle<br><span class="n">tank에 cooler가 없으니까(압력계통에 있으니까) Hot Tank</span></td></tr>
+<tr><td><b>Pressure Oil System</b></td><td>인체의 <b>동맥</b>. 적절한 압력·온도의 오일을 정해진 위치에 공급</td><td>Oil Tank / Main Oil pump / Main oil Filter &amp; Last Oil Filter(Strainer) / Oil Pressure Regulator / Fuel Oil Cooler(Heat Exchanger) / Oil Tube &amp; Oil Nozzle<br><span class="n">tank에 cooler가 있으니까 Hot Tank</span></td></tr>
 <tr><td><b>Scavenge Oil System</b></td><td>인체의 <b>정맥</b>. 윤활·냉각을 끝낸 오일을 탱크로 되돌림 (<b>Pressure System의 최소 두 배 용량</b>)</td><td>Scavenge Pump / Oil Tube / <span class="hl">MCD</span>(Magnetic Chip Detector) <span class="n">scavenge 하단에 위치</span></td></tr>
-<tr><td><b>Breather System</b></td><td>고도·상태 변화에 따른 적절한 오일 흐름과 완전한 Scavenge 기능 유지를 위해 <b>Bearing Sump 압력을 대기압에 대하여 항상 일정한 차압으로 유지</b></td><td>Breather &amp; Vent Tube / Oil Separator(De-aerator, De-oiler)</td></tr>
+<tr><td><b>Breather System</b></td><td>고도·상태 변화에 따른 적절한 오일 흐름과 완전한 Scavenge 기능 유지를 위해 <b>Bearing Sump 압력을 대기압에 대하여 항상 일정한 차압으로 유지</b> <span class="n">대기압과 압력을 비슷하게 유지. Sump에 ⊖ 압력이 걸리면 안 됨 — 압력이 낮으면 대기압이 들어와야 하고, 높으면 scavenge로 보내야 함.</span></td><td>Breather &amp; Vent Tube / Oil Separator(De-aerator, De-oiler)</td></tr>
 <tr><td><b>Pressurizing (Bleed)</b></td><td>압축기 Bleed 공기로 Sump를 가압하여 내부 윤활유의 누설 방지</td><td></td></tr>
 <tr><td><b>Indicating System</b></td><td>작동상태 지시</td><td>Oil Pressure / Temperature / Quantity Indicator, Oil Low Pressure Warning Light, Oil Filter Clogging Warning Light <span class="n">막혔을 때</span></td></tr>
 </table>
-<div class="star"><b>Sump Check V/V</b> — Sump 내 압력이 <b>낮으면</b> Sump 안의 V/V가 열려 대기압이 Sump 내에 작용 / Sump 내 압력이 <b>높으면</b> 탱크로 배출</div>
-<div class="note">대기압과 압력을 비슷하게 유지. Sump에 ⊖ 압력이 걸리면 안 됨 — 압력이 낮으면 대기압이 들어와야 하고, 높으면 scavenge로 보내야 함.</div>
+<div class="star"><b>Breather Sump Check V/V</b> — Sump 내 압력이 <b>낮으면</b> Sump 안의 V/V가 열려 대기압이 Sump 내에 작용 / Sump 내 압력이 <b>높으면</b> 탱크로 배출</div>
 <p class="en">Oil indicating system: 센서 → FADEC → EICAS → 조종실 계기 Display. <span class="n">No.3 bearing scavenge oil temperature probe → 엔진에서 온도가 높아 더 뜨거워서 별도로 측정</span></p>
 
 <div class="figs"><figure><img loading="lazy" alt="Oil indicating system — 센서 → FADEC → EICAS" src="powerplant2-images/p61.webp"><figcaption>Oil indicating system — 센서 → FADEC → EICAS<span class="src">p.61</span></figcaption></figure></div>
@@ -690,8 +954,8 @@ figcaption .n::before{content:"✍ "}
 <ul><li><span class="k">대부분의 터빈 엔진 오일 계통은 압력 조절식</span>으로 압력을 상당히 일정하게 유지</li>
 <li>오일 펌프의 가압부에 위치, 계통 내 압력을 정해진 범위로 유지</li>
 <li>압력을 범위 내로 유지시킨다는 점에서 조절 밸브이고, <span class="hl">릴리프 밸브(Relief Valve)는 시스템의 허용 최대압력 초과 시에만 열린다</span></li>
-<li class="en">☞ 스프링의 장력을 증가시키면 밸브가 열리는 압력을 높일 수 있으며 계통 내 압력도 높일 수 있다</li></ul>
-<div class="note"><b>Regulating vs Relief valve</b> — 압력조절 valve의 가동 범위가 더 넓다 (?)</div>
+<li class="en">☞ 스프링의 장력을 증가시킴으로써 밸브가 열리는 압력을 높일 수 있으며 계통 내 압력도 높일 수 있다</li></ul>
+<div class="note"><b>Regulating valve vs Relief valve</b> — Regulating valve의 가용 범위가 더 넓다 (낮은 압력부터 높은 압력까지 정상 작동 전 구간에서 쓰이는 밸브예요.)</div>
 <div class="figs"><figure><img loading="lazy" alt="압력조절밸브 (Pressure regulating valve)" src="powerplant2-images/p68.webp"><figcaption>압력조절밸브 (Pressure regulating valve)<span class="src">p.68</span></figcaption></figure></div>
 <h3>자. 오일 압력 릴리프 밸브 <span class="en">Oil Pressure Relief Valve</span></h3>
 <ul><li>시스템 압력은 엔진 회전수와 펌프 속도에 따라 변화. <span class="hl">압력 범위가 넓으며</span>, 정해진 최대치를 초과했을 때 압력을 빼주기 위해 사용 <span class="en">(일부 대형 터보팬 오일 계통은 조절 밸브를 갖고 있지 않다)</span></li>
@@ -727,7 +991,7 @@ figcaption .n::before{content:"✍ "}
 <ul><li>비행 중 고도변화(대기압 변화)에도 적절한 윤활유 공급</li><li>배유 펌프가 충분히 기능을 발휘하도록</li>
 <li>Sump 내 압력은 대기압이 변하더라도 <b>항상 대기압과 일정한 차압</b></li>
 <li>압축기에서 Bleed된 압축공기로 Sump를 가압하여 내부 윤활유의 누설 방지</li></ul>
-<div class="star">SUMP 그림에서 <b>AIR SEAL / OIL SEAL — 여기만 기억</b></div>
+<div class="star">SUMP 그림에서 <b>AIR SEAL / OIL SEAL — 이것만 기억</b></div>
 
 <div class="figs"><figure><img loading="lazy" alt="SUMP 이론 — ★ AIR SEAL / OIL SEAL" src="powerplant2-images/p74.webp"><figcaption>SUMP 이론 — ★ AIR SEAL / OIL SEAL<span class="src">p.74</span></figcaption></figure></div>
 <h3>베어링 실 <span class="en">Bearing Seal</span></h3>
@@ -735,7 +999,6 @@ figcaption .n::before{content:"✍ "}
 <li><span class="k">마찰식 탄소 시일(Carbon Rubbing Type)이나 미로형(Labyrinth) 시일</span>이 통상 사용. 각각 별개로, 또는 한 엔진에 두 형식이 동시에</li>
 <li class="en">☞ 선별해서 쓰는 까닭은 고온부(Hot Section)와 저온부(Cold Section)의 온도 때문. 미로형 시일을 고온부에 쓰면 팽창하여 Seal Land와 접촉, 마모가 일어난다. (Seal Land = 미로형 시일의 고정부)</li>
 <li>Carbon seal (PW4000): FACE TYPE / SPLIT-RING TYPE</li></ul>
-<div class="note">No.1 BRG 단면(PW4000): LPC-LPT coupling → <b>N1 축</b></div>
 
 <div class="figs"><figure><img loading="lazy" alt="No.1 BRG CROSS SECTION (PW4000) — ✍ LPC-LPT coupling → N1 축" src="powerplant2-images/p76.webp"><figcaption>No.1 BRG CROSS SECTION (PW4000) — <span class='n'></span> LPC-LPT coupling → N1 축<span class="src">p.76</span></figcaption></figure><figure><img loading="lazy" alt="CARBON SEAL (PW4000) — Face type / Split-ring type" src="powerplant2-images/p77.webp"><figcaption>CARBON SEAL (PW4000) — Face type / Split-ring type<span class="src">p.77</span></figcaption></figure><figure><img loading="lazy" alt="Labyrinth Seal" src="powerplant2-images/p78.webp"><figcaption>Labyrinth Seal<span class="src">p.78</span></figcaption></figure></div>
 <h3>윤활 계통도(PW4000류) 필기</h3>
@@ -800,12 +1063,12 @@ figcaption .n::before{content:"✍ "}
 <div class="figs"><figure><img loading="lazy" alt="Insulation Blanket 층 구성" src="powerplant2-images/p92.webp"><figcaption>Insulation Blanket 층 구성<span class="src">p.92</span></figcaption></figure></div>
 <h2>B. Bleed 계통 <span class="n">"only B737"</span></h2>
 <h3>가. 가변 제어 시스템 <span class="en">variable control system</span></h3>
+<div class="star"><b>여기서 VBV만 잘 기억하자</b> — 언제 닫혀 있나? <b>순항 시</b> / 왜 open? <b>실속 방지</b></div>
 <ul>
 <li>전체 작동상태에서 만족스러운 압축 성능을 유지하도록 설계.</li>
 <li><span class="k">VBV</span>(variable bleed valve) + HPC 전방 IGV를 포함한 <span class="k">VSV</span>(variable stator vane)로 구성.</li>
 <li><span class="hl">압축기 제어시스템은 ECU의 명령을 받으며, HMU의 유압신호를 통해 작동</span> <span class="n">ECU = EEC · 737 엔진은 아직도 EEC + HMU 사용 · servo fuel이 VBV를 움직여 준다</span></li>
 </ul>
-<div class="star"><b>여기서 VBV만 잘 기억하자</b> — 언제 닫혀 있나? <b>순항 시</b> / 왜 open? <b>실속 방지</b></div>
 <div class="card green"><h4>1) VBV <span class="en">variable bleed valve</span></h4>
 <ul><li>목적: HPC 입구로 들어가는 배출공기의 양을 조절</li>
 <li>저속에서 LPC는 HPC가 받아들일 수 있는 것보다 많은 공기를 공급</li>
@@ -1020,7 +1283,7 @@ figcaption .n::before{content:"✍ "}
 <p>시동 및 추력 발생 목적 이외에 압축기와 터빈을 시동기로 단순히 회전시키는 작동 방법.</p>
 <p><b>★ Motoring이란?</b> Starter로 AGB(Accessory Gear Box)를 구동시켜 Engine Gas Generator(Core)를 구동, AGB에 장착된 보기품의 정상 작동 확인 및 정비작업·검사(Functional / Operation / Leak Check)를 위해 수행.</p>
 <div class="grid2">
-<div class="card blue"><h4>가. Dry Motoring</h4><p><span class="k">연료 공급 및 점화를 배제</span>한 단순한 엔진 구동</p>
+<div class="card blue"><h4>가. Dry Motoring <a class="exb" href="#exam-review" title="기말고사 문제 리뷰로 이동">📝 기말 2</a></h4><p><span class="k">연료 공급 및 점화를 배제</span>한 단순한 엔진 구동</p>
 <ol><li>엔진 Cool Down 시 수행</li><li>시동 실패 시 엔진 내 잔존 연료를 배출 <span class="en">☞ Tailpipe에서 Fuel Fog가 안 나올 때까지</span></li><li>AGB 장착 Component 구동을 위해</li></ol></div>
 <div class="card red"><h4>나. Wet Motoring</h4><p><span class="k">점화 없이 연료만 공급</span>하여 엔진 구동</p>
 <ol><li>연료계통 작업 후 Fuel Lag(Pump Cavitation) 방지</li><li>연료계통 Component 작동 점검</li><li>연료계통 누설 점검 시</li></ol></div>
@@ -1051,6 +1314,7 @@ figcaption .n::before{content:"✍ "}
 <div class="flow"><span>Power Source (Electrical 28VDC / Pneumatic)</span><i>→</i><span>Starter Control Valve</span><i>→</i><span>Starter</span><i>→</i><span>Gear Box</span><i>→</i><span class="p">N2 Shaft</span><i>→</i><span class="p">N1 Shaft</span></div></div>
 <p class="en">엔진 시동 중 RPM·EGT 곡선: Starter V/V ON → Ignition ON → Fuel ON(15%) → 시동 시작(EGT 상승) → 자체 가속 속도 → Ignition OFF(40%) → 시동기 차단(45~50%) → <b>최고 시동 EGT</b> → Idle RPM(63%) → Idle EGT. <b>최고 시동 EGT &gt; Idle EGT</b>.</p>
 <div class="note">시동하면 <b>제일 먼저 오일 압력계를 확인</b>해야 함</div>
+<div class="exbox"><a class="exb" href="#exam-review" title="기말고사 문제 리뷰로 이동">📝 기말 1</a> 시동 시 먼저 확인할 계기 → <b>시험 답은 배기가스 온도계(EGT)</b>. 필기의 "오일 압력계"와 다르니 주의 (교수님이 문제를 뺄 수도 있음)</div>
 
 <div class="figs"><figure><img loading="lazy" alt="Main Engine Start Flow Chart" src="powerplant2-images/p129.webp"><figcaption>Main Engine Start Flow Chart<span class="src">p.129</span></figcaption></figure><figure><img loading="lazy" alt="엔진 시동 중 RPM과 EGT 곡선" src="powerplant2-images/p130.webp"><figcaption>엔진 시동 중 RPM과 EGT 곡선<span class="src">p.130</span></figcaption></figure><figure><img loading="lazy" alt="엔진 시동 중 N1과 N2 곡선" src="powerplant2-images/p131.webp"><figcaption>엔진 시동 중 N1과 N2 곡선<span class="src">p.131</span></figcaption></figure></div>
 <h2>나. 비정상 시동 <span class="en">Abnormal Starting</span></h2>
@@ -1121,7 +1385,8 @@ figcaption .n::before{content:"✍ "}
 · <b>"감항성"</b> 확보가 제일 큰 목적<br>
 · <b>CAMP</b>: 지속적인 감항성을 확보하기 위한 정비방식
 </div>
-<div class="card purple"><h4>✍ MSG <span class="en">Maint' Steering Group</span></h4>
+<div class="card purple"><h4>✍ MSG <span class="en">Maint' Steering Group</span> <a class="exb" href="#exam-review" title="기말고사 문제 리뷰로 이동">📝 기말 8</a></h4>
+<div class="exbox"><a class="exb" href="#exam-review" title="기말고사 문제 리뷰로 이동">📝 기말 8</a> 신뢰성 정비 = <b>HT(Hard Time)를 적용하지 않는</b> 방식 → CM</div>
 <table>
 <tr><th>MSG</th><th>연대</th><th>내용 (필기)</th></tr>
 <tr><td><b>Ⅰ</b></td><td>1960</td><td>(제작사가 오버홀 주기를 설정하고 실적에 따라 연장 — 8.2.1 필기 "→ MSG 1")</td></tr>
@@ -1134,9 +1399,9 @@ figcaption .n::before{content:"✍ "}
 <li><b>2. 특별작업</b> — 예) 새로운 부품 추가…</li>
 </ul>
 <table>
-<tr><th style="width:120px">구분</th><th>내용</th></tr>
+<tr><th style="width:120px">계획정비 구분</th><th>내용</th></tr>
 <tr><td><b>운항정비</b><br><span class="en">Line Maint'</span></td><td>PR/PO, ONS, 항공기 출발 때마다 확인 (A 체크도 이쪽으로 화살표)</td></tr>
-<tr><td><b>기체정비</b></td><td>A, <s>B</s>, <b>C</b>(2년 주기), <b>D</b>(OVHL, 8년 주기), <b>ISI</b>(Internal Structure Inspection)<br>C·D → 둘 중 하나만 해서 항공기 운영 / ISI → Zone별로 나눠 올해 여기, 내년에 여기 이런 식으로 정비</td></tr>
+<tr><td><b>기체정비</b></td><td>A, <s>B</s>, <b>C</b>(2년 주기), <b>D</b>(OVHL, 8년 주기), <b>ISI</b>(Internal Structure Inspection)<br>D·ISI → 둘 중 하나만 해서 항공기 운영 / ISI → Zone별로 나눠 올해 여기, 내년에 여기 이런 식으로 정비</td></tr>
 <tr><td><b>엔진정비</b></td><td>HSI / CSI <span class="n">HSI 포함</span> / OVHL</td></tr>
 <tr><td><b>전자보기</b></td><td>Visual: 이때 Functional 추가 / Bench Check → 문제 있으면 Repair / OVHL</td></tr>
 <tr><td><b>객실정비</b></td><td></td></tr>
@@ -1150,8 +1415,8 @@ figcaption .n::before{content:"✍ "}
 <h2>8.2 엔진의 장탈 사유</h2>
 <div class="grid2">
 <div class="card blue"><h4>❖ 계획 장탈</h4>
-<p>계획 정비 시기 도래(<span class="k">Hot Section Inspection, Cold Section Inspection, or Overhaul</span>), 엔진 회전 부품(<span class="k">Life Limit Part</span>)의 수명 도래, 특정 결함 부위 점검 시기 도래, 엔진 운영시간 관리(Time Staggering) 등으로 사전에 계획된 교환</p>
-<div class="note">= <b>TRP</b> · LLP(회전 부품들) 대표: <b>축, 베어링, 디스크</b> → 이건 무조건 교체. 엔진 중에서도 HT 적용하는 것 · Time Staggering → 시간 관리를 유연하게</div></div>
+<p>계획 정비 시기 도래(<span class="k">Hot Section Inspection, Cold Section Inspection, or Overhaul</span>) <span class="n">=TRP</span>, 엔진 회전 부품(<span class="k">Life Limit Part</span>)의 수명 도래, 특정 결함 부위 점검 시기 도래, 엔진 운영시간 관리(Time Staggering <span class="n">시간 관리를 유연하게</span>) 등으로 사전에 계획된 교환</p>
+<div class="note">· LLP(회전 부품들) 대표: <b>축, 베어링, 디스크</b> → 이건 무조건 교체. 엔진 중에서도 HT 적용하는 것</div></div>
 <div class="card red"><h4>❖ 비계획 장탈</h4>
 <p>운영 중 결함이 발생하여 더 이상 운영할 수 없는 상황에서의 교환. <span class="hl">비계획 장탈율은 엔진 운영의 품질 지표</span></p>
 <p class="en">→ 운영 중 엔진 정지, 터빈 온도 한계치 초과, 오일 소모량 한계치 초과, 오일계통 금속 입자 검출, 내부 부품 손상으로 지속 사용범위 초과, 현장에서 처치할 수 없는 계통 결함 등</p></div>
@@ -1170,10 +1435,11 @@ figcaption .n::before{content:"✍ "}
 </ul>
 <div class="note">· Metal Growth → <b>터빈 크립 현상</b><br>· 사용시간: <b>Time in Service ≠ Flight Time</b><br>· <b>FLT Time</b>(= Flight Hour, Block Time): chock 떼고 다시 붙일 때까지 시간<br>· <b>Time in Service</b>: 지상에서 떨어져서 다시 랜딩할 때까지 시간<br>· <b>LLP</b> (Life Limit Part)</div>
 
-<h3>8.2.2 엔진 정지 <span class="en">Sudden Stoppage</span></h3>
+<h3>8.2.2 엔진 정지 <span class="en">Sudden Stoppage</span> <a class="exb" href="#exam-review" title="기말고사 문제 리뷰로 이동">📝 기말 16</a></h3>
+<div class="exbox"><a class="exb" href="#exam-review" title="기말고사 문제 리뷰로 이동">📝 기말 16</a> Bird Strike: <b>정지</b>면 장탈 후 오버홀급 정비 / <b>급감속</b>이면 흡입구·배출구, Free rotation, 오일 금속 입자 점검</div>
 <ul><li>엔진 외적인 영향으로 회전이 <b>갑자기 정지 또는 회전수 0</b>에 이르는 현상 — 프로펠러가 지상과 부딪힘 / Nose Landing Gear 손상 / 터보팬에서 대형 조류 또는 조류 떼 흡입(Bird Strike)</li>
 <li>높은 회전 에너지가 내부 부품으로 전달되어 회전체가 편심, 회전 부품·고정 부품·기어 손상 → <span class="k">필히 엔진을 장탈하여 오버홀에 준하는 정비</span></li></ul>
-<h3>8.2.3 엔진 급 감속 <span class="en">Sudden Reduction in Speed</span></h3>
+<h3>8.2.3 엔진 급 감속 <span class="en">Sudden Reduction in Speed</span> <a class="exb" href="#exam-review" title="기말고사 문제 리뷰로 이동">📝 기말 16</a></h3>
 <ul><li>엔진 외적인 영향으로 회전이 <b>일시적 감속 후 다시 정상으로 회복</b>되는 현상 — 저속에서 프로펠러가 약하게 부딪힘 / 지상에서 공구(Tool)가 들어감 / Bird Strike 후 장애 요인이 사라짐</li></ul>
 <div class="note">"오버홀에 준하는 정비" → <b>급감속에도 동일 적용</b></div>
 <div class="card"><h4>❖ 일반적인 조치 (급 감속) — 터보팬 엔진</h4>
@@ -1192,7 +1458,7 @@ figcaption .n::before{content:"✍ "}
 <div class="note">Seal 종류: <b>Labyrinth seal / Carbon seal</b> · Stall → 진동 → 베어링에 영향을 미침</div>
 
 <div class="figs"><figure><img loading="lazy" alt="Clean MCD – No Action / MCD with a debris catch – Investigate" src="powerplant2-images/p154.webp"><figcaption>Clean MCD – No Action / MCD with a debris catch – Investigate<span class="src">p.154</span></figcaption></figure></div>
-<h3>8.2.5 분광식 오일 분석 프로그램 <span class="en">SOAP</span></h3>
+<h3>8.2.5 분광식 오일 분석 프로그램 <span class="en">SOAP(Spectrometric Oil Analysis Program)</span></h3>
 <ul><li>오일 샘플을 채취·분석하여 <b>소량일지라도 오일 내에 존재하는 금속 성분을 탐색</b>하는 오일 분석 기법</li>
 <li>오일에 미량의 마모 금속 입자가 함유, 사용시간이 늘수록 누적 → 입자를 판별하고 무게를 <span class="k">PPM</span>(Parts per million)으로 알아냄</li>
 <li>마모 금속·첨가제 범주별 PPM 수치를 엔진 상태 판단 수단으로 사용. 특정 물질의 PPM 증가는 마모나 고장 임박의 징조, 채취 때마다 양을 기록</li></ul>
@@ -1201,7 +1467,7 @@ figcaption .n::before{content:"✍ "}
 <h3>8.2.6 엔진 건강 상태 진단 프로그램 <span class="en">Turbine Engine Condition Monitoring Programs</span></h3>
 <ul><li>경향 분석 성능 감시(<span class="k">Trend Analysis Performance Monitoring</span>): <b>배기가스 온도, 연료량, 회전수, 진동수, 오일 소모량</b> 등 주요 <span class="k">Parameter</span>를 매일 점검하여 성능 변화·경향을 모니터링</li>
 <li><b>파라미터가 허용 한계에 이르기 전에 엔진이 수리될 수 있도록 세심하게 관찰하여 장탈 계획을 수립</b></li></ul>
-<div class="note">* 트렌드(경향)로 본다</div>
+<div class="note">FDM: 트렌드(경향)로 분석</div>
 <div class="figs"><figure><img loading="lazy" alt="엔진 Trend Monitoring (N1 Vibration, Oil Consumption)" src="powerplant2-images/p156.webp"><figcaption>엔진 Trend Monitoring (N1 Vibration, Oil Consumption)<span class="src">p.156</span></figcaption></figure></div>
 </section>
 
@@ -1218,10 +1484,23 @@ figcaption .n::before{content:"✍ "}
 <tr><th>Engine Nacelle Items</th><th>Aircraft System Parts</th></tr>
 <tr><td>Engine Mounts<br>Exhaust Nozzle<br>Exhaust Plug</td><td>Starter &amp; Starter Valve<br>Press Regulating S/O Valve<br>Pneumatic Ducts<br>Generator &amp; Cable<br>Hydraulic Pump &amp; Hoses<br>Engine Control Linkage<br>Others</td></tr>
 </table>
-<div class="note">· QECA → <b>Accessory의 개념</b> · <b>Engine Assembly = Basic Engine + QECA</b><br>· <b>Inlet Cowl</b> → 얘는 기체로 간주 → 엔진 공장에 안 들어옴<br>· <b>Engine Nacelle Items</b> → 얘는 엔진 공장에 따라 들어옴<br>· <b>Exhaust Plug = Tail Cone</b> → 배기가스를 직선으로 흐르게 해줌<br>· Aircraft System Parts 목록에 <b>오일이 없네</b><br>· <span class="unsure">나셀 = 파일론 + 엔진 (으로 보이는 메모)</span></div></div>
+<div class="note">· QECA → <b>Accessory의 개념</b> · <b>Engine Assembly = Basic Engine + QECA</b><br>· <b>Inlet Cowl</b> → 얘는 기체로 간주 → 엔진 공장에 안 들어옴<br>· <b>Engine Nacelle Items</b> → 얘는 엔진 공장에 따라 들어옴<br>· <b>Exhaust Plug = Tail Cone</b> → 배기가스를 직선으로 흐르게 해줌<br>· Aircraft System Parts 목록에 <b>오일이 없네</b><br>· 나셀 = 파일론 + 엔진</div></div>
+
+<div class="card blue"><h4>파워플랜트 한마디 정리</h4>
+<p><b>기본 엔진(Engine Bare)에 나셀 부품과 항공기 계통 부품을 미리 장착해서, 항공기에 바로 달 수 있게 만든 엔진 조립체</b></p>
+<p class="en">목적까지 붙이면 → "엔진을 <b>신속하게 교환</b>하기 위해(Quick Engine Change) 미리 조립해 둔 엔진 조립체" · Boeing은 QECA, Airbus는 EBU</p>
+<div class="note"><b>파워플랜트 = Engine Bare + QECA 부품(Engine Nacelle Items + Aircraft System Parts)</b><br>파워플랜트 자체가 QECA 부품인 건 아니에요. QECA 부품은 Bare 엔진에 붙이는 쪽, 즉 <b>Engine Nacelle Items와 Aircraft System Parts</b></div>
+<h4>QECA라는 말의 두 가지 뜻</h4>
+<table>
+<tr><th style="width:150px">쓰임</th><th>뜻</th><th>예</th></tr>
+<tr><td><b>조립체</b>로서의 QECA</td><td>빠르게 교환할 수 있게 다 조립해 둔 엔진 = <b>파워플랜트</b></td><td>슬라이드 "파워플랜트(QECA)"</td></tr>
+<tr><td><b>부품</b>으로서의 QECA</td><td>Bare 엔진에 붙이는 보기품·나셀 부품 묶음</td><td>필기 "Engine Assembly = Basic Engine + QECA", 8.6.1 "QECA 악세서리 장탈"</td></tr>
+</table>
+<p class="en">구분법: "QECA = Engine Bare + …"처럼 <b>완성된 엔진</b>을 가리키면 파워플랜트와 같은 뜻 / "QECA 악세서리", "Basic Engine + QECA"처럼 <b>붙이는 부품</b>을 가리키면 부품 묶음</p></div>
 
 <div class="figs"><figure><img loading="lazy" alt="파워플랜트(QECA) = Engine Bare + Engine Nacelle Items + Aircraft System Parts" src="powerplant2-images/p158.webp"><figcaption>파워플랜트(QECA) = Engine Bare + Engine Nacelle Items + Aircraft System Parts<span class="src">p.158</span></figcaption></figure></div>
-<h3>8.3.2 엔진 교환을 위한 QECA 조립</h3>
+<h3>8.3.2 엔진 교환을 위한 QECA 조립 <a class="exb" href="#exam-review" title="기말고사 문제 리뷰로 이동">📝 기말 13</a></h3>
+<div class="exbox"><a class="exb" href="#exam-review" title="기말고사 문제 리뷰로 이동">📝 기말 13</a> 윙 나셀(Fan cowl·Reverser cowl) vs 엔진 나셀(Inlet cowl·Exhaust nozzle·Plug·Mounts), Inlet cowl은 <b>A-flange</b></div>
 <ul><li>QECA는 <b>Boeing 개념</b>, Airbus에서는 <b>EBU</b>(Engine Buildup Unit)</li>
 <li>엔진은 날개 밑 유선형 나셀(Nacelle) 내부에 장착. 나셀은 <b>윙 나셀</b>과 <b>엔진 나셀</b>로 구분</li></ul>
 <div class="grid2">
@@ -1230,7 +1509,7 @@ figcaption .n::before{content:"✍ "}
 </div>
 <div class="figs"><figure><img loading="lazy" alt="윙 나셀 vs 엔진 나셀, EBU" src="powerplant2-images/p159.webp"><figcaption>윙 나셀 vs 엔진 나셀, EBU<span class="src">p.159</span></figcaption></figure></div>
 <div class="star"><b>시험에 나올 듯☆</b> — 엔진 나셀에 안 들어가는 부품들은?</div>
-<div class="note">· 나셀 ┬ 윙 / └ 엔진 — <b>엔진 플랜지로 연결되는 놈</b><br>· Inlet cowl → <b>A-flange에 장착됨</b><br>· <b>Flange 역할</b> ① 면과 면이 닿는 부분 ② 위치 지정 ③ 외부 장착 부품을 Bracket을 통해 고정<br>· 사진 명칭: Core cowl / Exhaust cowl / Plug(Tail cone) / (카울 지지) support</div>
+<div class="note">· 나셀 ┬ 윙 / └ 엔진 — <b>엔진 플랜지로 연결되는 놈</b><br>· Inlet cowl → <b>A-flange에 장착됨</b><br>· <b>Flange 역할</b> ① 면과 면이 닿는 부분 ② 위치 지정 ③ 외부 장착 부품을 Bracket을 통해 고정</div>
 
 <div class="figs"><figure><img loading="lazy" alt="Open cowling view of a typical power package" src="powerplant2-images/p160.webp"><figcaption>Open cowling view of a typical power package<span class="src">p.160</span></figcaption></figure><figure><img loading="lazy" alt="Inlet cowl과 Fan cowl을 연 상태" src="powerplant2-images/p161.webp"><figcaption>Inlet cowl과 Fan cowl을 연 상태<span class="src">p.161</span></figcaption></figure></div>
 <h2>8.4 파워플랜트 외부 점검 및 교환</h2>
@@ -1241,25 +1520,27 @@ figcaption .n::before{content:"✍ "}
 <li>균열·가공 부분·기타 결함 확인 → <span class="hl">침투 탐상 검사</span>(Dye Penetrant Inspection) / <span class="hl">Mounting Bolt</span>는 일반적으로 <span class="hl">자분 탐상 검사</span>(Magnetic Particle Inspection). 볼트 장탈 상태에서 볼트 Hole의 편마모, 부적절하게 조여진 볼트의 움직임으로 생긴 결함 점검</li>
 <li>엔진 마운트 부품(Bolt, Nut, Support 등)은 별도로 결함 여부가 확인된 부품으로 장착, <b>장탈한 엔진 마운트 부품은 엔진과 함께 공장으로 입고</b></li>
 </ul>
-<div class="note">· <b>침투탐상</b> — TEC에 주로 함. Rear Mount가 연결돼 있어 하중을 많이 받아 crack 발생. 조건: 표면이 드러나야 함 <span class="unsure">(?)</span>, 금속 아니어도 됨<br>· <b>자분탐상</b> — 전자석 이용, 자기장이 생김. 표면 내부도 검사 가능. <b>핸디 마그나</b>(Handy Magna — 휴대용 요크형 자화기 제품명, 일반 명칭은 <b>Yoke</b>)라는 장비 사용. <b>자분탐상 끝나면 탈자 필요</b> — 안 해주면 통신장비에 영향을 줌</div>
+<div class="note">· <b>침투탐상</b> — TEC에 주로 함. Rear Mount가 연결돼 있어 하중을 많이 받아 crack 발생. 조건: 표면이 드러나야 함, 금속 아니어도 됨<br>· <b>자분탐상</b> — 전자석 이용, 자기장이 생김. 표면 내부도 검사 가능. <b>핸디 마그나</b>(Handy Magna — 휴대용 요크형 자화기 제품명, 일반 명칭은 <b>Yoke</b>)라는 장비 사용. <b>자분탐상 끝나면 탈자 필요</b> — 안 해주면 통신장비에 영향을 줌</div>
 <table>
 <tr><th style="width:150px">부품</th><th>점검 내용</th></tr>
-<tr><td><b>Wire</b> (electric)</td><td>Break, Chafing 등 손상, Crimped 또는 연납땜(Soldered) 케이블 끝단의 견고함, Connector plug 상태 → 손상 정도에 따라 수리·교체</td></tr>
-<tr><td><b>Tubing</b></td><td>굽힘(Dent), 찍힘(Nick), 긁힘(Scratch), 벗겨짐(Chafing), 부식(Corrosion) <span class="n">scratch가 심해지면 scoring · chafing은 진동에서 많이 생김, 견고하게 하기 위해 클램핑</span></td></tr>
-<tr><td><b>Hose</b></td><td>피복 상태, 보강재 손상. 피복이 벗겨지면 손상 길이만큼 교체.<br>☞ Clamp 압력에 의한 <b>호스의 변형</b> = <span class="k">Cold-flow</span>, 과다하면 호스 교체</td></tr>
+<tr><td><b>Wire</b> <a class="exb" href="#exam-review" title="기말고사 문제 리뷰로 이동">📝 기말 7</a>  (electric)</td><td>Break, Chafing 등 손상, Crimped 또는 연납땜(Soldered) 케이블 끝단의 견고함, Connector plug 상태 → 손상 정도에 따라 수리·교체</td></tr>
+<tr><td><b>Tubing</b> <a class="exb" href="#exam-review" title="기말고사 문제 리뷰로 이동">📝 기말 7</a> </td><td>굽힘(Dent), 찍힘(Nick), 긁힘(Scratch), 벗겨짐(Chafing), 부식(Corrosion) <span class="n">scratch가 심해지면 scoring · chafing은 진동에서 많이 생김, 견고하게 하기 위해 클램핑</span></td></tr>
+<tr><td><b>Hose</b> <a class="exb" href="#exam-review" title="기말고사 문제 리뷰로 이동">📝 기말 7</a> </td><td>피복 상태, 보강재 손상. 피복이 벗겨지면 손상 길이만큼 교체.<br>☞ Clamp 압력에 의한 <b>호스의 변형</b> = <span class="k">Cold-flow</span>, 과다하면 호스 교체</td></tr>
 <tr><td><b>Control rod</b></td><td>강도에 영향을 미칠 만큼 깊은 Nick 또는 제거할 수 없는 Corrosion이면 교체</td></tr>
 <tr><td><b>Exhaust Nozzle, Tail Pipe</b></td><td>균열, 부식, 견고함. 항공기 장착 전에 미리 엔진에 장착해야 하는 것들도 있다</td></tr>
 <tr><td><b>Air Duct</b></td><td>일반 상태, Dent, 배관 교차부·클램프 장착부의 천(Fabric)/Rubber Anti-chafing Strip 장착 상태</td></tr>
 </table>
 
-<h2>8.5 엔진 장탈 및 장착 <span class="en">Turbine Engine Removal and Installation</span></h2>
+<h2>8.5 엔진 장탈 및 장착 <span class="en">Turbine Engine Removal and Installation</span> <a class="exb" href="#exam-review" title="기말고사 문제 리뷰로 이동">📝 기말 20</a></h2>
+<div class="exbox"><a class="exb" href="#exam-review" title="기말고사 문제 리뷰로 이동">📝 기말 20</a> 방향 기준: <b>뒤에서 앞을 본 상태(Rear View)</b>, 12시부터 시계 방향</div>
 <div class="card blue"><h4>방향 기준 — 엔진을 뒤쪽에서 앞쪽을 향해 본 상태 (표준 방향: Rear View)</h4>
 <ul><li>위쪽/아래쪽: 12시/6시 방향 · 오른쪽/왼쪽: 3시/9시 방향</li>
 <li>여러 개 있는 부품의 구분: <b>12시에서 시작, 시계 방향(Clockwise)</b>으로 순서 매김 (예: J47 연소실 C/C #1~#8)</li></ul>
 <div class="note">6시 방향 → <b>Drain valve</b> · 각 연소실에 Drain Tube 있음 → <span class="unsure">5번 먼저 장탈(?)</span></div></div>
 
 <div class="figs"><figure><img loading="lazy" alt="J47 Engine Rear View — 12시부터 시계 방향 (✍ 6시 방향 Drain valve)" src="powerplant2-images/p165.webp"><figcaption>J47 Engine Rear View — 12시부터 시계 방향 (<span class='n'></span> 6시 방향 Drain valve)<span class="src">p.165</span></figcaption></figure></div>
-<h3>8.5.1 APU 장탈 및 장착</h3>
+<h3>8.5.1 APU 장탈 및 장착 <a class="exb" href="#exam-review" title="기말고사 문제 리뷰로 이동">📝 기말 17</a></h3>
+<div class="exbox"><a class="exb" href="#exam-review" title="기말고사 문제 리뷰로 이동">📝 기말 17</a> APU 2문제 — <b>100% 작동(On/Off)</b>, 크래들(호이스트)로 장탈·장착, 공압·전기 공급</div>
 <div class="star"><b>시험에 낼 거임</b> — APU는 <b>100% 작동돼야 정상</b>. on 아니면 off임. 엔진처럼 몇 % rpm 이런 게 없음</div>
 <div class="note">APU는 <b>공압, 전기</b> 발생</div>
 <ul>
@@ -1351,8 +1632,9 @@ figcaption .n::before{content:"✍ "}
 <li><span class="k">→ 엔진의 추력과 터빈의 회전수는 연료량에 의해 정해진다</span></li>
 <li>FCU는 최대 추력을 얻을 수 있도록 조절되어야 하며, 최대 추력 성능을 발휘하지 못하거나 FCU 교환·엔진 교환 후, 혹은 Power Lever와 차이가 있으면 반드시 <b>재조정(Re-trim)</b></li>
 </ul>
-<div class="star"><b>시험☆</b> — 엔진 Trimming은 풍속과 습기에 영향을 받으므로 가급적 <b>화창하고 무풍 상태</b>에서 수행, 풍속이 어느 정도 되면 <b>정풍 상태를 유지</b>해야 좋은 결과.<br>☞ <b>배풍 상태</b>에서는 배출된 뜨거운 공기가 다시 흡입될 수 있고, Icing Condition(외기 10℃ 이하, 비·눈·물기)에서는 역효과.</div>
+<div class="star"><b>시험☆</b> <a class="exb" href="#exam-review" title="기말고사 문제 리뷰로 이동">📝 기말 12</a>  — 엔진 Trimming은 풍속과 습기에 영향을 받으므로 가급적 <b>화창하고 무풍 상태</b>에서 수행, 풍속이 어느 정도 되면 <b>정풍 상태를 유지</b>해야 좋은 결과.<br>☞ <b>배풍 상태</b>에서는 배출된 뜨거운 공기가 다시 흡입될 수 있고, Icing Condition(외기 10℃ 이하, 비·눈·물기)에서는 역효과.</div>
 <div class="note"><b>Trimming은 성능 조절·상태 조절, 리깅은 기계적인 걸 조정</b></div>
+<div class="exbox"><a class="exb" href="#exam-review" title="기말고사 문제 리뷰로 이동">📝 기말 11</a> 트림 = 성능 조정, 리깅 = 기계적 맞춤 → <b>리깅을 하고 난 다음에 트림</b> ⭐</div>
 <ul>
 <li>정풍 방향 상태에서 배기 지역 장애물이 없음을 확인, 터빈 배기 압력 라인의 T-피팅에 엔진 트림 게이지 장착</li>
 <li><b>엔진 시동 후 조정 전에 <span class="hl">최소 5분 이상은 엔진을 안정</span></b></li>
@@ -1371,7 +1653,8 @@ figcaption .n::before{content:"✍ "}
 <p class="en">☞ 예) Minimum Idle N2 57.5 (+1.5/−0.5)% → <b>57%</b>(57.5−0.5) ~ <b>59%</b>(57.5+1.5)<br>Ref. 표 예시(OAT 12℉, 29.0 inHg): Min idle 57.7 / App idle 67.6 ±0.5 / 2.5 bleed open 60.4 ±0.5 %N1 / closed 63.5 ±0.5 %N1 / Takeoff EPR 1.50 +0.01/−0.00 / 95% takeoff 1.46 / 90% thrust change decel 1.04 EPR</p></div>
 
 <div class="figs"><figure><img loading="lazy" alt="트림 목표값 표 (Ref.)" src="powerplant2-images/p194.webp"><figcaption>트림 목표값 표 (Ref.)<span class="src">p.194</span></figcaption></figure></div>
-<h2>8.10 엔진 마운트 <span class="en">Engine Mounts</span></h2>
+<h2>8.10 엔진 마운트 <span class="en">Engine Mounts</span> <a class="exb" href="#exam-review" title="기말고사 문제 리뷰로 이동">📝 기말 4</a></h2>
+<div class="exbox"><a class="exb" href="#exam-review" title="기말고사 문제 리뷰로 이동">📝 기말 4</a> 전방 마운트 = 수직·가로·<b>추력</b> 하중 / 후방 마운트 = 수직·가로 하중</div>
 <h3>8.10.1 터보팬 엔진의 마운트</h3>
 <ul><li>파일론(Pylon) 구조물의 엔진 마운트는 <b>엔진을 지탱</b>하고 <b>추력을 항공기 구조물에 전달</b></li><li>대부분 <b>Stainless Steel</b></li></ul>
 <h3>8.10.2 진동 감쇠 마운트 <span class="en">Vibration Isolation Engine Mounts</span></h3>
@@ -1386,13 +1669,15 @@ figcaption .n::before{content:"✍ "}
 </div>
 
 <div class="figs"><figure><img loading="lazy" alt="Ref #1 — 전방 엔진 마운트 (수직·가로·추력 하중)" src="powerplant2-images/p196.webp"><figcaption>Ref #1 — 전방 엔진 마운트 (수직·가로·추력 하중)<span class="src">p.196</span></figcaption></figure><figure><img loading="lazy" alt="Ref #2 — 후방 엔진 마운트 (수직·가로 하중)" src="powerplant2-images/p197.webp"><figcaption>Ref #2 — 후방 엔진 마운트 (수직·가로 하중)<span class="src">p.197</span></figcaption></figure></div>
-<h2>8.11 엔진 저장 정비 <span class="en">Preservation and Storage of Engines</span></h2>
+<h2>8.11 엔진 저장 정비 <span class="en">Preservation and Storage of Engines</span> <a class="exb" href="#exam-review" title="기말고사 문제 리뷰로 이동">📝 기말 19</a></h2>
+<div class="exbox"><a class="exb" href="#exam-review" title="기말고사 문제 리뷰로 이동">📝 기말 19</a> 장시간 운용하지 않는 엔진: <b>습기 → 부식</b>, 습도 30% 이하, 실리카겔</div>
 <ul>
 <li>장탈 후 오버홀 입고 대기 중이거나 오버홀 후 사용 대기 중인 엔진은 매일 부식 여부를 관리 <span class="n">spare 엔진</span></li>
 <li>저장 중이거나 장기간 비행하지 않는 엔진은 <span class="hl">습기</span>에 의해 <span class="hl">부식</span> → 주기적이고 적절한 저장 정비 <span class="en">☞ 해안·호수·강 등 다습 지역 인접 운항기는 각별히 신경</span></li>
 </ul>
-<div class="note"><b>습기</b> ┬ 외부: <b>엔진통으로 천막 씌움</b>, race way 밀봉, 앞부분 커버 씌움, G/B같이 노출돼 있는 곳 차단<br>　　　└ 내부: 제습제(실리카겔) 여기저기 넣어놓음</div>
+<div class="note"><b>습기</b> ┬ 외부: <b>엔진 통으로 천막 씌움</b>, race way 밀봉, 앞부분 커버 씌움, G/B같이 노출돼 있는 곳 차단<br>　　　└ 내부: 제습제(실리카겔) 여기저기 넣어놓음</div>
 <div class="star"><b>중기를 시험에 낼 거임</b></div>
+<div class="exbox"><a class="exb" href="#exam-review" title="기말고사 문제 리뷰로 이동">📝 기말 21</a> 저장 방식: 단기 30일 이내 / <b>중기 30~90일</b> / 장기 90일 이상, 저장용 오일 MIL-C-6529</div>
 <table>
 <tr><th>구분</th><th>기간</th><th>비고</th></tr>
 <tr><td><b>단기 저장</b> <span class="en">Active Storage</span></td><td>30일을 넘지 않는 경우</td><td>엔진 오일 계통을 165~200℉로 1시간 연속 유지한 후 저장</td></tr>
@@ -1400,7 +1685,7 @@ figcaption .n::before{content:"✍ "}
 <tr><td><b>장기 저장</b> <span class="en">Indefinite Storage</span></td><td>90일 이상</td></tr>
 </table>
 <ul><li>저장의 핵심: 덮개를 하고 <b>습기가 적은(30% 이하)</b> 장소에 두고 지속적으로 습도 관리</li>
-<li class="en">☞ 장기 저장이 예상되면 미리 <b>엔진 장탈 전에 엔진오일을 저장용 오일로 교체한 후 오일 압력을 유지 관리</b> <span class="n">(오일로) 입혀 주는 것</span>. 수리 후 성능 시험을 끝낸 엔진도 같은 방법.</li></ul>
+<li class="en">☞ 장기 저장이 예상되면 미리 <b>엔진 장탈 전에 엔진오일을 저장용 오일로 교체한 후 오일 압력을 유지 관리</b> <span class="n">밀폐시키는거</span>. 수리 후 성능 시험을 끝낸 엔진도 같은 방법.</li></ul>
 
 <h3>8.11.1 방식제 <span class="en">Corrosion-preventive Materials</span></h3>
 <p>사용 중인 엔진은 연소 열이 습기를 증발시키고 윤활유가 보호 피막을 형성해 부식 우려가 없으나, 일정기간 운영하지 않을 시 기간에 따라 적절한 방식제를 이용.</p>
@@ -1440,7 +1725,8 @@ figcaption .n::before{content:"✍ "}
 <details><summary>이상적인 화재감지장치의 특징 (12가지) <span class="n">당연한 내용이니까 넘어감</span></summary><div class="ans"><ol>
 <li>어떠한 비행 및 지상 조건에서도 허위 경고 발생이 없을 것</li><li>신속하고 정확하게 화재 위치(fire location)를 알려줄 것</li><li>화재가 소화되었을 때 정확히 알려줄 것</li><li>화재가 재점화되었을 때 알려줄 것</li><li>화재가 지속되는 동안 계속 그 상태를 지시할 것</li><li>조종실에서 감지장치를 전기적으로 점검할 수 있는 방법이 있을 것</li><li>감지기가 오일, 물, 진동, 극한 온도에의 노출 및 취급 등에 대해 내구성이 있을 것</li><li>감지기가 무게가 가볍고, 어느 위치에서도 쉽게 장착이 가능할 것</li><li>인버터 없이 항공기 동력으로 바로 작동할 수 있는 감지기 회로일 것</li><li>화재 지시를 하지 않을 때 최소의 전류 소모량을 가질 것</li><li>각 감지 장치는 화재 장소를 지시하는 경고등을 켜고 청각 경고 장치를 작동시킬 수 있을 것</li><li>엔진 별 각각 독립적인 감지기가 있을 것</li></ol></div></details>
 
-<h2>9.1.2 엔진 화재 감지 시스템 <span class="en">Engine Fire Detection System</span></h2>
+<h2>9.1.2 엔진 화재 감지 시스템 <span class="en">Engine Fire Detection System</span> <a class="exb" href="#exam-review" title="기말고사 문제 리뷰로 이동">📝 기말 18</a></h2>
+<div class="exbox"><a class="exb" href="#exam-review" title="기말고사 문제 리뷰로 이동">📝 기말 18</a> 수감부로 쓰이는 것: 열 스위치·열전쌍·광학·공기압 + 연속 루프 → <b>목록에 없는 것</b>이 "사용되지 않는 것"</div>
 <ul>
 <li>엔진 화재를 감지하기 위해 항공기에는 여러 가지 종류의 화재 감지 장치가 장착되어 있다.</li>
 <li>보편적으로 <span class="hl">국부 감지기</span>(spot detector)와 <span class="hl">연속적 루프 장치</span>(continuous loop system)가 사용된다. <span class="n">엔진에는 연속적 루프 타입이 많음</span></li>
@@ -1472,7 +1758,7 @@ figcaption .n::before{content:"✍ "}
 </section>
 
 <section class="page" data-page="fire-spot" data-title="국부 감지기 (Spot Detector)" data-group="FIRE PROTECTION">
-<h1>가. 국부 감지기<span class="en">Spot Detector — Thermal Switch · Thermocouple · Optical · Pneumatic</span></h1>
+<h1>가. 국부 감지기 <a class="exb" href="#exam-review" title="기말고사 문제 리뷰로 이동">📝 기말 18</a><span class="en">Spot Detector — Thermal Switch · Thermocouple · Optical · Pneumatic</span></h1>
 
 <h2>1) 열 감지 스위치 계통 <span class="en">Thermal Switch System</span></h2>
 <ul><li>온도 스위치는 온도 변화에 따라 전류 흐름을 제어하기 위해 접점을 열고 닫는 전자기계장치이다.</li></ul>
@@ -1480,7 +1766,8 @@ figcaption .n::before{content:"✍ "}
 <div class="note">= <b>일정 온도까진 감지 안 하다가</b> 한계를 넘으면 작동</div></div>
 <div class="figs"><figure><img loading="lazy" alt="열 감지 스위치 계통 A (Plugstate type M2) / B (Rod &amp; Tube, X series)" src="powerplant2-images/pdf2-p10.webp"><figcaption>열 감지 스위치 계통 A (Plugstate type M2) / B (Rod &amp; Tube, X series)<span class="src">자료2 p.10</span></figcaption></figure><figure><img loading="lazy" alt="Plugstate Detail view — 바이메탈(bimetal): 온도가 높을 때 휘어서 접점이 닿음" src="powerplant2-images/pdf2-p11.webp"><figcaption>Plugstate Detail view — 바이메탈(bimetal): 온도가 높을 때 휘어서 접점이 닿음<span class="src">자료2 p.11</span></figcaption></figure></div>
 
-<h2>2) 열전쌍 계통 <span class="en">Thermocouple System</span></h2>
+<h2>2) 열전쌍 계통 <span class="en">Thermocouple System</span> <a class="exb" href="#exam-review" title="기말고사 문제 리뷰로 이동">📝 기말 10</a></h2>
+<div class="exbox"><a class="exb" href="#exam-review" title="기말고사 문제 리뷰로 이동">📝 기말 10</a> <b>급격한 온도 상승률</b>로 작동 → 서서히 올라가는 과열은 경고 못 함</div>
 <div class="note"><b>서서히 온도 올라가는 건 감지 못함</b> · 금속이 가진 고유저항값이 다른 걸 이용해 온도를 감지해 알림</div>
 <ul>
 <li>열전대 화재 경보 시스템은 열 스위치 시스템과 <b>완전히 다른 원리</b>로 작동.</li>
@@ -1519,7 +1806,8 @@ figcaption .n::before{content:"✍ "}
 <ul><li>이 전류는 조종 장치에 의해 감지되어 출력 계전기(output relay)를 작동시키고 다양한 경고 신호를 발생시킨다.</li></ul>
 <div class="figs"><figure><img loading="lazy" alt="펜-월 연속루프 계통 — Sensing element loop, Test switch, Monitor/Test circuit, Control unit" src="powerplant2-images/pdf2-p18.webp"><figcaption>펜-월 연속루프 계통 — Sensing element loop, Test switch, Monitor/Test circuit, Control unit<span class="src">자료2 p.18</span></figcaption></figure></div>
 
-<h2>2) 키드 연속-루프 계통 <span class="en">Kidde Continuous-loop System</span></h2>
+<h2>2) 키드 연속-루프 계통 <span class="en">Kidde Continuous-loop System</span> <a class="exb" href="#exam-review" title="기말고사 문제 리뷰로 이동">📝 기말 5</a></h2>
+<div class="exbox"><a class="exb" href="#exam-review" title="기말고사 문제 리뷰로 이동">📝 기말 5</a> <b>"2개의 금속선"</b> = Kidde (인코넬 튜브 + 금속선 2개 + 서미스터)</div>
 <ul><li>인코넬 튜브 속에 <b>두 개의 금속선</b>이 있으며 튜브의 내부는 <b>서미스터 재료</b>(thermistor material)로 채워져 있다. 두 전선 중 하나는 튜브와 연결되어 접지, 다른 하나는 화재 탐지 조종 계통(fire detection control unit)과 연결된다.</li></ul>
 <div class="card green"><p><span class="k">서미스터</span>(thermistor)는 <b>낮은 온도에서 높은 전기 저항</b>을 갖고 있어 두 전선 사이를 절연시키는 절연체 역할을 하다가 <b>온도가 상승하면 전기 저항이 급격히 감소</b>되어 두 전선 사이에 회로를 형성하게 하여 신호를 발생시킨다. <span class="src">박스</span></p>
 <div class="note">공융염보다 저항이 빨리 사라짐</div></div>
@@ -1579,7 +1867,8 @@ figcaption .n::before{content:"✍ "}
 </section>
 
 <section class="page" data-page="fire-ext" data-title="엔진 소화 시스템" data-group="FIRE PROTECTION">
-<h1>엔진 소화 시스템<span class="en">9.2 Engine Fire Extinguishing System</span></h1>
+<h1>엔진 소화 시스템 <a class="exb" href="#exam-review" title="기말고사 문제 리뷰로 이동">📝 기말 6</a><span class="en">9.2 Engine Fire Extinguishing System</span></h1>
+<div class="exbox"><a class="exb" href="#exam-review" title="기말고사 문제 리뷰로 이동">📝 기말 6</a> 연속 소화 시스템 — <b>방출기 2개 = 2번의 방출 기회</b> · Halon 1301 · 질소(N₂) 가압 · 구 형태 용기</div>
 <ul>
 <li>형식 증명된 모든 운송용 항공기(Transport Category)는 <span class="k">두 개의 방출기를 구비</span>해야 하며, 각각의 방출구는 소화 용제를 적절하게 방출시킬 수 있도록 위치되어야 한다.</li>
 <li>그러나 APU, 연료 연소 가열기(Fuel Burning Heater), 연소 장비 설비는 <b>독립적인 일회용 소화 장비</b>를 사용할 수 있으나, 그 외의 화재 구역은 두 개의 방출기를 구비해야 한다.</li>
@@ -1595,7 +1884,8 @@ figcaption .n::before{content:"✍ "}
 <div class="note">대표적인 소화용액 → <b>CO₂, Halon</b></div></div>
 <p class="en">☞ Halon 1301은 소화용제로는 우수하지만 오존층(Ozone Layer)을 고갈시키기 때문에, 개발 중인 친환경 대체 물질(HCL-125 / FM200 : 군용으로 시험 중)의 개발이 완료될 때까지 한시적으로 사용.</p>
 
-<h2>9.2.2 터빈 엔진 지상 화재 예방</h2>
+<h2>9.2.2 터빈 엔진 지상 화재 예방 <a class="exb" href="#exam-review" title="기말고사 문제 리뷰로 이동">📝 기말 15</a></h2>
+<div class="exbox"><a class="exb" href="#exam-review" title="기말고사 문제 리뷰로 이동">📝 기말 15</a> 화재 시: <b>연료 차단 → 시동기로 모터링해서 불어냄</b> → 안 되면 소화제, CO₂ 과다 사용 시 터빈 하우징 수축</div>
 <ul><li>많은 항공기의 경우 압축기, 테일 파이프, 또는 연소실로 쉽게 접근할 수 있는 방법이 있어야 하며 주로 해당 구역의 근접 도어를 사용한다.</li></ul>
 <div class="card green"><p>엔진 작동 중지(Shut-down) 또는 비정상 시동 시(False Start)에 발생하는 엔진 테일 파이프 화재는 <b>시동기를 이용</b>하여 엔진을 <span class="k">*모터링(Motoring)</span>하여 불어내면 <span class="k">화재를 진압</span>할 수 있다. <span class="src">박스</span></p></div>
 <ul><li>만약 화재가 진압되지 않는다면, 소화 용제를 테일 파이프로 방출시킬 수 있다.</li>
@@ -1627,9 +1917,9 @@ figcaption .n::before{content:"✍ "}
 
 <section class="page" data-page="insp-general" data-title="검사 공정 · 결함 용어" data-group="엔진정비 및 작동">
 <h1>검사 공정의 GENERALS · 결함 용어<span class="en">CHAPTER 10 엔진정비 및 작동 — 10.0</span></h1>
-<div class="card"><h4>학습과정내용</h4><p class="en">10.1 구조 검사 · 10.2 터빈엔진 정비 · 10.3 연소실 및 터빈 부분 검사 · 10.4 재조립 · 10.5 엔진의 정격추력 · 10.6 터빈엔진 계기 · 10.7 터빈엔진의 작동 · 10.8 엔진 정지 · 10.9 터빈엔진의 고장탐구 · 10.10 터보프롭엔진의 작동 · 10.11 터빈엔진의 교정 · 10.12 배기가스 온도계통에 대한 고장탐구 · 10.13 회전속도계에 대한 고장탐구</p><p class="en">※ 이번 수업자료는 10.3.5까지 다룸</p></div>
 
-<h2>10.0 검사 공정의 GENERALS</h2>
+<h2>10.0 검사 공정의 GENERALS <a class="exb" href="#exam-review" title="기말고사 문제 리뷰로 이동">📝 기말 9</a></h2>
+<div class="exbox"><a class="exb" href="#exam-review" title="기말고사 문제 리뷰로 이동">📝 기말 9</a> 오버홀 시 부품 검사 3범주: 육안 · 구조(비파괴) · 치수 (교수님이 "너무 쉬워서 뺄게"라고 한 문제로 보임)</div>
 <p>오버홀(overhaul) 시 엔진 부품에 대한 검사(inspection)는 다음의 <b>세 가지 범주</b>로 나눌 수 있다.</p>
 <div class="card green">
 <h4>❖ 육안 검사 (Visual)</h4>
@@ -1641,14 +1931,14 @@ figcaption .n::before{content:"✍ "}
 <h4>❖ 치수 검사 (Dimensional)</h4>
 <ul><li>정확한 측정 장비를 사용하여 엔진 부품의 치수 검사를 수행하고 실측한 자료를 매뉴얼에 명시된 허용 범위와 비교한다.</li></ul>
 </div>
-<div class="star"><b>시험에 냄</b> — 내부 검사: <b>와전류, X-ray, 초음파</b> / 색깔이 (나오는) <b>침투는 표면만</b> → <a href="#ndt">구조검사 챕터</a></div>
+<div class="star"><b>시험에 냄</b> — 내부 검사 <a class="exb" href="#exam-review" title="기말고사 문제 리뷰로 이동">📝 기말 14</a> : <b>와전류, X-ray, 초음파</b> / 색깔이 (나오는) <b>침투는 표면만</b> → <a href="#ndt">구조검사 챕터</a></div>
 
 <h2>10.0.1 육안 검사 <span class="en">Visual Inspection</span></h2>
 <ul><li>육안 검사는 모든 다른 검사 방법보다 <b>가장 먼저 수행</b>한다.</li>
 <li>후미지거나 구석진 부분의 결함은 금속 찌꺼기 부착물의 형태를 활용하여 감지될 수도 있기 때문에 <span class="hl">육안검사를 수행하기 전에 세척하지 않는다.</span> <span class="n">이게 핵심</span></li></ul>
 <div class="note">엔진에 많은 결함? → <b>nick, dent, burning</b></div>
 
-<h3>결함의 용어 <span class="tag skip">(1)~(4) pass</span></h3>
+<h3>결함의 용어 <span class="tag skip">pass</span></h3>
 <table>
 <tr><th style="width:150px">용어</th><th>뜻</th></tr>
 <tr><td>(1) 마모 <span class="en">abrasion</span></td><td>움직이는 부품 또는 표면의 이물질과의 마찰에 의해 물질의 <b>표면이 거칠어지거나 긁혀 닳아 없어진</b> 현상</td></tr>
@@ -1656,7 +1946,7 @@ figcaption .n::before{content:"✍ "}
 <tr><td>(3) 버닝 <span class="en">burning</span></td><td>과도한 <b>열에 의해 발생된 표면 손상</b>으로 부적절한 장착(fit), 윤활 불량, 또는 과열(over-temperature)로 인해 발생</td></tr>
 <tr><td>(4) 버니싱 <span class="en">burnishing</span></td><td>매끄럽고 <b>단단한 표면과 접촉하여 한쪽 표면이 연마(polishing)된 상태</b>. 금속의 변위나 제거는 없는 상태, 윤이나 광택을 내는 것</td></tr>
 <tr><td>(5) 버 <span class="en">burr</span></td><td>일반적으로 기계가공으로 인해 <b>날카롭거나 거친 금속 돌출부</b></td></tr>
-<tr><td>(6) 체이핑 <span class="en">chafing</span></td><td>약한 압력 하에서 두 부품 사이의 <b>마찰</b> 작용(rubbing action)에 의해 마모되는 현상</td></tr>
+<tr><td>(6) 체이핑 <a class="exb" href="#exam-review" title="기말고사 문제 리뷰로 이동">📝 기말 7</a>  <span class="en">chafing</span></td><td>약한 압력 하에서 두 부품 사이의 <b>마찰</b> 작용(rubbing action)에 의해 마모되는 현상</td></tr>
 <tr><td>(7) 치핑 <span class="en">chipping</span></td><td>과도한 응력 집중 또는 부주의한 취급에 의해 발생되는 <b>재료 조각이 떨어져 나감</b>, 혹은 재료가 깎인 현상 <span class="n">금속조각</span></td></tr>
 <tr><td>(8) 부식 <span class="en">corrosion</span></td><td>화학작용 또는 <b>전기화학작용</b>에 의한 금속 표면이나 내부에서 발생하는 재료의 상실. 부식 생성물은 기계적인 방법으로 쉽게 제거된다</td></tr>
 <tr><td>(9) 균열 <span class="en">crack</span></td><td>진동, 과부하, 내부 응력, 부적절한 조립 또는 피로(fatigue)에 의해 발생되는 재료의 부분적인 분리, 또는 <b>깨진 현상</b></td></tr>
@@ -1718,7 +2008,8 @@ figcaption .n::before{content:"✍ "}
 </section>
 
 <section class="page" data-page="ndt" data-title="구조 검사 (NDT)" data-group="엔진정비 및 작동">
-<h1>구조 검사<span class="en">10.1 Structural Inspection — 비파괴검사(NDT)</span></h1>
+<h1>구조 검사 <a class="exb" href="#exam-review" title="기말고사 문제 리뷰로 이동">📝 기말 14</a><span class="en">10.1 Structural Inspection — 비파괴검사(NDT)</span></h1>
+<div class="exbox"><a class="exb" href="#exam-review" title="기말고사 문제 리뷰로 이동">📝 기말 14</a> 내부 검사 = <b>와전류 · X-ray · 초음파</b> / 침투탐상은 표면만</div>
 <ul><li>육안 검사 결과를 확인하는 최선의 방법으로 <b>염색 침투 탐상 검사</b>(Dye Penetrant), <b>와전류 검사</b>(Eddy Current), <b>초음파 검사</b>(Ultrasonic), <b>자분탐상검사</b>(Magnetic Particle), 그리고 <b>엑스레이 검사</b>(X-ray)와 같은 비파괴검사(NDT, Non-destructive Testing)를 활용한다.</li>
 <li>알루미늄 부품과 같은 <b>비(非)자성체</b>에 대해서는 <b>자분탐상검사를 제외</b>하고, 자성체에 대해 적용 가능한 모든 검사 방법을 활용할 수 있다.</li></ul>
 <table>
@@ -1735,7 +2026,7 @@ figcaption .n::before{content:"✍ "}
 <ul><li>염색침투탐상 검사는 <span class="hl">비(非)다공성 재질</span>(Nonporous Material)의 부품 <b>표면에 나타나는 결함</b>을 검출하기 위한 비파괴 시험의 한 가지 방법으로 알루미늄, 마그네슘, 황동, 구리, 주철, 스테인리스강, 그리고 티타늄과 같은 금속에서 신뢰성 있는 검사방법으로 사용된다.</li>
 <li>부품 표면의 갈라진 공간에 유입되어 잔류하는 침투 액을 사용하는 검사 방법으로 검사 결과를 명확하게 확인할 수 있다.</li>
 <li>염색침투 탐상검사는 침투 재료로 염색제를 사용하며, <b>형광침투 탐상검사</b>(Fluorescent Penetrant Inspection)는 침투 재료로 형광염료를 사용하여 가시도를 증대시킬 수 있다.</li>
-<li>☞ <span class="hl">형광염료 사용 시</span>, <span class="hl">자외선 원</span>(UV, Ultraviolet Light), 즉 <span class="hl">블랙-라이트</span>(Black Light)를 사용하여 검사한다. <span class="n">형광침투면 이 차이만 있음</span></li></ul>
+<li>☞ <span class="hl">형광염료 사용 시</span>, <span class="hl">자외선 원</span>(UV, Ultraviolet Light), 즉 <span class="hl">블랙-라이트</span>(Black Light)를 사용하여 검사한다. <span class="n">형광침투에는 이 차이만 있음</span></li></ul>
 <div class="card green"><h4>❖ 침투 탐상 검사의 절차</h4>
 <div class="flow"><span>① 세척</span><i>→</i><span class="p">② 침투액(Penetrant) 도포</span><i>→</i><span>③ 여분 제거 (Emulsifier / Cleaner)</span><i>→</i><span>④ 건조</span><i>→</i><span class="p">⑤ 현상액(Developer) 도포</span><i>→</i><span>⑥ 검사·해석</span><i>→</i><span>⑦ 잔여 검사액·현상액 세척</span></div>
 <ol><li>금속 표면을 철저하게 세척한다.</li><li>침투 검사 액(Penetrant)을 도포한다.</li><li>제거 유화 제(Emulsifier) 또는 세척제(Cleaner)를 이용하여 여분의 침투 검사 액을 제거한다.</li><li>부품을 건조시킨다.</li><li>현상액(Developer)을 균일하게 도포한다.</li><li>검사 진행 과정 및 검사 결과를 해석한다.</li><li>검사 완료 후 검사 대상물 부위에 남아 있는 검사 액 및 현상액을 세척한다.</li></ol></div>
@@ -1751,7 +2042,7 @@ figcaption .n::before{content:"✍ "}
 <li>탐상 원리에 따른 분류:</li></ul>
 <table>
 <tr><th style="width:170px">방법</th><th>내용</th></tr>
-<tr><td>(1) 펄스 반사법 <span class="en">Pulse-echo</span></td><td>부품 내부로 초음파 펄스를 송신하여, 내부나 저면에서 반사파를 탐지하는 방법으로 내부의 결함이나 재질 등을 조사</td></tr>
+<tr><td>(1) 펄스 반사법 <span class="en">Pulse-echo</span></td><td>부품 내부로 초음파 펄스를 송신하여, 내부나 저 면에서 반사파를 탐지하는 방법으로 내부의 결함이나 재질 등을 조사</td></tr>
 <tr><td>(2) 투과 탐상법 <span class="en">Through Transmission</span></td><td>검사 대상물의 양면에 2개의 탐촉자(Transducer)를 — 한쪽은 펄스를 송신하고, 다른 한쪽에서 받은 투과 신호의 변화(결함 부위 투과 시 Echo 변함) 정도로 판정. <b>Pulse-echo 방법보다 감도가 덜하다.</b></td></tr>
 <tr><td>(3) 공진법 <span class="en">Resonance</span></td><td>공진 원리를 이용하여 양면이 매끈하고 평행한 대상물의 <b>두께를 측정</b>하기 위한 방법</td></tr>
 </table>
@@ -1761,7 +2052,7 @@ figcaption .n::before{content:"✍ "}
 <ul><li>자분탐상검사는 <span class="k">강자성체</span>로 된 시험 체의 <b>표면 및 표면 바로 밑</b>의 <span class="hl">불연속을 검출</span>하기 위하여 시험 체에 자장을 걸어 자화시킨 후 자분(Ferromagnetic Particles)을 적용하고, 누설자장으로 인해 형성된 자분의 배열 상태를 관찰하여 불연속의 크기, 위치 및 형상 등을 검사하는 방법이다.</li>
 <li>부품 표면에 존재하는 결함을 검출하는 방법으로, 침투탐상검사와 더불어 널리 적용되며 강자성체의 표면 결함 탐상에는 일반적으로 <b>침투 탐상검사보다 감도가 우수</b>하다.</li>
 <li>자속이 누설된 부분(Magnetic Field Discontinuity)에서는 N극과 S극이 생겨서 국부적인 자석이 형성되고 여기에 강자성체의 분말을 살포하면 자분은 결함 부분(Interruption)에 흡착되며 흡착된 자분 모양을 관찰하여 결함을 검출한다.</li></ul>
-<div class="star"><b>자분탐상 후 탈자.</b> probe를 더 가깝게 붙여서 자성을 더 강하게 해 탈자 → 탈자 후 <b>자장 제로 확인</b> · Crack은 자속에 <b>수직 방향</b>일 때 검출 ☆</div>
+<div class="star"><b>자분탐상 후 탈자.</b> probe를 더 가깝게 붙여서 자성을 더 강하게 해 탈자 → 탈자 후 <b>자장계로 확인</b> · Crack은 자속에 <b>수직 방향</b>일 때 검출 ☆</div>
 <div class="note">장비 = <b>핸디마그나</b>(Handy Magna, 휴대용 요크형 자화기 제품명 · 일반 명칭 Yoke) · 탈자 안 해주면 통신장비에 영향 (→ <a href="#qeca">8.4 외부 점검</a>)</div>
 <div class="figs"><figure><img loading="lazy" alt="자분탐상 원리 — Yoke(✍ 핸디마그나), Probe, Crack indication(✍ 수직방향☆)" src="powerplant2-images/pdf2-p54.webp"><figcaption>자분탐상 원리 — Yoke(<span class='n'></span> 핸디마그나), Probe, Crack indication(<span class='n'></span> 수직방향☆)<span class="src">자료2 p.54</span></figcaption></figure></div>
 
@@ -1893,7 +2184,7 @@ figcaption .n::before{content:"✍ "}
   var nav=document.getElementById('nav'), html='', groups=[], gi=-1;
   pages.forEach(function(p){
     var g=p.dataset.group;
-    if(!g){html+='<a class="solo" href="#'+p.dataset.page+'" data-to="'+p.dataset.page+'"><span class="no">⌂</span><span>'+p.dataset.title+'</span></a>';return;}
+    if(!g){html+='<a class="solo" href="#'+p.dataset.page+'" data-to="'+p.dataset.page+'"><span class="no">'+(p.dataset.page==='exam-review'?'📝':'⌂')+'</span><span>'+p.dataset.title+'</span></a>';return;}
     if(groups.indexOf(g)<0){ if(groups.length) html+='</div></div>'; groups.push(g);
       html+='<div class="grp" data-g="'+g+'"><button type="button"><span class="ic">'+(ICON[g]||'')+'</span><span>'+g+'</span><span class="chev">▶</span></button><div class="sub">'; }
     var isQ=p.dataset.page.indexOf('quiz-')===0;
@@ -1901,6 +2192,7 @@ figcaption .n::before{content:"✍ "}
   });
   if(groups.length) html+='</div></div>';
   nav.innerHTML=html;
+  pages.forEach(function(p){if(p.dataset.page!=='exam-review'&&p.querySelector('.exb')){var l=nav.querySelector('a[data-to="'+p.dataset.page+'"]');if(l)l.classList.add('hasx');}});
   [].forEach.call(nav.querySelectorAll('.grp>button'),function(b){b.addEventListener('click',function(){b.parentNode.classList.toggle('closed');});});
   var prev=document.getElementById('prev'), next=document.getElementById('next');
   function label(p){return (p.dataset.group?p.dataset.group+' · ':'')+p.dataset.title;}
