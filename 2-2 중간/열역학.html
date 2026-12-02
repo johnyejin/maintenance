@@ -69,6 +69,17 @@ ol.choices li:nth-child(3)::before{content:"㉰"}
 ol.choices li:nth-child(4)::before{content:"㉱"}
 .keynote{background:rgba(233,128,128,.12);border-left:3px solid #e98080;padding:6px 10px;border-radius:4px;font-size:.9rem}
 s{text-decoration-thickness:1.5px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:0 0 14px;background:var(--panel);border-radius:10px;border:1px solid var(--rule)}
+.tabs button{font:inherit;font-size:.9rem;font-weight:600;padding:8px 6px;border:0;border-radius:7px;background:transparent;color:var(--muted);cursor:pointer;line-height:1.3}
+.tabs button small{display:block;font-size:.72rem;font-weight:500;opacity:.8}
+.tabs button:hover{color:var(--text)}
+.tabs button[aria-selected="true"][data-term="mid"]{background:rgba(243,187,79,.16);color:var(--amber)}
+.tabs button[aria-selected="true"][data-term="fin"]{background:rgba(98,198,177,.16);color:var(--teal)}
+.term-panel[hidden]{display:none}
+.term-panel>.nav-group:first-child{margin-top:4px}
+.gas-tbl td,.gas-tbl th{white-space:nowrap;text-align:right}
+.gas-tbl td:nth-child(-n+2),.gas-tbl th:nth-child(-n+2){text-align:left}
+.gas-tbl tr.hl td{background:rgba(98,198,177,.08)}
 .tech-tbl th,.tech-tbl td:nth-child(1),.tech-tbl td:nth-child(3),.tech-tbl td:nth-child(4){white-space:nowrap}
 
 /* ---------- content ---------- */
@@ -181,32 +192,46 @@ details.q summary{padding-right:40px}
 <aside class="sidebar" id="sidebar">
   <div class="brand">
     <h1>열역학 중간·기말</h1>
-    <p>2026년 2학기, 1장 서론부터 2장 열역학 제1법칙까지</p>
+    <p>2026년 2학기, 1장 서론부터 4장 엔트로피까지</p>
   </div>
   <a class="home-btn" href="https://johnyejin.github.io/maintenance/">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>
     학습 사이트 홈
   </a>
+  <div class="tabs" role="tablist" aria-label="시험 범위">
+    <button role="tab" id="tab-mid" data-term="mid" aria-controls="panel-mid" aria-selected="false">중간고사<small>1장</small></button>
+    <button role="tab" id="tab-fin" data-term="fin" aria-controls="panel-fin" aria-selected="true">기말고사<small>2~4장</small></button>
+  </div>
   <nav class="nav" id="nav">
-    <div class="nav-term mid">중간고사 범위<span>1장</span></div>
-    <a href="#exam" class="exam-link">중간 출제 예고<small>A 4지선다, B O/X, C 주관식, D</small></a>
-    <div class="nav-group">1장 서론</div>
-    <a href="#system">열역학과 계<small>상태량, 계의 종류, 작동유체</small></a>
-    <a href="#property">상태와 성질, 상태변화<small>강도성/종량성, 과정, 사이클</small></a>
-    <a href="#temperature">제0법칙과 온도<small>열평형, 섭씨·화씨, 절대온도</small></a>
-    <a href="#units">열역학적 단위계<small>절대·공학·SI 단위계</small></a>
-    <a href="#matter">물질의 성질<small>밀도, 비중량, 비체적, 비중</small></a>
-    <a href="#pressure">압력<small>대기압, 절대·게이지·진공압</small></a>
-    <a href="#work">일, 에너지, 동력<small>J, kgf·m, W, PS</small></a>
-    <a href="#heat">열량과 열효율<small>kcal, Btu, 비열, 잠열, 열효율</small></a>
-    <div class="nav-term fin">기말고사 범위<span>2장</span></div>
-    <a href="#ch2-problems" class="exam-link fin">2장 연습문제<small>30문항, 정답과 풀이</small></a>
-    <div class="nav-group">2장 열역학 제1법칙</div>
-    <a href="#first-law">제1법칙과 내부에너지<small>열당량, 부호규약, 밀폐계 에너지식</small></a>
-    <a href="#open-system">정상유동계와 엔탈피<small>개방계 에너지식, h = e + APv</small></a>
-    <a href="#pv">P-v 선도와 일<small>δW = PdV, d·δ·Δ, 제2기초식</small></a>
-    <a href="#boundary">경계일과 공업일<small>∫PdV vs −∫VdP</small></a>
-    <a href="#flow-apps">정상유동 에너지식 응용<small>압축기, 터빈, 노즐</small></a>
+    <div class="term-panel" id="panel-mid" data-term="mid" role="tabpanel" aria-labelledby="tab-mid" hidden>
+      <a href="#exam" class="exam-link">중간 출제 예고<small>A 4지선다, B O/X, C 주관식, D</small></a>
+      <div class="nav-group">1장 서론</div>
+      <a href="#system">열역학과 계<small>상태량, 계의 종류, 작동유체</small></a>
+      <a href="#property">상태와 성질, 상태변화<small>강도성/종량성, 과정, 사이클</small></a>
+      <a href="#temperature">제0법칙과 온도<small>열평형, 섭씨·화씨, 절대온도</small></a>
+      <a href="#units">열역학적 단위계<small>절대·공학·SI 단위계</small></a>
+      <a href="#matter">물질의 성질<small>밀도, 비중량, 비체적, 비중</small></a>
+      <a href="#pressure">압력<small>대기압, 절대·게이지·진공압</small></a>
+      <a href="#work">일, 에너지, 동력<small>J, kgf·m, W, PS</small></a>
+      <a href="#heat">열량과 열효율<small>kcal, Btu, 비열, 잠열, 열효율</small></a>
+    </div>
+    <div class="term-panel" id="panel-fin" data-term="fin" role="tabpanel" aria-labelledby="tab-fin">
+      <a href="#final-exam" class="exam-link fin">기말고사 문제<small>객관식 20, O/X 5, 주관식, 예제 모음</small></a>
+      <div class="nav-group">2장 열역학 제1법칙</div>
+      <a href="#first-law">제1법칙과 내부에너지<small>열당량, 부호규약, 밀폐계 에너지식</small></a>
+      <a href="#open-system">정상유동계와 엔탈피<small>개방계 에너지식, h = e + APv</small></a>
+      <a href="#pv">P-v 선도와 일<small>δW = PdV, d·δ·Δ, 제2기초식</small></a>
+      <a href="#boundary">경계일과 공업일<small>∫PdV vs −∫VdP</small></a>
+      <a href="#flow-apps">정상유동 에너지식 응용<small>압축기, 터빈, 노즐</small></a>
+      <a href="#ch2-problems" class="exam-link fin">2장 연습문제<small>30문항, 정답과 풀이</small></a>
+      <div class="nav-group">3장 이상기체</div>
+      <a href="#ideal-gas">이상기체와 상태방정식<small>보일, 샤를, PV = GRT</small></a>
+      <a href="#gas-constant">일반 가스 상수<small>아보가드로, R = 848/M</small></a>
+      <a href="#specific-heat">등적비열과 등압비열<small>C<sub>p</sub> − C<sub>v</sub> = AR, 비열비 k</small></a>
+      <a href="#ch3-problems" class="exam-link fin">3장 연습문제<small>배운 범위 16문항</small></a>
+      <div class="nav-group">4장 열역학 제2법칙</div>
+      <a href="#entropy">엔트로피<small>dS = δQ/T, 예제 3·4</small></a>
+    </div>
   </nav>
 </aside>
 
@@ -1188,7 +1213,7 @@ details.q summary{padding-right:40px}
 
   <details class="q" id="q-p21"><summary><span class="no">21</span>완전가스의 엔탈피는 어느 것인가?
     <ol class="choices"><li>온도만의 함수</li><li>압력만의 함수</li><li>온도 및 압력의 함수</li><li>온도, 압력 및 비체적의 함수</li></ol></summary>
-    <div class="ans"><p class="a">㉮ 온도만의 함수</p><p>내부에너지는 온도만의 함수(제1법칙 페이지). 완전가스는 Pv = RT라서 \(h = u + APv = u + ART\)도 온도만의 함수. <span style="color:var(--muted)">(Pv = RT는 다음 장 내용 보충)</span></p></div></details>
+    <div class="ans"><p class="a">㉮ 온도만의 함수</p><p>내부에너지는 온도만의 함수(제1법칙 페이지). 완전가스는 Pv = RT라서 \(h = u + APv = u + ART\)도 온도만의 함수. <a href="#ideal-gas">3장 상태방정식</a>, <a href="#specific-heat">ΔH = GC<sub>p</sub>ΔT</a></p></div></details>
 
   <details class="q" id="q-p22"><summary><span class="no">22</span>유체가 30 m/s로 노즐에 들어가서 500 m/s로 유출될 때, 마찰·열교환을 무시하면 엔탈피의 변화량은 몇 kcal/kgf?
     <ol class="choices"><li>31.7</li><li>30.6</li><li>29.8</li><li>27.9</li></ol></summary>
@@ -1200,7 +1225,7 @@ details.q summary{padding-right:40px}
 
   <details class="q" id="q-p24"><summary><span class="no">24</span>20 kW 전열기를 1시간 제동하여 발생한 마찰열을 20 ℃ 주위에 전달한다면 엔트로피의 증가는?
     <ol class="choices"><li>38.7 kcal/K</li><li>48.7 kcal/K</li><li>58.7 kcal/K</li><li>68.7 kcal/K</li></ol></summary>
-    <div class="ans"><p class="a">㉰ 58.7 kcal/K</p><p>1 kWh = 860 kcal → Q = 20 × 860 = 17,200 kcal. 엔트로피 \(\Delta S = Q/T\) (T는 절대온도):</p><div class="mj">$$\Delta S = \frac{17200}{273 + 20} = 58.7\ \text{kcal/K}$$</div><p style="color:var(--muted);font-size:.9rem">엔트로피는 제2법칙 내용이라 공식만 알아두면 돼요.</p></div></details>
+    <div class="ans"><p class="a">㉰ 58.7 kcal/K</p><p>1 kWh = 860 kcal → Q = 20 × 860 = 17,200 kcal. 엔트로피 \(\Delta S = Q/T\) (T는 절대온도):</p><div class="mj">$$\Delta S = \frac{17200}{273 + 20} = 58.7\ \text{kcal/K}$$</div><p class="go"><a href="#entropy">엔트로피 페이지 (4장)</a></p></div></details>
 
   <details class="q" id="q-p25"><summary><span class="no">25</span>증기터빈에 엔탈피 700 kcal/kgf 증기가 1000 m/s로 들어가고, 600 kcal/kgf, 500 m/s로 유출. 터빈은 1000 PS의 일을 하고 열손실이 매시 90,000 kcal라면 매시간 공급할 증기는?
     <ol class="choices"><li>2180 kgf/hr</li><li>3810 kgf/hr</li><li>4810 kgf/hr</li><li>5810 kgf/hr</li></ol></summary>
@@ -1241,6 +1266,660 @@ details.q summary{padding-right:40px}
     <p>P₂V₂(2.4) &gt; P₁V₁(1.25)이고 ΔU도 +라서 엔탈피는 증가.</p></div></details>
 </section>
 
+<!-- ================= CH3-1 IDEAL GAS ================= -->
+<section class="page" id="page-ideal-gas" data-title="이상기체와 상태방정식">
+  <header class="page-head">
+    <div class="crumb"><span class="term-tag fin">기말</span> 3장 1~2항</div>
+    <h2>이상기체와 상태방정식</h2>
+  </header>
+  <div class="memo green">가장 기본적인 상태: P, V(체적), T</div>
+
+  <h3>이상기체 <span class="en">ideal gas</span></h3>
+  <div class="card def"><div class="label">정의</div>
+    <p>미시적으로 보면 기체는 많은 분자로 구성되는데, 이들 <mark>분자간에 분자력이 작용하지 않으며</mark>, <mark>분자의 크기도 무시</mark>할 수 있다는 가정에서 성립하는 상태식을 따르는 가스를 <b>이상기체(ideal gas)</b> 또는 완전가스(perfect gas)라 한다.</p>
+  </div>
+  <div class="card def"><div class="label">실제기체</div>
+    <p>이상기체의 반대로서 대부분의 기체가 이에 속한다. <mark>분자가 차지하는 부피가 있으며 분자들 사이에 끌어당기는 인력이 있는 기체</mark>이다.</p>
+  </div>
+
+  <h4>실제기체가 이상기체 상태식을 근사적으로 만족하는 조건 <span class="memo" style="display:inline;border:0;padding:0;font-size:1.25rem">→ 4가지 외워</span></h4>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th></th><th>조건</th><th>필기</th></tr></thead>
+    <tbody>
+      <tr><td>①</td><td><mark>분자량이 작을수록</mark></td><td><span class="memo green" style="display:inline;border:0;padding:0;font-size:1.15rem">노트 p.72 표 3.1 참고</span> → <a href="#specific-heat">표 3.1</a></td></tr>
+      <tr><td>②</td><td><mark>압력이 낮을수록</mark></td><td><span class="memo green" style="display:inline;border:0;padding:0;font-size:1.15rem">= 때리는 횟수가 적다</span></td></tr>
+      <tr><td>③</td><td><mark>온도가 높을수록</mark></td><td><span class="memo green" style="display:inline;border:0;padding:0;font-size:1.15rem">온도 높으면 팽창</span></td></tr>
+      <tr><td>④</td><td><mark>비체적이 클수록</mark></td><td></td></tr>
+    </tbody>
+  </table></div>
+  <p>이 <mark>이상기체의 상태식을 근사적으로 만족한다</mark>. <a class="star" href="#ch3-problems" data-q="q3-25">연습 25</a></p>
+
+  <h3>(1) 보일의 법칙 <span class="en">Boyle's law, 등온의 법칙</span></h3>
+  <div class="card def"><div class="label">정의</div>
+    <p><mark>온도가 일정할 때 완전가스의 체적은 압력에 반비례한다.</mark></p>
+  </div>
+  <div class="card formula"><div class="label">식 (1)</div>
+    <div class="mj">$$T = C\text{(일정)}\text{하면}\quad PV = C\text{(일정)}$$</div>
+    <div class="mj">$$P_1V_1 = P_2V_2 \qquad \therefore\ \frac{V_1}{V_2} = \frac{P_2}{P_1}$$</div>
+    <div class="memo green" style="margin-bottom:0">이건 넘어가고 PV = C 이것만 알면 됨</div>
+  </div>
+  <figure><div class="paper"><img src="data:image/webp;base64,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" alt="그림 3.1 보일의 법칙: P-V 선도에서 반비례 곡선 위 점 1(P1, V1)에서 점 2(P2, V2)"></div><figcaption>그림 3.1 보일의 법칙</figcaption></figure>
+
+  <h3>(2) 샤를의 법칙 <span class="en">Charles's law, 등압의 법칙</span></h3>
+  <div class="card def"><div class="label">정의</div>
+    <p><mark>압력이 일정할 때 완전가스의 체적은 <b>절대온도</b>에 비례한다.</mark></p>
+  </div>
+  <div class="card formula"><div class="label">식 (2)</div>
+    <div class="mj">$$P = C\text{(일정)}\text{하면}\quad \frac{V}{T} = C \qquad \therefore\ \frac{V_1}{T_1} = \frac{V_2}{T_2}$$</div>
+  </div>
+  <div class="card warn"><div class="label">★ 절대온도인 이유?</div>
+    <div class="memo" style="color:var(--blue);border-left-color:rgba(128,180,230,.5);margin:0">체적은 −가 없음. But 섭씨·화씨로 하면 −온도 가능.<br>절대온도로 하면 이론상 0 이하는 불가능하기 때문에 절대온도로 사용.</div>
+  </div>
+  <figure><div class="paper"><img src="data:image/webp;base64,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" alt="그림 3.2 샤를의 법칙: V-T 선도에서 원점을 지나는 직선, 점 1(T1, V1)에서 2(T2, V2). 필기: T는 절대온도(켈빈이나 랭킨온도)"></div><figcaption>그림 3.2 샤를의 법칙 (필기: T → 절대온도, 켈빈이나 랭킨온도)</figcaption></figure>
+
+  <h3>(3) 보일-샤를의 법칙 <span class="en">Boyle-Charles's law</span></h3>
+  <p>계의 성질이나 상태는 계 내의 온도, 압력, 체적을 구함으로써 알 수 있다. 이렇게 계의 상태에 관계되는 물질량을 <b>상태량</b>이라 하고, 이들로 이루어진 관계식을 <b>특성식</b> 또는 <b>상태식</b>이라 한다.</p>
+  <p>이 상태식을 구하기 위해 임의의 가스가 그림 3.3과 같이 1-2-3의 과정을 거쳐 변화하는 것을 생각한다.</p>
+  <figure><div class="paper"><img src="data:image/webp;base64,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" alt="그림 3.3 이상기체의 상태변화: 등온곡선 T1 위에서 1→2, 그 다음 같은 압력에서 2→3으로 T2 곡선까지. 필기: P2 = P3, T1 = T2"></div><figcaption>그림 3.3 이상기체의 상태변화 <span style="color:var(--pink)">→ 이 그래프 잘 기억해★</span></figcaption></figure>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>과정</th><th>조건</th><th>적용 법칙</th><th>식</th></tr></thead>
+    <tbody>
+      <tr><td>① 1 → 2</td><td>등온 (T₁ = T₂)</td><td>보일의 법칙</td><td>\(P_1V_1 = P_2V_2,\ \ V_2 = \frac{P_1}{P_2}V_1\) &nbsp;(3)</td></tr>
+      <tr><td>② 2 → 3</td><td>등압 (P₂ = P₃)</td><td>샤를의 법칙</td><td>\(\frac{V_2}{T_2} = \frac{V_3}{T_3},\ \ V_2 = \frac{T_2}{T_3}V_3\) &nbsp;(4)</td></tr>
+    </tbody>
+  </table></div>
+  <p>식 (3)과 (4)의 V₂가 같으므로:</p>
+  <div class="mj">$$\frac{P_1}{P_2}V_1 = \frac{T_2}{T_3}V_3 \qquad (5)$$</div>
+  <p>여기서 \(T_2 = T_1,\ P_2 = P_3\)이므로:</p>
+  <div class="mj">$$\frac{P_1}{P_3}V_1 = \frac{T_1}{T_3}V_3 \;\rightarrow\; \frac{P_1V_1}{T_1} = \frac{P_3V_3}{T_3} = GR = \text{constant} \qquad (6)$$</div>
+  <div class="memo" style="color:var(--blue);border-left-color:rgba(128,180,230,.5)">G: 기체의 무게(중량),&nbsp; R: 기체상수</div>
+  <div class="card formula"><div class="label">★ 완전가스 상태식</div>
+    <div class="mj">$$PV = GRT \qquad\longrightarrow\qquad Pv = RT\ \ \text{(단위 중량당)}$$</div>
+  </div>
+  <p style="color:var(--muted);font-size:.9rem">교재의 다음 문단("따라서 분자는 보일의 법칙이고…")은 필기에서 X 표시라 제외했어요.</p>
+
+  <div class="card"><div class="label">예제 1 <span class="star" style="margin-left:4px">★ 시험</span> <span class="memo green" style="display:inline;border:0;padding:0;font-size:1.1rem">13주차</span></div>
+    <p>자동차의 타이어에 공기를 넣었더니 온도가 18 ℃, 압력이 3.2 kgf/cm²이었다. 이때 타이어의 체적이 0.5 m³이라면 타이어 속의 공기중량은 얼마인가? (단, 공기의 R = 29.27 kgf·m/kgf·K)</p>
+    <div class="mj">$$G = \frac{PV}{RT} = \frac{3.2\times 10^4\times 0.5}{29.27\times(273 + 18)} = 1.88\ \text{kgf}$$</div>
+    <div class="memo" style="color:var(--blue);border-left-color:rgba(128,180,230,.5);margin-bottom:0">10⁴: cm² → m² 단위 맞추기&nbsp;&nbsp; 273: K 절대온도로 하려고</div>
+  </div>
+  <p><a class="star" href="#ch3-problems" data-q="q3-1">연습 1</a> <a class="star" href="#ch3-problems" data-q="q3-7">연습 7</a> <a class="star" href="#ch3-problems" data-q="q3-8">연습 8</a> <a class="star" href="#ch3-problems" data-q="q3-13">연습 13</a></p>
+</section>
+
+<!-- ================= CH3-3 GAS CONSTANT ================= -->
+<section class="page" id="page-gas-constant" data-title="일반 가스 상수">
+  <header class="page-head">
+    <div class="crumb"><span class="term-tag fin">기말</span> 3장 3항</div>
+    <h2>일반 가스 상수</h2>
+  </header>
+
+  <h3>(1) 아보가드로의 법칙 <span class="en">Avogadro's law</span></h3>
+  <div class="card def"><div class="label">정의 <span class="memo" style="display:inline;border:0;padding:0;font-size:1.15rem;color:var(--blue)">← 이 문장으로 기억해</span></div>
+    <p><mark>모든 기체는 <b>온도</b>와 <b>압력</b>이 같을 때 같은 체적 내에 같은 수의 분자를 갖는다.</mark> 즉, <mark>온도와 압력이 일정할 경우에 모든 가스의 분자는 같은 체적을 차지한다.</mark></p>
+  </div>
+
+  <h3>(2) 가스 상수</h3>
+  <p>이상기체의 상태방정식과 아보가드로의 법칙으로부터:</p>
+  <div class="mj">$$\frac{PV}{T} = GR = C \qquad (7)$$</div>
+  <p>아보가드로의 법칙에 의하여 모든 이상기체는 0 ℃ 1기압에서 동일 체적 (22.4 ℓ <span class="memo" style="display:inline;border:0;padding:0;font-size:1.15rem;color:var(--blue)">리터</span>) 중에 동일 분자수 6×10²³개가 존재하게 된다. 따라서 상수 C는 모든 이상기체에 대해 일정한 값을 갖게 되고, 이때 C를 \(\bar R\)로 표시하며 <b>일반기체상수</b>라 한다.</p>
+  <p>각 기체의 상수 R값은 일반기체상수 \(\bar R\)로부터 그 기체의 분자량을 알면 구할 수 있다:</p>
+  <div class="card formula"><div class="label">식 (8)</div>
+    <div class="mj">$$R = \frac{\bar R}{M}\qquad (M:\ \text{기체 분자량, 분자질량})$$</div>
+  </div>
+  <div class="card formula"><div class="label">★ 848 외워</div>
+    <div class="mj">$$\bar R = 848\ \text{kgf·m/kmol·K (공학단위)}$$</div>
+    <div class="mj">$$= 848\times 9.81\ \text{N·m/kmol·K} = 8.31\ \text{kJ/kmol·K (SI 단위)}$$</div>
+    <div class="memo" style="margin-bottom:0">→ 단위는 안 외워도 됨</div>
+  </div>
+  <p>이므로 기체상수:</p>
+  <div class="card formula"><div class="label">기체상수</div>
+    <div class="mj">$$R = \frac{848}{M}$$</div>
+  </div>
+
+  <div class="card"><div class="label">예제 2 <span class="star" style="margin-left:4px">★</span> <span class="memo" style="display:inline;border:0;padding:0;font-size:1.1rem;color:var(--blue)">샤를의 법칙 활용</span></div>
+    <p>동일한 압력 5 bar하에서 비체적 0.3 m³/kgf, 온도 300 ℃의 산소가 비체적 0.2 m³/kgf으로 되었다면 온도는 얼마인가?</p>
+    <div class="mj">$$\frac{T_2}{T_1} = \frac{v_2}{v_1} \;\Rightarrow\; T_2 = T_1\frac{v_2}{v_1} = 573\times\frac{0.2}{0.3} = 382\ \text{K} = 109\ ^\circ\text{C}$$</div>
+    <div class="memo" style="color:var(--blue);border-left-color:rgba(128,180,230,.5);margin-bottom:6px">273 + 300 ℃ = 573 K</div>
+    <p class="keynote" style="margin-bottom:0">교재 풀이의 315 K, 42 ℃는 오타. 필기대로 <b>382 K = 109 ℃</b>가 맞아요.</p>
+  </div>
+
+  <div class="card"><div class="label">예제 3 <span class="star" style="margin-left:4px">★</span></div>
+    <p>이산화탄소(CO₂)의 기체상수는 얼마인가?</p>
+    <div class="mj">$$M = 12 + (16\times 2) = 44 \qquad \therefore\ R = \frac{848}{M} = \frac{848}{44} = 19.27\ \text{kgf·m/kgf·K}$$</div>
+  </div>
+  <p><a class="star" href="#ch3-problems" data-q="q3-2">연습 2</a> <a class="star" href="#ch3-problems" data-q="q3-20">연습 20</a> <a class="star" href="#ch3-problems" data-q="q3-26">연습 26</a></p>
+</section>
+
+<!-- ================= CH3-4 SPECIFIC HEAT ================= -->
+<section class="page" id="page-specific-heat" data-title="등적비열과 등압비열">
+  <header class="page-head">
+    <div class="crumb"><span class="term-tag fin">기말</span> 3장 4항</div>
+    <h2>완전가스의 등적비열(C<sub>v</sub>)과 등압비열(C<sub>p</sub>)</h2>
+  </header>
+  <div class="card def"><div class="label">비열</div>
+    <p><mark>비열은 각 물질이 갖는 고유성질로서 1 kgf 중량을 온도 1 ℃ 상승시키는데 필요로 하는 열량</mark>이며 기호는 C, 단위는 <mark>kcal/kgf·℃</mark> 또는 kJ/kg·℃이다. 비열의 종류에는 등적비열(C<sub>v</sub>)과 등압비열(C<sub>p</sub>)이 있다.</p>
+    <div class="mj">$$C = \frac{\delta q}{dT} \qquad (10)$$</div>
+  </div>
+  <p style="color:var(--muted);font-size:.9rem">식 (9)는 필기에서 X 표시라 제외. 비열과 감열·잠열 단위 비교는 <a href="#heat">열량과 열효율 (중간)</a> 페이지에 있어요.</p>
+
+  <h3>(1) 등적비열 C<sub>v</sub></h3>
+  <p>체적이 일정한 상태하에서 (V = C, v = C <span class="memo" style="display:inline;border:0;padding:0;font-size:1.15rem;color:var(--blue)">비체적</span>) 단위 중량, 단위 온도 상승시키는데 필요로 하는 열량. 공기의 경우 <b>0.171 kcal/kgf·℃</b>.</p>
+  <p>체적이 일정한 경우의 미소열량은 <mark>열역학 제1법칙의 제1기초식</mark>으로부터 <span class="memo" style="display:inline;border:0;padding:0;font-size:1.15rem;color:var(--blue)">일 = 압력 × 부피</span></p>
+  <div class="mj">$$\delta q = du + AP\,dv = du\quad(\because dv = 0) \qquad (11)$$</div>
+  <div class="card warn"><div class="label">★ 등적과정</div>
+    <p>이므로 <mark>등적과정의 열량의 변화량은 내부에너지 변화와 같다.</mark></p>
+    <div class="mj">$$C_v = \left(\frac{\delta q}{dT}\right)_v = \frac{du}{dT} \qquad (12)$$</div>
+  </div>
+  <div class="card formula"><div class="label">식 (13), (14)</div>
+    <div class="mj">$$du = C_v\,dT, \qquad dU = GC_v\,dT$$</div>
+    <div class="mj">$$\Delta U = U_2 - U_1 = GC_v\Delta T = GC_v(T_2 - T_1)$$</div>
+  </div>
+
+  <h3>(2) 등압비열 C<sub>p</sub> <span class="memo" style="display:inline;border:0;padding:0;font-size:1.25rem;color:var(--blue)">C<sub>p</sub> &gt; C<sub>v</sub></span></h3>
+  <p>압력이 일정한 상태하에서 (P = C), 1 kgf 중량을 온도 1 ℃ 상승시키는데 필요로 하는 열량. 공기의 경우 <b>0.241 kcal/kgf·℃</b>. 압력이 일정한 경우의 미소열량은 <mark>열역학 제1법칙의 제2기초식</mark>으로부터:</p>
+  <div class="mj">$$\delta q = dh - Av\,dP = dh\quad(\because dP = 0) \qquad (15)$$</div>
+  <div class="card warn"><div class="label">★ 등압과정</div>
+    <p>이므로 <mark>등압과정의 열량의 변화량은 엔탈피의 변화와 같다.</mark></p>
+    <div class="mj">$$C_p = \left(\frac{\delta q}{dT}\right)_p = \frac{dh}{dT} \qquad (16)$$</div>
+  </div>
+  <div class="card formula"><div class="label">식 (17), (18)</div>
+    <div class="mj">$$dh = C_p\,dT, \qquad dH = GC_p\,dT$$</div>
+    <div class="mj">$$\Delta H = H_2 - H_1 = GC_p\Delta T = GC_p(T_2 - T_1)$$</div>
+  </div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th></th><th>등적 (v = C)</th><th>등압 (P = C)</th></tr></thead>
+    <tbody>
+      <tr><td><b>출발식</b></td><td>제1기초식 \(\delta q = du + AP\,dv\)</td><td>제2기초식 \(\delta q = dh - Av\,dP\)</td></tr>
+      <tr><td><b>가한 열 =</b></td><td>내부에너지 변화</td><td>엔탈피 변화</td></tr>
+      <tr><td><b>비열</b></td><td>\(C_v = du/dT\)</td><td>\(C_p = dh/dT\)</td></tr>
+      <tr><td><b>전체 변화</b></td><td>\(\Delta U = GC_v\Delta T\)</td><td>\(\Delta H = GC_p\Delta T\)</td></tr>
+      <tr><td><b>공기 값</b></td><td>0.171 kcal/kgf·℃</td><td>0.241 kcal/kgf·℃</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>(3) 등적비열과 등압비열의 관계</h3>
+  <p>열역학 제1법칙의 제1, 2기초식으로부터:</p>
+  <div class="mj">$$\delta q = du + AP\,dv = C_v\,dT + AP\,dv \qquad (19)$$</div>
+  <div class="mj">$$\delta q = dh - Av\,dP = C_p\,dT - Av\,dP \qquad (20)$$</div>
+  <div class="memo" style="color:var(--blue);border-left-color:rgba(128,180,230,.5)">C<sub>v</sub> = du/dT → du = C<sub>v</sub>dT &nbsp;&nbsp; C<sub>p</sub> = dh/dT → dh = C<sub>p</sub>dT</div>
+  <p>식 (19)와 (20)은 같으므로:</p>
+  <div class="mj">$$C_v\,dT + AP\,dv = C_p\,dT - Av\,dP \qquad (21)$$</div>
+  <p style="color:var(--muted);font-size:.88rem">교재 식 (21)은 C<sub>v</sub> 뒤 dT가 빠져 있어요 (필기로 추가).</p>
+  <div class="mj">$$(C_p - C_v)\,dT = A(P\,dv + v\,dP) = A\,d(Pv) = A\,d(RT) = AR\,dT \qquad (22)$$</div>
+  <div class="memo" style="color:var(--blue);border-left-color:rgba(128,180,230,.5)">Pv = RT 대입,&nbsp; R은 상수니까 d(RT) = R dT → 양변 dT 약분</div>
+  <div class="card formula"><div class="label">★ 식 (23)</div>
+    <div class="mj">$$C_p - C_v = AR \qquad \left(A = \frac{1}{427}\right)$$</div>
+    <p style="margin-bottom:0"><a class="star" href="#ch3-problems" data-q="q3-5">연습 5</a> <a class="star" href="#ch3-problems" data-q="q3-16">연습 16</a> <a class="star" href="#ch3-problems" data-q="q3-19">연습 19</a></p>
+  </div>
+
+  <h3>(4) 비열비 k</h3>
+  <p>등압비열과 <s style="color:var(--muted)">정압</s> <b>등적</b>비열과의 비를 비열비 k라고 한다.</p>
+  <div class="card formula"><div class="label">★ 식 (24)</div>
+    <div class="mj">$$k = \frac{C_p}{C_v}\qquad (C_p \gt C_v\text{이므로 } k \gt 1)$$</div>
+  </div>
+  <p>식 (23)을 C<sub>v</sub>와 C<sub>p</sub>로 각각 나누어 정리하면: <span class="memo" style="display:inline;border:0;padding:0;font-size:1.2rem;color:var(--blue)">그냥 읽어봐~</span></p>
+  <div class="mj">$$k - 1 = \frac{AR}{C_v}, \qquad 1 - \frac{C_v}{C_p} = 1 - \frac{1}{k} = \frac{k-1}{k} = \frac{AR}{C_p}$$</div>
+  <div class="mj">$$\therefore\ C_v = \frac{AR}{k-1}, \qquad C_p = \frac{kAR}{k-1} = kC_v \qquad (25)$$</div>
+  <p style="color:var(--muted);font-size:.88rem">교재엔 \(1 - \frac{C_p}{C_v}\)로 적혀 있지만 \(1 - \frac{C_v}{C_p}\)가 맞아요.</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>분자 구조</th><th>예</th><th>k</th></tr></thead>
+    <tbody>
+      <tr><td>1원자 분자</td><td>He, Ar</td><td>1.66</td></tr>
+      <tr><td>2원자 분자</td><td>O₂, CO, N₂</td><td>1.4</td></tr>
+      <tr><td>다원자 분자</td><td>CO₂, NH₃, H₂O</td><td>1.33</td></tr>
+      <tr><td><b>공기</b></td><td>O₂와 N₂ 및 Ar의 혼합기체</td><td><b>1.4</b></td></tr>
+    </tbody>
+  </table></div>
+
+  <h4>표 3.1 주요가스의 분자량, 가스정수 및 비열</h4>
+  <div class="tbl-wrap"><table class="gas-tbl">
+    <thead><tr><th>가스</th><th>기호</th><th>분자량 M <span class="memo" style="display:inline;border:0;padding:0;font-size:1rem;color:var(--blue)">(분자질량)</span></th><th>가스정수 R<br><span class="en">kgf·m/kgf·K</span></th><th>C<sub>p</sub></th><th>C<sub>v</sub></th><th>k</th></tr></thead>
+    <tbody>
+      <tr><td>헬륨</td><td>He</td><td>4.00</td><td>211.9</td><td>1.2510</td><td>0.7550</td><td>1.660</td></tr>
+      <tr><td>아르곤</td><td>Ar</td><td>39.94</td><td>21.23</td><td>0.1250</td><td>0.0760</td><td>1.660</td></tr>
+      <tr><td>수소</td><td>H₂</td><td>2.016</td><td>420.6</td><td>3.4030</td><td>2.4120</td><td>1.409</td></tr>
+      <tr><td>산소</td><td>O₂</td><td>32.00</td><td>26.49</td><td>0.2184</td><td>0.1562</td><td>1.399</td></tr>
+      <tr><td>질소</td><td>N₂</td><td>28.02</td><td>30.26</td><td>0.2482</td><td>0.1774</td><td>1.400</td></tr>
+      <tr><td>일산화탄소</td><td>CO</td><td>28.01</td><td>30.27</td><td>0.2486</td><td>0.1775</td><td>1.400*</td></tr>
+      <tr><td>탄산가스</td><td>CO₂</td><td>44.01</td><td>19.26</td><td>0.1957</td><td>0.1505</td><td>1.301</td></tr>
+      <tr><td>아황산가스</td><td>SO₂</td><td>64.06</td><td>13.24</td><td>0.1453</td><td>0.1143</td><td>1.272</td></tr>
+      <tr><td>암모니아</td><td>NH₃</td><td>17.03</td><td>49.78</td><td>0.4910</td><td>0.8740**</td><td>1.313</td></tr>
+      <tr><td>메탄</td><td>CH₄</td><td>16.04</td><td>52.89</td><td>0.5150</td><td>0.3900</td><td>1.319</td></tr>
+      <tr class="hl"><td><b>공기</b></td><td>−</td><td>28.96</td><td><b>29.27</b></td><td>0.2400</td><td>0.1710</td><td>1.402</td></tr>
+    </tbody>
+  </table></div>
+  <div class="memo" style="color:var(--blue);border-left-color:rgba(128,180,230,.5)">공기 R = 29.27: R값을 알면 공기의 무게를 알 수 있다.&nbsp; R = R̄/M (848/28.96 ≒ 29.27)</div>
+  <p style="color:var(--muted);font-size:.86rem">* 교재엔 CO의 k가 0.400으로 인쇄돼 있지만 0.2486/0.1775 = 1.400이 맞아요.<br>** NH₃의 C<sub>v</sub>는 교재 그대로 옮겼지만 C<sub>p</sub>보다 큰 건 오타로 보여요 (k로 역산하면 약 0.374).</p>
+  <div class="card warn"><div class="label">기말고사 범위 끝 (3장)</div>
+    <p style="margin-bottom:0">필기 "여기까지 기말고사": 4항 (4) 비열비와 예제 8까지. 5항 이상기체의 상태변화(등온·단열·폴리트로픽)는 범위 밖.</p>
+  </div>
+</section>
+
+<!-- ================= CH3 PROBLEMS ================= -->
+<section class="page" id="page-ch3-problems" data-title="3장 연습문제">
+  <header class="page-head">
+    <div class="crumb"><span class="term-tag fin">기말</span> 교재 p.96~103, 배운 범위 문제만</div>
+    <h2>3장 연습문제 (배운 범위 16문항)</h2>
+  </header>
+  <div class="exam-intro fin">
+    <p>30문항 중 <b>1~4항(상태방정식, 가스상수, 비열, 비열비)</b>으로 풀 수 있는 문제만 골랐어요. 번호는 교재 번호 그대로예요.</p>
+    <p style="color:var(--muted);font-size:.9rem">제외: 6, 22, 24, 27, 30 (폴리트로픽) · 10, 12 (등온 일) · 14, 15, 18, 23 (단열) · 21 (혼합기체) · 28, 29 (습공기)</p>
+    <p>공통: \(A = \frac{1}{427}\), 1 kgf/cm² = 1 ata = 10⁴ kgf/m², T = t + 273</p>
+  </div>
+
+  <details class="q" id="q3-1"><summary><span class="no">1</span>공기 1 kgf이 압력 1.033 kgf/cm², 체적 0.85 m³인 상태에서 온도 300 ℃인 상태로 변화하였다. 이 동안의 온도상승은? (R = 29.27 kgf·m/kgf·K)
+    <ol class="choices"><li>273 ℃</li><li>300 ℃</li><li>600 ℃</li><li>40 ℃</li></ol></summary>
+    <div class="ans"><p class="a">㉮ 273 ℃</p><p>처음 온도를 상태식으로 구하고, 나중 온도 300 ℃와의 차이:</p>
+    <div class="mj">$$T_1 = \frac{PV}{GR} = \frac{1.033\times 10^4\times 0.85}{1\times 29.27} = 300\ \text{K} = 27\ ^\circ\text{C}$$
+    $$\Delta t = 300 - 27 = 273\ ^\circ\text{C}$$</div><p class="go"><a href="#ideal-gas">상태방정식</a></p></div></details>
+
+  <details class="q" id="q3-2"><summary><span class="no">2</span>평균 분자량이 28.5인 완전가스의 압력이 2 kgf/cm²이다. 온도 10 ℃에서의 단위 중량당의 체적은?
+    <ol class="choices"><li>0.555 m³</li><li>0.42 m³</li><li>0.675 m³</li><li>0.755 m³</li></ol></summary>
+    <div class="ans"><p class="a">㉯ 0.42 m³/kgf</p><p>"단위 중량당 체적" = 비체적 v. \(Pv = RT\), \(R = 848/M\):</p>
+    <div class="mj">$$v = \frac{RT}{P} = \frac{(848/28.5)\times(273 + 10)}{2\times 10^4} = 0.42\ \text{m}^3/\text{kgf}$$</div></div></details>
+
+  <details class="q" id="q3-3"><summary><span class="no">3</span>이상기체의 엔탈피가 변하지 않는 과정은?
+    <ol class="choices"><li>가역단열과정</li><li>등온과정</li><li>교축과정</li><li>비가역 단열과정</li></ol></summary>
+    <div class="ans"><p class="a">정답표: ㉰ 교축과정</p>
+    <p class="keynote">㉯ 등온과정도 이론상 맞아요. 복수정답 가능성이 있으니 정답표를 따르되 이유를 같이 알아두세요.</p>
+    <p>이상기체는 \(\Delta H = GC_p\Delta T\)라서 <b>온도가 같으면 엔탈피도 같아요</b> → 등온이면 ΔH = 0. 교축(throttling, 좁은 밸브를 지나는 흐름)은 어떤 유체든 엔탈피가 일정한 과정이라 교재는 이걸 정답으로 했어요 (교축은 범위 밖 개념).</p></div></details>
+
+  <details class="q" id="q3-4"><summary><span class="no">4</span>기체의 초기압력 2 kgf/cm², 체적 0.1 m³. P = 일정한 과정으로 체적이 0.3 m³로 변했을 때 일량은?
+    <ol class="choices"><li>2200 kgf·m</li><li>954 kgf·m</li><li>2.2 kgf·m</li><li>4000 kgf·m</li></ol></summary>
+    <div class="ans"><p class="a">㉱ 4000 kgf·m</p><div class="mj">$${}_1W_2 = \int P\,dV = P(V_2 - V_1) = 2\times 10^4\times(0.3 - 0.1) = 4000\ \text{kgf·m}$$</div><p class="go"><a href="#pv">경계일 (2장)</a></p></div></details>
+
+  <details class="q" id="q3-5"><summary><span class="no">5</span>어느 가스 20 kgf을 300 ℃만큼 온도 상승시키는데 필요한 열량을 압력 일정일 경우와 체적 일정일 경우일 때 135 kcal의 차가 있다. 이 가스의 가스 정수는?
+    <ol class="choices"><li>9.61</li><li>10.42</li><li>12.45</li><li>13.62</li></ol></summary>
+    <div class="ans"><p class="a">㉮ 9.61 kgf·m/kgf·K</p>
+    <div class="mj">$$Q_p - Q_v = G(C_p - C_v)\Delta t = G\cdot AR\cdot\Delta t$$
+    $$R = \frac{135\times 427}{20\times 300} = 9.61$$</div>
+    <p class="keynote">"300 ℃만큼 상승"은 온도 <b>차이</b>라서 Δt = 300 그대로 써요. 교재 해설의 (300+273)은 오타 (그렇게 하면 답이 안 나와요).</p><p class="go"><a href="#specific-heat">C<sub>p</sub> − C<sub>v</sub> = AR</a></p></div></details>
+
+  <details class="q" id="q3-7"><summary><span class="no">7</span>탱크 속에 3 kgf/cm², 0 ℃의 완전가스가 들어 있다. 이것을 100 ℃까지 가열하였을 때 압력상승은?
+    <ol class="choices"><li>1.1 kgf/cm²</li><li>1.2 kgf/cm²</li><li>2.1 kgf/cm²</li><li>2.2 kgf/cm²</li></ol></summary>
+    <div class="ans"><p class="a">㉮ 1.1 kgf/cm²</p><p>탱크라 체적 일정 → \(P/T = C\):</p>
+    <div class="mj">$$P_2 = P_1\frac{T_2}{T_1} = 3\times\frac{373}{273} = 4.1\ \text{kgf/cm}^2 \qquad \Delta P = 4.1 - 3 = 1.1$$</div>
+    <p style="color:var(--muted);font-size:.9rem">교재 해설은 P₂ = 1.1로 적었지만 그건 상승량 ΔP예요.</p></div></details>
+
+  <details class="q" id="q3-8"><summary><span class="no">8</span>체적 10 m³인 탱크에 채워질 완전가스는 27 ℃, 2 ata이다. 이 가스의 온도를 30 ℃ 올리는데 필요한 열량은? (R = 20 kgf·m/kgf·K, C<sub>v</sub> = 0.2 kcal/kgf·℃)
+    <ol class="choices"><li>100 kcal</li><li>150 kcal</li><li>200 kcal</li><li>250 kcal</li></ol></summary>
+    <div class="ans"><p class="a">㉰ 200 kcal</p>
+    <div class="mj">$$G = \frac{PV}{RT} = \frac{2\times 10^4\times 10}{20\times(273 + 27)} = 33.3\ \text{kgf}$$
+    $$Q = GC_v\Delta t = 33.3\times 0.2\times 30 = 200\ \text{kcal}$$</div><p>탱크(체적 일정)라 C<sub>v</sub>를 써요.</p></div></details>
+
+  <details class="q" id="q3-9"><summary><span class="no">9</span>내부에너지가 100 kcal 증가하면서 일정 압력하에서 외부에 42,700 kgf·m의 일을 하는 완전 가스가 있다. 엔탈피 변화는?
+    <ol class="choices"><li>100 kcal</li><li>200 kcal</li><li>300 kcal</li><li>400 kcal</li></ol></summary>
+    <div class="ans"><p class="a">㉯ 200 kcal</p><p>\(H = U + APV\), 압력 일정이라 \(\Delta H = \Delta U + AP\Delta V = \Delta U + AW\):</p>
+    <div class="mj">$$\Delta H = 100 + \frac{42700}{427} = 100 + 100 = 200\ \text{kcal}$$</div></div></details>
+
+  <details class="q" id="q3-11"><summary><span class="no">11</span>8 kgf/cm²의 압력을 일정하게 유지하면서 0.6 m³의 공기가 팽창하여 체적이 2배로 되었다. 외부에 대한 일량은?
+    <ol class="choices"><li>35,000 kgf·m</li><li>48,000 kgf·m</li><li>42,000 kgf·m</li><li>36,000 kgf·m</li></ol></summary>
+    <div class="ans"><p class="a">㉯ 48,000 kgf·m</p><div class="mj">$${}_1W_2 = P(V_2 - V_1) = 8\times 10^4\times(1.2 - 0.6) = 48{,}000\ \text{kgf·m}$$</div></div></details>
+
+  <details class="q" id="q3-13"><summary><span class="no">13</span>압력 1 ata, 20 ℃의 공기 1 m³를 일정한 체적하에 100 ℃까지 가열할 때 내부에너지 변화는? (C<sub>v</sub> = 0.172 kcal/kgf·℃)
+    <ol class="choices"><li>12.69 kcal</li><li>14.86 kcal</li><li>15.06 kcal</li><li>16.04 kcal</li></ol></summary>
+    <div class="ans"><p class="a">㉱ 16.04 kcal</p><p>공기 중량을 먼저 구함 (공기 R = 29.27):</p>
+    <div class="mj">$$G = \frac{PV}{RT} = \frac{1\times 10^4\times 1}{29.27\times(273 + 20)} = 1.166\ \text{kgf}$$
+    $$\Delta U = GC_v(T_2 - T_1) = 1.166\times 0.172\times 80 = 16.04\ \text{kcal}$$</div>
+    <p style="color:var(--muted);font-size:.9rem">교재 해설식의 ×10, (273+27)은 오타 (문제 조건은 1 m³, 20 ℃). 결과값은 맞아요.</p></div></details>
+
+  <details class="q" id="q3-16"><summary><span class="no">16</span>정압비열 C<sub>p</sub> = 0.241 kcal/kgf·℃, 가스정수 R = 30.29 kgf·m/kgf·K인 일산화탄소의 정적비열(C<sub>v</sub>)은?
+    <ol class="choices"><li>약 0.1731</li><li>약 0.17081</li><li>약 0.15421</li><li>약 0.1327</li></ol></summary>
+    <div class="ans"><p class="a">㉯ 약 0.17081</p>
+    <div class="mj">$$C_v = C_p - AR = 0.241 - \frac{30.29}{427} = 0.241 - 0.0709 = 0.170$$</div>
+    <p style="color:var(--muted);font-size:.9rem">직접 계산하면 0.1701이라 보기와 살짝 다르지만 가장 가까운 ㉯.</p></div></details>
+
+  <details class="q" id="q3-17"><summary><span class="no">17</span>공기 15 kgf을 30 ℃에서 900 ℃로 일정한 압력으로 가할 때 필요한 열량은? (정압비열 0.24 kcal/kgf·℃)
+    <ol class="choices"><li>2,850 kcal</li><li>3,530 kcal</li><li>1,900 kcal</li><li>3,132 kcal</li></ol></summary>
+    <div class="ans"><p class="a">㉱ 3,132 kcal</p><p>압력 일정 → 가한 열 = 엔탈피 변화 \(Q = GC_p\Delta t\):</p>
+    <div class="mj">$$Q = 15\times 0.24\times(900 - 30) = 3132\ \text{kcal}$$</div>
+    <p style="color:var(--muted);font-size:.9rem">교재 해설은 \(Q = \Delta U = GC_v\Delta t\)로 적었지만 정압이니 \(\Delta H = GC_p\Delta t\)가 맞는 식이에요 (숫자는 C<sub>p</sub> 값을 씀).</p></div></details>
+
+  <details class="q" id="q3-19"><summary><span class="no">19</span>완전가스의 정압비열 C<sub>p</sub>, 정적비열 C<sub>v</sub>의 관계로 옳은 것은? (R: 가스 상수, A: 일의 열당량)
+    <ol class="choices"><li>C<sub>p</sub> − C<sub>v</sub> = AR</li><li>C<sub>p</sub> / C<sub>v</sub> = AR</li><li>C<sub>p</sub> + C<sub>v</sub> = AR</li><li>C<sub>v</sub> / C<sub>p</sub> = AR</li></ol></summary>
+    <div class="ans"><p class="a">㉮ C<sub>p</sub> − C<sub>v</sub> = AR</p><p>식 (23). 나눈 값 C<sub>p</sub>/C<sub>v</sub>는 비열비 k.</p></div></details>
+
+  <details class="q" id="q3-20"><summary><span class="no">20</span>분자량 28.5, 완전가스의 압력 2 ata, 온도 100 ℃에 있어서 비체적 v의 값은?
+    <ol class="choices"><li>0.33 m³/kgf</li><li>0.18 m³/kgf</li><li>0.66 m³/kgf</li><li>0.55 m³/kgf</li></ol></summary>
+    <div class="ans"><p class="a">㉱ 0.55 m³/kgf</p><div class="mj">$$v = \frac{RT}{P} = \frac{(848/28.5)\times(273 + 100)}{2\times 10^4} = 0.55\ \text{m}^3/\text{kgf}$$</div><p>2번과 같은 유형, 온도만 다름.</p></div></details>
+
+  <details class="q" id="q3-25"><summary><span class="no">25</span>실제기체가 이상기체의 상태 방정식을 가장 근사하게 만족시키는 경우는?
+    <ol class="choices"><li>압력과 온도가 높을 때</li><li>압력은 낮고 온도가 높을 때</li><li>압력이 높고 온도가 낮을 때</li><li>압력과 온도가 낮을 때</li></ol></summary>
+    <div class="ans"><p class="a">㉯ 압력은 낮고 온도가 높을 때</p><p>외우라고 한 4가지: 분자량↓, <b>압력↓</b>, <b>온도↑</b>, 비체적↑.</p><p class="go"><a href="#ideal-gas">이상기체 페이지</a></p></div></details>
+
+  <details class="q" id="q3-26"><summary><span class="no">26</span>분자량 M = 40인 2원자 가스가 있다. 완전가스라 한다면 정적비열은?
+    <ol class="choices"><li>0.1245 kcal/kgf·℃</li><li>0.334 kcal/kgf·℃</li><li>0.172 kcal/kgf·℃</li><li>0.241 kcal/kgf·℃</li></ol></summary>
+    <div class="ans"><p class="a">㉮ 0.1245 kcal/kgf·℃</p><p>2원자 분자 → k = 1.4. \(R = 848/40 = 21.2\):</p>
+    <div class="mj">$$C_v = \frac{AR}{k - 1} = \frac{21.2}{427\times(1.4 - 1)} = 0.124\ \text{kcal/kgf·℃}$$</div><p>교재 예제 8과 같은 문제.</p></div></details>
+</section>
+
+<!-- ================= CH4-6 ENTROPY ================= -->
+<section class="page" id="page-entropy" data-title="엔트로피">
+  <header class="page-head">
+    <div class="crumb"><span class="term-tag fin">기말</span> 4장 6항</div>
+    <h2>엔트로피 <span class="en">Entropy</span></h2>
+  </header>
+  <div class="memo" style="color:var(--blue);border-left-color:rgba(128,180,230,.5)">14주차&nbsp;&nbsp; 비교: enthalpy(엔탈피): H = U + APV</div>
+  <div class="memo">* P, T는 양과 전혀 상관없음 → 얘네는 소문자가 없음 (강도성이라 "비~" 값이 없음)</div>
+
+  <div class="card def"><div class="label">정의</div>
+    <p><mark>가역 사이클과 비가역 사이클을 판별하는 상태량을 엔트로피(entropy)라 한다.</mark> <mark>열역학 제2법칙은 엔트로피 <b>증가</b>의 법칙</mark>이라 하며, 엔트로피란 <b>자유도</b>(degree of freedom)나 <b>무질서도</b>(disorder)라 한다.</p>
+  </div>
+  <div class="grid">
+    <div class="card def"><div class="label">가역 예</div><div class="memo" style="color:var(--blue);border-left-color:rgba(128,180,230,.5);margin:0">주사기 구멍 막고 피스톤 눌렀다 떼면 원래 체적으로 돌아옴</div></div>
+    <div class="card def"><div class="label">비가역 예</div><div class="memo" style="color:var(--blue);border-left-color:rgba(128,180,230,.5);margin:0">자동차 전진했다가 후진한다고 해서 쓴 연료가 돌아오지 않음</div></div>
+  </div>
+  <div class="card formula"><div class="label">식 (26)</div>
+    <div class="mj">$$dS = \frac{\delta Q}{T}, \qquad ds = \frac{\delta q}{T}$$</div>
+    <div class="tbl-wrap" style="margin:8px 0 0"><table>
+      <thead><tr><th>기호</th><th>뜻</th><th>단위</th></tr></thead>
+      <tbody>
+        <tr><td>S</td><td>엔트로피 (중량 포함한 경우)</td><td>kcal/K</td></tr>
+        <tr><td>s</td><td>비엔트로피 (단위중량당)</td><td>kcal/kgf·K</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <p style="color:var(--muted);font-size:.88rem">교재엔 ds = dq/T로 인쇄돼 있지만 열은 경로함수라 δq가 맞아요 (필기로 수정).</p>
+
+  <h3>가역·비가역 사이클</h3>
+  <p>그림 4.6의 사이클은 상태 1에서 상태 2까지 경로 A를 따라 과정 1→2를 이룬 후, 경로 B를 따르는 과정 2→B→1 또는 경로 C를 따르는 2→C→1로서 사이클을 완성한다.</p>
+  <figure><div class="paper"><img src="data:image/webp;base64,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" alt="그림 4.6 가역 및 비가역 사이클: 상태 1에서 2로 가역 경로 A, 2에서 1로 돌아오는 가역 경로 B와 비가역 경로 C(점선)"></div><figcaption>그림 4.6 가역 및 비가역 사이클</figcaption></figure>
+
+  <h4>(1) 가역과정의 엔트로피</h4>
+  <p>경로 A와 B로 이루어지는 가역 사이클에서:</p>
+  <div class="card formula"><div class="label">식 (27)</div>
+    <div class="mj">$$\oint\frac{\delta Q}{T} = \int_{1(A)}^{2}\frac{\delta Q}{T} + \int_{2(B)}^{1}\frac{\delta Q}{T} = 0$$</div>
+    <div class="memo" style="color:var(--blue);border-left-color:rgba(128,180,230,.5);margin-bottom:0">∮: 사이클이라는 표시</div>
+  </div>
+
+  <h4>(2) 비가역과정의 엔트로피</h4>
+  <p>경로 A와 C로 이루어지는 비가역 사이클에서:</p>
+  <div class="card formula"><div class="label">식 (28)</div>
+    <div class="mj">$$\oint\frac{\delta Q}{T} = \int_{1(A)}^{2}\frac{\delta Q}{T} + \int_{2(C)}^{1}\frac{\delta Q}{T} \lt 0$$</div>
+  </div>
+  <p>식 (28)에서 식 (27)을 빼어 정리하면:</p>
+  <div class="card formula"><div class="label">식 (29) 식 의미만 알아두기</div>
+    <div class="mj">$$\int_{2(B)}^{1}\frac{\delta Q}{T} \gt \int_{2(C)}^{1}\frac{\delta Q}{T}$$</div>
+    <div class="memo" style="color:var(--blue);border-left-color:rgba(128,180,230,.5);margin-bottom:0">둘 다 값은 (−). C는 비가역이라서 −값이 더 커지니까 ∫₂B¹ &gt; ∫₂C¹ 인 거임.</div>
+  </div>
+  <div class="card warn"><div class="label">한 줄 정리 (교재 p.119 결론)</div>
+    <div class="mj">$$S_2 - S_1 \ge \int_1^2\frac{\delta Q}{T}$$</div>
+    <p style="margin-bottom:0">등호(=)는 가역, 부등호(&gt;)는 비가역. 가스의 혼합, 커피의 냉각, 마찰 같은 비가역변화에서는 항상 엔트로피가 증가한다 = <b>엔트로피 증가의 원리</b>.</p>
+  </div>
+
+  <h3>교재 p.120 예제 3, 4</h3>
+  <p>둘 다 같은 공식이에요. 물의 비열 C = 1 kcal/kgf·℃로 \(ds = \frac{\delta q}{T} = \frac{C\,dT}{T}\)를 적분하면:</p>
+  <div class="card formula"><div class="label">온도가 변할 때 비엔트로피 변화</div>
+    <div class="mj">$$s_2 - s_1 = \int_{T_1}^{T_2}\frac{C\,dT}{T} = C\ln\frac{T_2}{T_1}$$</div>
+    <p style="margin-bottom:0">T는 반드시 <b>절대온도(K)</b>. ln 안은 비율이라 단위가 약분돼요.</p>
+  </div>
+
+  <div class="card"><div class="label">예제 3</div>
+    <p>0 ℃의 물 1 kgf이 100 ℃의 포화액으로 변화하는 동안에 엔트로피 변화량은 몇 kcal/kgf·K인가?</p>
+    <div class="mj">$$s_2 - s_1 = C\ln\frac{T_2}{T_1} = 1\times\ln\frac{373}{273} = 0.312\ \text{kcal/kgf·K}$$</div>
+  </div>
+  <div class="card"><div class="label">예제 4</div>
+    <p>터빈을 지나는 유체가 물이며, 터빈 내 마찰에 의해 물의 온도가 15 ℃에서 19 ℃로 상승하였다. 터빈으로부터 외부로의 열전달은 없는 것으로 보고 물의 엔트로피 변화량은 몇 kcal/kgf·K인가?</p>
+    <div class="mj">$$s_2 - s_1 = C\ln\frac{T_2}{T_1} = 1\times\ln\frac{292}{288} = 0.0138\ \text{kcal/kgf·K}$$</div>
+    <p style="margin-bottom:0;color:var(--muted);font-size:.9rem">외부와 열 교환이 없는데도 마찰(비가역)로 엔트로피가 증가한 예.</p>
+  </div>
+  <p><a class="star" href="#ch2-problems" data-q="q-p24">2장 연습 24 (ΔS = Q/T)</a></p>
+</section>
+
+<!-- ================= FINAL EXAM ================= -->
+<section class="page" id="page-final-exam" data-title="기말고사 문제">
+  <header class="page-head">
+    <div class="crumb"><span class="term-tag fin">기말</span> 수업 중 공개된 문제 (26-2 기말고사 Hint, '26. 11. 29)</div>
+    <h2>기말고사 출제 예고 문제</h2>
+  </header>
+  <div class="exam-intro fin">
+    <p><b>객관식 1~20</b> 보기는 공개되지 않아서, 정답이 될 핵심 내용과 헷갈리기 쉬운 오답을 같이 정리했어요.</p>
+    <p><b>O/X 21~25</b>, <b>주관식 21·22·25</b> (계산문제: <b style="color:var(--pink)">풀이에 공식 표현할 것. 답만 기재 시 감점</b>)</p>
+    <p style="color:var(--muted);font-size:.9rem">문제를 누르면 해설이 열리고, 각 해설 끝 링크로 본문 정리 페이지에 갈 수 있어요.</p>
+  </div>
+
+  <div class="section-tag"><h3>객관식 1~20</h3><span>보기 미공개</span></div>
+
+  <details class="q" id="f-1"><summary><span class="no">1</span>역학적 에너지에 대한 설명이 <b>틀린</b> 것은?</summary>
+    <div class="ans"><p class="a">역학적 에너지 = 위치에너지 + 운동에너지</p>
+    <p>에너지는 <b>일을 할 수 있는 능력</b>이고 일과 같은 단위(J, kgf·m)를 써요.</p>
+    <div class="mj">$$E_p = Gz\ [\text{kgf·m}] = mgz\ [\text{J}] \qquad E_k = \frac{G\omega^2}{2g}\ [\text{kgf·m}] = \frac{1}{2}m\omega^2\ [\text{J}]$$</div>
+    <p>틀린 보기 후보: 내부에너지·열에너지가 역학적 에너지에 포함된다, 공식이 뒤바뀜(Ep에 ω가 들어감), 일과 단위가 다르다 등.</p>
+    <p class="go"><a href="#work">일, 에너지, 동력 (중간)</a></p></div></details>
+
+  <details class="q" id="f-2"><summary><span class="no">2</span>정지하고 있는 물체가 외부의 열원으로부터 열을 받으면 일어나는 상태의 변화 중 '온도가 상승함에 따라 체적은 증가한다. 즉, 분자들 사이에 저항력을 이겨 내부적으로 일을 하고 분자의 집합 상태를 변화시켜 <b>[ ]</b>로 축적된다.'에서 [ ]는?</summary>
+    <div class="ans"><p class="a">잠열 (latent heat)</p>
+    <p>열을 받은 물체에서 일어나는 3가지: ① 분자운동 에너지 증가 → 온도 상승 → <b>감열(현열)</b>로 축적, ② 체적 증가, 분자 사이 저항력을 이겨 내부적으로 일 → <b>잠열</b>로 축적, ③ 외력에 저항해 체적 증가 → 외부에 기계적 일.</p>
+    <p class="go"><a href="#first-law">제1법칙과 내부에너지</a> · <a href="#heat">감열과 잠열 (중간)</a></p></div></details>
+
+  <details class="q" id="f-3"><summary><span class="no">3</span>밀폐계를 바르게 표현한 것은?</summary>
+    <div class="ans"><p class="a">질량·중량 출입이 없는 계 (물질 전달 X, 열·일 전달 O)</p>
+    <p>비유동계라고도 함. 오답 함정: 물질 출입 있음 = 개방계(유동계), 열·일까지 아무것도 안 오감 = 고립계(절연계).</p>
+    <p class="go"><a href="#system">열역학과 계 (중간)</a></p></div></details>
+
+  <details class="q" id="f-4"><summary><span class="no">4</span>밀폐계 상태변화 중 열량(Q)와 피스톤 팽창(s)의 미소 단위 표시가 맞는 것은?</summary>
+    <div class="ans"><p class="a">미소열량 δQ, 피스톤 미소 변위 ds</p>
+    <p>열은 경로함수라 <b>δ</b>를 쓰고(δQ), 피스톤 위치(거리)는 그냥 미소 변화라 <b>d</b>를 써요(ds). 그림 2.3 "미소열량 δQ를 가하면 피스톤이 ds만큼 팽창".</p>
+    <p>오답 함정: dQ, δs, ΔQ, Δs.</p>
+    <p class="go"><a href="#first-law">밀폐계 (그림 2.3)</a> · <a href="#pv">d, δ, Δ의 차이</a></p></div></details>
+
+  <details class="q" id="f-5"><summary><span class="no">5</span>다음 중 밀폐계에서 계의 에너지 종류가 <b>아닌</b> 것은?</summary>
+    <div class="ans"><p class="a">계의 에너지 = 위치에너지(E<sub>p</sub>), 운동에너지(E<sub>k</sub>), 내부에너지(U)</p>
+    <p>이 셋이 아닌 것(엔탈피, 열량, 일, 엔트로피 등)이 답.</p>
+    <div class="mj">$$de = du + \Delta E_p + \Delta E_k$$</div>
+    <p class="go"><a href="#first-law">제1법칙과 내부에너지</a></p></div></details>
+
+  <details class="q" id="f-6"><summary><span class="no">6</span>다음 중 열역학 제1법칙의 제1기초식을 올바로 표시한 것은?</summary>
+    <div class="ans"><p class="a">\(\delta Q = dU + A\,\delta_1W_2\) [kcal]</p>
+    <p>단위중량당: \(\delta q = du + AP\,dv\). 일에 <b>A를 곱해야</b> 열 단위가 돼요. 헷갈리지 말 것: 제2기초식은 \(\delta q = dh - Av\,dP\).</p>
+    <p class="go"><a href="#first-law">제1기초식</a> · <a href="#pv">제2기초식</a></p></div></details>
+
+  <details class="q" id="f-7"><summary><span class="no">7</span>비엔탈피를 올바르게 나타낸 것은?</summary>
+    <div class="ans"><p class="a">\(h = e + APv\) (= u + APv)</p>
+    <p>내부에너지 + 유동일. 소문자 = 단위 중량당, 대문자 H = U + APV는 전체.</p>
+    <p class="go"><a href="#open-system">정상유동계와 엔탈피</a></p></div></details>
+
+  <details class="q" id="f-8"><summary><span class="no">8</span>실린더와 피스톤으로 이루어진 밀폐계에서 압력을 P, 단면적을 A, 힘을 F라고 할 때 3요소의 관계식이 맞게 표현된 것은?</summary>
+    <div class="ans"><p class="a">\(P = \dfrac{F}{A}\) (F = PA)</p>
+    <p>압력 = 단위 면적당 수직한 힘. 오답 함정: P = FA, P = A/F.</p>
+    <p class="go"><a href="#pv">P-v 선도 (그림 2.5)</a> · <a href="#pressure">압력 (중간)</a></p></div></details>
+
+  <details class="q" id="f-9"><summary><span class="no">9</span>실린더와 피스톤으로 이루어진 밀폐계에서의 피스톤이 1에서 2까지 움직이는 사이에 한 일을 ₁W₂라 할 때, 올바르게 표현한 식은?</summary>
+    <div class="ans"><p class="a">\({}_1W_2 = \displaystyle\int_1^2 P\,dV\) (경계일)</p>
+    <p>δW = F dx = PA dx = P dV를 1→2로 적분. 오답 함정: −∫VdP(공업일), ∫VdP.</p>
+    <p class="go"><a href="#pv">P-v 선도와 일</a></p></div></details>
+
+  <details class="q" id="f-10"><summary><span class="no">10</span>Report</summary>
+    <div class="ans"><p class="a">레포트로 쓴 범위에서 출제: 2장 1항 (1) 열역학 제1법칙 ~ (2) 일과 열의 부호 규약</p>
+    <ul>
+      <li>제1법칙: 에너지보존의 법칙을 열과 일에 적용, 열 ↔ 일 변환 가능</li>
+      <li>\(Q = AW\) [kcal], \(W = JQ\) [kgf·m], A = 1/427 (일의 열당량), J = 427 (열의 일당량)</li>
+      <li>1 kgf·m ≒ 1/427 kcal, 줄(Joule)의 실험</li>
+      <li>부호: 계가 열을 받으면 (+), 계가 일을 하면(얻으면) (+)</li>
+    </ul>
+    <p class="go"><a href="#first-law">제1법칙과 내부에너지</a></p></div></details>
+
+  <details class="q" id="f-11"><summary><span class="no">11</span>공업일(Technical Work) W<sub>t</sub>을 올바르게 표현한 식은 무엇인가?</summary>
+    <div class="ans"><p class="a">\(W_t = -\displaystyle\int_1^2 V\,dP\)</p>
+    <p>P-v 선도에서 P축 쪽 면적. 단위중량당 \(w_t = -\int v\,dP\). 경계일 \(\int P\,dV\)와 헷갈리지 말 것. 퀴즈 5번과 같은 내용이에요.</p>
+    <p class="go"><a href="#boundary">경계일과 공업일</a></p></div></details>
+
+  <details class="q" id="f-12"><summary><span class="no">12</span>이상기체(Ideal Gas)의 조건을 알맞게 서술한 것은 무엇인가?</summary>
+    <div class="ans"><p class="a">분자간에 분자력이 작용하지 않으며, 분자의 크기도 무시할 수 있는 기체</p>
+    <p>오답 함정: 분자가 차지하는 부피가 있고 분자 사이 인력이 있다 → 그건 <b>실제기체</b>.</p>
+    <p class="go"><a href="#ideal-gas">이상기체와 상태방정식</a></p></div></details>
+
+  <details class="q" id="f-13"><summary><span class="no">13</span>실제 기체가 이상기체에 근사적으로 만족할 조건이 <b>아닌</b> 것은 무엇인가?</summary>
+    <div class="ans"><p class="a">맞는 조건 4가지: 분자량↓, 압력↓, 온도↑, 비체적↑</p>
+    <p>그러므로 답은 반대 방향인 보기: <b>분자량이 클수록, 압력이 높을수록, 온도가 낮을수록, 비체적이 작을수록</b> 중 하나.</p>
+    <p class="go"><a href="#ideal-gas">4가지 외워</a> · <a class="star" href="#ch3-problems" data-q="q3-25">3장 연습 25</a></p></div></details>
+
+  <details class="q" id="f-14"><summary><span class="no">14</span>보일의 법칙을 옳게 표기한 것이 <b>아닌</b> 것은?</summary>
+    <div class="ans"><p class="a">보일 = 등온의 법칙: T 일정 → PV = C</p>
+    <div class="mj">$$PV = C,\qquad P_1V_1 = P_2V_2,\qquad \frac{V_1}{V_2} = \frac{P_2}{P_1}$$</div>
+    <p>아닌 것 후보: \(V/T = C\) (샤를), "압력이 일정할 때", 체적이 압력에 <b>비례</b>, \(V_1/V_2 = P_1/P_2\).</p>
+    <p class="go"><a href="#ideal-gas">보일의 법칙</a></p></div></details>
+
+  <details class="q" id="f-15"><summary><span class="no">15</span>샤를의 법칙을 옳게 표기한 것이 <b>아닌</b> 것은?</summary>
+    <div class="ans"><p class="a">샤를 = 등압의 법칙: P 일정 → V/T = C (T는 절대온도)</p>
+    <div class="mj">$$\frac{V}{T} = C,\qquad \frac{V_1}{T_1} = \frac{V_2}{T_2}$$</div>
+    <p>아닌 것 후보: PV = C (보일), "온도가 일정할 때", 섭씨온도에 비례, 체적이 온도에 반비례.</p>
+    <p class="go"><a href="#ideal-gas">샤를의 법칙</a></p></div></details>
+
+  <details class="q" id="f-16"><summary><span class="no">16</span>비열은 각 물질이 갖는 고유 성질로서 1 kgf 중량을 온도 1 ℃ 상승시키는데 필요로 하는 열량이며 기호는 C인데 단위의 올바른 표현은?</summary>
+    <div class="ans"><p class="a">kcal/kgf·℃ (또는 kJ/kg·℃)</p>
+    <p>열량 ÷ (중량 × 온도). 오답 함정: kcal/kgf (감열·잠열 단위), kcal/℃, kgf·℃/kcal.</p>
+    <p class="go"><a href="#specific-heat">등적비열과 등압비열</a> · <a href="#heat">비열 vs 감열·잠열 단위 (중간)</a></p></div></details>
+
+  <details class="q" id="f-17"><summary><span class="no">17</span>아보가드로의 법칙에 의하면 모든 이상기체는 0 ℃ 1기압하에서 동일 체적(22.4 ℓ) 중에는 얼마의 분자수가 존재하는가?</summary>
+    <div class="ans"><p class="a">6 × 10²³ 개</p>
+    <p class="go"><a href="#gas-constant">일반 가스 상수</a></p></div></details>
+
+  <details class="q" id="f-18"><summary><span class="no">18</span>등적비열과 등압비열의 관계식은?</summary>
+    <div class="ans"><p class="a">\(C_p - C_v = AR\)</p>
+    <p>오답 함정: \(C_p/C_v\) (= 비열비 k), \(C_p + C_v\), \(C_v - C_p\).</p>
+    <p class="go"><a href="#specific-heat">식 (23)</a> · <a class="star" href="#ch3-problems" data-q="q3-19">3장 연습 19</a></p></div></details>
+
+  <details class="q" id="f-19"><summary><span class="no">19</span>최근의 터빈엔진의 시동기 종류에 적합하지 <b>않은</b> 것은?</summary>
+    <div class="ans"><p class="a">관성 시동기 (inertia starter) 같은 왕복엔진용 시동기</p>
+    <p class="keynote">열역학 교재 범위 밖(동력장치) 문제예요. 중간고사 D번처럼 국토부 문항으로 보여요.</p>
+    <p>터빈엔진에 쓰는 시동기: <b>공기식(air turbine starter, 대형기에서 가장 많이 씀)</b>, 전기식(starter-generator, 소형기), 가스터빈식(jet fuel starter), 카트리지식, 유압식. 관성 시동기·수동 크랭킹처럼 큰 회전 토크를 짧게 주는 방식은 왕복엔진용이라 부적합해요.</p></div></details>
+
+  <details class="q" id="f-20"><summary><span class="no">20</span>터빈엔진 오일 계통에서 시스템의 압력이 정해진 최대치를 초과할 때 압력을 빼주기 위해 사용되는 것은?</summary>
+    <div class="ans"><p class="a">릴리프 밸브 (pressure relief valve)</p>
+    <p class="keynote">이것도 교재 범위 밖(동력장치) 문제예요.</p>
+    <p>설정 압력을 넘으면 열려서 오일을 펌프 입구 쪽(또는 탱크)으로 돌려보내 압력을 제한해요. 헷갈리기 쉬운 것: 바이패스 밸브(필터가 막힐 때 우회), 체크 밸브(역류 방지).</p></div></details>
+
+  <div class="section-tag"><h3>O/X 21~25</h3><span>진위형</span></div>
+
+  <details class="q" id="f-ox21"><summary><span class="no">21</span>밀폐계의 종류 중 고정 밀폐계의 ΔE<sub>p</sub>와 ΔE<sub>k</sub> 값은 0이다.</summary>
+    <div class="ans"><p class="a">O</p><p>고정 밀폐계는 ΔE<sub>p</sub> = ΔE<sub>k</sub> = 0 → de = du. 값이 있는 건 이동 밀폐계.</p><p class="go"><a href="#first-law">밀폐계의 종류</a></p></div></details>
+
+  <details class="q" id="f-ox22"><summary><span class="no">22</span>정상유동이란 유동의 한 점에서 유동의 상태가 시간에 관계없이 일정하게 흐르는 유동을 말한다.</summary>
+    <div class="ans"><p class="a">O</p><p>교재 정의 그대로.</p><p class="go"><a href="#open-system">정상유동</a></p></div></details>
+
+  <details class="q" id="f-ox23"><summary><span class="no">23</span>대부분의 기체는 등압비열(C<sub>p</sub>)과 등적비열(C<sub>v</sub>)의 크기를 비교하면 C<sub>v</sub>가 C<sub>p</sub>보다 크다.</summary>
+    <div class="ans"><p class="a">X</p><p>C<sub>p</sub> &gt; C<sub>v</sub> (그래서 k &gt; 1). 등압에선 열 일부가 팽창 일로 빠져나가서 열이 더 필요해요.</p><p class="go"><a href="#specific-heat">등압비열</a> · <a href="#exam" data-q="q-a17">중간 A17</a></p></div></details>
+
+  <details class="q" id="f-ox24"><summary><span class="no">24</span>샤를의 법칙의 조건은 '온도가 일정할 때'이다.</summary>
+    <div class="ans"><p class="a">X</p><p>샤를 = <b>압력</b>이 일정할 때 (등압의 법칙). 온도가 일정할 때는 보일의 법칙.</p><p class="go"><a href="#ideal-gas">샤를의 법칙</a></p></div></details>
+
+  <details class="q" id="f-ox25"><summary><span class="no">25</span>등압과정의 열량의 변화량은 내부에너지 변화와 같다.</summary>
+    <div class="ans"><p class="a">X</p><p>등압과정의 열량 변화량 = <b>엔탈피</b> 변화 (\(\delta q = dh\)). 내부에너지 변화와 같은 건 <b>등적</b>과정.</p><p class="go"><a href="#specific-heat">등적·등압 비교표</a></p></div></details>
+
+  <div class="section-tag"><h3>주관식 (계산문제)</h3><span>풀이에 공식 표현할 것</span></div>
+
+  <details class="q" id="f-s21"><summary><span class="no">21</span>p.35 예제 4: 밀폐계에서 피스톤이 팽창할 때 압력이 5 kgf/cm²으로 일정하게 체적이 0.3 m³에서 0.9 m³으로 변화된다고 하면 이때의 일량은 얼마인가?</summary>
+    <div class="ans"><p class="a">30,000 kgf·m</p>
+    <div class="mj">$${}_1W_2 = \int_1^2 P\,dV = P(V_2 - V_1)$$
+    $$= 5\times 10^4\ \text{kgf/m}^2\times(0.9 - 0.3)\ \text{m}^3 = 30{,}000\ \text{kgf·m}$$</div>
+    <p>포인트: ① 공식 \(\int P\,dV\)부터 쓰기, ② kgf/cm² → kgf/m²는 ×10⁴.</p>
+    <p class="go"><a href="#pv">경계일 ₁W₂ = ∫PdV</a></p></div></details>
+
+  <details class="q" id="f-s22"><summary><span class="no">22</span>(미공개) 교재 중간중간의 예제 중 하나</summary>
+    <div class="ans"><p>21·25번으로 쓰인 예제를 뺀 기말 범위 예제를 <a href="#final-exam" data-jump="f-examples">아래 예제 모음</a>에 정리해 뒀어요.</p></div></details>
+
+  <details class="q" id="f-s25"><summary><span class="no">25</span>p.63 예제 3</summary>
+    <div class="ans">
+    <p class="keynote">교재 p.63에는 예제가 없어요. 가장 가까운 건 <b>p.62 예제 3 (★ 표시해 둔 문제)</b>이라 그걸로 정리했어요. 혹시 몰라 p.120 예제 3도 같이 적어 둘게요.</p>
+    <p><b>유력: p.62 예제 3</b> 이산화탄소(CO₂)의 기체상수는 얼마인가?</p>
+    <p class="a">19.27 kgf·m/kgf·K</p>
+    <div class="mj">$$M = 12 + (16\times 2) = 44 \qquad R = \frac{\bar R}{M} = \frac{848}{44} = 19.27\ \text{kgf·m/kgf·K}$$</div>
+    <p style="margin-top:14px"><b>대비: p.120 예제 3</b> 0 ℃의 물 1 kgf이 100 ℃의 포화액으로 변화하는 동안 엔트로피 변화량은?</p>
+    <p class="a">0.312 kcal/kgf·K</p>
+    <div class="mj">$$s_2 - s_1 = C\ln\frac{T_2}{T_1} = 1\times\ln\frac{373}{273} = 0.312\ \text{kcal/kgf·K}$$</div>
+    <p class="go"><a href="#gas-constant">일반 가스 상수</a> · <a href="#entropy">엔트로피</a></p></div></details>
+
+  <div class="section-tag" id="f-examples"><h3>주관식 22번 대비: 기말 범위 예제 모음</h3><span>21·25번 예제 제외</span></div>
+  <p style="color:var(--muted);font-size:.9rem">문제를 먼저 풀어 보고 눌러서 확인하세요. 교재 풀이에 오류가 있는 예제는 바른 값과 함께 표시했어요.</p>
+
+  <h4>2장 열역학 제1법칙</h4>
+  <details class="q"><summary><span class="no">예1</span>p.33: 1 PSh의 일량에 대한 열량을 구하라. 또 1 kWh의 열량을 구하라.</summary>
+    <div class="ans"><p class="a">632.3 kcal, 860 kcal</p>
+    <div class="mj">$$1\ \text{PS} = 75\ \text{kgf·m/s} \Rightarrow 75\times 3600 = 270{,}000\ \text{kgf·m/h}$$
+    $$Q = AW = \frac{270000}{427} = 632.3\ \text{kcal}$$
+    $$1\ \text{kWh} = 102\times 3600 = 367{,}200\ \text{kgf·m} \Rightarrow Q = \frac{367200}{427} \fallingdotseq 860\ \text{kcal}$$</div>
+    <p style="color:var(--muted);font-size:.9rem">교재 풀이 첫 줄의 27000은 오타 (270000).</p><p class="go"><a href="#first-law">Q = AW</a></p></div></details>
+
+  <details class="q"><summary><span class="no">예2</span>p.33: 40 PS의 디젤기관에서 마찰손실량이 출력의 15%일 때 손실에 의해서 생기는 열량은 얼마인가?</summary>
+    <div class="ans"><p class="a">약 1.05 kcal/s</p>
+    <div class="mj">$$W = 40\times 75\times 0.15 = 450\ \text{kgf·m/s} \qquad Q = AW = \frac{450}{427} = 1.054\ \text{kcal/s}$$</div>
+    <p style="color:var(--muted);font-size:.9rem">교재 답 1.071은 계산이 안 맞아요 (450/427 = 1.054).</p><p class="go"><a href="#first-law">Q = AW</a></p></div></details>
+
+  <details class="q"><summary><span class="no">예3</span>p.35: 내부에너지가 50 kcal인 작동유체를 가열하여 60 kcal까지 증가하고 외부에 대해 4270 kgf·m의 일을 하였다면 가해진 열량은?</summary>
+    <div class="ans"><p class="a">20 kcal</p>
+    <div class="mj">$$Q = (U_2 - U_1) + AW = (60 - 50) + \frac{4270}{427} = 10 + 10 = 20\ \text{kcal}$$</div><p class="go"><a href="#first-law">제1기초식</a></p></div></details>
+
+  <details class="q"><summary><span class="no">예5</span>p.37: 산소가스 4 kgf이 압력 1 kgf/cm², 체적 3 m³의 상태에서 압력 5 kgf/cm², 체적 0.8 m³로 되었을 때 내부에너지의 변화가 없다면 엔탈피의 증가는 얼마인가?</summary>
+    <div class="ans"><p class="a">교재 답 93.68 kcal (식대로 풀면 23.4 kcal)</p>
+    <div class="mj">$$\Delta H = \Delta U + A(P_2V_2 - P_1V_1) = 0 + \frac{10^4}{427}(5\times 0.8 - 1\times 3) = 23.4\ \text{kcal}$$</div>
+    <p class="keynote">교재는 여기에 G = 4를 한 번 더 곱해 93.68 kcal를 냈어요. 3 m³, 0.8 m³가 <b>비체적</b>(m³/kgf)이라면 교재 답이 맞고, 문제대로 <b>체적</b>이라면 23.4 kcal예요. 시험에 나오면 문제의 단위를 보고 판단하세요.</p>
+    <p class="go"><a href="#open-system">엔탈피</a></p></div></details>
+
+  <details class="q"><summary><span class="no">예6</span>p.37: 내부에너지가 40 kJ, 절대압력이 2 bar, 체적이 0.1 m³, 절대온도가 300 K인 계의 엔탈피는?</summary>
+    <div class="ans"><p class="a">60 kJ</p>
+    <div class="mj">$$H = U + PV = 40\ \text{kJ} + 2\times 10^5\ \text{N/m}^2\times 0.1\ \text{m}^3 = 40 + 20 = 60\ \text{kJ}$$</div>
+    <p>SI 단위라 A가 필요 없어요 (PV가 이미 J). 1 bar = 10⁵ Pa. 온도 300 K는 함정.</p><p class="go"><a href="#open-system">엔탈피</a></p></div></details>
+
+  <details class="q"><summary><span class="no">예7</span>p.37: 어떤 기체 1 kgf의 상태가 압력 3 ata, 비체적 0.04 m³/kgf이다. 내부에너지가 200 kcal/kgf라면 이 상태에서 기체의 엔탈피 h는 몇 kcal/kgf인가?</summary>
+    <div class="ans"><p class="a">202.81 kcal/kgf</p>
+    <div class="mj">$$h = u + APv = 200 + \frac{1}{427}\times 3\times 10^4\times 0.04 = 200 + 2.81 = 202.81\ \text{kcal/kgf}$$</div>
+    <p style="color:var(--muted);font-size:.9rem">교재 답 201.41은 계산이 안 맞아요 (1200/427 = 2.81).</p><p class="go"><a href="#open-system">비엔탈피 h = u + APv</a></p></div></details>
+
+  <details class="q"><summary><span class="no">예8</span>p.38: 증기터빈에서 엔탈피 750 kcal/kgf인 증기가 950 m/s로 들어가서 엔탈피 550 kcal/kgf, 속도 250 m/s로 유출하며 터빈은 1500 PS의 일을 한다. 열손실이 95000 kcal/h라면 공급해야 할 증기의 양은 시간당 몇 kgf인가?</summary>
+    <div class="ans"><p class="a">약 3,474 kgf/h</p>
+    <p>1 PS·h = 632.3 kcal, 열손실이라 Q = −95000:</p>
+    <div class="mj">$$Q = G(h_2 - h_1) + AG\frac{\omega_2^2 - \omega_1^2}{2g} + AW_t$$
+    $$-95000 = G(550 - 750) + \frac{G(250^2 - 950^2)}{2\times 9.8\times 427} + 632.3\times 1500$$
+    $$-95000 = -200G - 100.37G + 948450 \;\Rightarrow\; G = \frac{1043450}{300.37} \fallingdotseq 3474\ \text{kgf/h}$$</div>
+    <p style="color:var(--muted);font-size:.9rem">교재 풀이 식의 (550 − 950)은 오타예요 (h₁ = 750). 750으로 풀어야 교재 답 3473.9가 나와요.</p>
+    <p class="go"><a href="#flow-apps">터빈</a> · <a class="star" href="#ch2-problems" data-q="q-p25">2장 연습 25 (같은 유형)</a></p></div></details>
+
+  <details class="q"><summary><span class="no">예9</span>p.43: 노즐유동에서 입구의 엔탈피가 500 kcal/kgf이고, 출구의 엔탈피가 350 kcal/kgf일 때 노즐입구속도를 무시하면 출구에서의 속도는 몇 m/s인가?</summary>
+    <div class="ans"><p class="a">약 1,120 m/s</p>
+    <div class="mj">$$\omega_2 = 91.48\sqrt{h_1 - h_2} = 91.48\sqrt{500 - 350} = 1120\ \text{m/s}$$</div><p class="go"><a href="#flow-apps">노즐</a></p></div></details>
+
+  <h4>3장 이상기체</h4>
+  <details class="q"><summary><span class="no">예1</span>p.60 ★시험: 자동차의 타이어에 공기를 넣었더니 온도가 18 ℃, 압력이 3.2 kgf/cm²이었다. 이때 타이어의 체적이 0.5 m³이라면 타이어 속의 공기중량은? (R = 29.27)</summary>
+    <div class="ans"><p class="a">1.88 kgf</p>
+    <div class="mj">$$G = \frac{PV}{RT} = \frac{3.2\times 10^4\times 0.5}{29.27\times(273 + 18)} = 1.88\ \text{kgf}$$</div>
+    <p>필기에 "시험★" 표시가 있던 예제라 22번 1순위 후보예요.</p><p class="go"><a href="#ideal-gas">PV = GRT</a></p></div></details>
+
+  <details class="q"><summary><span class="no">예2</span>p.62 ★: 동일한 압력 5 bar하에서 비체적 0.3 m³/kgf, 온도 300 ℃의 산소가 비체적 0.2 m³/kgf으로 되었다면 온도는 얼마인가?</summary>
+    <div class="ans"><p class="a">382 K = 109 ℃</p>
+    <div class="mj">$$\frac{T_2}{T_1} = \frac{v_2}{v_1} \Rightarrow T_2 = 573\times\frac{0.2}{0.3} = 382\ \text{K} = 109\ ^\circ\text{C}$$</div>
+    <p style="color:var(--muted);font-size:.9rem">교재 풀이의 315 K, 42 ℃는 오타.</p><p class="go"><a href="#gas-constant">샤를의 법칙 활용</a></p></div></details>
+
+  <details class="q"><summary><span class="no">예4</span>p.62: 산소(O₂) 64 kgf의 가스정수, 몰수 및 표준상태에서 체적, 비체적을 구하라.</summary>
+    <div class="ans"><p class="a">R = 26.5, n = 2 kmol, V = 44.8 m³, v = 0.7 m³/kgf</p>
+    <div class="mj">$$M = 32 \qquad R = \frac{848}{32} = 26.5 \qquad n = \frac{G}{M} = \frac{64}{32} = 2\ \text{kmol}$$
+    $$V = \frac{GRT}{P} = \frac{64\times 26.5\times 273}{1.0332\times 10^4} = 44.8\ \text{m}^3 \qquad v = \frac{V}{G} = \frac{44.8}{64} = 0.7\ \text{m}^3/\text{kgf}$$</div>
+    <p>표준상태 = 0 ℃, 1.0332 kgf/cm².</p><p class="go"><a href="#gas-constant">R = 848/M</a></p></div></details>
+
+  <details class="q"><summary><span class="no">예5</span>p.64: 10 ℃에서 160 ℃까지의 공기의 평균 등적비열은 0.1751 kcal/kgf·℃이다. 이 온도범위에서 공기 1 kgf의 내부에너지의 변화는?</summary>
+    <div class="ans"><p class="a">26.27 kcal</p>
+    <div class="mj">$$\Delta U = GC_v(T_2 - T_1) = 1\times 0.1751\times(160 - 10) = 26.27\ \text{kcal}$$</div><p class="go"><a href="#specific-heat">등적비열</a></p></div></details>
+
+  <details class="q"><summary><span class="no">예6</span>p.65: 10 kgf의 CO₂를 0 ℃에서 100 ℃까지 등압과정으로 가열하는 데 필요한 열량, 즉 엔탈피 변화량을 구하라. (C<sub>p</sub> = 0.20 kcal/kgf·℃)</summary>
+    <div class="ans"><p class="a">200 kcal</p>
+    <div class="mj">$$Q = \Delta H = GC_p(T_2 - T_1) = 10\times 0.2\times(100 - 0) = 200\ \text{kcal}$$</div>
+    <p>등압과정의 가열량 = 엔탈피 증가량.</p><p class="go"><a href="#specific-heat">등압비열</a></p></div></details>
+
+  <details class="q"><summary><span class="no">예7</span>p.66: 수증기를 이상기체로 가정하여 수증기의 등압비열, 등적비열을 구하여라. (R = 47.1 kgf·m/kgf·K, k = 1.33)</summary>
+    <div class="ans"><p class="a">C<sub>p</sub> = 0.445, C<sub>v</sub> = 0.335 kcal/kgf·℃</p>
+    <div class="mj">$$C_p = \frac{k}{k - 1}AR = \frac{1.33}{1.33 - 1}\times\frac{47.1}{427} = 0.445$$
+    $$C_v = C_p - AR = 0.445 - \frac{47.1}{427} = 0.335$$</div><p class="go"><a href="#specific-heat">식 (23), (25)</a></p></div></details>
+
+  <details class="q"><summary><span class="no">예8</span>p.67: 분자량이 40이고, 비열비가 1.4인 가스가 있다. 이 가스를 완전가스라 할 때 등적비열을 구하라.</summary>
+    <div class="ans"><p class="a">약 0.124 kcal/kgf·℃</p>
+    <div class="mj">$$R = \frac{848}{40} = 21.2 \qquad C_v = \frac{AR}{k - 1} = \frac{21.2}{427\times(1.4 - 1)} = 0.124\ \text{kcal/kgf·℃}$$</div><p class="go"><a href="#specific-heat">비열비</a> · <a class="star" href="#ch3-problems" data-q="q3-26">3장 연습 26 (같은 문제)</a></p></div></details>
+
+  <h4>4장 엔트로피</h4>
+  <details class="q"><summary><span class="no">예4</span>p.120: 터빈을 지나는 유체가 물이며, 터빈 내 마찰에 의해 물의 온도가 15 ℃에서 19 ℃로 상승하였다. 외부로의 열전달은 없는 것으로 보고 물의 엔트로피 변화량은?</summary>
+    <div class="ans"><p class="a">0.0138 kcal/kgf·K</p>
+    <div class="mj">$$s_2 - s_1 = C\ln\frac{T_2}{T_1} = 1\times\ln\frac{292}{288} = 0.0138\ \text{kcal/kgf·K}$$</div>
+    <p style="color:var(--muted);font-size:.9rem">p.120 예제 3은 위 주관식 25번 대비 칸에 있어요.</p><p class="go"><a href="#entropy">엔트로피</a></p></div></details>
+</section>
 
 </main>
 
@@ -1260,12 +1939,24 @@ details.q summary{padding-right:40px}
     p.appendChild(nav);
   });
 
+  // term tabs
+  const tabs=[...document.querySelectorAll('.tabs [role=tab]')];
+  const panels=[...document.querySelectorAll('.term-panel')];
+  function setTab(term){
+    tabs.forEach(b=>b.setAttribute('aria-selected',String(b.dataset.term===term)));
+    panels.forEach(p=>p.hidden=p.dataset.term!==term);
+  }
+  tabs.forEach(b=>{
+    b.addEventListener('click',()=>setTab(b.dataset.term));
+    b.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const o=tabs[(tabs.indexOf(b)+1)%tabs.length];o.focus();setTab(o.dataset.term);}});
+  });
+
   let pendingQ=null;
   function show(){
-    const h=decodeURIComponent(location.hash.slice(1))||'exam';
-    const target=document.getElementById('page-'+h)?h:'exam';
+    const h=decodeURIComponent(location.hash.slice(1))||'final-exam';
+    const target=document.getElementById('page-'+h)?h:'final-exam';
     pages.forEach(p=>p.classList.toggle('active',p.id==='page-'+target));
-    links.forEach(a=>{const on=a.getAttribute('href')==='#'+target;a.classList.toggle('active',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');});
+    links.forEach(a=>{const on=a.getAttribute('href')==='#'+target;a.classList.toggle('active',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on)setTab(a.closest('.term-panel').dataset.term);});
     document.getElementById('topTitle').textContent=titles[target]||'열역학';
     document.title=(titles[target]||'')+' | 열역학';
     closeNav();
@@ -1274,6 +1965,8 @@ details.q summary{padding-right:40px}
   }
   // ★ badges jump to the exact exam question and open it
   document.addEventListener('click',e=>{const s=e.target.closest('a[data-q]');if(s){pendingQ=s.dataset.q;if(location.hash===s.getAttribute('href')){e.preventDefault();show();}}});
+  // in-page jump (e.g. to the example list) without changing the page hash
+  document.addEventListener('click',e=>{const j=e.target.closest('a[data-jump]');if(j){const el=document.getElementById(j.dataset.jump);if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth',block:'start'});}}});
   window.addEventListener('hashchange',show);
 
   const body=document.body,btn=document.getElementById('menuBtn');
