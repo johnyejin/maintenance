@@ -229,6 +229,13 @@ td:first-child{font-weight:500}
 .track .b.up{transform:translateY(-14px);border-color:var(--red);color:var(--red)}
 .track .b.dn{transform:translateY(10px);border-color:var(--red);color:var(--red)}
 .track .lb{font-size:13px;color:var(--muted);margin-left:6px}
+details.cut{margin:14px 0;border:1px dashed #3a4656;border-radius:var(--radius);background:#121820;padding:10px 16px;color:#9aa6b6}
+details.cut summary{cursor:pointer;font-size:14px;color:var(--muted);font-weight:500}
+details.cut summary::before{content:'X 표시';display:inline-block;margin-right:8px;font-size:11.5px;font-weight:700;color:#1a1f27;background:#8c99aa;padding:0 7px;border-radius:4px;line-height:1.6}
+details.cut[open] summary{margin-bottom:8px}
+details.cut p{font-size:14.5px;text-decoration:line-through;text-decoration-color:rgba(140,153,170,.5)}
+details.cut .r{color:#c58e8e}
+details.cut.pass summary::before{content:'pass'}
 </style>
 </head>
 <body>
@@ -245,7 +252,7 @@ td:first-child{font-weight:500}
       홈으로
     </a>
     <div class="side-title">헬리콥터 기말고사 정리</div>
-    <div class="side-sub">항공정비사과정 · 10~13주차</div>
+    <div class="side-sub">항공정비사과정 · 10~14주차</div>
   </div>
   <nav class="nav" id="nav">
     <a href="#intro"><span class="n">홈</span>학습 가이드</a>
@@ -262,7 +269,9 @@ td:first-child{font-weight:500}
     <a href="#ch9"><span class="n">9</span>Freewheel · Brake · Gust lock</a>
     <div class="nav-group">유압계통 (Hydraulic)</div>
     <a href="#ch10"><span class="n">10</span>유압계통 기초</a>
-    <a href="#ch11"><span class="n">11</span>UH-60 유압계통 <span class="s">★</span></a>
+    <a href="#ch11"><span class="n">11</span>UH-60 유압계통 개요 <span class="s">★</span></a>
+    <a href="#ch12"><span class="n">12</span>UH-60 유압 구성품 (14주차)</a>
+    <a href="#ch13"><span class="n">13</span>Logic · LDI · WOW <span class="s">★</span></a>
     <div class="nav-group">마무리</div>
     <a href="#summary"><span class="n">정리</span>한눈에 보는 비교표</a>
   </nav>
@@ -274,9 +283,9 @@ td:first-child{font-weight:500}
 <!-- ===================== INTRO ===================== -->
 <section class="page" id="intro">
   <header class="page-head">
-    <div class="ch">항공정비사과정 · 회전익 항공기 · 10~13주차</div>
+    <div class="ch">항공정비사과정 · 회전익 항공기 · 10~14주차</div>
     <h1>헬리콥터 기말고사 정리<span class="en">Helicopter — Final Exam Study Guide</span></h1>
-    <p class="lead">Tracking &amp; Balancing(10~11주차), Power Train System(12주차), Hydraulic System(13주차) 슬라이드와 필기를 주제별로 다시 묶은 정리본입니다.</p>
+    <p class="lead">Tracking &amp; Balancing(10~11주차), Power Train System(12주차), Hydraulic System(13~14주차) 슬라이드와 필기를 주제별로 다시 묶은 정리본입니다.</p>
   </header>
 
   <h2>표기 안내</h2>
@@ -290,6 +299,8 @@ td:first-child{font-weight:500}
       <div><span class="tag" style="color:var(--mint)">필기 노트</span> 초록 점선 — 따로 쓴 노트 페이지</div>
       <div><span class="tag" style="color:var(--amber)">확인</span> — 판독이 애매하거나 원문끼리 다른 부분</div>
       <div><span class="tag" style="color:var(--violet)">보충</span> — 이해를 돕는 추가 설명</div>
+      <div><span class="hlg">회색 형광</span> — 슬라이드 회색 하이라이트</div>
+      <div><span class="tag">X 표시 · pass</span> — 중복이라 X로 지웠거나 수업에서 pass한 부분 (눌러서 펼치기)</div>
     </div>
   </div>
 
@@ -298,8 +309,9 @@ td:first-child{font-weight:500}
     <ul>
       <li>Tracking <b>작업조건</b> (무풍·정풍·6 knot, Trim tab 중립, Blade phasing 선행, Balancing은 Tracking 후) — 필기 “<b>오랄에서 중요</b>” <span class="star">★</span> → <a href="#ch3">3장</a></li>
       <li><b>Flexible coupling</b>, <b>Fuzz burn-off detector</b>, IGB의 <b>Chip detector</b> — 슬라이드 별표 <span class="star">★</span> → <a href="#ch7">7장</a>·<a href="#ch8">8장</a></li>
-      <li><b>13주차 핵심</b>: LDI, WOW S/W, Logic Module, Open center·Closed center HYD SYS, (UH-60) HYD SYS → <a href="#ch10">10장</a>·<a href="#ch11">11장</a></li>
+      <li><b>13주차 핵심</b>: LDI, WOW S/W, Logic Module, Open center·Closed center HYD SYS, (UH-60) HYD SYS → <a href="#ch10">10장</a>·<a href="#ch13">13장</a></li>
       <li>UH-60 HYD SYS: #1은 1단계, #2는 2단계 / Pilot assist module 라인 / Backup은 <b>Utility module</b> <span class="star">★</span> → <a href="#ch11">11장</a></li>
+      <li>14주차: Inter-lock system(1·2단계 동시 정지 불가), <b>Jam test button 역할 2개</b>, Pilot-assist module <b>구성품 7개</b>, 백업은 전기(3상 115 VAC)로 작동 <span class="star">★</span> → <a href="#ch12">12장</a></li>
     </ul>
   </div>
 
@@ -315,7 +327,9 @@ td:first-child{font-weight:500}
     <a class="tile" href="#ch8"><div class="n">CH 8</div><div class="t">Chip Detector · 윤활</div><div class="d">MCD·전기식·Fuzz burn-off, BIT, Oil 계통, Clogging</div></a>
     <a class="tile" href="#ch9"><div class="n">CH 9</div><div class="t">Freewheel · Brake · Gust lock</div><div class="d">Over running clutch, Rotor brake, Gust lock, T.T.O</div></a>
     <a class="tile" href="#ch10"><div class="n">CH 10</div><div class="t">유압계통 기초</div><div class="d">Open/Closed center, Reservoir, 각종 Valve</div></a>
-    <a class="tile" href="#ch11"><div class="n">CH 11 ★</div><div class="t">UH-60 유압계통</div><div class="d">#1·#2·Backup, Transfer·Utility module, Logic module, LDI, WOW</div></a>
+    <a class="tile" href="#ch11"><div class="n">CH 11 ★</div><div class="t">UH-60 유압계통 개요</div><div class="d">#1·#2·Backup, Transfer·Utility module, Pilot assist module</div></a>
+    <a class="tile" href="#ch12"><div class="n">CH 12</div><div class="t">UH-60 유압 구성품 (14주차)</div><div class="d">Primary servo·Jam test button, Pilot-assist module, Backup pump, APU accumulator</div></a>
+    <a class="tile" href="#ch13"><div class="n">CH 13 ★</div><div class="t">Logic · LDI · WOW</div><div class="d">Logic module 3개 S/W, LDI, WOW switch, Hydraulic switches</div></a>
     <a class="tile" href="#summary"><div class="n">정리</div><div class="t">한눈에 보는 비교표</div><div class="d">진동·Tracking 방식·Chip detector·베어링·유압 비교</div></a>
   </div>
 </section>
@@ -1104,7 +1118,7 @@ td:first-child{font-weight:500}
 <section class="page" id="ch11">
   <header class="page-head">
     <div class="ch">CHAPTER 11 · 13주차</div>
-    <h1>UH-60 유압계통 <span class="star" style="font-size:14px">★ 13주차 핵심</span><span class="en">UH-60 Hydraulic System · Logic Module · LDI · WOW Switch</span></h1>
+    <h1>UH-60 유압계통 개요 <span class="star" style="font-size:14px">★ 13주차 핵심</span><span class="en">UH-60 Hydraulic System — #1 · #2 · Backup · Pilot Assist Module</span></h1>
   </header>
 
   <div class="card red">
@@ -1195,7 +1209,188 @@ td:first-child{font-weight:500}
   <figure class="fig"><img src="helicopter-images/p68.jpg" alt="UH-60 hydraulic leak in #2 primary servo" loading="lazy"><figcaption>UH-60 HYDRAULIC SYSTEM — LEAK IN #2 PRIMARY SERVO (#2 PRIMARY SERVO SWITCH ISOLATED) · 필기: #1 HYD SYS(위), #2 HYD SYS(아래)</figcaption></figure>
   <div class="note g">1단계 살아 있으니까 2로 들어갈 필요 X</div>
 
-  <h2><span class="r">11-4. Logic module</span> <span class="en">= 컴퓨터. 여러 라인에서 신호를 받아 판단</span></h2>
+  <div class="note add">Logic module · LDI · WOW switch는 <a href="#ch13">13장</a>, No.1·No.2·Backup 계통 구성품(14주차)은 <a href="#ch12">12장</a>에 정리했어요.</div>
+
+  <nav class="pager" data-for="ch11"></nav>
+</section>
+<!-- ===================== CH12 ===================== -->
+<section class="page" id="ch12">
+  <header class="page-head">
+    <div class="ch">CHAPTER 12 · 14주차</div>
+    <h1>UH-60 유압계통 구성품<span class="en">No.1 · No.2(Pilot-assist) · Backup Hydraulic System · APU Accumulator</span></h1>
+    <p class="lead">마지막 수업 내용입니다. 11장의 13주차 필기 다이어그램과 같이 보면 좋아요.</p>
+  </header>
+
+  <figure class="fig"><img src="helicopter-images/w14-p07.jpg" alt="UH-60 hydraulic block diagram" loading="lazy"><figcaption>UH-60 Hydraulic System — HYDRAULIC SYSTEM BLOCK DIAGRAM(No.1·Backup·No.2 Pump, No.1·No.2 Transfer module, Utility module, Accumulator, Tail rotor servo, Forward·Aft·Lateral Primary servos, Pilot assist servos) · Component Locations(HYDRAULIC COMPONENTS INSTALLATION)</figcaption></figure>
+  <div class="note">Utility module ← 유압 오는 곳 · Pilot assist servos ← <span class="r">여기부터 AFCS랑 관련 있어</span><br>위치: Pilot assist module, #2 HYD Pump, Transfer module, #1 HYD Pump, Utility module</div>
+
+  <!-- No.1 -->
+  <h2>3) No. 1 Hydraulic system <span class="en">No. 1 Pump system</span></h2>
+  <div class="slide">
+    <p>Engine 구동에 의해 Main rotor 회전 시 Integrated pump module(내장된 Pump)에 의해 작동하며 Transfer module, NO 1 primary servos(<span class="u">Fwd</span>, Aft 및 Lateral 1<sup>st</sup> stage)와 Tail rotor servo 1<sup>st</sup> stage에 유압을 공급한다</p>
+  </div>
+
+  <h3 style="margin-top:20px"><span class="r">(1) 주요 구성품</span></h3>
+  <div class="card blue">
+    <h3><span class="r">(a) No. 1 Transfer module</span></h3>
+    <p>① 구성품은 Transfer valve pressure switch, 1<sup>st</sup> stage <span class="hl">Primary shutoff valve</span>, 1<sup>st</sup> stage Tail rotor shutoff valve, Restrictor &amp; Check valves으로 구성되며</p>
+    <p><span class="r">NO 1, NO 2 Transfer module은 <span class="hl">상호교환이 가능</span>하다</span></p>
+    <div class="note">Primary shutoff valve ← 3개 유압 들어가도록 해줌 (L.A.F)<br>상호교환 ← interchangeable</div>
+  </div>
+
+  <div class="card red">
+    <h3><span class="r">(b) Primary servos</span></h3>
+    <p>① <span class="u">Fwd</span> primary servo, Aft primary servo, Lateral primary servo로 구성되며 <span class="hl">상호 교환이 가능</span>하고</p>
+    <p>Collective stick의 <span class="hl">SOV(Shut off valve switch)</span>에 의해 제어되며</p>
+    <p><span class="r"><span class="hl">Inter-lock system</span>에 의해 Switch는 Primary servo의 1<sup>ST</sup> 또는 2<sup>ND</sup> 단계를 정지시킬 수 있으나</span> <span class="r"><span class="hl">동시에 모두 정지시킬 수 없다</span></span>.</p>
+    <div class="note">Inter-lock system ← 잠금장치 · (1<sup>ST</sup> 또는 2<sup>ND</sup>) <b>하나씩은</b> 정지시킬 수 있으나 … → <span class="r">알아둬</span></div>
+    <details class="cut pass">
+      <summary>필기에 pass 표시된 부분 — ② Reservoir 작동유량이 낮으면 …</summary>
+      <p>② Reservoir 작동유량이 낮으면 Fluid quantity switch가 1<sup>ST</sup> Stage tail rotor shut off valve를 닫고 계속 손실되면 “NO1 HYD PUMP” Caution light가 점등되며 1<sup>st</sup> Stage tail rotor shut off valve가 열려 Backup pressure가 1<sup>st</sup> Tail rotor로 유압이 공급되며 Pressure switch는 각 단계마다 <b>2000 PSI 이하</b>이면 Caution light가 점등되며 Logic modules에 의해 자동적으로 Hydraulic system을 제어한다.</p>
+      <div class="note">Logic Module에 의해 SYS 작동됨</div>
+    </details>
+    <p><span class="r">③ 1<sup>ST</sup> 2<sup>ND</sup>는 한 쌍이며</span> <span class="hl">Jam test button</span>은 <span class="r">총알 같은 물체가 박히면 Piston을 파손시켜 1, 2 단계가 <span class="hl">Jamming(작동 시에 걸리는 현상)</span>되는 것을 방지하며</span> <span class="r">Pilot assist module 출력을 <span class="u">승압</span>(Boost)시켜 Main rotor를 제어하며 <span class="hl">Main rotor feed back을 방지</span>한다.</span></p>
+    <div class="note">Jam test button은 → 한 단계라도 쓸 수 있게 총 맞은 쪽 피스톤을 파손해 <b>일부러 하나를 파손</b>시킴<br><b>역할 2개 알아둬</b> — ① Jamming 방지 ② Main rotor feed back 방지</div>
+    <div class="note">Feed back 스케치(outlet ← inlet) ⇒ inlet → outlet으로 유압 가야 하는데 outlet 쪽에서 유압이 거꾸로 들어오려고 할 수도 있음. <span class="r">이거 방지</span></div>
+  </div>
+
+  <div class="card amber">
+    <h3><span class="tag">(c)</span>Tail rotor servo</h3>
+    <p>① Tail rotor gear box에 장착되어 유압을 승압하여 Tail rotor를 제어하고 Tail rotor feed back을 방지하며 Tail rotor servo shut off valve switch는 수동으로 작동 위치를(Normal, Back up) 선택하여 작동시킬 수 있으며 정상 비행 시에는 Logic module에 의해 자동으로 작동되며 NO 1 pump가 유압을 잃으면 Back up pump가 1<sup>st</sup> Stage tail rotor servo에 압력을 공급한다.</p>
+    <p><span class="r">② <span class="hl">Primary servo는 1, 2 단계 모두 가압 되지만</span></span></p>
+    <p><span class="r">Tail rotor servo는 1, 2 단계로 구성되어 있어도</span> <span class="hl r">1 단계만 가압 되며</span></p>
+    <p>1<sup>st</sup> Stage tail rotor servo는 Miscellaneous switch panel(여러 Switch가 모여 있는 Panel)의 TAIL SERVO라고 표시된 Switch로 수동으로 정지시킬 수 있으며 Cooling restrictor system은 흐름이 정지되어 있을 때 Cooling 회로를 형성시켜 계통을 냉각시킨다.</p>
+    <div class="note">2단계는 항상 비어 있음</div>
+  </div>
+  <figure class="fig"><img src="helicopter-images/w14-p03.jpg" alt="Miscellaneous switch panel and servo shutoff switch" loading="lazy"><figcaption>Miscellaneous Switch Panel(FUEL IND TEST, TAIL WHEEL, GYRO ERECT, TAIL SERVO NORMAL/BACKUP) · Servo Shutoff Switch</figcaption></figure>
+  <div class="note">Servo shutoff switch: guard 돼 있음. 커버 벗기고 눌러야 함</div>
+
+  <h3 style="margin-top:22px">(2) 작동원리</h3>
+  <div class="card blue">
+    <h3><span class="hl">③ Pressure switch</span></h3>
+    <p><b>2000 psi 이하</b>로 떨어지면 “NO 1 HYD PUMP” Caution light을 점등하고 1<sup>st</sup> Stage 유압 계통의 손실된 Logic module(LDI 계통)에 신호를 보내며 Back up pump 압력과의 차이가 <b>1000 PSIG 이상</b>이면 축(spool)이 이동하여 Back up pump의 유압이 형성되도록 유로를 형성시키며 Restrictor는 흐름이 없어도 냉각을 위해 순환시키며 누출은 Transfer module을 지나서 발생하며 Check valve는 Transfer module return 쪽에서 <span class="u">작동유</span> 손실을 방지한다.</p>
+    <h3 style="margin-top:12px"><span class="hl">④ Shut off valve</span></h3>
+    <p>Collective stick에 있는 ‘SOV SW’를 수동으로 작동하여 1<sup>st</sup>, 2nd Stage primary servo 및 Pilot assist module과 1<sup>st</sup> Stage tail rotor servo를 제어한다.</p>
+  </div>
+
+  <details class="cut">
+    <summary>앞과 중복돼서 X 표시한 슬라이드 — (2) 작동원리 (a) No. 1 transfer module ①·②</summary>
+    <p>① 구성품은 Transfer valve pressure switch, 1<sup>st</sup> Stage primary shutoff valve, 1<sup>st</sup> Stage tail rotor shutoff valve, Restrictor &amp; check valves으로 구성되며 <span class="r">NO 1, NO 2 Transfer module은 상호교환이 가능하다</span></p>
+    <p>② Transfer valve — 정상 위치에서는 Spring-loaded에 의해 열려 있으며 NO 1 Pump module에서 유압을 각각의 Flight control servo에 전달하며 1<sup>st</sup> 단계 유압 손실 시에는 자동으로 Back up pump 유압을 1<sup>st</sup> 단계 유압 계통에 전달하며 <span class="r">1<sup>st</sup> Stage primary shut off valve는 조종사는 각각의 Primary servo에 대한 압력을 차단하고 두 단계가 동시에 Shut off 되는 것을 방지한다.</span></p>
+  </details>
+
+  <!-- No.2 -->
+  <h2><span class="r">(3) Pilot-assist modules</span> <span class="en">No. 2 Hydraulic system</span></h2>
+  <div class="note">#2 HYD SYS는 #1이랑 나머진 다 같고 <b>Pilot-assist module만 다름</b></div>
+  <div class="card violet">
+    <h3><span class="tag">(a)</span>기능 및 구성품</h3>
+    <p><span class="r">구성품으로는 SAS(Pitch, Roll, Yaw) servo, Collective boost servo, Pitch boost servo, Yaw boost servo, Pitch/trim actuator로 구성되어</span> <span class="star">→ 7개 알아둬 ★</span></p>
+    <p><span class="r">Pilot-assist module의 SOV에 의해 작동되며</span></p>
+    <p><span class="hl">SOV switch는 SAS actuator, Boost servo(Pitch, Yaw, Collective), Pitch trim actuator를 제어하며</span></p>
+    <p><span class="hl">AFC panel switch에 의해 수동으로 정지시킬 수 있다</span>.</p>
+    <div class="note">boost 계통은 <b>roll만 없음</b> · SAS actuator ← 3축에 대한</div>
+    <div class="note add">7개 = SAS(Pitch · Roll · Yaw) 3개 + Boost servo(Collective · Pitch · Yaw) 3개 + Pitch/trim actuator 1개. 11장 Pilot Assist Module 목록과 같습니다(<a href="#ch11">11장</a>).</div>
+  </div>
+
+  <div class="card mint">
+    <h3><span class="hlg r">① Collective boost servo와 Yaw boost servo</span></h3>
+    <p>Collective stick의 작동력을 보조하며 제어 마찰력(Control friction)을 갖고 있으며 Stabilator control panel과 Auto flight control panel의 <span class="r">Boost button으로 제어하며</span></p>
+    <p><span class="r">Yaw boost servo와 Collective boost servo는 동일하여 상호 교환이 가능하며</span></p>
+    <p>Yaw axis control를 위해 Yaw boost servo와 SAS actuator가 장착되어 Damping(진동 감쇄) 기능을 한다.</p>
+    <div class="note">*Yaw damper: 자세 피드백해서 원 자세로 돌아오게 함. 비행 중 갑자기 yaw 변화 생기면 자세 안정 + 진동 흡수</div>
+    <h3 style="margin-top:14px"><span class="r">② Roll SAS와 Pitch trim actuator</span></h3>
+    <p>Roll SAS는 Stabilator control과 Auto flight control panel의 SAS 1, SAS 2 Button에 의해 제어되는 Stability augmentation system(안정성 증가장치)이며 Roll axis 제어를 위해 Damping 기능을 제공하며</p>
+    <p><span class="r"><span class="hl">Roll/Yaw trim actuator</span>는 유압이 아닌 <b>전기적</b>으로 작동하며</span> <span class="star">★</span></p>
+    <p><span class="r">Pitch/trim actuator는 다른 Button과 연동되어 Longitudinal axis(세로 축)과 Altitude를 제어한다.</span></p>
+  </div>
+
+  <div class="card blue">
+    <h3><span class="tag">(b)</span>작동원리</h3>
+    <p>① 정상 작동 시에는 열려 있으며 <span class="hlg r">인위적으로 정지시킬 수 없으며</span> <span class="hl r"><b>Logic module</b>에 의해서만 가능하며</span></p>
+    <div class="note">→ LDI 작동시켜 leak 차단, or Backup 들어가던지</div>
+    <details class="cut pass">
+      <summary>필기에 pass 표시된 부분 — SAS, trim, boost servo는 … 작동된다</summary>
+      <p><span class="r">SAS, trim, boost servo는 Auto flight control panel switch에 의해 수동으로 정지시킬 수 있으며</span></p>
+      <p>SOV는 SAS actuator, Boost servo(pitch, yaw, collective), Pitch trim actuator를 제어하며 Automatic flight control panel button으로 작동된다.</p>
+    </details>
+    <p>② Pressure switch — 2<sup>ND</sup> Stage system 압력이 <span class="hl">2,000 PSI 미만</span>이면 “NO 2 HYD PUMP” Caution light이 점등되고 2<sup>ND</sup> Stage hydraulic system이 손실된 LDI 계통에 신호를 보내며 Back up pump 압력과의 차이가 1000 PSIG 이상이면 Back up pump의 유압이 형성되도록 유로를 형성시킨다.</p>
+    <p><span class="hlg">③ Relief valve의 <b>Pressure reducer</b>는</span> Pitch trim servo를 사용하기 위해 Pump 압력을 <b>3000 PSI에서 1000 PSI</b>로 감소시키고 압력이 1375 PSI 이상이 되면 Relief valve는 작동유를 Pitch trim servo로 우회시키며 SAS pressure switch는 유압이 2000 PSI 이하이면 Caution light이 점등된다.</p>
+    <div class="note">고압 필요 없는 Pitch/Trim Actuator의 경우 감압시켜 보냄</div>
+    <p>④ NO 2 Pump reservoir 작동유량이 낮으면 작동유량 Switch가 <span class="hl">Pilot assist module shut off valve를 닫으며</span> 계속 손실되면 “NO2 HYD PUMP” Caution light이 점등되고 <span class="hl">Pilot assist module shut off valve가 열려서</span> <span class="hl">Back up pump 유압이 공급</span>된다.</p>
+  </div>
+
+  <!-- Backup -->
+  <h2><span class="r">5) Backup hydraulic system</span> <span class="star">★ 백업은 전기로 작동</span></h2>
+  <div class="card amber">
+    <ul>
+      <li><span class="hlg r">3 상 115 VAC Electric motor로 작동하며</span></li>
+      <li><span class="r">NO 1, NO 2 중 하나 또는 두 개의 Pump 고장 시 No 1과 No 2 Transfer module, 2 단계 Tail rotor servo 및 APU accumulator에 유압을 공급하는 Pump이며</span></li>
+      <li><span class="star">★</span> <span class="hl r">자동으로 작동유를 재 충전 한다</span></li>
+      <li>※ NO 1 AC generator 미 작동 시 또는 “BACKUP PUMP PWR” 회로 차단 시에는 “BACKUP PUMP PWR” 회로를 재 설정(Resetting) 전에 전류 제한기(Current limiters) 손상 방지를 위해 교류 전원을 차단해야 한다.</li>
+    </ul>
+  </div>
+
+  <h3 style="margin-top:20px"><span class="r">(1) Utility module 주요 기능</span></h3>
+  <details class="cut">
+    <summary>앞과 중복돼서 X 표시한 부분 — (a) Pressure switch</summary>
+    <p><span class="r">(a) Pressure switch</span></p>
+    <p>○ Back up pump 작동 상태를 감지하고 Back up pump 출구 압력을 감지하여</p>
+    <p>○ NO 1, NO 2 유압 계통의 Pressure switch는 감지되는 압력이 2000 PSI 이하 또는 각 Reservoir가 60% 이하일 경우 Logic module에 의해 자동으로 작동되고 유압이 손실된 Transfer module을 통해 각 Servo에 유압을 공급하고 2350 PSI 이상이면 Back up pump가 작동되고 주의등이 점등된다.</p>
+  </details>
+
+  <div class="card red">
+    <h3><span class="r">(b) Tail rotor pressure sensing switch</span></h3>
+    <p>● Tail rotor pressure sensing switch는 1st 단계 Tail rotor servo의 공급 압력을 Monitoring하며 1st 단계 Tail rotor servo 또는 “NO 1 RSVR LOW” 주의등 점등 시에 NO 2nd 단계 Tail rotor servo에 유압을 공급한다.</p>
+    <h3 style="margin-top:12px"><span class="hlg r">(c) Velocity fuse</span></h3>
+    <p>● <span class="hl">APU Accumulator의 작동유 누설을 방지하며</span> 1.5 <b>GPM</b> 이상이면 흐름을 차단하고 100 PSI 이하로 감소하면 재설정(Resetting)되며 NO 1 및 NO 2 primary servo가 기계적으로 동시에 정지되는 것을 방지하는 Electrical interlock이 제공된다.</p>
+    <h3 style="margin-top:12px"><span class="r">(d) Back up reservoir level sensing switch</span></h3>
+    <p>● Primary servo 계통의 누출로 인해 Back up 계통 작동유가 고갈되면 <span class="hl">Back up reservoir level sensing switch가</span> <span class="hl">‘BACK-UP RSVR LOW’ 주의등을 점등</span> 시키고 수동으로 Primary 계통의 유압 누출을 차단한다.</p>
+    <div class="note">reservoir에는 다 유량 체크하는 게 있음</div>
+  </div>
+  <div class="note add">GPM = Gallons Per Minute(분당 갤런), 유량 단위입니다.</div>
+
+  <!-- APU accumulator -->
+  <h2>6) APU accumulator</h2>
+  <div class="card violet">
+    <h3><span class="tag">(a)</span>기능</h3>
+    <ul>
+      <li><span class="r">① 축적된 유압으로 APU(Auxiliary power unit) 시동 시에 사용하며</span></li>
+      <li><span class="hlg r">시동 후에는 작동유량을 Back up system에 의해 항상 재 충전 되며</span></li>
+      <li><span class="r">고장 시에는 Hand pump로 재 충전 할 수 있고</span></li>
+      <li><span class="r">Nitrogen chamber에는 High pressure charging valve를 통해 <b>1450 PSI</b>로 <b>질소</b>가,</span></li>
+      <li><span class="r">Hydraulic chamber에는 Back up 계통 압력에 의해 <b>3050±50 PSI</b>로 작동유가 충전 된다.</span></li>
+    </ul>
+    <div class="note">질소 쓰는 이유? <b>불활성 기체</b>. 화재 때문</div>
+  </div>
+  <details class="cut">
+    <summary>앞과 중복돼서 X 표시한 부분 — ② Pressure switch</summary>
+    <p>② Pressure switch는 Hydraulic chamber 압력이 2650 PSI 이하이면 닫히면서 주의/권고등이 점등되고 Back up pump가 자동으로 3050±50 PSI로 재 충전 되며 Flow rate restrictor check valve(흐름을 제한한 한 방향 밸브)의 최대 흐름(MAX flow)은 1 GPM이며 Back up 압력이 비행 제어 계통에 사용될 경우에 작동유 흐름을 차단하며 Hand pump 사용 시에는 무관하며 Piston position indicator는 Accumulator pressure charge 상태를 %로 표시한다.</p>
+  </details>
+
+  <h2>압력 숫자 모아보기</h2>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>항목</th><th>값</th><th>무슨 일이 일어나나</th></tr></thead>
+    <tbody>
+      <tr><td>No.1 / No.2 Pressure switch</td><td>2000 PSI 이하(미만)</td><td>“NO 1 / NO 2 HYD PUMP” Caution light 점등, LDI(Logic module)에 신호</td></tr>
+      <tr><td>Back up pump와 압력 차이</td><td>1000 PSIG 이상</td><td>spool 이동 → Back up pump 유로 형성</td></tr>
+      <tr><td>Pressure reducer</td><td>3000 → 1000 PSI</td><td>Pitch trim servo용으로 감압</td></tr>
+      <tr><td>Relief valve</td><td>1375 PSI 이상</td><td>작동유를 Pitch trim servo로 우회</td></tr>
+      <tr><td>SAS pressure switch</td><td>2000 PSI 이하</td><td>Caution light 점등</td></tr>
+      <tr><td>Velocity fuse</td><td>1.5 GPM 이상 / 100 PSI 이하</td><td>흐름 차단 / 재설정</td></tr>
+      <tr><td>APU accumulator</td><td>질소 1450 PSI · 작동유 3050±50 PSI</td><td>APU 시동용 유압 저장</td></tr>
+    </tbody>
+  </table></div>
+
+  <nav class="pager" data-for="ch12"></nav>
+</section>
+<!-- ===================== CH13 ===================== -->
+<section class="page" id="ch13">
+  <header class="page-head">
+    <div class="ch">CHAPTER 13 · 13~14주차</div>
+    <h1>Logic Module · LDI · WOW <span class="star" style="font-size:14px">★ 13주차 핵심</span><span class="en">Logic Module · Leak Detection Isolation System · Weight on Wheel Switch</span></h1>
+  </header>
+
+  <h2><span class="r">11-4. Logic module</span> <span class="star">★ 13주차 핵심</span> <span class="en">= 컴퓨터. 여러 라인에서 신호를 받아 판단</span></h2>
   <div class="card blue">
     <ul>
       <li>(a) 유압 계통을 <span class="hl">지상 점검 시와</span> 좌, 우 Relay panel에 2개의 Logic module로 구성되어 유압 계통을 제어하며</li>
@@ -1204,16 +1399,17 @@ td:first-child{font-weight:500}
       <li>(b) <span class="hl">Pressure switch</span>, <span class="hl">Fluid level switch</span>, <span class="hl">Control switch</span>로부터 유압계통에 대한 작동 상태 정보를 감시하여 Cautions/Advisories light을 점등시키고</li>
       <li>Pressure switch는 <span class="hl">WOW(weight on wheel) switch</span><span class="star">☆</span>에 의해 비행 중에는 작동하지 않는다</li>
     </ul>
+    <div class="note">Pressure switch · Fluid level switch · Control switch ← <b>3개 S/W 알아놔 ★</b></div>
     <div class="note">WOW → L/G 쪽에 있음. 비행 중에 L/G up/down 안 되게 하는 스위치. Wheel에 부하 걸려 있으면 작동, 안 걸려 있으면 작동 X</div>
     <div class="note">*Servo shutoff switch → guard 돼 있음. 누르면 그쪽 차단됨</div>
   </div>
 
-  <h2><span class="hlg r">11-5. Leak detection isolation system</span> <span class="en">LDI</span></h2>
+  <h2><span class="hlg r">11-5. Leak detection isolation system</span> <span class="en">LDI</span> <span class="star">★ 13주차 핵심</span></h2>
   <div class="note">새는 데 있으면 작동유 차단해 leak 방지</div>
   <div class="card amber">
-    <p>L.D.I. 계통은 1, 2 단계 및 Back up system으로 구성되며 Back up pump 및 Shut off valve 작동은 Logic module을 통해 자동으로 수행된다.</p>
+    <p>L.D.I. 계통은 <span class="hl">1, 2 단계</span> 및 <span class="hl">Back up system</span>으로 구성되며 Back up pump 및 Shut off valve 작동은 Logic module을 통해 자동으로 수행된다.</p>
     <ol style="list-style:none;padding-left:0">
-      <li>1) 작동유 손실을 방지하여 비행 제어 계통을 보호하고 좌, 우 Relay panel의 <b>Logic module에</b> 의해 제어되며 Pressure switch 및 Fluid level sensors를 사용하여 Primary pump pressure, Tail rotor servo, Pilot assist servo의 pump 작동유량을 Monitoring하고
+      <li>1) 작동유 손실을 방지하여 비행 제어 계통을 보호하고 좌, 우 Relay panel의 <span class="r"><b>Logic module에</b></span> 의해 제어되며 Pressure switch 및 Fluid level sensors를 사용하여 Primary pump pressure, Tail rotor servo, Pilot assist servo의 pump 작동유량을 Monitoring하고
         <ul>
           <li>예) ● Reservoir fluid level switch는 <span class="u">유체 손실이 감지되면</span></li>
           <li>Logic module은 <span class="u">Shut off valve를 작동</span>시켜 누출을 차단하고</li>
@@ -1221,11 +1417,13 @@ td:first-child{font-weight:500}
           <li>누설이 계속되고 NO 1, NO 2 단계 Primary servo에서 누출이 발생 시에는 해당 Shut off switch를 작동시킨다</li>
         </ul>
       </li>
-      <li>2) L.D.I. 점검 계통 전원은 NO 2 “SERVO CONTR”로 표시된 Circuit breaker를 통해 No. 2 DC primary bus에서 공급되며 DC essential bus는 “BACKUP HYD CONTR”로 표시된 Circuit breaker를 통해 전달되며 <span class="r">HYD LEAK TEST switch를 Test 위치에 놓으면 L.D.I. 계통을 전기적으로 점검을 수행한다</span></li>
+      <li>2) L.D.I. 점검 계통 전원은 NO 2 “SERVO CONTR”로 표시된 Circuit breaker를 통해 <span class="hl">No. 2 DC primary bus</span>에서 공급되며 <span class="hl">DC essential bus</span>는 “BACKUP HYD CONTR”로 표시된 Circuit breaker를 통해 전달되며 <span class="r">HYD LEAK TEST switch를 Test 위치에 놓으면 L.D.I. 계통을 전기적으로 점검을 수행한다</span></li>
     </ol>
+    <div class="note">*bus: 전기를 배분해주는 배전판<br>중요도: Primary bus &gt; essential bus</div>
+    <div class="note warn">필기에 “Primary bus &gt; essential bus”로 적혀 있습니다. 보통 Essential bus는 비상 시에도 전원이 유지되도록 꼭 필요한 장비를 묶은 bus라서 더 중요하게 분류되는 경우가 많아요. 수업에서 어떤 기준(전원 공급 순서인지, 중요도인지)으로 말한 것인지 확인해 보세요.</div>
   </div>
 
-  <h2><span class="r">11-6. WOW (weight on wheel) switch</span></h2>
+  <h2><span class="r">11-6. WOW (weight on wheel) switch</span> <span class="star">★ 13주차 핵심</span></h2>
   <div class="card red">
     <ul>
       <li><span class="r">왼쪽 Main landing gear에 위치</span>하며</li>
@@ -1234,12 +1432,15 @@ td:first-child{font-weight:500}
       <li><b>누출</b> 점검 작동 시에는 <span class="u">‘BACK-UP RSVR LOW’ CAUTION LIGHT이 점등</span>되며</li>
       <li>WOW switch는 <b>비행</b> 중일 때는 BACK UP HYD PUMP switch 위치에 관계없이 <span class="u">Back up pump를 자동으로 작동</span>시키고 Back up pump thermal switch를 비활성화 한다</li>
     </ul>
+    <div class="note">지상에서 비행기 잭업시키고 L/G up/down Test 할 때 WOW switch 사용</div>
   </div>
   <figure class="fig"><img src="helicopter-images/p73.jpg" alt="WOW switch" loading="lazy"><figcaption>WOW Switch — Main landing gear(Shock strut, Proximity sensor, Target position: strut fully compressed, Link shown with gear fully extended) · Nose landing gear(Prox Sw, Shock strut, Upper torque arm)</figcaption></figure>
-  <figure class="fig"><img src="helicopter-images/p75.jpg" alt="Hydraulic switches" loading="lazy"><figcaption>Hydraulic Switches(BACKUP HYD PUMP, HYD LEAK TEST/RESET) · Miscellaneous Switch Panel · Servo Shutoff Switch</figcaption></figure>
+  <figure class="fig"><img src="helicopter-images/w14-p19.jpg" alt="Hydraulic switches" loading="lazy"><figcaption>Hydraulic Switches(BACKUP HYD PUMP, HYD LEAK TEST/RESET) · Miscellaneous Switch Panel · Servo Shutoff Switch</figcaption></figure>
+  <div class="note">HYD Leak Test switch — 비행 전 점검할 때 Leak Test</div>
 
-  <nav class="pager" data-for="ch11"></nav>
+  <nav class="pager" data-for="ch13"></nav>
 </section>
+
 <!-- ===================== SUMMARY ===================== -->
 <section class="page" id="summary">
   <header class="page-head">
@@ -1329,13 +1530,13 @@ td:first-child{font-weight:500}
     </tbody>
   </table></div>
 
-  <h2>UH-60 유압계통 <a href="#ch11" style="font-size:14px;font-weight:400">→ 11장</a></h2>
+  <h2>UH-60 유압계통 <a href="#ch11" style="font-size:14px;font-weight:400">→ 11·12장</a></h2>
   <div class="tbl-wrap"><table>
     <thead><tr><th>계통</th><th>방식</th><th>공급</th></tr></thead>
     <tbody>
       <tr><td>#1 HYD SYS</td><td>Analog, AFCS 연관 X</td><td>Primary servo(LAF)·T/R <b>1st stage</b></td></tr>
       <tr><td>#2 HYD SYS</td><td>Digital, AFCS 제어</td><td>Primary servo <b>2nd stage</b>, Pilot assist module</td></tr>
-      <tr><td>Backup SYS</td><td>Utility module이 배분</td><td>Backup HYD pump (APU 작동에도 사용)</td></tr>
+      <tr><td>Backup SYS</td><td>Utility module이 배분 · 3상 115 VAC Electric motor(전기)</td><td>No1·No2 Transfer module, 2단계 Tail rotor servo, APU accumulator</td></tr>
     </tbody>
   </table></div>
   <div class="note add">Open vs Closed 표의 Closed center 칸 일부(“압력 유지”, “즉각적인 반응”)는 슬라이드 문장(“즉각적인 반응이 필요한 Closed Hydraulic Systems이 가장 널리 사용”)을 표 형태로 옮기면서 보충한 표현입니다.</div>

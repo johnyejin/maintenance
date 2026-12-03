@@ -1414,6 +1414,11 @@ details.q summary{padding-right:40px}
     <div class="mj">$$du = C_v\,dT, \qquad dU = GC_v\,dT$$</div>
     <div class="mj">$$\Delta U = U_2 - U_1 = GC_v\Delta T = GC_v(T_2 - T_1)$$</div>
   </div>
+  <div class="card"><div class="label">예제 5 <span class="en">p.64</span></div>
+    <p>10 ℃에서 160 ℃까지의 공기의 평균 등적비열은 0.1751 kcal/kgf·℃이다. 이 온도범위에서 공기 1 kgf의 내부에너지의 변화는?</p>
+    <div class="mj">$$\Delta U = GC_v(T_2 - T_1) = 1\times 0.1751\times(160 - 10) = 26.27\ \text{kcal}$$</div>
+    <p style="margin-bottom:0;color:var(--muted);font-size:.9rem">온도 <b>차이</b>라서 273을 더하지 않아도 같은 값 (433 − 283 = 150).</p>
+  </div>
 
   <h3>(2) 등압비열 C<sub>p</sub> <span class="memo" style="display:inline;border:0;padding:0;font-size:1.25rem;color:var(--blue)">C<sub>p</sub> &gt; C<sub>v</sub></span></h3>
   <p>압력이 일정한 상태하에서 (P = C), 1 kgf 중량을 온도 1 ℃ 상승시키는데 필요로 하는 열량. 공기의 경우 <b>0.241 kcal/kgf·℃</b>. 압력이 일정한 경우의 미소열량은 <mark>열역학 제1법칙의 제2기초식</mark>으로부터:</p>
@@ -1425,6 +1430,11 @@ details.q summary{padding-right:40px}
   <div class="card formula"><div class="label">식 (17), (18)</div>
     <div class="mj">$$dh = C_p\,dT, \qquad dH = GC_p\,dT$$</div>
     <div class="mj">$$\Delta H = H_2 - H_1 = GC_p\Delta T = GC_p(T_2 - T_1)$$</div>
+  </div>
+  <div class="card"><div class="label">예제 6 <span class="en">p.65</span></div>
+    <p>10 kgf의 CO₂를 0 ℃에서 100 ℃까지 등압과정으로 가열하는 데 필요한 열량, 즉 엔탈피 변화량을 구하라. (단, CO₂의 C<sub>p</sub> = 0.20 kcal/kgf·℃)</p>
+    <div class="mj">$$Q = \Delta H = GC_p(T_2 - T_1) = 10\times 0.2\times(100 - 0) = 200\ \text{kcal}$$</div>
+    <p style="margin-bottom:0;color:var(--muted);font-size:.9rem">등압과정의 가열량 = 엔탈피 증가량.</p>
   </div>
   <div class="tbl-wrap"><table>
     <thead><tr><th></th><th>등적 (v = C)</th><th>등압 (P = C)</th></tr></thead>
@@ -1451,6 +1461,12 @@ details.q summary{padding-right:40px}
     <div class="mj">$$C_p - C_v = AR \qquad \left(A = \frac{1}{427}\right)$$</div>
     <p style="margin-bottom:0"><a class="star" href="#ch3-problems" data-q="q3-5">연습 5</a> <a class="star" href="#ch3-problems" data-q="q3-16">연습 16</a> <a class="star" href="#ch3-problems" data-q="q3-19">연습 19</a></p>
   </div>
+  <div class="card"><div class="label">예제 7 <span class="en">p.66</span></div>
+    <p>수증기를 이상기체로 가정하여 수증기의 등압비열, 등적비열을 구하여라. (단, 수증기의 가스정수 R = 47.1 kgf·m/kgf·K, 비열비 k = 1.33)</p>
+    <div class="mj">$$C_p = \frac{k}{k - 1}AR = \frac{1.33}{1.33 - 1}\times\frac{47.1}{427} = 0.445\ \text{kcal/kgf·℃}$$
+    $$C_v = C_p - AR = 0.445 - \frac{47.1}{427} = 0.335\ \text{kcal/kgf·℃}$$</div>
+    <p style="margin-bottom:0;color:var(--muted);font-size:.9rem">C<sub>p</sub>는 식 (25), C<sub>v</sub>는 식 (23)으로. 검산: 0.445 / 0.335 ≒ 1.33 = k.</p>
+  </div>
 
   <h3>(4) 비열비 k</h3>
   <p>등압비열과 <s style="color:var(--muted)">정압</s> <b>등적</b>비열과의 비를 비열비 k라고 한다.</p>
@@ -1470,6 +1486,11 @@ details.q summary{padding-right:40px}
       <tr><td><b>공기</b></td><td>O₂와 N₂ 및 Ar의 혼합기체</td><td><b>1.4</b></td></tr>
     </tbody>
   </table></div>
+  <div class="card"><div class="label">예제 8 <span class="en">p.67</span></div>
+    <p>분자량이 40이고, 비열비가 1.4인 가스가 있다. 이 가스를 완전가스라 할 때 등적비열을 구하라.</p>
+    <div class="mj">$$R = \frac{848}{M} = \frac{848}{40} = 21.2 \qquad C_v = \frac{AR}{k - 1} = \frac{21.2}{427\times(1.4 - 1)} = 0.124\ \text{kcal/kgf·℃}$$</div>
+    <p style="margin-bottom:0;color:var(--muted);font-size:.9rem">교재 답 0.125는 반올림 차이. <a class="star" href="#ch3-problems" data-q="q3-26">3장 연습 26 (같은 문제)</a></p>
+  </div>
 
   <h4>표 3.1 주요가스의 분자량, 가스정수 및 비열</h4>
   <div class="tbl-wrap"><table class="gas-tbl">
