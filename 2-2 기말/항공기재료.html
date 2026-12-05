@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>항공기 재료 · 9~11주차 정리 + 교수님 예고 문제</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+window.MathJax = { tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$']] }, svg: { fontCache: 'global' } };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+:root{
+  --bg:#0e1318; --bg2:#131a21; --card:#18212a; --card2:#1d2832; --line:#2a3743;
+  --tx:#e4eaf0; --tx2:#a9b6c2; --tx3:#768693;
+  --blue:#5aa9e6; --green:#4cc38a; --amber:#f2b84b; --red:#ef6b6b; --purple:#b28dff; --cyan:#4fd1d9;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'IBM Plex Sans KR',system-ui,sans-serif;font-size:15.5px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+code,.mono{font-family:'IBM Plex Mono',monospace}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(14,19,24,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:12px 20px}
+.brand{font-weight:700;font-size:16px;white-space:nowrap}
+.brand small{color:var(--tx3);font-weight:400;margin-left:6px}
+.tabs{display:flex;gap:6px;margin-left:auto}
+.tab{background:transparent;border:1px solid var(--line);color:var(--tx2);padding:7px 14px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer;transition:.15s}
+.tab:hover{border-color:var(--tx3);color:var(--tx)}
+.tab.on{background:var(--blue);border-color:var(--blue);color:#0b1620;font-weight:600}
+.tab.exam.on{background:var(--amber);border-color:var(--amber)}
+
+/* ---------- layout ---------- */
+.page{display:none}
+.page.on{display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 80px;display:grid;grid-template-columns:230px 1fr;gap:34px}
+.side{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding-right:6px}
+.side h4{margin:18px 0 6px;font-size:12px;letter-spacing:.08em;color:var(--tx3);font-weight:600;text-transform:uppercase}
+.side h4:first-child{margin-top:0}
+.side a{display:block;color:var(--tx2);font-size:13.5px;padding:4px 10px;border-left:2px solid transparent;border-radius:0 6px 6px 0}
+.side a:hover{color:var(--tx);background:var(--bg2);border-left-color:var(--blue)}
+main{min-width:0}
+
+.hero{background:linear-gradient(135deg,#17222c,#121a21);border:1px solid var(--line);border-radius:16px;padding:24px 26px;margin-bottom:26px}
+.hero h1{margin:0 0 6px;font-size:25px}
+.hero p{margin:0;color:var(--tx2)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font-size:12.5px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--tx2)}
+.chip.s{border-color:rgba(242,184,75,.5);color:var(--amber)}
+.chip.add{border-color:rgba(178,141,255,.5);color:var(--purple)}
+.chip.chk{border-color:rgba(239,107,107,.5);color:var(--red)}
+
+.week{margin:38px 0 14px;display:flex;align-items:center;gap:12px}
+.week .wk{background:var(--blue);color:#0b1620;font-weight:700;font-size:13px;padding:3px 11px;border-radius:7px}
+.week h2{margin:0;font-size:21px}
+.week.mt .wk{background:var(--green)}
+
+section.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:14px 0;scroll-margin-top:84px}
+section.card>h3{margin:0 0 10px;font-size:18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+section.card>h3 .en{font-size:13px;color:var(--tx3);font-weight:400}
+.c-blue{border-left:4px solid var(--blue)}
+.c-green{border-left:4px solid var(--green)}
+.c-amber{border-left:4px solid var(--amber)}
+.c-red{border-left:4px solid var(--red)}
+.c-purple{border-left:4px solid var(--purple)}
+.c-cyan{border-left:4px solid var(--cyan)}
+
+.star{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:#1b1406;background:var(--amber);padding:1px 8px;border-radius:6px}
+.tag-add{display:inline-block;font-size:11.5px;color:var(--purple);border:1px solid rgba(178,141,255,.45);padding:0 7px;border-radius:6px;margin-left:4px;vertical-align:1px}
+.tag-chk{display:inline-block;font-size:11.5px;color:var(--red);border:1px solid rgba(239,107,107,.45);padding:0 7px;border-radius:6px;margin-left:4px;vertical-align:1px}
+
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:3px 0}
+b,strong{color:#fff;font-weight:600}
+.hl{background:rgba(242,184,75,.16);color:#ffd88a;padding:0 4px;border-radius:4px}
+.hl-b{background:rgba(90,169,230,.15);color:#9fd0f7;padding:0 4px;border-radius:4px}
+.muted{color:var(--tx2)}
+.small{font-size:13.5px}
+
+.box{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:12px 0}
+.box.add{border-color:rgba(178,141,255,.35);background:rgba(178,141,255,.06)}
+.box.add::before{content:"＋ 보충";display:block;font-size:12px;font-weight:600;color:var(--purple);margin-bottom:4px}
+.box.chk{border-color:rgba(239,107,107,.35);background:rgba(239,107,107,.06)}
+.box.chk::before{content:"⚠ 필기 확인";display:block;font-size:12px;font-weight:600;color:var(--red);margin-bottom:4px}
+.box.tip{border-color:rgba(76,195,138,.35);background:rgba(76,195,138,.06)}
+.box.tip::before{content:"💡 이렇게 이해하기";display:block;font-size:12px;font-weight:600;color:var(--green);margin-bottom:4px}
+.formula{background:#0f151b;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0;overflow-x:auto;text-align:center}
+
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--card2);color:var(--tx);font-weight:600}
+td{color:var(--tx2)}
+td b{color:var(--tx)}
+.tbl-wrap{overflow-x:auto}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mini{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.mini h5{margin:0 0 4px;font-size:15px}
+.mini p{margin:0;color:var(--tx2);font-size:14px}
+
+figure{margin:12px 0;background:#0f151b;border:1px solid var(--line);border-radius:12px;padding:12px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:12.5px;color:var(--tx3);text-align:center;margin-top:6px}
+
+.ox{display:grid;grid-template-columns:34px 1fr;gap:6px 10px;margin:8px 0}
+.ox .o,.ox .x{font-weight:700;text-align:center;border-radius:6px;font-size:13px;padding:1px 0;align-self:start;margin-top:3px}
+.ox .o{background:rgba(76,195,138,.18);color:var(--green)}
+.ox .x{background:rgba(239,107,107,.18);color:var(--red)}
+
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}
+.flow span{background:var(--card2);border:1px solid var(--line);padding:4px 10px;border-radius:8px;font-size:14px}
+.flow i{color:var(--tx3);font-style:normal}
+
+/* ---------- exam page ---------- */
+.exam-wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.exam-hero{background:linear-gradient(135deg,#2a2111,#17140d);border:1px solid rgba(242,184,75,.35);border-radius:16px;padding:22px 24px;margin-bottom:18px}
+.exam-hero h1{margin:0 0 6px;font-size:24px}
+.exam-hero p{margin:0;color:var(--tx2)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 10px}
+.btn{background:var(--card);border:1px solid var(--line);color:var(--tx);font:inherit;font-size:14px;padding:7px 14px;border-radius:9px;cursor:pointer}
+.btn:hover{border-color:var(--amber)}
+.progress{margin-left:auto;color:var(--tx3);font-size:13.5px;align-self:center}
+
+.q{background:var(--card);border:1px solid var(--line);border-radius:13px;margin:12px 0;overflow:hidden}
+.q summary{list-style:none;cursor:pointer;padding:15px 18px;display:grid;grid-template-columns:46px 1fr 24px;gap:10px;align-items:start}
+.q summary::-webkit-details-marker{display:none}
+.q .num{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--amber);font-size:15px;padding-top:1px}
+.q .qt{font-weight:500}
+.q .qt .cat{display:inline-block;font-size:11.5px;color:var(--tx3);border:1px solid var(--line);padding:0 7px;border-radius:6px;margin-right:6px;vertical-align:1px}
+.q .arr{color:var(--tx3);transition:.2s;padding-top:2px}
+.q[open] .arr{transform:rotate(90deg);color:var(--amber)}
+.q[open]{border-color:rgba(242,184,75,.4)}
+.q .body{padding:0 18px 16px 74px}
+.ans{background:rgba(76,195,138,.1);border:1px solid rgba(76,195,138,.35);border-radius:10px;padding:10px 14px;margin-bottom:10px}
+.ans .lab{font-size:12px;font-weight:600;color:var(--green);display:block}
+.ans .v{font-size:17px;font-weight:600;color:#fff}
+.ans .v .en{font-size:13.5px;color:var(--tx2);font-weight:400;margin-left:6px}
+.rec{border-left:3px solid var(--cyan);padding:6px 12px;margin:10px 0;color:var(--tx2);font-size:14px;background:rgba(79,209,217,.05);border-radius:0 8px 8px 0}
+.rec::before{content:"🎙 교수님 말씀";display:block;font-size:11.5px;color:var(--cyan);font-weight:600}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.opt{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:14px;color:var(--tx2)}
+.opt.no{border-color:rgba(239,107,107,.55);color:#ffb3b3;background:rgba(239,107,107,.08)}
+.opt.no::after{content:"  ← 답";font-weight:600;color:var(--red)}
+.opt.yes{border-color:rgba(76,195,138,.4);color:#bdf0d6}
+.next{background:linear-gradient(135deg,#132331,#111a22);border:1px solid rgba(90,169,230,.4);border-radius:14px;padding:18px 20px;margin-top:26px}
+.next h3{margin:0 0 6px}
+
+@media (max-width:860px){
+  .wrap{grid-template-columns:1fr}
+  .side{display:none}
+  .grid2,.opts{grid-template-columns:1fr}
+  .q .body{padding:0 16px 16px 16px}
+  .brand small{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="topbar-in">
+  <div class="brand">✈ 항공기 재료 <small>9~11주차 · 기말 대비</small></div>
+  <div class="tabs">
+    <button class="tab" data-p="guide">📘 학습 가이드</button>
+    <button class="tab exam" data-p="exam">⭐ 교수님 예고 문제</button>
+  </div>
+</div></div>
+
+<!-- =================================================================== -->
+<!-- PAGE 1 : 학습 가이드 -->
+<!-- =================================================================== -->
+<div class="page" id="p-guide">
+<div class="wrap">
+<nav class="side">
+  <h4>9주차 · 공기역학 기초</h4>
+  <a href="#g-alt">고도 정의</a>
+  <a href="#g-cp">압력계수 · 레이놀즈수</a>
+  <a href="#g-drag">항력의 분류</a>
+  <a href="#g-iono">전리층 · 점성</a>
+  <a href="#g-cl">양력계수 · 항력계수 곡선</a>
+  <a href="#g-stab">안정성 · 날개 위치</a>
+  <a href="#g-cp2">압력중심 · 공력중심 · AR</a>
+  <h4>10주차 · 날개 · 성능</h4>
+  <a href="#g-wing">날개 평면형</a>
+  <a href="#g-di">유도항력</a>
+  <a href="#g-stall">실속 · 실속 방지</a>
+  <a href="#g-flap">플랩 종류</a>
+  <a href="#g-power">필요마력 · 이용마력</a>
+  <a href="#g-ceil">상승한계</a>
+  <a href="#g-cruise">순항 방식</a>
+  <a href="#g-vs">실속속도 · 하중배수</a>
+  <a href="#g-buffet">버핏 · 스핀</a>
+  <h4>11주차 · 안정성/조종성</h4>
+  <a href="#g-ctrl">조종계통 · 조종력</a>
+  <a href="#g-unstab">불안정 현상</a>
+  <a href="#g-spoiler">스포일러 · 꼬리날개</a>
+  <h4>정비 개요</h4>
+  <a href="#g-mx1">결함 원인 · 정비 방침</a>
+  <a href="#g-mx2">정비 분류 · AD/SB</a>
+  <a href="#g-mx3">정비 방식 HT/OC/CM</a>
+</nav>
+
+<main>
+<div class="hero">
+  <h1>항공기 재료 — 9~11주차 필기 정리</h1>
+  <p>필기 PDF를 바탕으로 정리하고, 빈 곳·애매한 곳은 교재 기준으로 보충했어요. 예고 문제와 겹치는 부분에는 별표를 달았습니다.</p>
+  <div class="legend">
+    <span class="chip s">★ 예고 문제와 연결</span>
+    <span class="chip add">＋ 보충 (필기에 없던 내용)</span>
+    <span class="chip chk">⚠ 필기와 교재가 다른 부분</span>
+  </div>
+</div>
+
+<!-- ================= 9주차 ================= -->
+<div class="week"><span class="wk">9주차</span><h2>공기역학 기초</h2></div>
+
+<section class="card c-blue" id="g-alt">
+  <h3>고도의 정의 <span class="en">Geopotential vs Geometric Altitude</span></h3>
+  <div class="grid2">
+    <div class="mini">
+      <h5>기하학적 고도 <span class="muted small">geometric altitude, $h$</span></h5>
+      <p>해면에서 잰 <b>실제 높이</b>(자로 잰 높이). 중력 변화 고려 X.</p>
+    </div>
+    <div class="mini">
+      <h5>지오퍼텐셜 고도 <span class="muted small">geopotential altitude, $H$</span></h5>
+      <p>고도에 따라 <b>중력 $g$가 달라지는 것</b>을 적용한 고도. 표준대기표가 이 고도를 씀. (적용 예: 우주선처럼 고도가 아주 높을 때 차이가 커짐)</p>
+    </div>
+  </div>
+  <div class="formula">$$H=\frac{1}{g_0}\int_0^h g\,dh \qquad\Longleftrightarrow\qquad dH=\frac{g}{g_0}\,dh$$</div>
+  <div class="box chk">필기에는 $dH=\frac{g}{g_0}dh$ 옆에 "geometrical altitude"라고 적혀 있는데, 두 식은 <b>같은 지오퍼텐셜 고도</b>를 적분형/미분형으로 쓴 거예요. 기하학적 고도는 식의 $h$ 쪽입니다. 높은 고도일수록 $g&lt;g_0$이라 $H&lt;h$.</div>
+</section>
+
+<section class="card c-blue" id="g-cp">
+  <h3>압력계수 · 레이놀즈수 <span class="en">Pressure Coefficient · Reynolds Number</span></h3>
+  <div class="formula">$$P-P_0=C_p\cdot\tfrac12\rho V_0^2 \qquad C_p=\frac{P-P_0}{\tfrac12\rho V_0^2}=\frac{\text{압력차}}{\text{동압(운동에너지)}}$$</div>
+  <ul>
+    <li>분자·분모 모두 압력 단위 → <span class="hl">압력계수는 무차원수</span></li>
+  </ul>
+  <div class="formula">$$Re=\frac{\text{관성력}}{\text{점성력}}=\frac{\rho V L}{\mu}=\frac{VL}{\nu}$$</div>
+  <ul>
+    <li>필기 표현: $Re=\dfrac{\text{관성력}}{\text{점성력}}\approx\dfrac{\text{압력항력}}{\text{마찰항력}}$ (Re가 크면 점성 영향 = 마찰 비중이 작아진다는 뜻)</li>
+    <li>$\rho$: 밀도, $V$: 속도, $L$: 기준 길이(날개면 시위), $\mu$: 점성계수, $\nu=\mu/\rho$: 동점성계수</li>
+  </ul>
+  <h4 style="margin:14px 0 4px">레이놀즈수 설명 O/X <span class="star">★ 기출형</span></h4>
+  <div class="ox">
+    <span class="o">O</span><span>비행하는 물체에는 점성력이 작용한다.</span>
+    <span class="o">O</span><span>속도가 커지면 Re도 커진다.</span>
+    <span class="o">O</span><span><b>천이현상</b>(층류 → 난류로 바뀌는 현상)이 일어나는 Re를 <b>임계 레이놀즈수</b>라고 한다.</span>
+    <span class="x">X</span><span>Re가 증가할수록 흐름이 안정된다. → <b>반대</b>. Re↑ → 관성력 우세 → <b>난류</b>가 되기 쉬움.</span>
+  </div>
+  <div class="box tip">점성이 "흐름을 붙잡아 두는 힘", 관성이 "흐름이 제멋대로 가려는 힘"이라 생각하면 돼요. 관성이 점성을 이길수록(Re↑) 흐름이 흐트러져 난류가 됩니다.</div>
+</section>
+
+<section class="card c-blue" id="g-drag">
+  <h3>항력의 분류 <span class="en">Drag</span></h3>
+  <div class="flow" style="font-size:14px">
+    <span><b>항력</b></span><i>→</i>
+    <span>유도항력 <span class="muted small">Induced</span></span>
+    <span>유해항력 <span class="muted small">Parasite</span></span>
+  </div>
+  <div class="tbl-wrap"><table>
+    <tr><th>구분</th><th>세부</th><th>설명</th></tr>
+    <tr><td><b>유도항력</b></td><td>—</td><td>날개끝 와류 → <b>내리흐름(downwash)</b> 때문에 합력(양력) 방향이 뒤로 기울어지며 생기는 항력. 양력을 만들면 반드시 생김.</td></tr>
+    <tr><td rowspan="3"><b>유해항력</b><br><span class="small muted">(양력과 무관한 항력)</span></td><td><b>형상항력</b> → 마찰항력</td><td>공기 점성 때문에 표면에서 생기는 항력</td></tr>
+    <tr><td><b>형상항력</b> → 압력항력</td><td>물체 앞뒤 압력차(뒤쪽 박리·와류)로 생기는 항력. <span class="hl">가장 큰 영향 = 유선형 여부</span><br><span class="small">평판 $C_D\approx1.2$ vs 유선형 $C_D\approx0.02$</span></td></tr>
+    <tr><td><b>조파항력</b></td><td>천음속·초음속에서 <b>충격파</b> 때문에 생기는 항력</td></tr>
+  </table></div>
+  <ul>
+    <li><span class="hl">마찰항력 + 압력항력 = 형상항력</span> (비행기에 작용하는 공기력 중) <span class="star">★</span></li>
+    <li>날개·동체를 유선형으로 만드는 이유 → <b>압력항력을 줄이려고</b></li>
+    <li>항력을 <b>줄여주는</b> 것: 날개 모양(유선형, 큰 AR) / 일부러 <b>늘리는</b> 것: 착륙 시 flap, spoiler</li>
+  </ul>
+</section>
+
+<section class="card c-blue" id="g-iono">
+  <h3>전리층 · 실제유체 vs 이상유체</h3>
+  <ul>
+    <li><b>전리층</b>(ionosphere): 공기가 <b>이온화</b>된 층. <b>열권</b>에 존재.</li>
+    <li>전파를 통과시키지 않고 <b>반사</b>함 → 장거리 무선통신에 이용</li>
+    <li>필기: "A/C에서 장파 쓰는 거: ELT"</li>
+  </ul>
+  <div class="box chk">전리층 반사를 이용하는 항공 통신은 보통 <b>HF(단파) 통신</b>이에요. ELT 주파수는 121.5 / 243 / 406 MHz(VHF·UHF)라 전리층 반사용은 아닙니다. 수업에서 정확히 어떻게 말씀하셨는지 한 번 더 확인해 보세요.</div>
+  <ul>
+    <li><span class="hl">실제유체와 이상유체를 구분하는 기준 = 점성</span> <span class="star">★</span> (이상유체: 점성 0, 비압축성)</li>
+  </ul>
+</section>
+
+<section class="card c-blue" id="g-cl">
+  <h3>양력계수 · 항력계수 곡선 <span class="en">C<sub>L</sub>, C<sub>D</sub> vs AOA</span></h3>
+  <figure>
+    <svg viewBox="0 0 560 300" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans KR, sans-serif">
+      <rect x="410" y="20" width="110" height="250" fill="rgba(239,107,107,.07)"/>
+      <text x="465" y="36" fill="#ef6b6b" font-size="12" text-anchor="middle">실속 영역</text>
+      <line x1="40" y1="250" x2="530" y2="250" stroke="#768693"/>
+      <line x1="140" y1="270" x2="140" y2="20" stroke="#768693"/>
+      <text x="552" y="266" fill="#a9b6c2" font-size="12" text-anchor="end">AOA α</text>
+      <text x="146" y="28" fill="#a9b6c2" font-size="12">C<tspan font-size="9">L</tspan>, C<tspan font-size="9">D</tspan></text>
+      <line x1="410" y1="61" x2="410" y2="250" stroke="#f2b84b" stroke-dasharray="4 4"/>
+      <path d="M65,250 L410,61 C425,53 445,70 500,140" fill="none" stroke="#5aa9e6" stroke-width="3"/>
+      <path d="M65,238 C120,244 170,244 260,232 S380,195 420,160 S475,85 505,55" fill="none" stroke="#4cc38a" stroke-width="2.5" stroke-dasharray="7 4"/>
+      <circle cx="65" cy="250" r="4.5" fill="#f2b84b"/>
+      <text x="58" y="268" fill="#f2b84b" font-size="12" text-anchor="middle">−5°</text>
+      <text x="70" y="288" fill="#a9b6c2" font-size="11.5">영양력각 (C<tspan font-size="9">L</tspan>=0)</text>
+      <circle cx="410" cy="61" r="4.5" fill="#f2b84b"/>
+      <text x="410" y="268" fill="#f2b84b" font-size="12" text-anchor="middle">≈18°</text>
+      <text x="300" y="52" fill="#f2b84b" font-size="12">C<tspan font-size="9">L max</tspan> = 실속각</text>
+      <text x="275" y="178" fill="#5aa9e6" font-size="13" font-weight="600">C<tspan font-size="10">L</tspan> (직선적 증가)</text>
+      <text x="330" y="236" fill="#4cc38a" font-size="13" font-weight="600">C<tspan font-size="10">D</tspan> (항상 0 이상)</text>
+    </svg>
+    <figcaption>필기 그래프를 다시 그린 개념도 (값은 대략적인 경향)</figcaption>
+  </figure>
+  <ul>
+    <li>AOA가 특정 각(약 <b>−5°</b>)일 때 양력 = 0 → 이 각을 <span class="hl">영양력각(zero-lift angle)</span>이라고 함 (캠버가 있는 날개라서 음의 받음각에서 0)</li>
+    <li>AOA 증가 → $C_L$ <b>직선적으로 증가</b></li>
+    <li>최대양력계수 $C_{L\max}$가 나오는 각 = <b>실속각</b>. 실속각 이후 $C_L$이 <b>급격히 감소</b> → <span class="hl">실속(stall)</span></li>
+    <li>(유도)항력계수: AOA↑ → $C_D$↑. <span class="hl">항력계수는 AOA와 관계없이 항상 0 이상</span> (마찰은 항상 있으니까)</li>
+  </ul>
+</section>
+
+<section class="card c-blue" id="g-stab">
+  <h3>안정성 · 날개 위치 <span class="en">Stability</span></h3>
+  <div class="grid2">
+    <div class="mini"><h5>정적 안정성 <span class="muted small">Static</span></h5><p>교란 후 <b>원래 상태로 돌아가려는 경향</b>(처음 반응)이 있는가</p></div>
+    <div class="mini"><h5>동적 안정성 <span class="muted small">Dynamic</span></h5><p>시간이 지나면서 진동이 <b>줄어들어 실제로 원위치</b>되는가</p></div>
+    <div class="mini"><h5>세로 안정성 <span class="muted small">Longitudinal · 가로축(pitch)</span></h5><p>키놀이 안정. 수평꼬리날개가 담당</p></div>
+    <div class="mini"><h5>가로 안정성 <span class="muted small">Lateral · 세로축(roll)</span></h5><p>옆놀이 안정. 롤링을 <b>막아주는 것 → 상반각</b>(dihedral)</p></div>
+  </div>
+  <div class="tbl-wrap"><table>
+    <tr><th>구분</th><th>무게중심(CG) 위치</th><th>특징</th></tr>
+    <tr><td><b>고익기</b> (high wing)</td><td>날개 <b>아래</b></td><td>진자처럼 매달린 효과 → 가로안정성 ↑, <b>조종성(기동성) ↓</b></td></tr>
+    <tr><td><b>저익기</b> (low wing)</td><td>날개 <b>위</b></td><td>가로안정성 ↓ (상반각으로 보완), 조종성 ↑</td></tr>
+  </table></div>
+  <div class="box chk">필기에는 "양력중심이 날개 밑에"라고 되어 있는데, 교재 기준으로는 <b>무게중심이 날개 아래(고익기) / 위(저익기)</b>로 정리하는 게 정확해요.</div>
+</section>
+
+<section class="card c-blue" id="g-cp2">
+  <h3>압력중심 · 공력중심 · 가로세로비</h3>
+  <div class="grid2">
+    <div class="mini">
+      <h5>압력중심 (풍압중심, CP)</h5>
+      <p>날개에 작용하는 <b>공기력의 합력이 시위선과 만나는 점</b>.<br>AOA↑ → CP <b>앞으로</b> 이동 (AOA↓ → 뒤로)<br><span class="hl">CP 이동이 적을수록 좋다</span> <span class="star">★</span></p>
+    </div>
+    <div class="mini">
+      <h5>공력중심 (AC)</h5>
+      <p><b>AOA가 변해도 피칭 모멘트가 변하지 않는 점</b>.<br>아음속: <span class="hl">시위의 25%</span> 지점 <span class="tag-add">초음속은 약 50%</span></p>
+    </div>
+  </div>
+  <div class="formula">$$AR=\frac{b}{c}=\frac{b^2}{S}=\frac{S}{c^2}\qquad(b:\text{날개 길이(span)},\ c:\text{시위},\ S:\text{날개 면적})$$</div>
+  <ul>
+    <li>가로세로비(Aspect Ratio): 가로(span) ÷ 세로(chord)</li>
+    <li>캠버(camber): 평균캠버선과 시위선 사이의 휘어진 정도. 윗면은 압력↓(흡입), 아랫면은 압력↑</li>
+  </ul>
+</section>
+
+<!-- ================= 10주차 ================= -->
+<div class="week"><span class="wk">10주차</span><h2>날개 · 항공기 성능</h2></div>
+
+<section class="card c-cyan" id="g-wing">
+  <h3>날개 평면형 <span class="en">Wing Planform</span></h3>
+  <ul>
+    <li><b>오지 날개</b>(ogee wing): 콩코드 여객기 → <b>저속 시 안정성</b> (날개 앞전의 와류가 양력 보탬)</li>
+    <li><b>후퇴각 날개</b>(swept wing)
+      <ul>
+        <li><b>장점</b>: 충격파 발생 지연 → 임계마하수↑, 고속 시 실속 지연</li>
+        <li><b>단점</b>: <span class="hl">날개끝 실속</span> 발생 가능, 후퇴각을 많이 주면 <b>wing root에 무리</b>(구조 부담)</li>
+      </ul>
+    </li>
+  </ul>
+</section>
+
+<section class="card c-cyan" id="g-di">
+  <h3>유도항력 <span class="en">Induced Drag</span></h3>
+  <div class="formula">$$D_i=\tfrac12\rho V^2 C_{D_i} S \qquad C_{D_i}=\frac{C_L^{\,2}}{\pi e AR}$$</div>
+  <ul>
+    <li>$e$: <b>스팬 효율계수</b>(날개 모양에 따른 계수). 타원날개일 때 $e=1$이 최대. <b>1보다 작아지면 $C_{D_i}$ 커짐</b></li>
+    <li><span class="hl">AR이 커지면 유도항력은 작아짐</span> (분모에 AR) — 글라이더 날개가 가늘고 긴 이유</li>
+    <li>필기 메모: "<b>이 식이 공식보다 많이 잘 나옴</b>" → $C_{D_i}=\dfrac{C_L^2}{\pi eAR}$ 꼭 외우기 <span class="star">★</span></li>
+  </ul>
+</section>
+
+<section class="card c-red" id="g-stall">
+  <h3>실속 <span class="en">Stall</span></h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>종류</th><th>설명</th></tr>
+    <tr><td><b>무동력 실속</b><br><span class="small">power-off stall</span></td><td>엔진 출력이 없거나 작아 <b>양력 L이 비행기 무게보다 작아져</b> 추락하는 실속</td></tr>
+    <tr><td><b>동력 실속</b><br><span class="small">power-on stall</span></td><td>엔진 출력은 크지만 <b>AOA가 너무 커서</b> 고도를 유지할 수 없는 상태의 실속</td></tr>
+  </table></div>
+  <h4 style="margin:12px 0 4px">실속 특성이 좋은 날개</h4>
+  <ul><li>AR <b>작게</b> · 날개 두께 <b>두껍게</b> · 캠버가 <b>크다</b>(앞전이 둥글다)</li></ul>
+  <h4 style="margin:12px 0 4px">실속(날개끝 실속) 방지 방법</h4>
+  <ol>
+    <li><b>테이퍼비</b>(root와 tip 길이의 비)를 너무 크지 않게</li>
+    <li><b>워시아웃</b>(washout): 날개 끝으로 갈수록 AOA 작게 → 날개를 비틀어서 붙임 <span class="tag-add">기하학적 비틀림</span></li>
+    <li><b>스톨 스트립</b>(stall strip): 날개 <b>뿌리 쪽 앞전</b>에 붙여서 뿌리가 먼저 실속 → 날개끝(에일러론)은 살아있게</li>
+    <li><b>슬롯</b>(slot) 설치: 아랫면의 고압 공기를 윗면으로 보내 박리 지연</li>
+  </ol>
+  <div class="box tip">날개끝 실속이 위험한 이유: 날개끝에 <b>도움날개(aileron)</b>가 있어서 끝이 먼저 실속하면 옆놀이 조종이 안 되고, 한쪽만 실속하면 스핀으로 들어갑니다. 그래서 "뿌리부터 실속시키자"가 모든 방법의 공통 목표예요.</div>
+</section>
+
+<section class="card c-purple" id="g-flap">
+  <h3>플랩 종류 <span class="en">High-Lift Devices</span> <span class="tag-add">필기 빈칸 보충</span></h3>
+  <p class="muted small" style="margin:0 0 6px">필기에 제목만 있어서 교재 기준으로 채웠어요. 플랩은 <b>양력을 증가시키는 고양력장치</b> — 평형(트림) 장치가 아님 <span class="star">★ 예고 Q13</span></p>
+  <div class="tbl-wrap"><table>
+    <tr><th>위치</th><th>종류</th><th>특징</th></tr>
+    <tr><td rowspan="4"><b>뒷전 플랩</b><br><span class="small">Trailing edge</span></td><td>단순 플랩 (plain)</td><td>뒷전 일부를 아래로 꺾음. 구조 간단</td></tr>
+    <tr><td>분할 플랩 (split)</td><td>아랫면만 내림. 항력 증가 큼</td></tr>
+    <tr><td>슬롯 플랩 (slotted)</td><td>날개와 플랩 사이 틈으로 공기 흘려 박리 지연</td></tr>
+    <tr><td>파울러 플랩 (fowler)</td><td>뒤로 밀려나며 내려감 → <b>면적 + 캠버 모두 증가</b>, 양력 증가 가장 큼. 대형기에 사용</td></tr>
+    <tr><td rowspan="2"><b>앞전 장치</b><br><span class="small">Leading edge</span></td><td>슬랫 (slat) · 슬롯</td><td>앞전에 틈을 만들어 실속각 증가</td></tr>
+    <tr><td>크루거 플랩 (krueger)</td><td>앞전 아랫면이 앞으로 펼쳐짐</td></tr>
+  </table></div>
+  <ul>
+    <li><b>날개 전체를 공기역학적으로 대표하는 시위</b> = <span class="hl">공력평균시위 (MAC, Mean Aerodynamic Chord)</span> <span class="star">★</span></li>
+  </ul>
+</section>
+
+<section class="card c-cyan" id="g-power">
+  <h3>필요마력 · 이용마력 <span class="en">Power Required / Available</span></h3>
+  <figure>
+    <svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans KR, sans-serif">
+      <line x1="60" y1="292" x2="540" y2="292" stroke="#768693"/>
+      <line x1="60" y1="292" x2="60" y2="20" stroke="#768693"/>
+      <text x="540" y="310" fill="#a9b6c2" font-size="12" text-anchor="end">속도 V</text>
+      <text x="66" y="30" fill="#a9b6c2" font-size="12">마력 P</text>
+      <path d="M84.0,150.0 L91.5,163.1 L98.9,174.0 L106.4,183.2 L113.8,191.0 L121.3,197.8 L128.7,203.7 L136.2,208.8 L143.7,213.4 L151.1,217.5 L158.6,221.2 L166.0,224.6 L173.5,227.6 L180.9,230.3 L188.4,232.9 L195.9,235.2 L203.3,237.3 L210.8,239.3 L218.2,241.1 L225.7,242.8 L233.2,244.4 L240.6,245.9 L248.1,247.3 L255.5,248.6 L263.0,249.8 L270.4,251.0 L277.9,252.1 L285.4,253.1 L292.8,254.1 L300.3,255.0 L307.7,255.9 L315.2,256.8 L322.6,257.6 L330.1,258.3 L337.6,259.0 L345.0,259.7 L352.5,260.4 L359.9,261.0 L367.4,261.6 L374.8,262.2 L382.3,262.8 L389.8,263.3 L397.2,263.8 L404.7,264.3 L412.1,264.8 L419.6,265.3 L427.1,265.7 L434.5,266.1 L442.0,266.6 L449.4,267.0 L456.9,267.3 L464.3,267.7 L471.8,268.1 L479.3,268.4 L486.7,268.8 L494.2,269.1 L501.6,269.4 L509.1,269.7 L516.5,270.0 L524.0,270.3" fill="none" stroke="#768693" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <path d="M84.0,289.5 L121.3,288.3 L158.6,286.0 L195.9,282.0 L233.2,276.1 L270.4,267.9 L300.3,259.3 L330.1,248.7 L359.9,236.0 L389.8,220.9 L419.6,203.2 L449.4,182.7 L471.8,165.4 L494.2,146.3 L509.1,132.6 L524.0,118.0" fill="none" stroke="#768693" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <path d="M84.0,149.5 L91.5,162.5 L98.9,173.2 L106.4,182.1 L113.8,189.7 L121.3,196.1 L128.7,201.6 L136.2,206.4 L143.7,210.5 L151.1,214.1 L158.6,217.2 L166.0,219.9 L173.5,222.2 L180.9,224.2 L188.4,225.8 L195.9,227.2 L203.3,228.3 L210.8,229.2 L218.2,229.9 L225.7,230.3 L233.2,230.6 L240.6,230.6 L248.1,230.4 L255.5,230.1 L263.0,229.6 L270.4,228.9 L277.9,228.0 L285.4,226.9 L292.8,225.7 L300.3,224.3 L307.7,222.8 L315.2,221.0 L322.6,219.1 L330.1,217.1 L337.6,214.8 L345.0,212.4 L352.5,209.8 L359.9,207.0 L367.4,204.1 L374.8,201.0 L382.3,197.7 L389.8,194.2 L397.2,190.6 L404.7,186.7 L412.1,182.7 L419.6,178.5 L427.1,174.1 L434.5,169.5 L442.0,164.7 L449.4,159.7 L456.9,154.5 L464.3,149.1 L471.8,143.5 L479.3,137.7 L486.7,131.6 L494.2,125.4 L501.6,119.0 L509.1,112.3 L516.5,105.4 L524.0,98.3" fill="none" stroke="#ef6b6b" stroke-width="3"/>
+      <path d="M84.0,229.4 L98.9,219.6 L113.8,210.6 L128.7,202.4 L143.7,194.8 L158.6,187.8 L173.5,181.4 L188.4,175.5 L203.3,170.0 L218.2,165.0 L233.2,160.5 L248.1,156.2 L263.0,152.4 L277.9,148.8 L292.8,145.5 L307.7,142.5 L322.6,139.7 L337.6,137.2 L352.5,134.8 L367.4,132.7 L382.3,130.7 L397.2,128.8 L412.1,127.2 L427.1,125.6 L442.0,124.2 L456.9,122.9 L471.8,121.7 L486.7,120.6 L501.6,119.6 L516.5,118.7 L524.0,118.2" fill="none" stroke="#4cc38a" stroke-width="3"/>
+      <line x1="300" y1="146" x2="300" y2="222" stroke="#f2b84b" stroke-width="2"/>
+      <polygon points="300,146 295,156 305,156" fill="#f2b84b"/><polygon points="300,222 295,212 305,212" fill="#f2b84b"/>
+      <text x="292" y="180" fill="#f2b84b" font-size="12.5" font-weight="600" text-anchor="end">잉여마력</text>
+      <text x="292" y="195" fill="#f2b84b" font-size="11" text-anchor="end">(여유마력 → 상승)</text>
+      <circle cx="129" cy="202" r="5" fill="#5aa9e6"/>
+      <circle cx="494" cy="125" r="5" fill="#5aa9e6"/>
+      <text x="96" y="122" fill="#5aa9e6" font-size="12">최저속도</text><text x="96" y="137" fill="#5aa9e6" font-size="12">수평비행</text>
+      <line x1="120" y1="142" x2="127" y2="195" stroke="#5aa9e6" stroke-width="1"/>
+      <text x="430" y="62" fill="#5aa9e6" font-size="12">최고속도 수평비행</text>
+      <line x1="470" y1="68" x2="492" y2="119" stroke="#5aa9e6" stroke-width="1"/>
+      <text x="196" y="138" fill="#4cc38a" font-size="13" font-weight="600">이용마력 Pa</text>
+      <text x="330" y="246" fill="#ef6b6b" font-size="13" font-weight="600">필요마력 Pr</text>
+      <text x="360" y="280" fill="#a9b6c2" font-size="11">유도항력에 의한 동력</text>
+      <text x="410" y="200" fill="#a9b6c2" font-size="11">유해항력에 의한 동력</text>
+    </svg>
+    <figcaption>필요마력 = 유도항력 동력(저속에서 큼) + 유해항력 동력(고속에서 큼)</figcaption>
+  </figure>
+  <ul>
+    <li><b>필요마력</b> $P_r = D\cdot V$ : 수평비행을 유지하는 데 필요한 동력. 저속에서는 유도항력, 고속에서는 유해항력 때문에 커져서 <b>U자</b> 모양</li>
+    <li><b>이용마력</b> $P_a$ : 엔진(프로펠러)이 실제로 낼 수 있는 동력 = 엔진 성능 마력</li>
+    <li>두 곡선의 교점 2개 → <b>최저속도 / 최고속도 수평비행</b></li>
+    <li><span class="hl">잉여마력 = 이용마력 − 필요마력</span> → 이 여유가 상승에 쓰임</li>
+  </ul>
+  <div class="formula">$$\text{상승률}\ RC=\frac{P_a-P_r}{W}\quad(\text{잉여마력}\div\text{무게})$$</div>
+</section>
+
+<section class="card c-cyan" id="g-ceil">
+  <h3>상승한계 <span class="en">Ceiling</span></h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>종류</th><th>상승률 기준</th><th>설명</th></tr>
+    <tr><td><b>절대상승한계</b><br><span class="small">absolute ceiling</span></td><td><b>0 m/s</b></td><td><b>이용마력 = 필요마력</b>(잉여마력 0) → 더 이상 올라갈 수 없는 고도</td></tr>
+    <tr><td><b>실용상승한계</b><br><span class="small">service ceiling</span></td><td><b>0.5 m/s</b></td><td>절대상승한계의 약 <b>80~90%</b> 고도</td></tr>
+    <tr><td><b>운용상승한계</b><br><span class="small">operating ceiling</span></td><td><b>2.5 m/s</b></td><td>실제 비행기가 다니는 고도의 한계, 운항할 때 쓰는 한계</td></tr>
+  </table></div>
+  <p><span class="hl">높은 것부터: 절대 &gt; 실용 &gt; 운용</span> <span class="star">★</span> — 상승률 기준이 클수록(여유를 많이 둘수록) 고도는 낮아짐</p>
+</section>
+
+<section class="card c-cyan" id="g-cruise">
+  <h3>순항 성능 <span class="en">Cruise</span></h3>
+  <p style="margin:0 0 8px">순항 = 이착륙·상승·하강을 제외한 <b>수평비행 구간</b></p>
+  <div class="grid2">
+    <div class="mini"><h5>① 장거리 순항 방식</h5><p>연료가 줄어 무게가 감소하면 <b>순항속도를 점차 줄여</b> 출력 감소 → <b>경제적</b></p></div>
+    <div class="mini"><h5>② 고속 순항 방식</h5><p>무게가 감소하는 만큼 <b>순항속도를 증가</b>시키는 방식 (연료 감소한 만큼 빠르게). 예) 지연됐을 때</p></div>
+  </div>
+</section>
+
+<section class="card c-cyan" id="g-vs">
+  <h3>실속속도 · 하중배수</h3>
+  <div class="formula">$$L=W=\tfrac12\rho V^2 S C_L \;\Rightarrow\; V_s=\sqrt{\frac{2W}{\rho S C_{L\max}}}$$</div>
+  <ul><li>$C_L$이 <b>최대</b>일 때의 속도 = 실속속도 (그보다 느리면 양력으로 무게를 못 버팀)</li></ul>
+  <div class="formula">$$n=\frac{L}{W}=\frac{W+\text{관성력}}{W}=1+\frac{\text{관성력}}{W}=1+\frac{\frac{W}{g}a}{W}=\boxed{1+\frac{a}{g}}$$</div>
+  <ul>
+    <li>관성력 = 질량 × 가속도 = $\dfrac{W}{g}\times a$</li>
+    <li>하중배수를 <span class="hl">$1+\dfrac{a}{g}$</span>로 표현할 수도 있다 (필기에 동그라미 친 부분) <span class="star">★</span></li>
+  </ul>
+  <div class="box add">선회 시 하중배수 $n=\dfrac{1}{\cos\phi}$ ($\phi$: 경사각). 60° 선회면 $n=2$ → 실속속도는 $\sqrt{n}$배로 커짐.</div>
+</section>
+
+<section class="card c-red" id="g-buffet">
+  <h3>실속에 의한 현상 — 버핏 · 스핀</h3>
+  <ul>
+    <li><b>버핏</b>(buffet): 실속으로 <b>떨어져 나간 공기흐름이 꼬리날개를 쳐서 진동</b>이 발생하는 현상 <span class="star">★</span>
+      <ul>
+        <li><b>저속 버핏</b>: 큰 AOA에서 실속 → 박리류가 꼬리날개를 침</li>
+        <li><b>고속 버핏</b>: <b>충격파</b>에 의해 박리 → 진동하는 현상</li>
+      </ul>
+    </li>
+    <li>실속 시 나타나는 증상: <b>조종간이 안 먹음</b> → <b>Nose Down</b>, <b>승강키 효율 ↓</b></li>
+    <li><b>스핀</b>(spin): 실속 상태에서 한쪽 날개가 더 깊이 실속 → 자전(autorotation)하며 나선형으로 강하 <span class="tag-add">필기 "코너링하면 추락(?)" 보충</span></li>
+  </ul>
+  <div class="box tip">꼬리날개의 역할 3가지 = <b>Lift · Damping · 안정성</b> — 필기 여러 곳에 반복해서 나오고 예고 문제 Q15와도 같아요.</div>
+</section>
+
+<!-- ================= 11주차 ================= -->
+<div class="week"><span class="wk">11주차</span><h2>항공기 안정성 · 조종성</h2></div>
+
+<section class="card c-amber" id="g-ctrl">
+  <h3>조종계통 · 조종력 <span class="star">★ 예고 Q14</span></h3>
+  <ul>
+    <li>조종면(control surface)을 움직이는 데 <b>가장 중요한 부분 = 힌지(hinge)</b></li>
+  </ul>
+  <div class="flow">
+    <span>Wire (케이블)</span><i>→</i><span>유압</span><i>→</i><span>Fly-By-Wire (전기신호)</span><i>→</i><span>Fly-By-Light (광케이블)</span>
+  </div>
+  <ul><li>Fly-By-Light: <b>광신호</b>를 이용한 조종계통 → 신뢰성·정확성 개선 (전자기 간섭에 강함)</li></ul>
+  <h4 style="margin:12px 0 4px">조종력 공식 <span class="tag-add">보충</span></h4>
+  <div class="formula">$$H=C_h\cdot\tfrac12\rho V^2\cdot b\cdot \bar c^{\,2}\qquad F_s=K\cdot H$$</div>
+  <p class="small muted" style="margin:0">$H$: 힌지 모멘트, $C_h$: 힌지 모멘트 계수, $b$: 조종면 폭, $\bar c$: 조종면 평균시위, $V$: 비행속도, $K$: 조종계통 기계적 이득</p>
+  <ul>
+    <li>공식에 들어가는 것: <b>조종면 폭, 평균시위, 비행속도</b> → 관계 있음</li>
+    <li><span class="hl">조종면의 표면 상태</span>는 공식에 없음 → <b>관계가 먼 것</b></li>
+    <li>항공기가 커지고(면적↑) 빨라지면(속도↑) 조종력이 커져 사람 힘으로 힘듦 → 유압·FBW 등장</li>
+  </ul>
+</section>
+
+<section class="card c-amber" id="g-unstab">
+  <h3>불안정 현상</h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>현상</th><th>설명</th><th>분류</th></tr>
+    <tr><td><b>턱 언더</b><br><span class="small">tuck under</span></td><td>속도↑ (천음속) → <b>기수가 내려가는</b> 현상</td><td>세로 불안정</td></tr>
+    <tr><td><b>피치 업</b><br><span class="small">pitch up</span></td><td>기수를 올릴 때 <b>조종사가 설정한 것 이상으로 기수가 들리는</b> 현상 (후퇴익 날개끝 실속 → 압력중심 앞으로)</td><td>세로 불안정</td></tr>
+    <tr><td><b>딥 실속</b><br><span class="small">deep stall</span></td><td>수평꼬리날개·<b>T형 꼬리날개</b> 기체에서 <b>상승할 때</b> 많이 생김. 실속 후류가 꼬리날개를 덮어 <b>실속 회복이 불가능</b>한 현상</td><td>세로 불안정</td></tr>
+    <tr><td><b>날개 드롭</b><br><span class="small">wing drop</span></td><td>천음속에서 <b>한쪽 날개만 충격실속</b> → 그쪽 양력 급감소 → 한쪽으로 떨어짐</td><td>가로 불안정</td></tr>
+    <tr><td><b>커플링</b><br><span class="small">coupling</span></td><td>한 축(세로축)에 교란이 생길 때 <b>다른 축(가로축) 불안정이 같이 발생</b> = 불안정이 복합적으로 일어남<br>공기역학적 커플링 예: <b>옆미끄럼</b>(sideslip) → 옆놀이</td><td>가로·방향 복합</td></tr>
+  </table></div>
+  <div class="box chk">필기에는 피치 업이 "하강 시 어느 정도 내려가면…"으로 적혀 있는데, 교재에서는 보통 <b>기수를 들어 올리는 조작(받음각 증가) 중</b> 의도보다 더 들리는 현상으로 설명해요.</div>
+</section>
+
+<section class="card c-amber" id="g-spoiler">
+  <h3>스포일러 · 꼬리날개 역할</h3>
+  <ul>
+    <li><b>Spoiler 기능</b>: aileron 보조 (옆놀이 보조), 양력 감소 + 항력 증가
+      <ul>
+        <li>비행 중 작동 → <b>Flight Spoiler</b></li>
+        <li>지상(착륙 후) 작동 → <b>Ground Spoiler</b> → 양력 제거, 바퀴에 하중 실어 제동 효과↑</li>
+      </ul>
+    </li>
+    <li><b>꼬리날개 역할</b>: <span class="hl">Damping · Lifting · 안정성</span> <span class="star">★ 예고 Q15</span></li>
+  </ul>
+</section>
+
+<!-- ================= 정비 개요 ================= -->
+<div class="week mt"><span class="wk">정비 개요</span><h2>Maintenance Overview</h2></div>
+
+<section class="card c-green" id="g-mx1">
+  <h3>결함 원인 · 정비 방침</h3>
+  <ul>
+    <li><b>결함 유발 원인</b>: 설계결함, 품질불량, 조립불량, 부적절한 운용, 재료의 마모·피로·부식</li>
+    <li><b>정비 방침(목적)</b>: <span class="hl">감항성 유지, 쾌적성, 정시성, 경제성</span> → 최소 경비로 최대 효과</li>
+  </ul>
+</section>
+
+<section class="card c-green" id="g-mx2">
+  <h3>정비 분류 · AD/SB <span class="star">★ 예고 Q5</span></h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>분류</th><th>내용</th></tr>
+    <tr><td><b>예방정비</b></td><td>경미한 정비, 세척, 보급, 지상취급, 계류 등 — 단순하거나 경미한 작업</td></tr>
+    <tr><td><b>수리</b></td><td>결함이 생긴 것을 <b>원래 상태로 회복</b>시키는 작업. <b>소수리 / 대수리</b>로 나눔 (감항성에 큰 영향을 주는 것이 대수리)</td></tr>
+    <tr><td><b>개조</b></td><td><b>형식설계 변경</b> 또는 <b>새로운 부품을 추가 장착</b>하는 작업. 소개조 / 대개조</td></tr>
+    <tr><td><b>일반적인 정비</b></td><td>교환, 조절</td></tr>
+  </table></div>
+  <div class="box chk">필기에는 수리 옆에 "감항성 영향 안 미치는 거"라고 적혀 있는데, 이건 <b>소수리</b>의 정의예요. <b>대수리</b>는 감항성(강도·성능·비행특성)에 영향을 줄 수 있는 수리입니다.</div>
+  <div class="grid2">
+    <div class="mini"><h5>AD <span class="muted small">Airworthiness Directive</span></h5><p><b>감항성 개선 지시(명령)</b>. 국토교통부·FAA 등 <b>감항당국</b>이 발행. <b>강제 사항</b>(반드시 수행)</p></div>
+    <div class="mini"><h5>SB <span class="muted small">Service Bulletin</span></h5><p><b>정비 회보(기술 회보)</b>. <b>제작사</b>가 발행하는 개선·점검 권고. 원칙적으로 <b>권고 사항</b> (AD로 지정되면 강제)</p></div>
+  </div>
+  <ul><li><b>정비 단계</b>: 운항정비(line) / 공장정비(shop·hangar)</li></ul>
+</section>
+
+<section class="card c-green" id="g-mx3">
+  <h3>정비 방식 <span class="en">HT · OC · CM</span> <span class="star">★ 예고 Q2</span></h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>방식</th><th>설명</th></tr>
+    <tr><td><b>시한성 정비</b><br>HT (Hard Time)</td><td>정해진 <b>시간·횟수가 되면</b> 장탈해서 오버홀/교환하는 방식 → <b>오버홀 품목</b>.<br><span class="hl">오버홀 하면 사용시간이 0으로 환원</span></td></tr>
+    <tr><td><b>상태정비</b><br>OC (On-Condition)</td><td><b>항공기에 달려있는 상태로</b> 정기적으로 점검(육안검사, <b>보어스코프</b> 등)해서 성능한계·마모한계를 확인, 감항성이 유지되는지 확인 → 기준 넘으면 교환</td></tr>
+    <tr><td><b>신뢰성 정비</b><br>CM (Condition Monitoring)</td><td><b>결함이 날 때까지 달고 있는</b> 방식. 안전성에 직접 영향 안 주는 부품을 데이터로 <b>모니터링</b>해서 필요한 부분만 정비</td></tr>
+  </table></div>
+  <div class="box chk">필기에 "TRP 품목"이라고 적힌 곳이 있는데, 시한성(HT) 품목을 말하는 거라면 교재 용어로는 <b>TBO(Time Between Overhaul) 관리 품목 / 시한성 품목</b>이에요.</div>
+</section>
+
+<div style="text-align:center;margin-top:30px">
+  <button class="btn" onclick="go('exam')" style="border-color:var(--amber);color:var(--amber)">⭐ 교수님 예고 문제 보러 가기 →</button>
+</div>
+</main>
+</div>
+</div>
+
+<!-- =================================================================== -->
+<!-- PAGE 2 : 교수님 예고 문제 -->
+<!-- =================================================================== -->
+<div class="page" id="p-exam">
+<div class="exam-wrap">
+  <div class="exam-hero">
+    <h1>⭐ 교수님 예고 문제 — 항공기 재료 15문제</h1>
+    <p>수업 녹음과 받아적은 내용을 바탕으로 정리했어요. 문제를 누르면 정답 · 해설 · 수업 중 말씀이 펼쳐집니다.</p>
+  </div>
+
+  <div class="toolbar">
+    <button class="btn" id="openAll">모두 펼치기</button>
+    <button class="btn" id="closeAll">모두 접기</button>
+    <span class="progress" id="prog">0 / 15 확인</span>
+  </div>
+
+  <!-- Q1 -->
+  <details class="q"><summary><span class="num">Q01</span><span class="qt"><span class="cat">공구</span>판재를 범핑 가공할 때, 판재에 손상을 주지 않고 충격을 가할 수 있는 망치는?</span><span class="arr">▶</span></summary>
+  <div class="body">
+    <div class="ans"><span class="lab">정답</span><span class="v">맬릿 해머 <span class="en">Mallet</span></span></div>
+    <ul>
+      <li><b>범핑(bumping)</b>: 판재를 두드려 늘리면서 곡면(돔 모양 등)으로 성형하는 작업</li>
+      <li>쇠망치(볼핀 해머 등)로 치면 판재에 자국·손상이 생김 → <b>고무·플라스틱·생가죽·나무</b>로 된 맬릿 사용</li>
+      <li>받침으로 샌드백(sand bag)이나 돌리(dolly)를 함께 씀</li>
+    </ul>
+    <div class="rec">쇠로 하면 안 되지, 볼핀 해머 같은 걸로 치면 안 되지. 고무로 된 망치 — 멜릿. 정비 현장에서 많이 써. 빡빡해서 잘 안 들어가는 부분 툭툭 쳐서 맞출 때.</div>
+  </div></details>
+
+  <!-- Q2 -->
+  <details class="q"><summary><span class="num">Q02</span><span class="qt"><span class="cat">정비 방식</span>항공기 기체·엔진 및 장비 등의 사용 시간을 0으로 환원시킬 수 있는 정비 방식은?</span><span class="arr">▶</span></summary>
+  <div class="body">
+    <div class="ans"><span class="lab">정답</span><span class="v">오버홀 <span class="en">Overhaul</span></span></div>
+    <ul>
+      <li>오버홀: 부품을 완전히 분해 → 검사 → 수리·교환 → 재조립 → 시험해서 <b>새것과 같은 상태</b>로 만드는 작업</li>
+      <li>그래서 오버홀 후에는 사용시간(TSO, Time Since Overhaul)이 <b>0</b>부터 다시 시작</li>
+      <li>시한성 정비(HT) 품목이 정해진 시간(TBO)에 도달하면 오버홀함 → <a href="#" onclick="go('guide','g-mx3');return false">정비 방식 정리 보기</a></li>
+    </ul>
+    <div class="rec">오버홀을 하게 되면 뭐든지 오퍼레이션 타임이 제로로 떨어진다고.</div>
+  </div></details>
+
+  <!-- Q3 -->
+  <details class="q"><summary><span class="num">Q03</span><span class="qt"><span class="cat">볼트</span>볼트 머리의 삼각형(△) 표시가 뜻하는 것은?</span><span class="arr">▶</span></summary>
+  <div class="body">
+    <div class="ans"><span class="lab">정답</span><span class="v">정밀공차 볼트 <span class="en">Close Tolerance Bolt</span></span></div>
+    <p style="margin:6px 0">볼트 머리 식별 표시는 세트로 외워두는 게 좋아요:</p>
+    <div class="tbl-wrap"><table>
+      <tr><th>머리 표시</th><th>의미</th></tr>
+      <tr><td><b>△</b> (삼각형)</td><td><b>정밀공차 볼트</b></td></tr>
+      <tr><td><b>+</b> 또는 <b>✱</b> (십자·별)</td><td>합금강 볼트 (표준 AN 강 볼트)</td></tr>
+      <tr><td><b>−</b> (대시 1개)</td><td>내식강 볼트</td></tr>
+      <tr><td><b>− −</b> (대시 2개)</td><td>알루미늄 합금 볼트</td></tr>
+      <tr><td><b>SPEC</b> 또는 <b>S</b></td><td>특수 볼트 (Special)</td></tr>
+    </table></div>
+    <div class="box chk" style="margin-top:8px">녹음에서 "합금강 볼트는 양쪽으로 줄 두 개 친 거"처럼 들리는데, 교재(FAA 기준)에서는 <b>대시 2개 = 알루미늄 합금</b>, 합금강 = <b>+ 또는 ✱</b>예요. 시험 보기에서 헷갈리지 않게 표로 확인해 두세요.</div>
+    <div class="rec">삼각형 표시 — 정밀 공차 볼트. 앞쪽 S라는 표시도 있고, 스페셜.</div>
+  </div></details>
+
+  <!-- Q4 -->
+  <details class="q"><summary><span class="num">Q04</span><span class="qt"><span class="cat">볼트</span>머리가 둥글고 스크루드라이버를 사용하도록 머리에 홈이 파여 있는 볼트는?</span><span class="arr">▶</span></summary>
+  <div class="body">
+    <div class="ans"><span class="lab">정답</span><span class="v">클레비스 볼트 <span class="en">Clevis Bolt</span></span></div>
+    <ul>
+      <li>머리가 둥글고, 일자(−) 또는 십자 홈 → <b>스크루드라이버로</b> 돌림</li>
+      <li><b>전단 하중</b>만 걸리는 곳에 사용 (인장 하중 X) — 예: 조종 케이블·로드 연결부</li>
+    </ul>
+    <div class="box add"><b>렌치 사용 주의 (수업 중 강조)</b><br>항공기 볼트는 <b>몽키 스패너(조절식 렌치)로 조이면 안 됨</b> → 유격이 커서 볼트 머리가 뭉개짐. 규격(1/8, 3/16 …)이 적힌 <b>고정식 스패너</b>로 딱 맞춰서 조일 것.</div>
+    <div class="rec">항공기에서는 몽키 같은 걸로 조이면 안 돼. 선배들이 보면 엄청 야단쳐. 유격이 많기 때문에. 그때 볼트 중에서도 스크루로 돌릴 수 있는 볼트 — 클레비스 볼트.</div>
+  </div></details>
+
+  <!-- Q5 -->
+  <details class="q"><summary><span class="num">Q05</span><span class="qt"><span class="cat">정비 용어</span>AD, SB, 수리, 개조의 구분</span><span class="arr">▶</span></summary>
+  <div class="body">
+    <div class="ans"><span class="lab">핵심</span><span class="v">수리 = 원상 회복 · 개조 = 설계 변경/추가</span></div>
+    <div class="tbl-wrap"><table>
+      <tr><th>용어</th><th>뜻</th></tr>
+      <tr><td><b>AD</b> (Airworthiness Directive)</td><td><b>감항성 개선 지시</b> — 감항당국 발행, <b>강제</b></td></tr>
+      <tr><td><b>SB</b> (Service Bulletin)</td><td><b>정비 회보</b> — 제작사 발행, <b>권고</b></td></tr>
+      <tr><td><b>수리</b> (Repair)</td><td>결함이 난 것을 <b>원래 상태로 회복</b>시키는 것</td></tr>
+      <tr><td><b>개조</b> (Alteration)</td><td><b>설계 변경</b>, 중요 구조물을 <b>변경하거나 새로 첨가</b>하는 것</td></tr>
+    </table></div>
+    <div class="rec">수리라고 하는 거는 결함 난 거를 원상태로 회복시켜주는 거. 개조는 설계 변경이라든지, 중요 구조물을 변경하거나 뭘 첨가할 때. 수리하고 개조 구분을 확실히 해.</div>
+  </div></details>
+
+  <!-- Q6 -->
+  <details class="q"><summary><span class="num">Q06</span><span class="qt"><span class="cat">계통 분류</span>항공기의 계통 분류를 시행하는 기관은?</span><span class="arr">▶</span></summary>
+  <div class="body">
+    <div class="ans"><span class="lab">정답</span><span class="v">ATA <span class="en">Air Transport Association (of America)</span></span></div>
+    <ul>
+      <li>미국 항공운송협회. 항공기 계통을 <b>챕터 번호</b>로 분류 (ATA 100 → 현재 iSpec 2200)</li>
+      <li>예: ATA 21 공기조화, 24 전기, 27 비행조종, 28 연료, 29 유압, 32 착륙장치, 33 조명, 34 항법</li>
+    </ul>
+    <div class="rec">항공기 계통 분류하는 거 ATA. 에어 트랜스포트 어소시에이션. 요 정도는 알고 있어야지. 계통별로 구분시켜놓고.</div>
+  </div></details>
+
+  <!-- Q7 -->
+  <details class="q"><summary><span class="num">Q07</span><span class="qt"><span class="cat">리벳</span>리벳 선택 시 리벳의 직경은 판재 두께의 몇 배가 가장 적합한가?</span><span class="arr">▶</span></summary>
+  <div class="body">
+    <div class="ans"><span class="lab">정답</span><span class="v">3배 <span class="en">(가장 두꺼운 판 기준)</span></span></div>
+    <p style="margin:6px 0">리벳 관련 숫자 세트 (D = 리벳 직경, T = 판 두께):</p>
+    <div class="tbl-wrap"><table>
+      <tr><th>항목</th><th>기준</th></tr>
+      <tr><td><b>리벳 직경</b></td><td><b>D = 3T</b> (가장 두꺼운 판)</td></tr>
+      <tr><td>리벳 길이</td><td>판 두께 합 + <b>1.5D</b> (돌출 길이)</td></tr>
+      <tr><td>성형 머리(벅테일)</td><td>폭 1.5D, 높이 0.5D</td></tr>
+      <tr><td>리벳 피치 (같은 열 간격)</td><td>최소 3D ~ 최대 12D, 보통 6~8D</td></tr>
+      <tr><td>연거리 (판 끝 ~ 리벳 중심)</td><td>2D ~ 4D (접시머리 2.5D 이상)</td></tr>
+    </table></div>
+  </div></details>
+
+  <!-- Q8 -->
+  <details class="q"><summary><span class="num">Q08</span><span class="qt"><span class="cat">공구</span>단자에 케이블을 끼우는(압착하는) 데 사용되는 공구는?</span><span class="arr">▶</span></summary>
+  <div class="body">
+    <div class="ans"><span class="lab">정답</span><span class="v">스웨이징 툴 <span class="en">Swaging Tool</span></span></div>
+    <ul>
+      <li><b>스웨이징</b>: 케이블 끝에 단자(terminal fitting)를 끼우고 <b>압력을 가해 눌러 붙이는</b> 방법 — 조종 케이블 단자 결합에 사용</li>
+      <li>손잡이가 양쪽으로 길게 달린 핸드 스웨이징 툴을 돌려서 압착</li>
+    </ul>
+    <div class="box add">헷갈림 주의: <b>전기 배선</b>에 터미널을 찍는 건 <b>크림핑 툴</b>(crimping tool, 압착공구)이라고 부르는 경우가 많아요. 보기에 둘 다 나오면 문제가 "케이블(조종 케이블)"인지 "전선"인지 확인하세요.</div>
+    <div class="rec">스웨이징 툴이라고 얘기하죠. 선배들이 스웨이징 툴 갖고 와 하면 얼른 갖다 줘야 돼. 양쪽 길게 돼 있는 손잡이 갖고 이렇게 돌리는 거.</div>
+  </div></details>
+
+  <!-- Q9 -->
+  <details class="q"><summary><span class="num">Q09</span><span class="qt"><span class="cat">리벳</span>리벳 제거 작업 시 가장 먼저 해야 할 작업은?</span><span class="arr">▶</span></summary>
+  <div class="body">
+    <div class="ans"><span class="lab">정답</span><span class="v">줄질 <span class="en">Filing — 머리를 평평하게</span></span></div>
+    <div class="flow">
+      <span>① 줄질</span><i>→</i><span>② 센터 펀칭</span><i>→</i><span>③ 드릴링</span><i>→</i><span>④ 핀 펀치로 머리 제거</span><i>→</i><span>⑤ 몸통 밀어내기</span>
+    </div>
+    <ol>
+      <li>둥근 머리를 <b>줄로 평평하게</b> 갈아줌 → 그래야 펀치 자리가 잡힘</li>
+      <li>머리 <b>중심</b>에 센터펀치</li>
+      <li>리벳 직경보다 <b>한 치수 작은 드릴</b>로 <b>머리 깊이까지만</b> 뚫음</li>
+      <li>구멍 크기에 맞는 핀 펀치를 꽂아 비틀어 머리를 떼냄</li>
+      <li>뒤를 받치고 핀 펀치로 몸통(shank)을 쳐서 빼냄</li>
+    </ol>
+    <div class="box tip">센터가 안 맞으면 드릴이 옆으로 새서 구멍이 커짐 → <b>모재를 버려야</b> 함. 그래서 첫 단계 줄질이 중요해요.</div>
+    <div class="rec">제일 먼저 해야 될 작업은 머리를 판판하게 갈아주는 거야. 그래야 펀칭을 치지. 센터 맞히는 게 중요하거든. 센터 안 맞으면 옆에 다 상해. 그럼 모재를 버려야 돼.</div>
+  </div></details>
+
+  <!-- Q10 -->
+  <details class="q"><summary><span class="num">Q10</span><span class="qt"><span class="cat">부식</span>부식에 영향을 미치는 인자가 아닌 것은?</span><span class="arr">▶</span></summary>
+  <div class="body">
+    <div class="ans"><span class="lab">정답</span><span class="v">압력</span></div>
+    <div class="opts">
+      <div class="opt yes">pH (산도)</div>
+      <div class="opt yes">산화제</div>
+      <div class="opt yes">속도 (유속)</div>
+      <div class="opt no">압력</div>
+    </div>
+    <ul>
+      <li>그 밖에 부식 인자: <b>온도, 습도(수분), 이종금속 접촉, 염분, 오염물</b> 등</li>
+    </ul>
+    <div class="rec">PH, 산도, 그다음에 산화제, 그다음에 속도도 부식을 일으키는 요인 중에 하나야. 근데 아닌 게 있어. 압력은 관련이 없어.</div>
+  </div></details>
+
+  <!-- Q11 -->
+  <details class="q"><summary><span class="num">Q11</span><span class="qt"><span class="cat">비파괴검사</span>X선이나 감마선 등으로 물체를 투과하는 성질을 이용한 비파괴 검사는?</span><span class="arr">▶</span></summary>
+  <div class="body">
+    <div class="ans"><span class="lab">정답</span><span class="v">방사선 투과 검사 <span class="en">RT, Radiographic Testing</span></span></div>
+    <div class="tbl-wrap"><table>
+      <tr><th>검사</th><th>원리 · 특징</th></tr>
+      <tr><td><b>육안검사</b> VT</td><td>눈·확대경·보어스코프. 가장 기본</td></tr>
+      <tr><td><b>침투탐상</b> PT</td><td>형광/염색 침투액 → <b>표면</b> 균열. 다공성 재료 X</td></tr>
+      <tr><td><b>자분탐상</b> MT</td><td>자화 + 자분 → 표면·표면 근처. <b>강자성체만</b></td></tr>
+      <tr><td><b>와전류</b> ET</td><td>전자기 유도 → <b>도체</b>의 표면 결함·두께·열처리 상태</td></tr>
+      <tr><td><b>초음파</b> UT</td><td>초음파 반사 → <b>내부</b> 결함</td></tr>
+      <tr><td><b>방사선</b> RT</td><td><b>X선·감마선</b> 투과 → 내부 결함 기록 (필름). 방사선 안전 주의</td></tr>
+    </table></div>
+    <div class="rec">X선 하면 뭐야? 방사선 검사야. 방사선 투과 검사라고 얘기해. 에디 커런트, 자분, 형광 침투 이런 게 다 비파괴 검사들.</div>
+  </div></details>
+
+  <!-- Q12 -->
+  <details class="q"><summary><span class="num">Q12</span><span class="qt"><span class="cat">튜브</span>튜브 성형 절차가 아닌 것은?</span><span class="arr">▶</span></summary>
+  <div class="body">
+    <div class="ans"><span class="lab">핵심</span><span class="v">절차 = 커팅 → 벤딩 → 플레어링 · 이 외의 것이 답</span></div>
+    <div class="flow">
+      <span>절단 Cutting</span><i>→</i><span>디버링</span><i>→</i><span>굽힘 Bending</span><i>→</i><span>플레어링 Flaring / 비딩 Beading</span>
+    </div>
+    <ul>
+      <li><b>절단</b>: 튜브 커터로 직각 절단 후 거스러미(burr) 제거</li>
+      <li><b>굽힘</b>: 튜브 벤더로 굽힘 — 찌그러짐(편평화) 허용 한계 내로</li>
+      <li><b>플레어링</b>: 끝을 나팔 모양으로 벌려 피팅과 결합. <b>단일 플레어 / 이중 플레어</b>. 표준 각도 <b>37°</b> (AN)</li>
+      <li><b>비딩</b>: 저압용 호스 연결 끝에 둥근 띠 성형</li>
+    </ul>
+    <div class="rec">튜브 작업 절차는 뭐야? 커팅, 튜브 커팅 해봤잖아. 그다음에 벤딩, 그다음에 플레어링. 아닌 거 찾으면 되지. 어려운 거 아니지.</div>
+  </div></details>
+
+  <!-- Q13 -->
+  <details class="q"><summary><span class="num">Q13</span><span class="qt"><span class="cat">조종면</span>비행기가 평형을 이루게 하는 장치가 아닌 것은?</span><span class="arr">▶</span></summary>
+  <div class="body">
+    <div class="ans"><span class="lab">정답</span><span class="v">플랩 <span class="en">Flap</span></span></div>
+    <div class="opts">
+      <div class="opt yes">트림 탭 (Trim tab)</div>
+      <div class="opt no">플랩 (Flap)</div>
+      <div class="opt yes">방향키 (Rudder)</div>
+      <div class="opt yes">도움날개 (Aileron)</div>
+    </div>
+    <ul>
+      <li>플랩은 <b>양력을 증가</b>시키는 <b>고양력장치</b> (이착륙 시 사용) → 평형 유지와 무관</li>
+      <li>트림 탭: 조종력을 0으로 만들어 그 자세를 유지(평형) / 방향키·도움날개: 축 주위 평형·자세 조종</li>
+    </ul>
+    <div class="rec">플랩은 양력을 일으키기 위한 거지. 평형을 유지하기 위한 게 아니야. 평형하고는 아무 관계없어, 플랩은.</div>
+  </div></details>
+
+  <!-- Q14 -->
+  <details class="q"><summary><span class="num">Q14</span><span class="qt"><span class="cat">조종력</span>조종면을 조작하기 위한 조종력과 가장 관계가 먼 것은?</span><span class="arr">▶</span></summary>
+  <div class="body">
+    <div class="ans"><span class="lab">정답</span><span class="v">조종면의 표면 상태</span></div>
+    <div class="opts">
+      <div class="opt yes">조종면의 폭</div>
+      <div class="opt yes">조종면의 평균시위</div>
+      <div class="opt yes">비행기의 속도</div>
+      <div class="opt no">조종면의 표면 상태</div>
+    </div>
+    <div class="formula">$$F_s=K\cdot C_h\cdot\tfrac12\rho V^2\cdot b\cdot\bar c^{\,2}$$</div>
+    <ul><li>공식에 <b>폭 $b$, 평균시위 $\bar c$, 속도 $V$</b>는 있지만 <b>표면 상태는 없음</b></li></ul>
+    <div class="rec">나머지 것들은 다 공식에 들어 있는 것들이야. 면적, 속도 이런 것들이 다 조종력에 관련된 것. 항공기가 커짐에 따라 면적이 넓어지고 속도가 빨라지고 그러니까 힘들어지는 거.</div>
+  </div></details>
+
+  <!-- Q15 -->
+  <details class="q"><summary><span class="num">Q15</span><span class="qt"><span class="cat">꼬리날개</span>항공기 수평안정판의 역할이 아닌 것은?</span><span class="arr">▶</span></summary>
+  <div class="body">
+    <div class="ans"><span class="lab">핵심</span><span class="v">역할 3가지 = Lift · Damping · Stabilization</span></div>
+    <div class="tbl-wrap"><table>
+      <tr><th>역할</th><th>설명</th></tr>
+      <tr><td><b>양력 발생</b> (Lifting)</td><td>꼬리날개에서 (하향)양력을 만들어 무게중심 주위 <b>모멘트 평형</b></td></tr>
+      <tr><td><b>감쇠</b> (Damping)</td><td><b>피칭 운동</b>이 생기면 이를 <b>0으로 만들려는</b> 힘 (진동 감쇠)</td></tr>
+      <tr><td><b>안정</b> (Stabilization)</td><td><b>세로 안정성</b> 유지 — 기수가 들리거나 숙여지면 원래대로 돌려놓음</td></tr>
+    </table></div>
+    <p class="muted small">→ 이 세 가지가 아닌 보기가 답</p>
+    <div class="box add"><b>헬리콥터 꼬리 회전날개</b>(수업 중 예시): 메인 로터가 한쪽으로 돌면 <b>토크 반작용</b>(뉴턴 제3법칙)으로 동체가 <b>반대 방향</b>으로 돌려고 함 → 꼬리 로터가 이걸 상쇄(anti-torque). 꼬리 로터가 부러지면 동체가 계속 돌아 조종 불능.</div>
+    <div class="rec">리프팅, 양력 발생하는 역할. 그다음에 댐핑 — 피칭에 대해서 0으로 만들어주려고 하는 힘. 그다음에 스태빌라이제이션, 즉 안정성 유지. 꼬리날개라고 무시하지 말고 중요한 역할을 하는 거야.</div>
+  </div></details>
+
+  <div class="next">
+    <h3>📌 다음 예고: 유체역학 8문제</h3>
+    <p style="margin:0 0 8px" class="muted">녹음 마지막에 "유체역학 여덟 문제 — <b>레이놀즈수 공식</b>을 물어보는 거야. 그걸 맞히라는 거야"라고 하셨어요.</p>
+    <div class="formula">$$Re=\frac{\rho VL}{\mu}=\frac{VL}{\nu}=\frac{\text{관성력}}{\text{점성력}}$$</div>
+    <p style="margin:0" class="small"><a href="#" onclick="go('guide','g-cp');return false">학습 가이드의 레이놀즈수 정리 보기 →</a></p>
+  </div>
+</div>
+</div>
+
+<script>
+const pages=['guide','exam'];
+function go(p,anchor){
+  pages.forEach(x=>{
+    document.getElementById('p-'+x).classList.toggle('on',x===p);
+    document.querySelector('.tab[data-p="'+x+'"]').classList.toggle('on',x===p);
+  });
+  if(anchor){
+    history.replaceState(null,'','#'+p);
+    setTimeout(()=>{const el=document.getElementById(anchor); if(el) el.scrollIntoView({behavior:'smooth'});},30);
+  }else{
+    history.replaceState(null,'','#'+p);
+    window.scrollTo(0,0);
+  }
+}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>go(b.dataset.p)));
+document.querySelectorAll('.side a').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault(); const el=document.getElementById(a.getAttribute('href').slice(1)); if(el) el.scrollIntoView({behavior:'smooth'});
+}));
+go(location.hash==='#exam'?'exam':'guide');
+
+// exam progress
+const qs=[...document.querySelectorAll('.q')], seen=new Set();
+const prog=document.getElementById('prog');
+function upd(){prog.textContent=seen.size+' / '+qs.length+' 확인';}
+qs.forEach((q,i)=>q.addEventListener('toggle',()=>{if(q.open){seen.add(i);upd();}}));
+document.getElementById('openAll').onclick=()=>qs.forEach(q=>q.open=true);
+document.getElementById('closeAll').onclick=()=>qs.forEach(q=>q.open=false);
+</script>
+</body>
+</html>
