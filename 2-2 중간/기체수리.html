@@ -364,6 +364,23 @@ li.trap{list-style:none;margin-left:-1.1em;padding:3px 8px;border-radius:8px;bac
 li.trap::before{content:"함정 · ";font-weight:800;color:var(--exam);font-size:.85em}
 .nav-link[data-page="final"] .num{--c:var(--cr);font-size:.85rem}
 #page-final .page-head{--c:var(--cr)}
+
+/* ===== 기말 리뷰 : 숫자 암기 ===== */
+.num-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.num-bar .note-s{margin:0;flex:1 1 320px}
+.num-toggle{font:inherit;font-size:.88rem;font-weight:700;border:1px solid var(--exam-line);background:var(--exam-bg);color:var(--exam);border-radius:10px;padding:8px 14px;cursor:pointer}
+.num-toggle[aria-pressed="true"]{background:var(--exam);color:#fff;border-color:var(--exam)}
+.num-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;margin:12px 0}
+.num-grid>.card{margin:0}
+.num-card h4{margin:0 0 8px}
+table.num-tbl{width:100%;border-collapse:collapse;font-size:.9rem}
+table.num-tbl td{padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+table.num-tbl tr:last-child td{border-bottom:0}
+table.num-tbl td:first-child{color:var(--muted);width:46%;padding-right:10px}
+b.nm{color:var(--red);font-weight:800;border-radius:5px;transition:background .15s,color .15s}
+.num-hide b.nm{color:transparent;background:var(--line);cursor:pointer;padding:0 4px;user-select:none}
+.num-hide b.nm.show{color:var(--red);background:transparent;padding:0}
+@media print{.num-toggle{display:none}.num-hide b.nm{color:var(--red)!important;background:none!important}}
 </style>
 </head>
 <body>
@@ -3729,6 +3746,23 @@ li.trap::before{content:"함정 · ";font-weight:800;color:var(--exam);font-size
   </table>
   <div class="memo">철사 브레이드 1겹 → 중압 / 2겹 이상 → 고압. 외부층이 면 → 저압, 합성고무 → 중압. 외부층은 당연히 합성고무</div>
   <p class="fix">외피로 압력을 구분할 때는 교재 기준으로 <b>면(섬유) 브레이드 외피 = 중압용 MIL-H-8794</b>, <b>매끄러운 합성고무 외피 = 고압용 MIL-H-8788</b>이에요(바로 아래 표 참고). 저압 호스는 “직물 보강제”로 구성돼요. 필기의 “면 → 저압, 합성고무 → 중압”은 한 단계씩 낮게 적혀 있어요. 철사 브레이드 1겹 → 중압, 2겹 이상 → 고압은 맞아요.</p>
+  <div class="card key hose-cls">
+    <h4>외피 · 강철 와이어 겹 수로 압력 구분하기</h4>
+    <div class="tbl-scroll"><table class="tbl small">
+      <thead><tr><th>구분</th><th>규격</th><th>외피 (Cover)</th><th>강철 와이어 브레이드</th><th>최대 작동 압력</th></tr></thead>
+      <tbody>
+        <tr><td><b class="r">저압</b></td><td>—</td><td>직물(섬유) 보강</td><td><b>없음</b></td><td><b class="r">250psi</b> 이하</td></tr>
+        <tr><td><b class="r">중압</b></td><td><b>MIL-H-8794</b></td><td><b>면(섬유) 브레이드</b><br><span class="note-s">겉이 천처럼 보임</span></td><td><b class="r">1겹</b> (Single-wire)</td><td>작은 크기(3·4·5번) <b class="r">3,000psi</b><br>큰 크기(6번 이상) <b class="r">1,500psi</b></td></tr>
+        <tr><td><b class="r">고압</b></td><td><b>MIL-H-8788</b></td><td><b>매끄러운 합성고무</b><br><span class="note-s">겉이 매끈한 고무</span></td><td><b class="r">2겹 이상</b> (Multiple-wire)</td><td>모든 크기 <b class="r">3,000psi</b></td></tr>
+      </tbody>
+    </table></div>
+    <ul class="note-s" style="margin:8px 0 0">
+      <li>세 종류 모두 <b>내부 튜브</b>는 이음매 없는 합성고무예요. 차이는 <b>보강층(와이어 겹 수)</b>과 <b>외피</b>예요.</li>
+      <li>외우는 순서 : 와이어 <b>0겹 → 1겹 → 2겹 이상</b> = <b>저압 → 중압 → 고압</b>. 외피는 <b>천(면) = 중압</b>, <b>매끈한 고무 = 고압</b>.</li>
+      <li>저압 호스는 교재에 규격 번호와 외피 재질이 따로 나오지 않고 “직물 보강제로 구성”만 있어요.</li>
+      <li>중압 큰 크기의 1,500psi는 교재 본문 기준이에요. 5-11의 사양표에는 크기별로 2,000~200psi로 더 세분되어 있어요.</li>
+    </ul>
+  </div>
 </section>
 
 <section class="sec" id="ch5-hose-ident">
@@ -3939,7 +3973,7 @@ li.trap::before{content:"함정 · ";font-weight:800;color:var(--exam);font-size
   <p class="src">시험 전 교수님 리뷰 녹음과 받아 적은 노트를 함께 정리했어요. <span class="no">✗</span> 표시는 교수님이 “이렇게 나오면 틀린 것”이라고 짚은 함정이고, 각 카드의 “본문에서 보기”를 누르면 해당 챕터로 이동합니다.</p>
   <div class="chips">
     <a href="#fr-format">시험 구성</a><a href="#fr-fix">녹음과 교재가 다른 부분</a><a href="#fr-corrosion">부식</a><a href="#fr-cleaning">세척</a><a href="#fr-calc">BA·SB 계산</a>
-    <a href="#fr-tube">배관 개요·절단·굽힘</a><a href="#fr-flare">플레어·플레어리스</a><a href="#fr-fitting">식별·스웨이지·수리</a><a href="#fr-hose">연성 호스</a>
+    <a href="#fr-tube">배관 개요·절단·굽힘</a><a href="#fr-flare">플레어·플레어리스</a><a href="#fr-fitting">식별·스웨이지·수리</a><a href="#fr-hose">연성 호스</a><a href="#fr-numbers">숫자 암기</a>
   </div>
 </header>
 
@@ -3968,7 +4002,6 @@ li.trap::before{content:"함정 · ";font-weight:800;color:var(--exam);font-size
   <div class="exam-box">
     <div class="exam-head"><span class="exam-badge">시험</span><span>답은 그대로, 이유·용어만 바로잡기</span></div>
     <ol class="fixlist">
-      <li><b>소독용 알코올</b> — 녹음에선 “주사 맞고 소독하는 게 <b class="was">메탄올</b>”이라고 들리지만, 메탄올은 독성이 있어 소독에 안 써요. 교재 기준 산소계통 세척제는 <b class="r">물 없는 에틸알코올 또는 이소프로필 알코올</b>이에요.</li>
       <li><b>연성 호스를 연료로 테스트하면 안 되는 이유</b> — 답(“연료로 테스트 ✗”)은 그대로 외우면 돼요. 다만 이유로 말씀하신 “<b class="was">연료는 압축성</b>”은 정확하지 않아요. 연료도 액체라 유압유처럼 거의 압축되지 않고, 실제로 문제가 되는 건 <b class="r">인화성(화재 위험)</b>이에요. 교재에는 이유가 따로 적혀 있지 않아요.</li>
       <li><b>플레어리스 슬리브 변형 “20% 미만”</b> — 교수님은 프리세팅의 “약간의 변형”을 20%와 연결해 설명했지만, 교재 프리세팅 항목에는 숫자 없이 <b>“약간의 변형은 허용”</b>만 있어요. <b class="r">20% 미만</b>은 경성 튜브의 <b>찌그러짐(Dent) 수리 한계</b>에 나오는 숫자예요. 시험에선 두 군데 다 알아두면 돼요.</li>
     </ol>
@@ -4088,7 +4121,6 @@ li.trap::before{content:"함정 · ";font-weight:800;color:var(--exam);font-size
       <ul>
         <li>이름에 <b class="r">산</b>이 들어가면 방식제 역할(부식 방지) — 예) <b>시트르 인산</b> (Phosphoric-citric Acid)</li>
         <li>산성 물질이라 용도에 맞게 사용, 보안경·고무장갑 착용</li>
-        <li>그 밑에 있는 것들(기계적 세척·연마 등)은 <b>pass</b></li>
       </ul>
       <a class="goto" href="#ch4-agents-mech">본문에서 보기 →</a>
     </div>
@@ -4226,7 +4258,7 @@ li.trap::before{content:"함정 · ";font-weight:800;color:var(--exam);font-size
         <li>플레어 내는 방법 2가지 : <b class="r">압착식</b>(롤링, 콘을 돌림 — 수업에서 사용) / <b class="r">충격식</b>(콘을 해머로 때림)</li>
         <li>충격식은 <b>연한 재질</b>(알루미늄, 구리)만 가능. 티타늄·내식강 같은 강한 재질은 깨진다</li>
         <li>압착식은 강한 재질에 사용해도 된다</li>
-        <li class="trap">강한 재질(티타늄·내식강)에 <b>충격식</b>을 사용해도 된다 <span class="no">✗</span> — 리뷰 중 교수님이 일부러 이렇게 말하고 “왜 가만히 있어?” 했던 부분</li>
+        <li class="trap">강한 재질(티타늄·내식강)에 <b>충격식</b>을 사용해도 된다 <span class="no">✗</span></li>
       </ul>
       <a class="goto" href="#ch5-flare">본문에서 보기 →</a>
     </div>
@@ -4240,8 +4272,8 @@ li.trap::before{content:"함정 · ";font-weight:800;color:var(--exam);font-size
     <div class="card key rv-card">
       <h4>플레어리스 튜브 어셈블리 <span class="exam-badge">출제</span></h4>
       <ul>
+        <li>허용되는 것 / 안 되는 것 구분 ⭐️</li>
         <li>플레어리스는 <b class="r">프리세팅(Presetting)</b>한다는 용어를 쓴다 (어셈블리라고도 함)</li>
-        <li>허용되는 것 / 안 되는 것 구분 :</li>
         <li>튜브가 슬리브 파이롯 밖으로 <b class="r">3/32~1/8인치</b> 나와야 함</li>
         <li>슬리브 파이롯과 튜브 사이 유격 : 알루미늄 합금 <b class="r">최대 0.005인치</b> (철재 튜브는 몰라도 됨)</li>
         <li>슬리브가 물리면서 생기는 <b>약간의 변형은 허용</b> (교수님 : 튜브 지름의 20% 미만 — <a href="#fr-fix">위 보정 참고</a>)</li>
@@ -4340,6 +4372,118 @@ li.trap::before{content:"함정 · ";font-weight:800;color:var(--exam);font-size
       </ul>
       <a class="goto" href="#ch5-hose-install">본문에서 보기 →</a>
     </div>
+  </div>
+</section>
+
+<section class="sec" id="fr-numbers">
+  <h2>숫자만 모아 외우기</h2>
+  <div class="num-bar">
+    <p class="note-s">위 리뷰에 나온 숫자만 뽑았어요. <b>숫자 가리기</b>를 켜면 숫자가 가려지고, 가린 칸을 누르면 하나씩 확인할 수 있어요.</p>
+    <button type="button" class="num-toggle" aria-pressed="false">숫자 가리기</button>
+  </div>
+
+  <div class="num-grid">
+    <div class="card num-card">
+      <h4>부식 · 세척</h4>
+      <table class="num-tbl"><tbody>
+        <tr><td>솔벤트 세척제 인화점</td><td><b class="nm">105℉</b>보다 높게</td></tr>
+        <tr><td>크롬산 처리 후 페인트</td><td><b class="nm">당일</b>을 넘기지 말 것</td></tr>
+        <tr><td>부식의 한계 단계</td><td><b class="nm">4단계 (무시 → 패치 → 삽입물 → 교체)</b></td></tr>
+      </tbody></table>
+    </div>
+
+    <div class="card num-card key">
+      <h4>BA · SB 계산</h4>
+      <table class="num-tbl"><tbody>
+        <tr><td>BA</td><td><b class="nm">θ/360 × 2πR</b></td></tr>
+        <tr><td>SB (R이 중심선)</td><td><b class="nm">(R + ½D) × tan(θ/2)</b></td></tr>
+        <tr><td>SB (R이 안쪽)</td><td><b class="nm">(R + D) × tan(θ/2)</b></td></tr>
+        <tr><td>90°일 때 θ/360</td><td><b class="nm">¼</b></td></tr>
+        <tr><td>tan 45°</td><td><b class="nm">1</b></td></tr>
+        <tr><td>예시 SB (R 1.5, D 0.5, 90°)</td><td>중심선 <b class="nm">1.75</b> · 안쪽 <b class="nm">2</b></td></tr>
+        <tr><td>시험 숫자</td><td><b class="nm">정수</b> (암산)</td></tr>
+      </tbody></table>
+    </div>
+
+    <div class="card num-card">
+      <h4>튜브 크기</h4>
+      <table class="num-tbl"><tbody>
+        <tr><td>튜브 번호의 단위</td><td>바깥지름 <b class="nm">○/16인치</b></td></tr>
+        <tr><td>No.2</td><td><b class="nm">1/8″ (2/16)</b></td></tr>
+        <tr><td>No.3</td><td><b class="nm">3/16″ (약분 안 됨)</b></td></tr>
+        <tr><td>No.4</td><td><b class="nm">1/4″ (4/16)</b></td></tr>
+        <tr><td>No.6</td><td><b class="nm">3/8″ (6/16)</b></td></tr>
+        <tr><td>No.8</td><td><b class="nm">1/2″ (8/16)</b></td></tr>
+        <tr><td>배관 재질 종류</td><td><b class="nm">4가지 (구리·알루미늄 합금·내식강·티타늄)</b></td></tr>
+      </tbody></table>
+    </div>
+
+    <div class="card num-card">
+      <h4>절단 · 굽힘</h4>
+      <table class="num-tbl"><tbody>
+        <tr><td>쇠톱 톱니</td><td>1인치당 <b class="nm">32개 이상</b></td></tr>
+        <tr><td>절단 여유 길이</td><td><b class="nm">10%</b></td></tr>
+        <tr><td>손으로 굽힘</td><td>지름 <b class="nm">1/4인치 미만</b> (No.2·3)</td></tr>
+        <tr><td>벤더로 굽힘</td><td>지름 <b class="nm">1/4인치 이상</b> (No.4부터)</td></tr>
+        <tr><td>납작해진 부분 한계</td><td>바깥지름의 <b class="nm">75%</b> 이상 남아야</td></tr>
+        <tr><td>스프링백 보정</td><td><b class="nm">1~3°</b> 더 굽힘</td></tr>
+        <tr><td>압력 보증 시험</td><td>시스템 압력의 <b class="nm">1.5배</b></td></tr>
+        <tr><td>예) 유압 3,000psi</td><td><b class="nm">4,500psi</b>로 시험</td></tr>
+      </tbody></table>
+    </div>
+
+    <div class="card num-card">
+      <h4>플레어</h4>
+      <table class="num-tbl"><tbody>
+        <tr><td>항공기용 플레어 각도</td><td><b class="nm">35~37°</b></td></tr>
+        <tr><td>자동차용 (사용 ✗)</td><td><b class="nm">45°</b></td></tr>
+        <tr><td>플레어 두께</td><td>원래 두께의 <b class="nm">75%(3/4)</b> 이상</td></tr>
+        <tr><td>플레어 내는 방법</td><td><b class="nm">2가지</b> (압착식·충격식)</td></tr>
+      </tbody></table>
+    </div>
+
+    <div class="card num-card">
+      <h4>플레어리스</h4>
+      <table class="num-tbl"><tbody>
+        <tr><td>슬리브 파이롯 밖으로 튜브 돌출</td><td><b class="nm">3/32~1/8인치</b></td></tr>
+        <tr><td>유격 (알루미늄 합금)</td><td>최대 <b class="nm">0.005인치</b></td></tr>
+        <tr><td>변형 (교수님 설명)</td><td>튜브 지름의 <b class="nm">20% 미만</b></td></tr>
+        <tr><td>장착 시 B너트</td><td><b class="nm">1/6바퀴</b></td></tr>
+        <tr><td>누설 시 최대</td><td>총 <b class="nm">1/3바퀴</b></td></tr>
+      </tbody></table>
+    </div>
+
+    <div class="card num-card">
+      <h4>경성 튜브 수리</h4>
+      <table class="num-tbl"><tbody>
+        <tr><td>찍힘·긁힘 수리 가능</td><td>튜브 <b>두께</b>의 <b class="nm">1/10 미만</b></td></tr>
+        <tr><td>찌그러짐(Dent) 허용</td><td>튜브 <b>지름</b>의 <b class="nm">20% 미만</b></td></tr>
+      </tbody></table>
+    </div>
+
+    <div class="card num-card">
+      <h4>연성 호스</h4>
+      <table class="num-tbl"><tbody>
+        <tr><td>압력 테스트</td><td>계통 압력의 <b class="nm">1.5배</b></td></tr>
+        <tr><td>여유 길이</td><td><b class="nm">5~8%</b></td></tr>
+        <tr><td>엔드 피팅에서 직선 구간</td><td>호스 지름의 <b class="nm">2배</b></td></tr>
+        <tr><td>클램프 간격</td><td><b class="nm">24인치</b>마다 (이내)</td></tr>
+        <tr><td>12인치 / 36·48인치</td><td><b class="nm">O / ✗</b></td></tr>
+      </tbody></table>
+    </div>
+  </div>
+
+  <div class="exam-box">
+    <div class="exam-head"><span class="exam-badge">헷갈림</span><span>비슷한 숫자끼리 묶어 보기</span></div>
+    <ul>
+      <li><b class="r">1.5배</b> — 튜브 압력 보증 시험과 호스 압력 테스트 둘 다 (시스템 압력 그대로 ✗)</li>
+      <li><b class="r">75%</b> — 굽힐 때 납작해진 부분은 <b>바깥지름</b>의 75%, 플레어는 <b>두께</b>의 75%(3/4)</li>
+      <li><b class="r">1/10 vs 20%</b> — 찍힘·긁힘은 <b>두께</b>의 1/10, 찌그러짐은 <b>지름</b>의 20%</li>
+      <li><b class="r">1/6 vs 1/3</b> — 기본 1/6바퀴, 아무리 더 돌려도 총 1/3바퀴까지</li>
+      <li><b class="r">1/4인치</b> — 미만(No.2·3)은 손, 이상(No.4부터)은 벤더. 1/4는 “미만”에 안 들어감</li>
+      <li><b class="r">35~37° vs 45°</b> — 항공기용 vs 자동차용</li>
+      <li><b class="r">2배</b> — 호스는 지름의 2배 직선 (“2인치” ✗)</li>
+    </ul>
   </div>
 </section>
 </div>
@@ -4881,6 +5025,23 @@ li.trap::before{content:"함정 · ";font-weight:800;color:var(--exam);font-size
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLb();});
 })();
 
+</script>
+
+<script>
+(function(){
+  var sec=document.getElementById('fr-numbers'); if(!sec) return;
+  var btn=sec.querySelector('.num-toggle');
+  btn.addEventListener('click',function(){
+    var on=!sec.classList.contains('num-hide');
+    sec.classList.toggle('num-hide',on);
+    btn.setAttribute('aria-pressed',on?'true':'false');
+    btn.textContent=on?'숫자 보이기':'숫자 가리기';
+    sec.querySelectorAll('b.nm.show').forEach(function(b){b.classList.remove('show');});
+  });
+  sec.addEventListener('click',function(e){
+    var b=e.target.closest('b.nm'); if(b&&sec.classList.contains('num-hide')) b.classList.toggle('show');
+  });
+})();
 </script>
 </body>
 </html>

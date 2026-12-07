@@ -316,7 +316,6 @@ details.ans[open] summary{margin-bottom:8px}
       <div><span class="tag" style="color:var(--amber)">확인</span> — 판독이 애매하거나 원문끼리 다른 부분</div>
       <div><span class="tag" style="color:var(--violet)">보충</span> — 이해를 돕는 추가 설명</div>
       <div><span class="hlg">회색 형광</span> — 슬라이드 회색 하이라이트</div>
-      <div><span class="tag">X 표시 · pass</span> — 중복이라 X로 지웠거나 수업에서 pass한 부분 (눌러서 펼치기)</div>
     </div>
   </div>
 
@@ -591,7 +590,6 @@ details.ans[open] summary{margin-bottom:8px}
     </tbody>
   </table></div>
   <div class="note">Collective full down = <b>평피치</b> → 양력 발생 X. Flat pitch: 양력 없이 회전만 시키는 것</div>
-  <div class="note p">∴ <b>idle rpm은 pitch change rod로 조절</b></div>
   <div class="note">flight rpm: 이땐 속도가 빨라서 pitch change rod로 하면 변화가 엄청 커서 <b>trim tab으로 조절</b> · ②blade 높다? → <b>down bending</b></div>
   <p style="font-size:15px">※ Reflector 하나의 직경이 1/2 inch → tip cap reflector가 1/2 inch 정도 차이 나면 Blade tip이 1/4 inch 정도 올라가거나 내려간 것 = Track 불일치</p>
 
@@ -895,9 +893,8 @@ details.ans[open] summary{margin-bottom:8px}
     <div class="card red">
       <h3><span class="tag">(2)</span><span class="hlg r">Flexible coupling (Thomas)</span> <span class="star">★</span></h3>
       <ul>
-        <li>축과 축 연결 — Universal joint 대신</li>
-        <li><span class="hl r">회전력 전달 · 비틀림 흡수</span></li>
-        <li><span class="hl r">충격 하중 흡수</span> <span class="star">★</span></li>
+        <li>축과 축 연결</li>
+        <li>Universal joint 대신 <span class="hl r">회전력 전달, 비틀림 · 충격 하중 흡수</span> <span class="star">★</span></li>
         <li>비행 중 MGB가 순간적으로 움직여 생기는 <span class="hl r">축의 미세한 어긋남(Misalignment) 흡수</span></li>
       </ul>
       <div class="note">*Misalignment 현상: 돌풍 같은 게 생기면 축 중심이 안 맞는 비틀어지는 현상 발생 → Flexible coupling 사용</div>
@@ -919,7 +916,7 @@ details.ans[open] summary{margin-bottom:8px}
       <tr><td>위치</td><td>Tail boom ↔ Tail rotor pylon 사이</td><td>Vertical stabilator/Fin 상부</td></tr>
       <tr><td>Oil 없이</td><td colspan="2"><span class="hl r">둘 다 Oil이 없어도 <b>30분</b> 순항 비행 가능</span></td></tr>
       <tr><td>윤활</td><td><span class="hl r">공랭식 Splash-lubricated wet sump</span></td><td><b>Self-contained wet sump</b></td></tr>
-      <tr><td>연결·특징</td><td><span class="r">입·출력 축은 <span class="hl">Flexible coupling으로 연결</span></span> · 1 : 1 기어 비</td><td>Housing <b>마그네슘</b> · T/R head 장착(회전력 전달 + T/R pitch 제어)</td></tr>
+      <tr><td>연결·특징</td><td><span class="r">입·출력 축은 <span class="hl">Flexible coupling으로 연결</span></span> · 1 : 1 기어 비</td><td>Housing 재질 <b>마그네슘</b> · T/R head 장착(회전력 전달 + T/R pitch 제어)</td></tr>
       <tr><td>Chip detector</td><td><span class="hl">Chip detector</span><span class="star">☆</span></td><td>Magnetic chip detector</td></tr>
     </tbody>
   </table></div>
@@ -1141,7 +1138,7 @@ details.ans[open] summary{margin-bottom:8px}
     <div class="card violet">
       <h3><span class="r">① Baffle / fin</span></h3>
       <ul>
-        <li>Reservoir 내부, <span class="u">Return 작동유의 소용돌이·Surge로 기포 생기는 것 방지</span></li>
+        <li>Reservoir 내부에 위치, <span class="u">Return 계통 작동유의 소용돌이·Surge로 기포 생기는 것 방지</span></li>
         <li>기포가 Pump로 가면 → 방출 압력 ↓ · <span class="u">작동유 부족으로 Pump 고장</span></li>
       </ul>
       <div class="note">*Baffle, Fin → Ram air가 바로 cooling fin으로 갈 수 있게 해줌</div>
@@ -1344,6 +1341,13 @@ details.ans[open] summary{margin-bottom:8px}
         </ul>
       </div>
     </div>
+    <p class="k" style="margin-top:6px">작동</p>
+    <div class="tbl-wrap"><table class="kv">
+      <tbody>
+        <tr><td style="white-space:nowrap">Transfer valve</td><td>정상 위치에서는 <b>Spring-loaded로 열려 있음</b> → NO 1 Pump module 유압을 각 Flight control servo에 전달 · 1<sup>st</sup> 단계 유압 손실 시 <b>자동으로 Back up pump 유압</b>을 1<sup>st</sup> 단계 계통에 전달</td></tr>
+        <tr><td style="white-space:nowrap">1<sup>st</sup> stage Primary shutoff valve</td><td><span class="r">조종사가 각 Primary servo에 대한 압력을 차단 · 두 단계가 동시에 Shut off 되는 것을 방지</span></td></tr>
+      </tbody>
+    </table></div>
     <div class="note">Primary shutoff valve: 3개 유압 들어가도록 해줌 (L.A.F)</div>
   </div>
 
@@ -1373,11 +1377,20 @@ details.ans[open] summary{margin-bottom:8px}
       </div>
     </div>
 
-    <details class="cut pass">
-      <summary>필기에 pass 표시된 부분 — ② Reservoir 작동유량이 낮으면 …</summary>
-      <p>② Reservoir 작동유량이 낮으면 Fluid quantity switch가 1<sup>ST</sup> Stage tail rotor shut off valve를 닫고 계속 손실되면 “NO1 HYD PUMP” Caution light가 점등되며 1<sup>st</sup> Stage tail rotor shut off valve가 열려 Backup pressure가 1<sup>st</sup> Tail rotor로 유압이 공급되며 Pressure switch는 각 단계마다 <b>2000 PSI 이하</b>이면 Caution light가 점등되며 Logic modules에 의해 자동적으로 Hydraulic system을 제어한다.</p>
-      <div class="note">Logic Module에 의해 SYS 작동됨</div>
-    </details>
+    <h3 style="margin-top:16px">② NO 1 Reservoir 작동유량이 낮으면</h3>
+    <div class="flow">
+      <span class="st up">작동유량 low</span><span class="ar">→</span>
+      <span class="st">Fluid quantity switch가 1<sup>st</sup> stage T/R shut off valve <b>닫음</b></span><span class="ar">→</span>
+      <span class="st up">계속 손실</span><span class="ar">→</span>
+      <span class="st">“NO1 HYD PUMP” Caution light</span><span class="ar">→</span>
+      <span class="st">1<sup>st</sup> stage T/R shut off valve <b>열림</b></span><span class="ar">→</span>
+      <span class="st end">Backup pressure가 1<sup>st</sup> Tail rotor로 공급</span>
+    </div>
+    <ul>
+      <li>Pressure switch: 각 단계마다 <b>2000 PSI 이하</b>이면 Caution light 점등</li>
+      <li>Logic module이 Hydraulic system을 <b>자동으로</b> 제어</li>
+    </ul>
+    <div class="note">Logic Module에 의해 SYS 작동됨</div>
   </div>
 
   <div class="card amber">
@@ -1420,11 +1433,6 @@ details.ans[open] summary{margin-bottom:8px}
     <p>Collective stick의 ‘SOV SW’를 수동으로 작동 → 1st·2nd stage Primary servo, Pilot assist module, 1st stage Tail rotor servo 제어</p>
   </div>
 
-  <details class="cut">
-    <summary>앞과 중복돼서 X 표시한 슬라이드 — (2) 작동원리 (a) No. 1 transfer module ①·②</summary>
-    <p>① 구성품은 Transfer valve pressure switch, 1<sup>st</sup> Stage primary shutoff valve, 1<sup>st</sup> Stage tail rotor shutoff valve, Restrictor &amp; check valves으로 구성되며 <span class="r">NO 1, NO 2 Transfer module은 상호교환이 가능하다</span></p>
-    <p>② Transfer valve — 정상 위치에서는 Spring-loaded에 의해 열려 있으며 NO 1 Pump module에서 유압을 각각의 Flight control servo에 전달하며 1<sup>st</sup> 단계 유압 손실 시에는 자동으로 Back up pump 유압을 1<sup>st</sup> 단계 유압 계통에 전달하며 <span class="r">1<sup>st</sup> Stage primary shut off valve는 조종사는 각각의 Primary servo에 대한 압력을 차단하고 두 단계가 동시에 Shut off 되는 것을 방지한다.</span></p>
-  </details>
 
   <!-- ========== B. No.2 ========== -->
   <h2>B. No.2 Hydraulic system — <span class="r">Pilot-assist module</span></h2>
@@ -1449,25 +1457,54 @@ details.ans[open] summary{margin-bottom:8px}
     </ul>
   </div>
 
+  <h3 style="margin-top:22px"><span class="hlg r">Collective · Yaw boost servo</span></h3>
   <div class="grid2">
     <div class="card mint">
-      <h3><span class="hlg r">Collective · Yaw boost servo</span></h3>
+      <h3><span class="tag">Collective</span>Collective boost servo</h3>
       <ul>
-        <li>Collective stick 작동력 보조, 제어 마찰력(Control friction) 있음</li>
-        <li>Stabilator control panel·AFC panel의 <span class="r">Boost button으로 제어</span></li>
-        <li><span class="r">둘은 동일해서 상호 교환 가능</span></li>
+        <li>Collective stick 작동력 보조</li>
+        <li>제어 마찰력(Control friction) 있음</li>
+      </ul>
+    </div>
+    <div class="card mint">
+      <h3><span class="tag">Yaw</span>Yaw boost servo</h3>
+      <ul>
         <li>Yaw boost servo + SAS actuator → Yaw축 <b>Damping</b>(진동 감쇄)</li>
       </ul>
       <div class="note">*Yaw damper: 자세 피드백해서 원 자세로 돌아오게 함. 비행 중 갑자기 yaw 변화 생기면 자세 안정 + 진동 흡수</div>
+      <div class="note add">Boost servo라서 페달(Tail rotor 조종) 조작력도 덜어 줘요. 슬라이드에 직접 적힌 내용은 아니에요.</div>
     </div>
-    <div class="card mint">
-      <h3><span class="r">Roll SAS · Pitch trim actuator</span></h3>
+  </div>
+  <div class="card mint">
+    <h3><span class="tag">공통</span>Collective · Yaw boost servo 둘 다</h3>
+    <ul>
+      <li>Stabilator control panel·AFC panel의 <span class="r">Boost button으로 제어</span></li>
+      <li><span class="r">둘은 동일해서 상호 교환 가능</span></li>
+    </ul>
+  </div>
+
+  <h3 style="margin-top:22px"><span class="r">Roll SAS · Pitch trim actuator</span></h3>
+  <div class="grid2">
+    <div class="card violet">
+      <h3><span class="tag">Roll</span>Roll SAS</h3>
       <ul>
-        <li>Roll SAS: SAS 1, SAS 2 button으로 제어하는 안정성 증가장치, Roll축 Damping</li>
-        <li><span class="r"><span class="hl">Roll/Yaw trim actuator</span>는 유압이 아닌 <b>전기</b>로 작동</span> <span class="star">★</span></li>
-        <li><span class="r">Pitch/trim actuator: 다른 Button과 연동해 Longitudinal axis(세로축 - collective stick의 앞뒤방향(?))·Altitude 제어</span></li>
+        <li>SAS 1, SAS 2 button으로 제어하는 안정성 증가장치</li>
+        <li>Roll축 Damping</li>
       </ul>
     </div>
+    <div class="card violet">
+      <h3><span class="tag">Pitch</span>Pitch/trim actuator</h3>
+      <ul>
+        <li><span class="r">다른 Button과 연동해 Longitudinal axis(세로축 - collective stick의 앞뒤방향(?))·Altitude 제어</span></li>
+      </ul>
+      <div class="note add">Longitudinal은 <b>Cyclic stick을 앞뒤로</b> 움직이는 조종을 말해요. 그 결과 기수가 위아래로 도는 <b>Pitch</b>(가로축 중심 회전)가 제어돼요. Collective stick은 앞뒤로 움직이지 않아요. “Altitude”는 자세를 뜻하는 “Attitude”의 오타일 수도 있으니 교재를 확인해 보세요.</div>
+    </div>
+  </div>
+  <div class="card red">
+    <h3><span class="tag">★</span><span class="r"><span class="hl">Roll/Yaw trim actuator</span></span></h3>
+    <ul>
+      <li><span class="r">유압이 아닌 <b>전기</b>로 작동</span> <span class="star">★</span></li>
+    </ul>
   </div>
 
   <div class="card blue">
@@ -1489,13 +1526,14 @@ details.ans[open] summary{margin-bottom:8px}
       <span class="st"><span class="hl">PAM shut off valve 열림</span></span><span class="ar">→</span>
       <span class="st end"><span class="hl">Back up pump 유압 공급</span></span>
     </div>
-    <details class="cut pass">
-      <summary>필기에 pass 표시된 부분 — SAS, trim, boost servo는 … 작동된다</summary>
-      <p><span class="r">SAS, trim, boost servo는 Auto flight control panel switch에 의해 수동으로 정지시킬 수 있으며</span></p>
-      <p>SOV는 SAS actuator, Boost servo(pitch, yaw, collective), Pitch trim actuator를 제어하며 Automatic flight control panel button으로 작동된다.</p>
-    </details>
+    <p class="k" style="margin-top:6px">⑤ 수동 정지 · SOV</p>
+    <div class="tbl-wrap"><table class="kv">
+      <tbody>
+        <tr><td style="white-space:nowrap">수동 정지</td><td><span class="r">SAS, trim, boost servo는 Auto flight control panel switch로 수동 정지 가능</span></td></tr>
+        <tr><td style="white-space:nowrap">SOV</td><td>SAS actuator, Boost servo(Pitch·Yaw·Collective), Pitch trim actuator 제어 · Automatic flight control panel button으로 작동</td></tr>
+      </tbody>
+    </table></div>
   </div>
-  <div class="note add">PAM = Pilot assist module. 흐름도에서 줄여 썼어요.</div>
 
   <!-- ========== C. Backup ========== -->
   <h2>C. <span class="r">Backup hydraulic system</span> <span class="star">★ 백업은 전기로 작동</span></h2>
@@ -1515,6 +1553,7 @@ details.ans[open] summary{margin-bottom:8px}
   <div class="tbl-wrap"><table>
     <thead><tr><th>부품</th><th>하는 일</th></tr></thead>
     <tbody>
+      <tr><td><span class="r">Pressure switch</span></td><td>Back up pump 작동 상태와 출구 압력 감지 · NO 1·NO 2 계통 압력이 <b>2000 PSI 이하</b> 또는 각 Reservoir가 <b>60% 이하</b>면 Logic module이 자동으로 작동 → 유압을 잃은 Transfer module을 통해 각 Servo에 유압 공급 · <b>2350 PSI 이상</b>이면 Back up pump 작동, 주의등 점등</td></tr>
       <tr><td><span class="r">Tail rotor pressure sensing switch</span></td><td>1st 단계 T/R servo 공급 압력 Monitoring → 1st 단계 이상 또는 “NO 1 RSVR LOW” 점등 시 <b>2nd 단계 T/R servo</b>에 유압 공급</td></tr>
       <tr><td><span class="r">Velocity fuse</span></td><td><span class="hl">APU Accumulator 작동유 누설 방지</span> · <b>1.5 GPM 이상</b>이면 흐름 차단, <b>100 PSI 이하</b>로 떨어지면 재설정 · NO 1·NO 2 primary servo가 기계적으로 동시에 정지되는 것을 막는 Electrical interlock 제공</td></tr>
       <tr><td><span class="r">Back up reservoir level sensing switch</span></td><td>Primary servo 누출로 Backup 작동유가 고갈되면 <span class="hl">‘BACK-UP RSVR LOW’ 주의등 점등</span> → 수동으로 Primary 계통 누출 차단</td></tr>
@@ -1522,11 +1561,6 @@ details.ans[open] summary{margin-bottom:8px}
   </table></div>
   <div class="note">reservoir에는 다 유량 체크하는 게 있음</div>
   <div class="note add">GPM = Gallons Per Minute(분당 갤런), 유량 단위입니다.</div>
-  <details class="cut">
-    <summary>앞과 중복돼서 X 표시한 부분 — (a) Pressure switch</summary>
-    <p>○ Back up pump 작동 상태를 감지하고 Back up pump 출구 압력을 감지하여</p>
-    <p>○ NO 1, NO 2 유압 계통의 Pressure switch는 감지되는 압력이 2000 PSI 이하 또는 각 Reservoir가 60% 이하일 경우 Logic module에 의해 자동으로 작동되고 유압이 손실된 Transfer module을 통해 각 Servo에 유압을 공급하고 2350 PSI 이상이면 Back up pump가 작동되고 주의등이 점등된다.</p>
-  </details>
 
   <!-- ========== D. APU accumulator ========== -->
   <h2>D. APU accumulator</h2>
@@ -1544,11 +1578,14 @@ details.ans[open] summary{margin-bottom:8px}
       </tbody>
     </table></div>
     <div class="note">질소 쓰는 이유? <b>불활성 기체</b>. 화재 때문</div>
+    <div class="tbl-wrap"><table class="kv">
+      <tbody>
+        <tr><td style="white-space:nowrap">Pressure switch</td><td>Hydraulic chamber 압력 <b>2650 PSI 이하</b> → 스위치 닫힘, 주의/권고등 점등 → Back up pump가 자동으로 <b>3050±50 PSI</b>까지 재충전</td></tr>
+        <tr><td style="white-space:nowrap">Flow rate restrictor<br>check valve</td><td>흐름을 제한한 한 방향 밸브 · 최대 흐름(MAX flow) <b>1 GPM</b> · Back up 압력이 비행 제어 계통에 쓰일 때는 작동유 흐름 차단 · Hand pump 사용 시에는 무관</td></tr>
+        <tr><td style="white-space:nowrap">Piston position indicator</td><td>Accumulator pressure charge 상태를 <b>%</b>로 표시</td></tr>
+      </tbody>
+    </table></div>
   </div>
-  <details class="cut">
-    <summary>앞과 중복돼서 X 표시한 부분 — ② Pressure switch</summary>
-    <p>② Pressure switch는 Hydraulic chamber 압력이 2650 PSI 이하이면 닫히면서 주의/권고등이 점등되고 Back up pump가 자동으로 3050±50 PSI로 재 충전 되며 Flow rate restrictor check valve(흐름을 제한한 한 방향 밸브)의 최대 흐름(MAX flow)은 1 GPM이며 Back up 압력이 비행 제어 계통에 사용될 경우에 작동유 흐름을 차단하며 Hand pump 사용 시에는 무관하며 Piston position indicator는 Accumulator pressure charge 상태를 %로 표시한다.</p>
-  </details>
 
   <h2>압력 숫자 모아보기</h2>
   <div class="tbl-wrap"><table>
@@ -1560,7 +1597,10 @@ details.ans[open] summary{margin-bottom:8px}
       <tr><td>Relief valve</td><td>1375 PSI 이상</td><td>작동유를 Pitch trim servo로 우회</td></tr>
       <tr><td>SAS pressure switch</td><td>2000 PSI 이하</td><td>Caution light 점등</td></tr>
       <tr><td>Velocity fuse</td><td>1.5 GPM 이상 / 100 PSI 이하</td><td>흐름 차단 / 재설정</td></tr>
+      <tr><td>Utility module Pressure switch</td><td>2000 PSI 이하 또는 Reservoir 60% 이하 / 2350 PSI 이상</td><td>Logic module이 Back up 자동 작동 / Back up pump 작동·주의등 점등</td></tr>
       <tr><td>APU accumulator</td><td>질소 1450 PSI · 작동유 3050±50 PSI</td><td>APU 시동용 유압 저장</td></tr>
+      <tr><td>APU accumulator Pressure switch</td><td>2650 PSI 이하</td><td>주의/권고등 점등 → Back up pump가 3050±50 PSI로 재충전</td></tr>
+      <tr><td>Flow rate restrictor check valve</td><td>MAX 1 GPM</td><td>흐름 제한</td></tr>
     </tbody>
   </table></div>
 
@@ -1585,7 +1625,7 @@ details.ans[open] summary{margin-bottom:8px}
     </div>
     <div class="tbl-wrap"><table class="kv">
       <tbody>
-        <tr><td style="white-space:nowrap">구성</td><td>좌·우 Relay panel에 <b>2개</b> · 유압 계통을 <span class="hl">지상 점검 시와</span> 같이 제어</td></tr>
+        <tr><td style="white-space:nowrap">구성</td><td>좌·우 Relay panel에 <b>2개</b> · 유압 계통을 <span class="hl">지상 점검 할때도</span> 함께 제어</td></tr>
         <tr><td style="white-space:nowrap">입력</td><td><span class="hl">Pressure switch</span> · <span class="hl">Fluid level switch</span> · <span class="hl">Control switch</span> → 유압 계통 작동 상태 감시</td></tr>
         <tr><td style="white-space:nowrap">출력</td><td>조종사에게 고장 알리는 Cautions/Advisories light 점등 · <span class="hl">계통 고장 시 하나 이상의 Valve 정지</span></td></tr>
         <tr><td style="white-space:nowrap">조건</td><td>Pressure switch는 <span class="hl">WOW switch</span>에 의해 <b>비행 중에는 작동하지 않음</b><span class="star">★</span></td></tr>
@@ -1821,7 +1861,7 @@ details.ans[open] summary{margin-bottom:8px}
           <tr><td>(d) <span class="r">Back up reservoir level sensing switch</span></td><td>Primary servo 누출로 Backup 작동유가 고갈되면 <span class="hl">‘BACK-UP RSVR LOW’ 주의등 점등</span> → 수동으로 Primary 계통 누출 차단</td></tr>
         </tbody>
       </table></div>
-      <div class="note add">(a) Pressure switch는 12장에서 <b>X 표시(중복)로 접어 둔 부분</b>에 있던 내용이에요. 기능 4가지로 외우려면 이것까지 포함해야 해서 여기 넣었어요.</div>
+      <div class="note add">(a) Pressure switch는 슬라이드에서 X 표시(중복)했던 부분이라, 기능 4가지로 외울 때 빠뜨리지 않게 주의하세요.</div>
       <p class="src">→ <a href="#ch12">12장 C. Utility module 주요 기능</a></p>
     </details>
   </div>
