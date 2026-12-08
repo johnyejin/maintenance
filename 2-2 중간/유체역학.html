@@ -148,6 +148,7 @@ details .a::before{content:"A  ";color:var(--cyan);font-weight:700}
 .pq{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:14px 18px;margin:12px 0}
 .pq-q{font-weight:500;display:flex;gap:12px;align-items:baseline;color:#fff}
 .pq-t{flex:1;min-width:0}
+.pq .tw td:first-child,.pq .tw th:first-child{white-space:nowrap}
 .pq-n{flex:none;display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:6px;background:var(--amber-bg);color:var(--amber);font-weight:700;font-size:.85rem}
 .pq .opts{margin:8px 0 4px 38px;padding-left:1.1em;color:var(--muted)}
 .pq .opts li.ok{color:inherit}
@@ -292,8 +293,8 @@ th .hw,td .hw{display:inline-block;margin-top:2px}
     <div class="tg" data-term="fin">
       <div class="term fin">기말고사 범위<small>10–31장 · 전 범위 출제</small></div>
       <a href="#final" data-p="final"><span class="n">🧭</span>기말고사 대비 지도</a>
-      <a href="#finexam" data-p="finexam"><span class="n">📝</span>기말고사 문제 (예고)</a>
-      <a href="#finpts" data-p="finpts"><span class="n">⭐</span>기말고사 포인트 (리뷰)</a>
+      <a href="#finexam" data-p="finexam"><span class="n">📝</span>기말고사 문제</a>
+      <a href="#finpts" data-p="finpts"><span class="n">⭐</span>기말고사 리뷰</a>
       <div class="grp">8주차 · 정역학</div>
       <a href="#manometer" data-p="manometer"><span class="n">10</span>압력의 등방성과 액주계</a>
       <div class="grp">9주차 · 계측과 곡면</div>
@@ -3585,8 +3586,6 @@ th .hw,td .hw{display:inline-block;margin-top:2px}
     <li><b>동안정성</b>: <b>시간적으로</b> 얼마나 빠르게 원래의 평형상태로 되돌아가는지에 대한 안정성.</li>
   </ul>
   <div class="card note"><span class="lab">필기</span><p>정안정성 ⊂ 동안정성</p></div>
-  <p class="hw">비중계의 원리: 부력 ✿ 셤 → <a href="#fr2-hydrometer">21장 부력</a></p>
-  <div class="card fix"><span class="lab">보충</span><p>필기의 포함 기호는 “동안정을 따지려면 정안정이 먼저 갖춰져야 한다”는 뜻으로 읽으면 된다. 위 ⭐와 같은 내용이다: <b>동적 안정이면 무조건 정적 안정, 정적 안정이라고 동적 안정은 아님.</b></p></div>
 
   <h2>세 가지 안정성과 운동축 <span class="en">Axes of motion</span> <span class="frb">기말 리뷰</span></h2>
   <figure class="fig md"><img src="fluid-images/axes-01.jpg" alt="세 가지 안정성과 축, 운동, 조종면 대응 슬라이드와 손필기"><figcaption>안정성–축–운동–조종면 (기말 PDF② p.2) · 필기 포함</figcaption></figure>
@@ -3997,7 +3996,7 @@ th .hw,td .hw{display:inline-block;margin-top:2px}
     <p>압력에 의한 힘(pressure force) \(F_p\):</p>
     \[ F_p \sim \Delta p A \sim \Delta p L^2 \qquad \frac{\text{압력에 의한 힘}}{\text{관성력}} \sim \frac{\Delta p L^2}{\rho V^2L^2} = \frac{\Delta p}{\rho V^2} \]
   </div>
-  <div class="card note"><span class="lab">필기</span><p>동압과 정압의 비.</p></div>
+  <div class="card note"><span class="lab">필기</span><p>Eu: 동압과 정압의 비.</p></div>
   <div class="tw"><table>
     <tr><th>Eu</th><th>의미</th></tr>
     <tr><td>크다</td><td>기준 속도에 비해 압력차의 영향이 큼</td></tr>
@@ -4016,7 +4015,7 @@ th .hw,td .hw{display:inline-block;margin-top:2px}
   <div class="card fix"><span class="lab">보충</span><p>오일러수와 압력계수는 같은 종류의 수다. 분모가 \(\rho V^2\)이냐 \(\tfrac12\rho V^2\)(동압)이냐의 차이뿐이라 \(C_p = 2\,Eu\) 관계다. 그래서 슬라이드 제목도 ‘Euler수, 압력계수’로 묶여 있다. 필기에서 p.41의 압력계수 그림(계단을 오르내리는 그림, 15장에 있음)은 ‘거의 pass’로 표시했다.</p></div>
 
   <h2>유동박리 <span class="en">Flow separation</span> <span class="frb">기말 리뷰</span></h2>
-  <div class="card note"><span class="lab">필기</span><p><b>압력계수가 박리에 영향을 준다.</b> \(C_p = \dfrac{\Delta P}{\tfrac12\rho V^2}\)</p></div>
+  <div class="card note"><span class="lab">필기</span><p><b>압력계수가 박리에 영향을 준다.</b></p></div>
   <div class="card def"><span class="lab">정의</span>
     <p>유동박리는 <b>경계층의 운동에너지</b>가 물체에 발생하는 <b>역압력 구배</b>(adverse pressure gradient)를 극복하지 못하고 <b>역류</b>(reverse flow)가 발생하면서 흐름이 표면으로부터 떨어져 나가는 현상이다.</p>
     <p>일반적으로 유동박리가 발생하면 <b>항력</b>(drag force)이 커지게 되므로 <u>유동박리를 없애거나 지연시키는 제어기술</u>들이 많이 연구되고 있으며, 실생활에서도 활용되고 있다.</p>
@@ -4650,7 +4649,7 @@ th .hw,td .hw{display:inline-block;margin-top:2px}
     </ul>
   </div>
 
-  <h2>국소 레이놀즈수와 임계 레이놀즈수 <span class="star">⭐ 셤</span></h2>
+  <h2>국소 레이놀즈수와 임계 레이놀즈수</h2>
   <figure class="fig"><img src="fluid-images/blayer-05.jpg" alt="평판 선단부터 층류경계층, 천이영역, 난류경계층과 국소 레이놀즈수 범위"><figcaption>경계층의 발달과 \(Re_x\) (기말 PDF③ p.34) · 필기 포함</figcaption></figure>
   <div class="card f"><span class="lab">공식</span>
     <p>평판의 선단(앞쪽 끝)에서 경계층이 생기기 시작하고, 경계층의 두께는 뒤로 갈수록 점점 커지고 특성이 바뀐다.</p>
@@ -5048,19 +5047,197 @@ th .hw,td .hw{display:inline-block;margin-top:2px}
       <b>차이 설명</b>: 체적유량은 1초에 몇 m³(부피)가 흐르는지, 질유량은 1초에 몇 kg(질량)이 흐르는지를 나타낸다. 체적유량에 <b>밀도를 곱하면</b> 질유량이 된다. 부피는 온도·압력에 따라 변하지만(특히 압축성인 기체) 질량은 변하지 않으므로, 연속방정식(\(\rho_1A_1V_1 = \rho_2A_2V_2\))이나 엔진 추력(\(F = \dot m(V_2 - V_1)\)), 항공기 연료 유량처럼 정확히 다뤄야 할 때는 <b>질유량</b>을 쓴다. 비압축성(ρ 일정)이면 둘은 비례해서 \(A_1V_1 = A_2V_2\)로 충분하다. → <a href="#fr-qm">17장 질유량과 체적유량</a> · <a href="#fr-cont-mass">7장 질량유량</a><br><span class="rec">녹음: “한 문제가 체적유량과 질유량의 식을 적고 차이를 설명해야, 쉬운 문제야.”</span></div></details>
   </div>
 
-  <h2 id="finexam-pred">예상문제 <span class="en">“각 챕터에서 하나씩은 다 냈다”</span></h2>
+  <h2 id="finexam-pred">예상문제</h2>
+  <h3 id="finexam-pred-list">추가 예상문제 <span class="en">직접 리스트업한 주제</span></h3>
+  <div class="pq" id="fq-a1">
+    <div class="pq-q"><span class="pq-n">예1</span><span class="pq-t">점성계수 μ의 차원(MLT계)으로 옳은 것은?</span></div>
+    <ol class="opts"><li class="ok">\(ML^{-1}T^{-1}\)</li><li>\(MLT^{-2}\)</li><li>\(L^2T^{-1}\)</li><li>\(ML^{-2}T^{-1}\)</li></ol>
+    <details><summary>정답·해설</summary><div class="a"><b class="ans">① \(ML^{-1}T^{-1}\)</b> (FLT계로는 \(FL^{-2}T\))<br>뉴턴의 점성법칙 \(\tau = \mu\,\dfrac{du}{dy}\)를 μ에 대해 풀어서 단위를 넣는다.
+      \[ \mu = \frac{\tau}{du/dy} = \frac{\text{N/m}^2}{(\text{m/s})/\text{m}} = \frac{\text{N·s}}{\text{m}^2} \Rightarrow [FL^{-2}T] \]
+      \[ \text{N} = \text{kg·m/s}^2 \Rightarrow \frac{\text{kg·m/s}^2 \cdot \text{s}}{\text{m}^2} = \frac{\text{kg}}{\text{m·s}} \Rightarrow [ML^{-1}T^{-1}] \]
+      ②는 <b>힘</b>(N = kg·m/s²), ③은 <b>동점성계수 ν</b>(m²/s, ν = μ/ρ)의 차원. 단위: μ는 N·s/m² = Pa·s (cgs: poise), ν는 m²/s (cgs: stokes). 녹음: “점성계수를 단위·차원으로 유도해 봐라 하는 문제를 낼까 말까 했다.” → <a href="#fr-newton">9장 점성법칙·단위</a> · <a href="#dimen">28장 MLT·FLT</a></div></details>
+  </div>
+  <div class="pq" id="fq-a2">
+    <div class="pq-q"><span class="pq-n">예2</span><span class="pq-t"><span class="star essay">주관식</span> 유선, 유적선, 유맥선을 각각 정의하고, 세 선이 모두 일치하는 조건을 쓰시오.</span></div>
+    <details><summary>정답·해설</summary><div class="a"><b class="ans">정상유동(steady flow)이면 유선 = 유적선 = 유맥선</b><ul style="margin:6px 0 0">
+        <li><b>유선(streamline)</b>: 어떤 <b>순간</b>에 모든 점에서 접선이 그 점의 <b>속도벡터 방향과 일치</b>하는 가상의 곡선. \(d\vec s \times \vec V = 0\), \(\dfrac{dx}{u} = \dfrac{dy}{v} = \dfrac{dz}{w}\). 오일러적 관점.</li>
+        <li><b>유적선(pathline)</b>: 유체 <b>입자 하나</b>가 시간에 따라 실제로 지나간 <b>경로</b>. 라그랑지적 관점 (입자를 따라가며 관찰).</li>
+        <li><b>유맥선(streakline)</b>: 공간의 <b>한 점</b>을 지나간 모든 입자들을 어느 순간에 이은 선. 예: 한 점에서 흘린 연기·잉크, 굴뚝 오염물질 추적.</li>
+      </ul>
+      <b>일치 조건</b>: 시간에 따라 유동이 변하지 않는 <b>정상유동</b>이면 세 선이 모두 같고, 비정상유동이면 모두 다르다.<br>
+      덧붙이면 좋은 성질: 유선은 서로 <b>교차하지 않는다</b>, 유선을 <b>가로지르는 유동은 없다</b> (유선에 수직한 속도 성분 = 0).<br>
+      외우기: 유적선 = 나홀로 여행기(입자 하나), 유맥선 = 대가족 사진(한 위치), 유선 = 드론샷(한 순간). → <a href="#sl-sum">16장 가시화 정리</a> · <a href="#sl-def">유선의 정의</a></div></details>
+  </div>
+  <div class="pq" id="fq-a3">
+    <div class="pq-q"><span class="pq-n">예3</span><span class="pq-t">압력계(압력 감지부)에 대한 설명으로 <u>틀린</u> 것은?</span></div>
+    <ol class="opts"><li>아네로이드는 내부가 진공인 밀폐 공함으로, 외부 압력을 절대압력으로 측정한다.</li><li>다이어프램은 안팎에 모두 압력을 받아 차압을 측정한다.</li><li>부르동관은 C자형 타원 단면 관의 탄성 변형을 이용하며, 측정 범위가 커서 가장 많이 쓰인다.</li><li class="ok">스트레인 게이지 압력계는 플런저가 스프링에 맞서 움직이며 압력을 지시하는 기계식 압력계이다.</li></ol>
+    <details><summary>정답·해설</summary><div class="a"><b class="ans">④ (틀림) 플런저가 스프링에 맞서 움직이는 건 플런저 압력계</b><br>스트레인 게이지는 압력을 <b>전기 신호</b>로 바꾸는 <b>전기식</b> 변환기다. 격막이 휘면 게이지의 <b>전기 저항</b>이 변하고, 이를 <b>휘트스톤 브리지</b>로 측정한다. 온도 보상 회로가 있고, 항공기에서 많이 쓴다.
+      <div class="tw"><table><tr><th>종류</th><th>키워드</th></tr>
+        <tr><td>아네로이드</td><td>밀폐·내부 진공 → <b>절대압</b> (고도계)</td></tr>
+        <tr><td>다이어프램</td><td>구멍, 안팎 압력 → <b>차압</b> (속도계)</td></tr>
+        <tr><td>벨로우즈</td><td>다이어프램 여러 장, 변위·감도 큼</td></tr>
+        <tr><td>부르동관</td><td>C자 타원 단면 관, <b>탄성</b>, 측정 범위 큼, 가장 많이 사용</td></tr>
+        <tr><td>플런저</td><td>편향 스프링, 위아래로 왔다 갔다, 내구성·경제성</td></tr>
+        <tr><td>스트레인 게이지</td><td>압력 → <b>전기</b>, 저항 변화, 휘트스톤 브리지, 온도 보상</td></tr>
+        <tr><td>LVDT</td><td>위치(변위) 센서, 전압 출력</td></tr></table></div>
+      → <a href="#fr2-gauge">11장 압력계</a></div></details>
+  </div>
+  <div class="pq" id="fq-a4">
+    <div class="pq-q"><span class="pq-n">예4</span><span class="pq-t">점도 측정 방법과 측정 원리의 연결로 <u>틀린</u> 것은?</span></div>
+    <ol class="opts"><li>모세관 점도계 – 일정량의 액체가 모세관을 흐르는 시간</li><li>회전식 점도계 – 원통형(원반형) 회전자의 회전 저항</li><li>낙구식 점도계 – 구가 액체 속을 떨어지는 속도</li><li class="ok">점도컵 – 액체 속을 올라가는 기포의 이동 속도</li></ol>
+    <details><summary>정답·해설</summary><div class="a"><b class="ans">④ (틀림) 기포의 이동으로 재는 것은 기포식</b><br>점도컵은 컵에서 <b>흘러나오는 유체의 흐름</b>으로 재며, 간단한 <b>현장</b> 평가에 쓴다 (ISO 3105).
+      <div class="tw"><table><tr><th>방식</th><th>무엇을 재나</th><th>한마디</th></tr>
+        <tr><td>모세관</td><td>흐르는 시간</td><td>저점도, 정밀, 항온 유지 필요</td></tr>
+        <tr><td>회전식</td><td>회전 저항</td><td><b>원통형</b>·원반형 회전자, 동적 점도(μ)</td></tr>
+        <tr><td>낙구식</td><td>구의 낙하 속도</td><td>볼이 떨어지는 속도</td></tr>
+        <tr><td>점도컵</td><td>컵에서 흘러나오는 흐름</td><td>현장용, 대충 판단</td></tr>
+        <tr><td>회전구식</td><td>회전하는 구의 움직임</td><td>빡빡하면 잘 안 돎 (DIN 53015)</td></tr>
+        <tr><td>기포식</td><td>기포의 이동</td><td>천천히 올라가면 점도 큼</td></tr></table></div>
+      → <a href="#fr2-visc">12장 점도계</a></div></details>
+  </div>
+  <div class="pq" id="fq-a5">
+    <div class="pq-q"><span class="pq-n">예5</span><span class="pq-t">유량 측정 원리와 대표 유량계의 연결로 <u>틀린</u> 것은?</span></div>
+    <ol class="opts"><li>차압식 – 오리피스, 벤츄리관, 노즐</li><li>속도식 – 초음파, 전자기, 터빈</li><li>질량식 – 코리올리스</li><li class="ok">면적식 – 터빈 유량계</li></ol>
+    <details><summary>정답·해설</summary><div class="a"><b class="ans">④ (틀림) 면적식은 로터미터</b><br>
+      <div class="tw"><table><tr><th>원리</th><th>유량계</th><th>키워드</th></tr>
+        <tr><td>차압식</td><td>오리피스·벤츄리관·노즐</td><td><b>A₁V₁ = A₂V₂</b> + 베르누이, 영구 압력 손실</td></tr>
+        <tr><td>속도식</td><td>초음파·전자기·터빈</td><td>유속을 재서 체적유량 산출</td></tr>
+        <tr><td>질량식</td><td>코리올리스</td><td>질량유량 직접 측정, 비싸고 설치 제약 → 잘 안 씀</td></tr>
+        <tr><td>면적식</td><td><b>로터미터</b></td><td>부자 위치, <b>별도 전원 없이 눈금</b>, 현장·항공기에서 많이 씀</td></tr></table></div>
+      → <a href="#fr2-flow">13장 유량 측정</a> · <a href="#cp-venturi">15장 벤츄리</a></div></details>
+  </div>
+  <div class="pq" id="fq-a6">
+    <div class="pq-q"><span class="pq-n">예6</span><span class="pq-t">표면장력과 모세관 현상에 대한 설명으로 <u>틀린</u> 것은?</span></div>
+    <ol class="opts"><li>속이 꽉 찬 방울은 Droplet(예: 물방울), 속이 빈 방울은 Bubble(예: 비눗방울)이다.</li><li>모세관 현상의 원인은 액체의 표면장력과 액체와 고체 사이의 부착력이다.</li><li>표면장력은 단위 길이당 힘으로 나타내며 단위는 N/m이다.</li><li class="ok">표면장력은 보통 온도가 높아질수록 커진다.</li></ol>
+    <details><summary>정답·해설</summary><div class="a"><b class="ans">④ (틀림) 온도가 높아질수록 표면장력은 작아진다</b><br>온도가 오르면 분자 간 인력(응집력)이 약해져 표면장력이 줄어든다 (액체의 점성이 줄어드는 것과 같은 이유). 표면장력은 경계를 이루는 유체의 종류에 따라서도 달라진다.<br>
+      같이 알아둘 것: <b>응집력</b> = 같은 종류 분자끼리, <b>부착력</b> = 다른 종류 분자끼리. 물은 부착력 &gt; 응집력이라 <b>오목·상승</b>, 수은은 응집력 &gt; 부착력이라 <b>볼록·하강</b>. → <a href="#fr2-surf">20장 표면장력</a> · <a href="#fr2-cap">모세관</a></div></details>
+  </div>
+  <div class="pq" id="fq-a7">
+    <div class="pq-q"><span class="pq-n">예7</span><span class="pq-t">모세관 현상에서 액주가 <b>더 높이</b> 올라가게 하는 조건이 <u>아닌</u> 것은?</span></div>
+    <ol class="opts"><li>관의 지름(반지름)을 작게 한다.</li><li>표면장력이 큰 액체를 쓴다.</li><li>비중량이 작은(가벼운) 액체를 쓴다.</li><li class="ok">접촉각이 큰(90°에 가까운) 경우.</li></ol>
+    <details><summary>정답·해설</summary><div class="a"><b class="ans">④ 접촉각이 클수록 cos β가 작아져 높이는 낮아진다</b>
+      \[ \sigma\pi d\cos\beta = \gamma h\frac{\pi d^2}{4} \quad\Rightarrow\quad h = \frac{4\sigma\cos\beta}{\gamma d} \]
+      위로 당기는 힘(표면장력의 수직 성분 × 둘레) = 올라간 액체 기둥의 무게. 식에 들어 있는 것이 높이에 영향을 주는 전부다.
+      <div class="tw"><table><tr><th>요인</th><th>관계</th><th>높이가 커지려면</th></tr>
+        <tr><td>관 지름 d</td><td>\(h \propto 1/d\)</td><td>관이 <b>가늘수록</b> ⭐ (지름과 높이의 관계)</td></tr>
+        <tr><td>표면장력 σ</td><td>\(h \propto \sigma\)</td><td>표면장력이 <b>클수록</b></td></tr>
+        <tr><td>비중량 γ = ρg</td><td>\(h \propto 1/\gamma\)</td><td>액체가 <b>가벼울수록</b> (밀도 작을수록)</td></tr>
+        <tr><td><b>접촉각 β</b></td><td>\(h \propto \cos\beta\)</td><td>접촉각이 <b>작을수록</b> (벽에 잘 젖을수록)</td></tr></table></div>
+      “또 있나?”의 답은 <b>접촉각</b>이다. β &lt; 90°(물)이면 cos β &gt; 0이라 상승, β &gt; 90°(수은)이면 cos β &lt; 0이라 h가 음수, 즉 <b>하강</b>한다. 온도가 오르면 σ가 줄어 높이도 낮아진다(간접 영향). → <a href="#fr2-cap">20장 모세관</a></div></details>
+  </div>
+  <div class="pq" id="fq-a8">
+    <div class="pq-q"><span class="pq-n">예8</span><span class="pq-t">표면장력 σ의 정의를 식과 단위로 쓰고, 비누막 틀 실험에서 \(W = 2l\sigma\)가 되는 이유를 설명하시오.</span></div>
+    <details><summary>정답·해설</summary><div class="a"><b class="ans">\(\sigma = \dfrac{F}{L}\) [N/m] = \(\dfrac{W}{A}\) [J/m²]</b><br>
+      표면장력 = 표면적을 최소로 줄이려는 힘을 <b>단위 길이당 힘</b>으로 나타낸 것 (표면장력 계수). 에너지로 보면 자유표면을 넓히는 데 필요한 일 ÷ 늘어난 면적.
+      \[ \sigma = \frac{\text{자유표면에너지}}{\text{생성된 면적}} = \frac{\text{힘}\times\text{거리}}{\text{길이}\times\text{거리}} = \frac{\text{힘}}{\text{길이}} \]
+      <b>비누막 틀</b>: 폭 l인 막을 추 W로 s만큼 당기면, 한 일 = 늘어난 면적 × σ. 그런데 비누막은 <b>앞·뒤(위·아래) 표면이 2개</b>라서 2를 곱한다.
+      \[ W\times s = l\cdot s\cdot\sigma\times 2 \quad\Rightarrow\quad W = 2l\sigma \]
+      여기 들어가는 길이 l이 웨버수 \(\sigma L\)의 L이다. 차원: \(MT^{-2}\) (= N/m). → <a href="#fr2-surf">20장 표면장력의 뜻</a></div></details>
+  </div>
+  <div class="pq" id="fq-a9">
+    <div class="pq-q"><span class="pq-n">예9</span><span class="pq-t">지름 d, 표면장력 σ인 <b>비눗방울(Bubble)</b>의 내부 초과압력 Δp는?</span></div>
+    <ol class="opts"><li>\(\dfrac{2\sigma}{d}\)</li><li>\(\dfrac{4\sigma}{d}\)</li><li class="ok">\(\dfrac{8\sigma}{d}\)</li><li>\(\dfrac{\sigma}{d}\)</li></ol>
+    <details><summary>정답·해설</summary><div class="a"><b class="ans">③ \(\Delta p = \dfrac{8\sigma}{d} = \dfrac{4\sigma}{R}\)</b><br>방울을 반으로 잘라 힘의 평형을 세운다: <b>표면장력 × 둘레(πd) = 압력차 × 단면적(πd²/4)</b>. Δp = 내부압력 − 외부압력.
+      <div class="tw"><table><tr><th></th><th>Droplet (물방울, 꽉 참)</th><th>Bubble (비눗방울, 속이 빔)</th></tr>
+        <tr><td>표면 수</td><td>1개</td><td><b>2개</b> (안·밖)</td></tr>
+        <tr><td>평형식</td><td>\(\sigma\pi d = \Delta p\dfrac{\pi d^2}{4}\)</td><td>\(2\sigma\pi d = \Delta p\dfrac{\pi d^2}{4}\)</td></tr>
+        <tr><td>σ</td><td>\(\dfrac{\Delta p\,d}{4}\)</td><td>\(\dfrac{\Delta p\,d}{8}\)</td></tr>
+        <tr><td>Δp</td><td>\(\dfrac{4\sigma}{d} = \dfrac{2\sigma}{R}\)</td><td>\(\dfrac{8\sigma}{d} = \dfrac{4\sigma}{R}\)</td></tr></table></div>
+      ②는 Droplet의 값. 같은 σ·d면 비눗방울의 Δp가 <b>2배</b>, 지름이 작을수록 Δp가 커진다. → <a href="#fr2-surf">20장 구형 방울과 비눗방울</a></div></details>
+  </div>
+  <div class="pq" id="fq-a10">
+    <div class="pq-q"><span class="pq-n">예10</span><span class="pq-t">프루드수(Fr)의 식으로 옳은 것은? (V: 속도, g: 중력가속도, L: 특성 길이·수심)</span></div>
+    <ol class="opts"><li>\(\dfrac{\rho VL}{\mu}\)</li><li class="ok">\(\dfrac{V}{\sqrt{gL}}\)</li><li>\(\dfrac{\rho V^2L}{\sigma}\)</li><li>\(\dfrac{\Delta p}{\rho V^2}\)</li></ol>
+    <details><summary>정답·해설</summary><div class="a"><b class="ans">② \(Fr = \dfrac{V}{\sqrt{gL}}\)</b> = 관성력 / 중력<br>
+      \[ \frac{\text{관성력}}{\text{중력}} \sim \frac{\rho V^2L^2}{\rho gL^3} = \frac{V^2}{gL} \qquad Fr = \sqrt{\frac{V^2}{gL}} = \frac{V}{\sqrt{gL}} \]
+      분모 \(\sqrt{gL}\)은 깊이 L인 수로에서 <b>중력파가 전파되는 속도</b>. 그래서 Fr = 유속 ÷ 파의 속도 (마하수 V/a와 같은 모양). 차원 확인: \(\dfrac{(LT^{-1})^2}{LT^{-2}\cdot L} = \dfrac{L^2T^{-2}}{L^2T^{-2}}\) → 무차원. ①은 Re, ③은 We, ④는 Eu. → <a href="#fr2-froude">24장 프루드수</a></div></details>
+  </div>
+  <div class="pq" id="fq-a11">
+    <div class="pq-q"><span class="pq-n">예11</span><span class="pq-t">프루드수에 따른 흐름 구분으로 <u>틀린</u> 것은?</span></div>
+    <ol class="opts"><li>Fr &lt; 1이면 상류(常流), 아임계 흐름이다.</li><li>Fr = 1이면 한계류(임계 흐름)이다.</li><li>Fr &gt; 1이면 사류(射流), 초임계 흐름이다.</li><li class="ok">Fr &gt; 1이면 유속이 중력파보다 느려 교란이 위쪽(上流)으로 잘 전파된다.</li></ol>
+    <details><summary>정답·해설</summary><div class="a"><b class="ans">④ (틀림) Fr &gt; 1이면 유속이 중력파보다 빨라 교란이 위쪽으로 못 올라간다</b>
+      <div class="tw"><table><tr><th>Fr</th><th>흐름</th><th>특징</th></tr>
+        <tr><td>&lt; 1</td><td><b>상류(常流)</b> · 아임계</td><td>중력 영향이 큼, 깊고 느린 물. 교란이 위쪽으로 전파됨</td></tr>
+        <tr><td>= 1</td><td><b>한계류</b> · 임계</td><td>유속 ≈ 중력파 속도, 상류와 사류의 경계 (댐 꼭대기 = 지배단면)</td></tr>
+        <tr><td>&gt; 1</td><td><b>사류(射流)</b> · 초임계</td><td>관성 영향이 큼, 얕고 빠른 물. 교란이 위쪽으로 못 감</td></tr></table></div>
+      헷갈림 주의: 흐름 종류의 상류(常流) ↔ 사류, 위치의 상류(上流) ↔ 하류. 마하수에서 Ma &gt; 1이면 압력 변화가 앞으로 못 가서 충격파가 생기는 것과 같은 구조. → <a href="#fr2-froude">24장 흐름 구분</a></div></details>
+  </div>
+  <div class="pq" id="fq-a12">
+    <div class="pq-q"><span class="pq-n">예12</span><span class="pq-t">웨버수(We)에 대한 설명으로 <u>틀린</u> 것은?</span></div>
+    <ol class="opts"><li>\(We = \dfrac{\rho V^2L}{\sigma}\)로, 관성력과 표면장력에 의한 힘의 비이다.</li><li>항공기 연료 노즐, 물방울의 형성·분열, 분무기, 잉크젯 프린터, 액체 제트의 불안정성 분석에 쓴다.</li><li>분무 노즐 실험에서 액체의 웨버수(We<sub>l</sub>)가 증가할수록 침투 깊이가 증가했다.</li><li class="ok">분무 노즐 실험에서 공기의 웨버수(We<sub>a</sub>)가 높아질수록 침투 깊이도 증가했다.</li></ol>
+    <details><summary>정답·해설</summary><div class="a"><b class="ans">④ (틀림) 공기의 웨버수가 높아지면 침투 깊이는 줄어든다</b><br>공기가 너무 빠르게 흐르면 오히려 물줄기를 더 빨리 부서뜨린다. 반대로 <b>액체</b>의 We가 크면 관성력이 커서 더 깊이 침투한다 (We ↑ → 관성력 ↑ → 침투 깊이 ↑).<br>
+      같이 외울 것: <b>분사 각도가 작아질수록</b>(수평에 가까울수록) 침투 깊이는 <b>급격히 감소</b>.<br>
+      We 작음 = 표면장력 우세 → 방울이 구형 유지 / We 큼 = 관성력 우세 → 쉽게 부서지고 퍼짐. L은 보통 액체 방울의 직경 (표면장력에 의한 힘 \(F_s \sim \sigma L\)). → <a href="#fr2-weber">25장 웨버수</a></div></details>
+  </div>
+  <div class="pq" id="fq-a13">
+    <div class="pq-q"><span class="pq-n">예13</span><span class="pq-t">오일러수(Eu)와 압력계수(C<sub>p</sub>)의 관계로 옳은 것은?</span></div>
+    <ol class="opts"><li>\(C_p = \dfrac{Eu}{2}\)</li><li class="ok">\(C_p = 2\,Eu\)</li><li>\(C_p = Eu^2\)</li><li>둘은 관계가 없다.</li></ol>
+    <details><summary>정답·해설</summary><div class="a"><b class="ans">② \(C_p = 2\,Eu\)</b> (같은 종류의 수)
+      \[ Eu = \frac{\Delta p}{\rho V^2} \qquad C_p = \frac{\Delta p}{\tfrac12\rho V^2} = 2\times\frac{\Delta p}{\rho V^2} = 2\,Eu \]
+      분모가 \(\rho V^2\)냐 동압 \(\tfrac12\rho V^2\)냐의 차이뿐. 둘 다 <b>압력에 의한 힘 / 관성력</b> = 정압(차)과 동압의 비. 녹음: “오일러수는 압력계수라고 하는 것과 똑같다.” 이 비로 흐름이 떨어지는 것(<b>박리</b>)을 볼 수 있어서 유동박리 → 순압력·역압력 구배로 이어진다. 무차원수 중 <b>관성력이 분모</b>에 있는 건 Eu뿐. → <a href="#fr2-euler">26장 오일러수 = 압력계수</a></div></details>
+  </div>
+  <div class="pq" id="fq-a14">
+    <div class="pq-q"><span class="pq-n">예14</span><span class="pq-t"><span class="star essay">주관식</span> 압력계수(압력 구배)와 관련지어 유동박리가 일어나는 과정을 설명하시오.</span></div>
+    <details><summary>정답·해설</summary><div class="a"><b class="ans">역압력 구배를 경계층이 이기지 못해 역류 → 흐름이 표면에서 떨어짐</b><br>
+      <b>정의</b>: 유동박리는 경계층의 운동에너지가 물체에 생기는 <b>역압력 구배</b>(adverse pressure gradient)를 극복하지 못하고 <b>역류</b>(reverse flow)가 생기면서 흐름이 표면에서 떨어져 나가는 현상.
+      <div class="tw"><table><tr><th>구간</th><th>압력 구배</th><th>흐름</th></tr>
+        <tr><td>앞쪽 (최대 두께까지)</td><td><b>순압력 구배</b> \(\dfrac{dp}{dx} &lt; 0\)</td><td>압력이 낮아짐 → 가속, 표면에 잘 붙음</td></tr>
+        <tr><td>뒤쪽</td><td><b>역압력 구배</b> \(\dfrac{dp}{dx} &gt; 0\)</td><td>압력이 높아짐 → 경계층 감속</td></tr></table></div>
+      <b>과정</b>: 역압력 구배 → 벽 근처 느린 유체가 감속 → 벽면 속도 기울기 \(\left.\dfrac{\partial u}{\partial y}\right|_w = 0\) (<b>박리점</b>) → 그 뒤 기울기가 음수(<b>역류</b>) → 박리.<br>
+      <b>압력계수와의 관계</b>: 박리가 나면 뒤쪽 압력이 회복되지 못하고 낮은 채로 유지되어 C<sub>p</sub>가 일정하게 유지된다 → 앞은 높고 뒤는 낮아 <b>압력항력</b> 증가, 날개에서는 <b>실속</b>.<br>
+      <b>지연 방법</b>: 골프공 <b>딤플</b>, <b>vortex generator</b> (바깥의 빠른 흐름을 경계층에 섞어 운동에너지를 보충).<br>
+      답안 팁: “순압력 구배 / 역압력 구배 / 역류 / 박리점 / 항력 증가” 다섯 키워드가 들어가게. → <a href="#euler-sep">26장 유동박리</a> · <a href="#blayer">30장 경계층</a></div></details>
+  </div>
+  <div class="pq" id="fq-a15">
+    <div class="pq-q"><span class="pq-n">예15</span><span class="pq-t">압력계수 \(C_p = \dfrac{P - P_0}{\tfrac12\rho V_0^2} = 1 - \left(\dfrac{V}{V_0}\right)^2\)의 값에 대한 설명으로 <u>틀린</u> 것은?</span></div>
+    <ol class="opts"><li>정체점에서는 V = 0이므로 C<sub>p</sub> = 1(최댓값)이다.</li><li>물체에서 멀리 떨어진 상류에서는 V = V<sub>0</sub>이므로 C<sub>p</sub> = 0이다.</li><li>날개 윗면이나 벤츄리 목처럼 빨라지는 곳은 C<sub>p</sub>가 음수다.</li><li class="ok">C<sub>p</sub>가 음수인 곳은 자유흐름보다 속도가 느리고 압력이 높다.</li></ol>
+    <details><summary>정답·해설</summary><div class="a"><b class="ans">④ (틀림) C<sub>p</sub> &lt; 0이면 V &gt; V<sub>0</sub>, 압력은 자유흐름보다 낮다</b>
+      <div class="tw"><table><tr><th>C<sub>p</sub></th><th>속도</th><th>의미</th></tr>
+        <tr><td><b>1</b> (최대)</td><td>V = 0</td><td>정체점. 동압이 전부 압력으로 바뀜 (전압)</td></tr>
+        <tr><td><b>0</b></td><td>V = V<sub>0</sub></td><td>자유흐름과 같은 압력</td></tr>
+        <tr><td><b>음수</b></td><td>V &gt; V<sub>0</sub></td><td>자유흐름보다 낮은 압력 (날개 윗면 → 양력)</td></tr></table></div>
+      오른쪽 식은 베르누이 \(P_0 + \tfrac12\rho V_0^2 = P + \tfrac12\rho V^2\)에서 \(P - P_0 = \tfrac12\rho(V_0^2 - V^2)\)를 분자에 넣고 \(\tfrac12\rho V_0^2\)로 나눈 것. 그래서 C<sub>p</sub>는 <b>1보다 클 수 없다</b>. 압력 ÷ 압력이라 무차원수. → <a href="#cp-venturi">15장 압력계수</a></div></details>
+  </div>
+  <div class="pq" id="fq-a16">
+    <div class="pq-q"><span class="pq-n">예16</span><span class="pq-t">음속 \(c = \sqrt{\dfrac{dp}{d\rho}} = \sqrt{\dfrac{K}{\rho}} = \sqrt{kRT}\)가 어떻게 나오는지 등온과정과 단열과정을 비교해 설명하시오.</span></div>
+    <details><summary>정답·해설</summary><div class="a"><b class="ans">음속은 단열과정으로 봐서 K = kp → \(c = \sqrt{kRT}\) ≈ 340 m/s</b><br>
+      <b>① 연속방정식 + 운동량방정식</b>: 파(충격파) 앞뒤에 변화가 있다고 보고 두 식을 세우면
+      \[ c = \sqrt{\frac{dp}{d\rho}} \]
+      <b>② 체적탄성계수로 바꾸기</b>: \(K = \dfrac{dp}{d\rho/\rho}\) 이므로 \(\dfrac{dp}{d\rho} = \dfrac{K}{\rho}\) → \(c = \sqrt{\dfrac{K}{\rho}}\)<br>
+      <b>③ K를 구하는 과정이 두 가지</b>
+      <div class="tw"><table><tr><th></th><th>등온과정 (뉴턴)</th><th>단열과정 (실제)</th></tr>
+        <tr><td>출발식</td><td>\(pv = RT = C\) (보일)</td><td>\(pv^k = C\)</td></tr>
+        <tr><td>미분</td><td>\(v\,dp + p\,dv = 0\)</td><td>\(v^k dp + pkv^{k-1}dv = 0\)</td></tr>
+        <tr><td>K</td><td>\(K = p\)</td><td>\(K = kp\) (k: 비열비)</td></tr>
+        <tr><td>음속</td><td>\(\sqrt{p/\rho} = \sqrt{RT}\) ≈ <b>280 m/s</b></td><td>\(\sqrt{kp/\rho} = \sqrt{kpv} = \sqrt{kRT}\) ≈ <b>340 m/s</b></td></tr></table></div>
+      (\(pv = RT\)이므로 \(p/\rho = pv = RT\).) 소리가 지나갈 때는 압축·팽창이 너무 빨라 열이 오갈 틈이 없으니 <b>단열과정</b>이 맞다. 뉴턴의 등온 식은 \(\sqrt{k} = \sqrt{1.4} \approx 1.18\)배만큼 작게 나왔다. 음속은 <b>온도만의 함수</b>라 고도가 높아지면(온도 ↓) 음속이 낮아지고 충격파가 빨리 온다. → <a href="#fr2-sound">27장 음속</a> · <a href="#fr2-bulk">등온 vs 단열</a></div></details>
+  </div>
+  <div class="pq" id="fq-a17">
+    <div class="pq-q"><span class="pq-n">예17</span><span class="pq-t">무차원수와 힘의 비, 적용 분야의 연결로 <u>틀린</u> 것은?</span></div>
+    <ol class="opts"><li>레이놀즈수 – 관성력 / 점성력 – 관로 유동, 경계층, 층류·난류 판단</li><li>프루드수 – 관성력 / 중력 – 선박, 하천, 댐의 월류 (자유표면 유동)</li><li>웨버수 – 관성력 / 표면장력 – 분무, 물방울, 액체 제트</li><li class="ok">마하수 – 관성력 / 중력 – 선박의 조파저항</li></ol>
+    <details><summary>정답·해설</summary><div class="a"><b class="ans">④ (틀림) 마하수 = 관성력 / 압축력(탄성력), 압축성 유동·항공기</b><br>공식·물리적 의미·적용 예시 중 무엇으로 나와도 이 표 하나로 대비.
+      <div class="tw"><table><tr><th>무차원수</th><th>식</th><th>힘의 비 (의미)</th><th>값이 클 때 / 기준</th><th>적용 예시</th></tr>
+        <tr><td><b>Re</b> 레이놀즈</td><td>\(\dfrac{\rho VL}{\mu} = \dfrac{VL}{\nu}\)</td><td>관성력 / <b>점성력</b></td><td>관성 우세 → 난류. 원관 2300 / 4000</td><td>관로, 경계층, 난류, 풍동 모형</td></tr>
+        <tr><td><b>Fr</b> 프루드</td><td>\(\dfrac{V}{\sqrt{gL}}\)</td><td>관성력 / <b>중력</b> (루트)</td><td>&lt;1 상류, =1 한계류, &gt;1 사류</td><td>선박, 하천, 수로, 댐</td></tr>
+        <tr><td><b>We</b> 웨버</td><td>\(\dfrac{\rho V^2L}{\sigma}\)</td><td>관성력 / <b>표면장력</b></td><td>클수록 방울이 부서지고 퍼짐</td><td>연료 노즐, 분무기, 잉크젯, 물방울</td></tr>
+        <tr><td><b>Eu</b> 오일러</td><td>\(\dfrac{\Delta p}{\rho V^2}\)</td><td><b>압력</b>에 의한 힘 / 관성력</td><td>클수록 압력차 영향 큼 (= C<sub>p</sub>/2)</td><td>압력 손실, 밸브, 펌프, 박리</td></tr>
+        <tr><td><b>Ma</b> 마하</td><td>\(\dfrac{V}{a}\)</td><td>관성력 / <b>압축력(탄성력)</b></td><td>&lt;0.3 비압축, &lt;1 아음속, &gt;1 초음속</td><td>항공기, 제트 엔진, 노즐</td></tr></table></div>
+      외우기: 다섯 개 모두 <b>관성력</b>이 들어가고 짝만 바뀐다. 레이놀즈 = 점성, 프루드 = 중력, 웨버 = 표면장력, 오일러 = 압력, 마하 = 압축성. <b>오일러만 관성력이 분모</b>. Fr과 Ma는 엄밀히 힘의 비의 제곱근(\(Ma^2 = \rho V^2/K\)). 상사 실험에서는 배 → Fr, 항공기 → Re·Ma를 맞춘다. → <a href="#dimless">27장 무차원수 정리표</a></div></details>
+  </div>
+
+  <h3 id="finexam-pred-ch">챕터별 예상문제 <span class="en">“각 챕터에서 하나씩은 다 냈다”</span></h3>
   <div class="pq" id="fq-p1">
-    <div class="pq-q"><span class="pq-n">예1</span><span class="pq-t">마하수(M)와 마하각(μ)의 관계로 옳은 것은?</span></div>
+    <div class="pq-q"><span class="pq-n">예18</span><span class="pq-t">마하수(M)와 마하각(μ)의 관계로 옳은 것은?</span></div>
     <ol class="opts"><li>\(\sin\mu = M\)</li><li class="ok">\(\sin\mu = \dfrac{1}{M}\)</li><li>\(\cos\mu = \dfrac{1}{M}\)</li><li>\(\tan\mu = \dfrac{1}{M}\)</li></ol>
     <details><summary>정답·해설</summary><div class="a"><b class="ans">② \(\sin\mu = \dfrac{a}{V} = \dfrac{1}{M}\)</b><br>마하각은 초음속 물체가 만드는 원뿔(마하 콘)의 반각. 소리가 퍼진 거리 a·t와 물체가 간 거리 V·t로 만든 직각삼각형에서 \(\sin\mu = \dfrac{at}{Vt} = \dfrac{1}{M}\). 마하수가 클수록 마하각은 작아진다(원뿔이 뾰족해짐). M = 1이면 μ = 90°. 예전 필기: “이것만 외워 ✿”. → <a href="#fr2-machangle">27장 마하수와 마하각</a></div></details>
   </div>
   <div class="pq" id="fq-p2">
-    <div class="pq-q"><span class="pq-n">예2</span><span class="pq-t">충격파가 발생할 때의 변화로 <u>틀린</u> 것은?</span></div>
+    <div class="pq-q"><span class="pq-n">예19</span><span class="pq-t">충격파가 발생할 때의 변화로 <u>틀린</u> 것은?</span></div>
     <ol class="opts"><li>엔트로피가 증가한다.</li><li>기체입자의 운동에너지가 열에너지로 변한다 (마찰열 발생).</li><li>압력, 온도, 밀도, 비중량이 증가한다.</li><li class="ok">속도가 증가한다.</li></ol>
     <details><summary>정답·해설</summary><div class="a"><b class="ans">④ 속도가 증가한다 (틀림 → 속도는 <b>감소</b>)</b><br>충격파를 지나면 <b>압력·온도·밀도·비중량은 모두 증가, 속도만 감소</b>한다. 충격파는 <b>비가역 현상</b>이라 엔트로피가 증가하고, 매우 좁은 공간에서 운동에너지가 열에너지로 바뀌어 마찰열이 생긴다. 녹음: “다 증가, 하지만 속도는 감소한다.” → <a href="#fr2-shock">27장 충격파</a></div></details>
   </div>
   <div class="pq" id="fq-p3">
-    <div class="pq-q"><span class="pq-n">예3</span><span class="pq-t"><span class="star essay">주관식</span> 상사(相似)의 조건 3가지를 쓰고 각각 설명하시오.</span></div>
+    <div class="pq-q"><span class="pq-n">예20</span><span class="pq-t"><span class="star essay">주관식</span> 상사(相似)의 조건 3가지를 쓰고 각각 설명하시오.</span></div>
     <details><summary>정답·해설</summary><div class="a"><b class="ans">기하학적 상사 · 운동학적 상사 · 역학적 상사</b><br><ul style="margin:6px 0 0">
         <li><b>기하학적 상사</b>: 모형과 원형의 <b>모양</b>이 닮은꼴이어야 한다. 모든 부분의 길이 비(축척 λ)가 같다. 면적비 λ², 체적비 λ³.</li>
         <li><b>운동학적 상사</b>: <b>움직임</b>이 닮아야 한다. 대응하는 지점의 속도비·가속도비가 같아서 같은 유선을 그린다. 길이에 더해 <b>시간</b>이 중요한 변수.</li>
@@ -5069,12 +5246,12 @@ th .hw,td .hw{display:inline-block;margin-top:2px}
       답안 팁: 세 이름 + “무엇이 닮아야 하는지(모양·움직임·힘)” 한 줄씩. 마지막에 “세 가지가 모두 맞아야 모형 실험 결과를 실제에 적용할 수 있다”를 붙이면 좋다. → <a href="#fr2-sim">27장 상사</a></div></details>
   </div>
   <div class="pq" id="fq-p4">
-    <div class="pq-q"><span class="pq-n">예4</span><span class="pq-t">배제두께(변위두께, δ*)에 대한 설명으로 옳은 것은?</span></div>
+    <div class="pq-q"><span class="pq-n">예21</span><span class="pq-t">배제두께(변위두께, δ*)에 대한 설명으로 옳은 것은?</span></div>
     <ol class="opts"><li>벽에서 유속이 자유흐름 속도의 99%가 되는 높이</li><li class="ok">경계층 때문에 외부 유동의 유선이 위로 밀려 올라간(배제된) 거리</li><li>마찰로 잃은 운동량을 두께로 나타낸 값</li><li>층류에서 난류로 바뀌는 지점까지의 거리</li></ol>
     <details><summary>정답·해설</summary><div class="a"><b class="ans">② 경계층 때문에 외부 유선이 위로 밀려 올라간 거리</b><br>경계층 안에서는 점성 때문에 속도가 느려져 다 못 빠져나간 유체가 <b>위로 밀려 올라가</b> 쌓인다(배제체적). 그 높이(DD′)가 배제두께. 식 \(\delta^* = \int_0^\delta\left(1 - \dfrac{u}{U}\right)dy\). ①은 <b>경계층 두께 δ</b>, ③은 <b>운동량두께 θ</b>, ④는 천이 위치. → <a href="#fr2-disp">30장 배제두께</a></div></details>
   </div>
   <div class="pq" id="fq-p5">
-    <div class="pq-q"><span class="pq-n">예5</span><span class="pq-t">항력의 종류에 대한 설명으로 <u>틀린</u> 것은?</span></div>
+    <div class="pq-q"><span class="pq-n">예22</span><span class="pq-t">항력의 종류에 대한 설명으로 <u>틀린</u> 것은?</span></div>
     <ol class="opts"><li>전체 항력은 마찰항력, 압력항력, 유도항력, 조파항력으로 이루어진다.</li><li>유해항력(형상항력)은 마찰항력과 압력항력으로 나뉜다.</li><li>유도항력은 양력에 의해 발생하며, 속도가 감소하면 커진다.</li><li class="ok">조파항력은 저속에서 박리에 의해 발생한다.</li></ol>
     <details><summary>정답·해설</summary><div class="a"><b class="ans">④ 조파항력은 저속에서 박리에 의해 발생한다 (틀림)</b><br>조파항력은 <b>천음속·초음속</b>에서 <b>충격파</b> 때문에 생긴다. 박리 때문에 생기는 건 <b>압력항력</b>. 정리: 마찰 = 전단응력, 압력 = 박리, 유도 = 양력(날개끝 와류), 조파 = 충격파. 31장 예상문제의 “유해항력이 아닌 것 → 유도항력”도 같이 볼 것. → <a href="#fr2-drag">31장 항력</a> · <a href="#drag-easy">항력 쉽게 이해하기</a></div></details>
   </div>
@@ -5090,10 +5267,10 @@ th .hw,td .hw{display:inline-block;margin-top:2px}
     <p>기말 리뷰 PDF에서 별이 붙은 슬라이드를 주제별로 묶었습니다. 각 카드의 링크를 누르면 본문의 해당 위치로 바로 가요. 본문에서는 <mark class="fr">보라 강조</mark>, <span class="frb">기말 리뷰</span> 배지, 필기한 자리에 그대로 넣은 <span class="hw">초록 글씨</span>·<span class="hwc">동그라미</span>·<span class="hwu">밑줄</span>, 녹음은 <b>✦ 기말 리뷰 강의</b> 카드로 표시했습니다. p.36(각운동량)에 “여기까지” 필기가 있지만, 그 뒤 p.37–41(운동량보존·질량 보존·추력)에도 별이 붙어 있어 같이 넣었습니다.</p>
   </div>
 
-  <h2 id="finpts-1">기말 리뷰 1부 <span class="en">금_유체역학_3 · p.1–41</span></h2>
+  <h2 id="finpts-1">기말 리뷰 1부</h2>
   <div class="ptgrid">
     <div class="card frv"><h3>1. 층류 vs 난류<span class="pg">p.1</span></h3><ul><li>난류 = <b>재순환·에디·임의성</b>이 지배. 단, 에디나 재순환이 있다고 반드시 난류는 아니다(층류에서도 나타남).</li><li>난류는 <b>나비에-스토크스</b> 방정식을 따른다. 목적: 빨리 예측.</li><li><b>DNS(직접 수치 모사)</b>는 중간 정도 Re만 가능 → 대부분은 Re가 너무 높아 <b>난류 모델 + 풍동실험</b>.</li><li>모사 = 흉내. “100%는 없다, 단순화해서 배우는 것.”</li></ul><a class="go" href="#fr-turb">5장 층류·난류 →</a></div>
-    <div class="card frv"><h3>2. 연속방정식 ⭐ 셤<span class="pg">p.2–3</span></h3><ul><li>전제조건 <b>비압축성</b>, 근거 <b>질량보존의 법칙</b> (셤에 냄). 면적과 속도의 관계.</li><li>질량유량 = 밀도 × 단면적 × 속도 → \(\rho_1A_1V_1 = \rho_2A_2V_2\). 비압축성이면 \(A_1V_1 = A_2V_2\): <b>단면적과 속도는 반비례</b>.</li><li>들어오는 질량 = 나가는 질량. <b>음속식에 쓰임</b>. 모든 방정식의 기초.</li></ul><a class="go" href="#fr-cont">7장 연속방정식 →</a> · <a class="go" href="#fr-cont-mass">질량유량 유도 →</a></div>
+    <div class="card frv"><h3>2. 연속방정식<span class="pg">p.2–3</span></h3><ul><li>전제조건 <b>비압축성</b>, 근거 <b>질량보존의 법칙</b>. 면적과 속도의 관계.</li><li>질량유량 = 밀도 × 단면적 × 속도 → \(\rho_1A_1V_1 = \rho_2A_2V_2\). 비압축성이면 \(A_1V_1 = A_2V_2\): <b>단면적과 속도는 반비례</b>.</li><li>들어오는 질량 = 나가는 질량. <b>음속식에 쓰임</b>. 모든 방정식의 기초.</li></ul><a class="go" href="#fr-cont">7장 연속방정식 →</a> · <a class="go" href="#fr-cont-mass">질량유량 유도 →</a></div>
     <div class="card frv"><h3>3. 파스칼 원리<span class="pg">p.4</span></h3><ul><li><b>P는 일정하다</b>는 개념. 조건: <b>밀폐</b>. = <b>압력의 등방성</b>.</li><li>\(\Delta P = F_1/A_1 = F_2/A_2\): 단면적이 커지면 힘도 커진다.</li><li><b>체적이 같아야 하니까 길이가 차이 난다.</b></li></ul><a class="go" href="#fr-pascal">6장 파스칼 →</a></div>
     <div class="card frv"><h3>4. 베르누이 방정식<span class="pg">p.5–6</span></h3><ul><li>근거: <b>에너지 보존의 법칙</b> = 모든 에너지 합은 일정. → <b>피토관의 원리</b>.</li><li>위치에너지 = potential energy, 잠재적인 에너지.</li><li>정압·동압·위치 세 항은 <b>단위가 모두 같다 = ‘일’의 단위</b>. ∴ 에너지 자체는 일이다.</li><li>유도: \(FS + \tfrac12mV^2 + mgh\) → \(PV + \tfrac12\rho VV^2 + \rho Vgh\) → ÷V → ÷ρg (수두).</li><li>아래쪽: \(F\Delta t = m(V_2 - V_1)\), 충격량 = 운동량의 변화량.</li></ul><a class="go" href="#fr-bern">7장 베르누이 →</a></div>
     <div class="card frv"><h3>5. 토리첼리 · 피토관<span class="pg">p.7–8</span></h3><ul><li>\(v = C_v\sqrt{2gh}\), \(C_v\) = <b>유속계수</b>(0.95~0.99). <b>등호가 있으면 계수는 항상 따라온다.</b></li><li>피토관: 동압과 정압의 차로 속도 측정. 속도↑ → 동압↑ → 내부 P↑ → <b>다이어프램 팽창</b>.</li><li>속도계는 동압+정압, 승강계·고도계는 정압만.</li></ul><a class="go" href="#fr-torr">7장 토리첼리 →</a> · <a class="go" href="#fr-pitot">7장 피토관 →</a></div>
